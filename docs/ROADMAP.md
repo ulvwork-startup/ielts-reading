@@ -15,7 +15,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 1: Temel 🔄 kod bitti, kullanıcı onayı bekleniyor (~1 oturum)
+## Aşama 1: Temel ✅ (onaylandı 2026-11-29)
 **Amaç:** Bundan sonraki her şeyin üzerine kurulacağı veri yapısı ve uygulama kabuğu.
 
 - Veritabanı şeması (Drizzle + SQLite):
