@@ -1,0 +1,127 @@
+# Yol Haritası: IELTS Reading Uygulaması
+
+Kurallar:
+- Her aşamanın sonunda uygulama **çalışır durumda** olur; testler geçer ve commit atılır.
+- Her aşama, kullanıcı deneyip onay verdikten sonra kapanır. Onay olmadan bir sonraki aşamaya geçilmez.
+- Özellik numaraları CLAUDE.md'deki "Approved features" listesine göre verilmiştir.
+- Süreler kabaca tahmindir ("oturum" = Claude ile birkaç saatlik çalışma).
+
+Durum: ✅ bitti · 🔄 devam ediyor · ⬜ bekliyor
+
+---
+
+## Aşama 0: Kurulum ✅
+Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commit atıldı.
+
+---
+
+## Aşama 1: Temel 🔄 kod bitti, kullanıcı onayı bekleniyor (~1 oturum)
+**Amaç:** Bundan sonraki her şeyin üzerine kurulacağı veri yapısı ve uygulama kabuğu.
+
+- Veritabanı şeması (Drizzle + SQLite):
+  - Passage: metin, track (academic/general), zorluk, kelime profili
+  - Question: tip, soru verisi (JSON), doğru cevap, metindeki kanıt aralığı
+  - Attempt / Answer: cevap, süre, güven derecesi, doğru/yanlış
+  - SkillScore, ErrorLog, VocabCard (FSRS durumu), StudyPlan
+- 11+ soru tipinin her biri için Zod şeması. Bu, içerik ile kod arasındaki sözleşme olacak.
+- Uygulama kabuğu: navigasyon, tasarım dili (renkler, yazı tipi, okuma ekranı için tipografi), mobil uyum.
+- Tek yerel kullanıcı profili. Giriş sistemi bu aşamada yok.
+- Elle hazırlanmış ve kontrol edilmiş 2–3 örnek pasaj (seed).
+
+**Bitti sayılır:** Örnek pasajlar veritabanından okunup ekranda gösteriliyor ve şema testleri geçiyor.
+**Senin kontrolün:** Tasarım dili ve genel görünüm.
+
+---
+
+## Aşama 2: Okuma ve soru motoru ⬜ (~2 oturum)
+**Amaç:** Bir pasajı okuyup soruları çözebilmek ve anlamlı geri bildirim almak.
+**Özellikler:** 11, 12, 13, 14 + 17'nin araçları (vurgulama, not alma)
+
+- Okuma ekranı: pasaj ve sorular yan yana (masaüstü), sekmeli (telefon). Metin vurgulama ve not alma.
+- 11+ soru tipinin her biri için cevaplama bileşeni ve puanlama mantığı (birim testli).
+- Kanıtlı geri bildirim (11): metindeki ilgili cümle vurgulanır, sorudaki ifadeyle paraphrase eşleşmesi gösterilir.
+- Güven derecesi (12) ve yanlış cevaptan sonra kendine açıklama (14).
+- Hata günlüğü (13): hatalar türlerine göre sınıflandırılarak kaydedilir.
+
+**Bitti sayılır:** Örnek pasajların tüm soruları baştan sona çözülebiliyor ve puanlama testleri geçiyor.
+**Senin kontrolün:** Gerçek bir pasaj çözüp deneyimi değerlendirmek.
+
+---
+
+## Aşama 3: İçerik üretim hattı ⬜ (~1–2 oturum + üretim süresi)
+**Amaç:** Güvenilir, özgün ve seviyelere göre derecelendirilmiş bir soru bankası.
+**Özellikler:** 21, 4
+
+- Üretim: pasaj ve sorular `OPENROUTER_MODEL_CONTENT` ile üretilir, çıktı Zod şemasıyla doğrulanır.
+- **Cevap anahtarı doğrulaması:** Başka bir model soruları cevap anahtarını görmeden çözer. Sonuçlar uyuşmazsa soru elenir veya inceleme listesine düşer.
+- Kelime profili (4): pasajdaki kelimeler frekans bantlarına ayrılır ve buna göre zorluk belirlenir.
+- Basit bir inceleme ekranı: kullanıcı soruları onaylayabilir veya reddedebilir.
+- İlk banka: Academic, her seviyeden ve her soru tipinden yeterli sayıda (hedef yaklaşık 60 pasaj).
+
+**Bitti sayılır:** Banka dolu, doğrulamadan geçen soruların oranı ölçülmüş, maliyet kaydedilmiş.
+**Senin kontrolün:** Rastgele seçilen 5–10 pasajı okuyup kaliteyi onaylamak.
+**Karar gerekiyor:** Frekans listesi kaynağı. Öneri: NGSL/NAWL (CC BY-SA lisanslı). AWL'nin ticari kullanım koşulları kontrol edilmeli.
+
+---
+
+## Aşama 4: Soru tipi dersleri ⬜ (~1–2 oturum)
+**Özellikler:** 8, 9, 10
+
+- Her soru tipi için ders akışı: çözülmüş örnek → ipuçlu pratik → bağımsız pratik.
+- T/F/NG ve Y/N/NG eğitmeni (9): "Not Given" cevabı için gerekçe istenir.
+- Karışık pratik (10): temel dersler tamamlandıktan sonra soru tipleri karışık gelir.
+
+**Bitti sayılır:** 11 tipin tamamı için ders akışı çalışıyor.
+
+---
+
+## Aşama 5: Seviye testi ve ilerleme ⬜ (~1–2 oturum)
+**Özellikler:** 1, 2, 3
+
+- Seviye testi (1): Başlangıçta zorluk değerleri Aşama 3'teki tahminlerden gelir. Gerçek cevap verisi biriktikçe IRT ile kalibre edilir.
+- Beceri haritası (2): her soru tipi ve alt beceri için ayrı puan. Öğrenci en zayıf alanına yönlendirilir.
+- Ustalığa dayalı seviye yolu (3): seviye atlamak için %80–85 başarı şartı.
+
+**Bitti sayılır:** Yeni bir kullanıcı testi çözüyor, seviyesi belirleniyor ve kendisine uygun yol açılıyor.
+
+---
+
+## Aşama 6: Kelime sistemi ⬜ (~1 oturum)
+**Özellikler:** 5, 6, 7
+
+- Okurken kelimeye tıklayınca anlamı ve örneği gösterilir, kelime desteye eklenir (6).
+- FSRS ile aralıklı tekrar (5). Kelimeler her zaman cümle içinde gösterilir.
+- Paraphrase avcısı alıştırmaları (7).
+
+**Karar gerekiyor:** Sözlük kaynağı. Seçenekler: yapay zekâyla üretip önbelleğe almak veya açık lisanslı bir sözlük kullanmak.
+
+---
+
+## Aşama 7: Hız, zaman ve deneme sınavı ⬜ (~1 oturum)
+**Özellikler:** 15, 16, 17
+
+- Okuma hızı (WPM) ölçümü, süreli tekrar okuma, skimming ve scanning alıştırmaları (15).
+- Zaman koçu (16): soru başına süre analizi.
+- Tam deneme sınavı (17): 60 dakika, 3 pasaj, 40 soru, tahmini band (Academic dönüşüm tablosuyla, "tahmini" etiketi ile).
+
+---
+
+## Aşama 8: AI öğretmen ve motivasyon ⬜ (~1–2 oturum)
+**Özellikler:** 19, 20, 22, 23, 24
+
+- AI öğretmen (20): `OPENROUTER_MODEL_TUTOR` ile Sokratik ipuçları verir, cevabı doğrudan söylemez. Kullanım limiti olur.
+- Kişisel çalışma planı (22): hedef band ve sınav tarihinden günlük program çıkarılır.
+- İlerleme panosu (23): band trendi, beceri radarı, seri.
+- Keyif için okuma kütüphanesi (19).
+- PWA'nın tamamlanması: telefona kurulum, çevrimdışı okuma.
+- İlke kontrolü (24): uygulamada düşük etkili yöntemlere yer verilmediğinin gözden geçirilmesi.
+
+**Bitti sayılır:** Ücretsiz sürüm uçtan uca kullanılabilir durumda.
+
+---
+
+## Sonra (yayından önce veya sonra)
+- General Training yolu (18)
+- Giriş sistemi, barındırma (Vercel) ve PostgreSQL'e geçiş
+- Ücretlendirme
+- Gerçek kullanıcı verisiyle IRT kalibrasyonu ve yöntemlerin etkinliğinin ölçülmesi

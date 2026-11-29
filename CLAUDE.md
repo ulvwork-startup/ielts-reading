@@ -9,6 +9,9 @@
 - Methods must be grounded in learning-science research (what is proven most effective).
 - Workflow: Claude proposes features; only features the user approves get recorded here.
 
+## Roadmap
+Phased plan with status and done criteria: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
+
 ## Approved features
 All 24 approved 2026-11-29. Research basis in parentheses.
 
@@ -58,6 +61,8 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Hosting, database and auth providers: decide later (local SQLite during development).
 
 ## Commands
+- First-time / reset DB: `npm run db:setup` (migrate + seed into `data/local.db`)
+- After changing `src/db/schema.ts`: `npm run db:generate` then `npm run db:migrate`
 - Dev server: `npm run dev` (http://localhost:3000)
 - Lint / types: `npm run lint`, `npm run typecheck`
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
@@ -66,6 +71,12 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
 ## Conventions
+- Content contract: `src/lib/content/schema.ts` (Zod, 14 question types) + `validate.ts` (cross-checks: evidence quotes exist verbatim, numbering 1..N, answers valid, word limits). Every passage goes through `upsertPassage()`, which runs both; never insert content rows directly.
+- Gaps in templates are written `{{n}}` (n = question number). Multi-select MC items take several numbers (`itemMarks`).
+- Seed passages (`src/content/seed/`) are original, hand-checked, and together must keep covering all 14 types (a test enforces it).
+- Answers live in `questions.answer`, separate from prompt `data`. Never send answers to the client before the learner submits.
+- Server components that read the DB: wrap in `<Suspense>` and call `await connection()` first (Next 16 Cache Components would otherwise prerender DB data at build time).
+- DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 
 ## Decisions

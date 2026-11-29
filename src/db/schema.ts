@@ -1,0 +1,208 @@
+import { relations } from "drizzle-orm";
+import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { Evidence, Paragraph, QuestionType, Skill } from "../lib/content/schema";
+
+const createdAt = () =>
+  integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date());
+
+// ---------- Learners ----------
+
+/** Single local profile for now ("local"); real auth comes later. */
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  displayName: text("display_name").notNull(),
+  track: text("track", { enum: ["academic", "general"] }).notNull().default("academic"),
+  targetBand: real("target_band"),
+  examDate: text("exam_date"), // ISO date (YYYY-MM-DD)
+  createdAt: createdAt(),
+});
+
+// ---------- Content ----------
+
+export const passages = sqliteTable("passages", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  track: text("track", { enum: ["academic", "general"] }).notNull(),
+  difficulty: real("difficulty").notNull(),
+  topic: text("topic").notNull(),
+  source: text("source", { enum: ["original", "ai_generated"] }).notNull(),
+  paragraphs: text("paragraphs", { mode: "json" }).$type<Paragraph[]>().notNull(),
+  wordCount: integer("word_count").notNull(),
+  createdAt: createdAt(),
+});
+
+/** A block of questions sharing one type and one set of instructions (e.g. "Questions 1–4, T/F/NG"). */
+export const questionGroups = sqliteTable(
+  "question_groups",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    passageId: integer("passage_id")
+      .notNull()
+      .references(() => passages.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    type: text("type").$type<QuestionType>().notNull(),
+    instructions: text("instructions").notNull(),
+    /** Group-level data for the type (headings list, summary text, word limit...). Validated by Zod. */
+    data: text("data", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [index("question_groups_passage_idx").on(t.passageId)],
+);
+
+export const questions = sqliteTable(
+  "questions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    groupId: integer("group_id")
+      .notNull()
+      .references(() => questionGroups.id, { onDelete: "cascade" }),
+    number: integer("number").notNull(),
+    marks: integer("marks").notNull().default(1),
+    skill: text("skill").$type<Skill>().notNull(),
+    /** Item prompt fields for the type (statement, options, sentence with gap...). */
+    data: text("data", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+    /** { answer } or { acceptedAnswers }. Kept apart from data so it is never sent to the client by accident. */
+    answer: text("answer", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+    evidence: text("evidence", { mode: "json" }).$type<Evidence[]>().notNull(),
+    /** Difficulty on an IRT-like scale; estimated now, calibrated from real answers later (feature 1). */
+    difficulty: real("difficulty"),
+  },
+  (t) => [index("questions_group_idx").on(t.groupId)],
+);
+
+// ---------- Practice ----------
+
+export const attempts = sqliteTable(
+  "attempts",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    passageId: integer("passage_id")
+      .notNull()
+      .references(() => passages.id, { onDelete: "cascade" }),
+    mode: text("mode", { enum: ["practice", "lesson", "placement", "mock"] }).notNull(),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    finishedAt: integer("finished_at", { mode: "timestamp" }),
+    score: integer("score"),
+    maxScore: integer("max_score"),
+  },
+  (t) => [index("attempts_user_idx").on(t.userId)],
+);
+
+export const answers = sqliteTable(
+  "answers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    attemptId: integer("attempt_id")
+      .notNull()
+      .references(() => attempts.id, { onDelete: "cascade" }),
+    questionId: integer("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    response: text("response", { mode: "json" }).$type<unknown>().notNull(),
+    isCorrect: integer("is_correct", { mode: "boolean" }).notNull(),
+    marksAwarded: integer("marks_awarded").notNull().default(0),
+    /** 1 = guessing, 2 = unsure, 3 = sure (feature 12). */
+    confidence: integer("confidence"),
+    timeMs: integer("time_ms"),
+    /** Learner's own explanation after a wrong answer (feature 14). */
+    selfExplanation: text("self_explanation"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("answers_attempt_idx").on(t.attemptId)],
+);
+
+/** Mastery per question type or sub-skill (features 2, 3). */
+export const skillScores = sqliteTable(
+  "skill_scores",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** A question type (e.g. "matching_headings") or a sub-skill (e.g. "skill:inference"). */
+    skill: text("skill").notNull(),
+    mastery: real("mastery").notNull().default(0), // 0..1
+    attemptsCount: integer("attempts_count").notNull().default(0),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.skill] })],
+);
+
+export const ERROR_TYPES = ["vocabulary", "paraphrase", "attention", "time", "strategy", "unknown"] as const;
+
+/** Classified mistakes that resurface later with spacing (feature 13). */
+export const errorLogs = sqliteTable(
+  "error_logs",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    answerId: integer("answer_id")
+      .notNull()
+      .references(() => answers.id, { onDelete: "cascade" }),
+    questionId: integer("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    errorType: text("error_type", { enum: ERROR_TYPES }).notNull(),
+    note: text("note"),
+    nextReviewAt: integer("next_review_at", { mode: "timestamp" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("error_logs_user_idx").on(t.userId)],
+);
+
+/** Vocabulary review cards scheduled with FSRS (features 5, 6). */
+export const vocabCards = sqliteTable(
+  "vocab_cards",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    word: text("word").notNull(),
+    definition: text("definition"),
+    /** Sentence the word was met in, so it is always reviewed in context. */
+    context: text("context"),
+    passageId: integer("passage_id").references(() => passages.id, { onDelete: "set null" }),
+    due: integer("due", { mode: "timestamp" }).notNull(),
+    /** Full ts-fsrs Card state. */
+    fsrs: text("fsrs", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("vocab_cards_user_word_idx").on(t.userId, t.word), index("vocab_cards_due_idx").on(t.userId, t.due)],
+);
+
+/** Personal study plan from target band + exam date (feature 22). */
+export const studyPlans = sqliteTable("study_plans", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  targetBand: real("target_band").notNull(),
+  examDate: text("exam_date"),
+  dailyMinutes: integer("daily_minutes").notNull(),
+  plan: text("plan", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  createdAt: createdAt(),
+});
+
+// ---------- Relations (for db.query) ----------
+
+export const passagesRelations = relations(passages, ({ many }) => ({
+  questionGroups: many(questionGroups),
+}));
+
+export const questionGroupsRelations = relations(questionGroups, ({ one, many }) => ({
+  passage: one(passages, { fields: [questionGroups.passageId], references: [passages.id] }),
+  questions: many(questions),
+}));
+
+export const questionsRelations = relations(questions, ({ one }) => ({
+  group: one(questionGroups, { fields: [questions.groupId], references: [questionGroups.id] }),
+}));
