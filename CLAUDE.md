@@ -92,6 +92,7 @@ All 24 approved 2026-11-29. Research basis in parentheses.
   - AI tutor / feedback (real-time, frequent): `anthropic/claude-haiku-5.5` → `OPENROUTER_MODEL_TUTOR`
   - Development/testing: `anthropic/claude-haiku-5.5` → `OPENROUTER_MODEL_DEV` (same as the tutor model, so tests match production; ~$0.10/$0.50 per 1M tokens). Switched from `google/gemma-4-31b-it:free` because free tier is 50 req/day and weaker at exact answer keys.
 - Tech stack (approved 2026-11-29): Next.js 16 (App Router, `src/`) + React 19 + TypeScript + Tailwind CSS 4; Serwist (PWA); Drizzle ORM + libSQL/SQLite (local file in dev; Postgres or Turso later, needs a schema dialect change); ts-fsrs (spaced repetition); Zod (validate AI output); `openai` SDK pointed at OpenRouter base URL; Recharts; Vitest (unit) + Playwright (e2e). Auth and hosting deferred.
+- Word frequency lists (approved 2026-11-29): NGSL (general) + NAWL (academic) for lexical-coverage difficulty (feature 4). Verify license and add attribution before shipping the data. Not AWL (unclear commercial terms).
 - Module order: Academic first. General Training added later as a separate track (its section 3 overlaps Academic skills).
 - Project lives in `C:\dev\ielts_reading` (moved out of OneDrive: syncing node_modules breaks installs).
 

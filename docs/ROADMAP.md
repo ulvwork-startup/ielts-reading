@@ -60,7 +60,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 **Bitti sayılır:** Banka dolu, doğrulamadan geçen soruların oranı ölçülmüş, maliyet kaydedilmiş.
 **Senin kontrolün:** Rastgele seçilen 5–10 pasajı okuyup kaliteyi onaylamak.
-**Karar gerekiyor:** Frekans listesi kaynağı. Öneri: NGSL/NAWL (CC BY-SA lisanslı). AWL'nin ticari kullanım koşulları kontrol edilmeli.
+**Karar (2026-11-29):** Frekans listesi olarak NGSL + NAWL kullanılacak (lisans doğrulanıp atıf eklenecek). AWL kullanılmayacak.
 
 ---
 
