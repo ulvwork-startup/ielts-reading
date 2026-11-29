@@ -1,0 +1,278 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { submitAttemptAction } from "@/app/passages/[slug]/actions";
+import type { AttemptResult, GradedItem } from "@/db/practice";
+import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
+import { isAnswered } from "@/lib/practice/grading";
+import type { PublicPassage } from "@/lib/practice/public";
+import { formatDuration, summarize } from "@/lib/practice/summary";
+import { CONFIDENCE_LABELS, type Confidence, type ItemResponse } from "@/lib/practice/types";
+import { PassageReader } from "./passage-reader";
+import { QuestionGroupPractice } from "./question-inputs";
+
+/** Longest gap between two interactions that still counts as time spent on a question. */
+const MAX_INTERACTION_GAP_MS = 5 * 60 * 1000;
+
+export function PracticeSession({ passage }: { passage: PublicPassage }) {
+  const [responses, setResponses] = useState<Record<number, ItemResponse>>({});
+  const [confidence, setConfidence] = useState<Record<number, Confidence>>({});
+  const [result, setResult] = useState<AttemptResult | null>(null);
+  const [activeEvidence, setActiveEvidence] = useState<number | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const [pending, startTransition] = useTransition();
+
+  const startedAt = useRef<number | null>(null);
+  const lastInteraction = useRef<number | null>(null);
+  const timeMs = useRef<Record<number, number>>({});
+
+  // Timer starts once the page is on screen.
+  useEffect(() => {
+    startedAt.current = Date.now();
+    lastInteraction.current = startedAt.current;
+    const id = setInterval(() => {
+      if (startedAt.current) setElapsed(Date.now() - startedAt.current);
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const items = useMemo(
+    () =>
+      passage.questionGroups.flatMap((g) =>
+        g.items.map((i) => ({ number: i.number, marks: g.type === "multiple_choice" ? g.selectCount : 1 })),
+      ),
+    [passage],
+  );
+  const totalMarks = items.reduce((n, i) => n + i.marks, 0);
+  const answeredCount = items.filter((i) => isAnswered(responses[i.number])).length;
+  const unanswered = items.length - answeredCount;
+
+  /** Time between interactions is credited to the question being answered (feature 16 data). */
+  const track = useCallback((n: number) => {
+    const now = Date.now();
+    const gap = now - (lastInteraction.current ?? now);
+    timeMs.current[n] = (timeMs.current[n] ?? 0) + Math.min(gap, MAX_INTERACTION_GAP_MS);
+    lastInteraction.current = now;
+  }, []);
+
+  const onAnswer = useCallback(
+    (n: number, value: ItemResponse) => {
+      track(n);
+      setResponses((r) => ({ ...r, [n]: value }));
+      setConfirming(false);
+    },
+    [track],
+  );
+
+  const onConfidence = useCallback((n: number, value: Confidence) => {
+    setConfidence((c) => ({ ...c, [n]: value }));
+  }, []);
+
+  const submit = () => {
+    if (unanswered > 0 && !confirming) {
+      setConfirming(true);
+      return;
+    }
+    setError(null);
+    startTransition(async () => {
+      try {
+        const res = await submitAttemptAction({
+          slug: passage.slug,
+          responses,
+          confidence,
+          timeMs: timeMs.current,
+          startedAt: startedAt.current ?? Date.now(),
+        });
+        setResult(res);
+        setConfirming(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch {
+        setError("Could not submit your answers. Check your connection and try again.");
+      }
+    });
+  };
+
+  const reset = () => {
+    setResponses({});
+    setConfidence({});
+    setResult(null);
+    setActiveEvidence(null);
+    timeMs.current = {};
+    startedAt.current = Date.now();
+    lastInteraction.current = startedAt.current;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const resultsByNumber = useMemo(
+    () => (result ? new Map(result.items.map((i) => [i.number, i])) : null),
+    [result],
+  );
+  const evidenceFor = activeEvidence !== null ? resultsByNumber?.get(activeEvidence) : undefined;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pb-16">
+      {/* Session bar */}
+      <div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link href="/passages" className="text-sm text-muted hover:text-accent">
+            ← Passages
+          </Link>
+          <span className="font-mono text-sm tabular-nums text-ink" aria-label="Time elapsed">
+            ⏱ {formatDuration(result ? result.durationMs : elapsed)}
+          </span>
+          <span className="text-sm text-muted">
+            {answeredCount}/{items.length} answered
+          </span>
+          <div className="ml-auto flex items-center gap-2">
+            {error && <span className="text-sm text-danger">{error}</span>}
+            {result ? (
+              <button
+                type="button"
+                onClick={reset}
+                className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-ink hover:border-accent"
+              >
+                Try again
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={submit}
+                disabled={pending}
+                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
+              >
+                {pending ? "Checking…" : confirming ? `Submit with ${unanswered} unanswered` : "Check answers"}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        <PassageReader
+          slug={passage.slug}
+          title={passage.title}
+          paragraphs={passage.paragraphs}
+          activeEvidence={evidenceFor ? { number: evidenceFor.number, evidence: evidenceFor.evidence } : null}
+          meta={
+            <>
+              <span className="rounded-full bg-accent-soft px-2.5 py-1 font-medium text-accent-strong">
+                Band {passage.difficulty.toFixed(1)}
+              </span>
+              <span className="text-muted">
+                {passage.topic} · {passage.wordCount} words
+              </span>
+            </>
+          }
+        />
+
+        <div className="space-y-5">
+          {result && <ResultsSummary result={result} totalMarks={totalMarks} />}
+          {!result && (
+            <p className="rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
+              Answer the questions, then press <strong className="text-ink">Check answers</strong>. Tip: select words in
+              the passage to highlight them or add a note. Rating how sure you are helps you spot overconfidence.
+            </p>
+          )}
+          {passage.questionGroups.map((g) => (
+            <QuestionGroupPractice
+              key={g.items[0].number}
+              group={g}
+              paragraphLabels={passage.paragraphs.map((p) => p.label)}
+              responses={responses}
+              confidence={confidence}
+              results={resultsByNumber}
+              activeEvidence={activeEvidence}
+              onAnswer={onAnswer}
+              onConfidence={onConfidence}
+              onToggleEvidence={(n) => setActiveEvidence((cur) => (cur === n ? null : n))}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ResultsSummary({ result, totalMarks }: { result: AttemptResult; totalMarks: number }) {
+  const s = summarize(result.items);
+  const pct = Math.round((result.score / Math.max(1, totalMarks)) * 100);
+  const wrong = result.items.filter((i: GradedItem) => !i.correct).length;
+  const rated = s.byConfidence.filter((c) => c.total > 0);
+
+  return (
+    <section className="rounded-xl border border-accent/40 bg-surface p-5" aria-label="Results" data-testid="results">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-sm text-muted">Your score</p>
+          <p className="font-reading text-4xl font-semibold text-ink" data-testid="score">
+            {result.score}/{result.maxScore}
+          </p>
+        </div>
+        <div className="text-right text-sm text-muted">
+          <p>{pct}% correct</p>
+          <p>Time: {formatDuration(result.durationMs)}</p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">By question type</h3>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {s.byType.map((t) => (
+              <li key={t.type}>
+                <div className="flex justify-between">
+                  <span>{QUESTION_TYPE_LABELS[t.type]}</span>
+                  <span className="tabular-nums text-muted">
+                    {t.marks}/{t.max}
+                  </span>
+                </div>
+                <div className="mt-0.5 h-1.5 rounded bg-surface-2">
+                  <div
+                    className={`h-1.5 rounded ${t.marks === t.max ? "bg-success" : "bg-accent"}`}
+                    style={{ width: `${(t.marks / Math.max(1, t.max)) * 100}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">How sure were you?</h3>
+          {rated.length === 0 ? (
+            <p className="mt-2 text-sm text-muted">Rate your confidence next time to see how well you judge your answers.</p>
+          ) : (
+            <ul className="mt-2 space-y-1 text-sm">
+              {rated.map((c) => (
+                <li key={c.confidence} className="flex justify-between">
+                  <span>{CONFIDENCE_LABELS[c.confidence]}</span>
+                  <span className="tabular-nums text-muted">
+                    {c.correct}/{c.total} correct
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {s.sureButWrong > 0 && (
+            <p className="mt-2 text-sm text-danger">
+              You were sure about {s.sureButWrong} wrong answer{s.sureButWrong > 1 ? "s" : ""}. These are the most
+              important ones to review.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {wrong > 0 && (
+        <p className="mt-4 text-sm text-muted">
+          For each wrong answer, open the evidence, then tell us why you missed it. Your reflections are saved in{" "}
+          <Link href="/mistakes" className="text-accent hover:underline">
+            My mistakes
+          </Link>
+          .
+        </p>
+      )}
+    </section>
+  );
+}

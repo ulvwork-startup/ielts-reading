@@ -1,0 +1,307 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Evidence, Paragraph } from "@/lib/content/schema";
+import { findQuote, segmentText, trimRange, type MarkRange, type UserHighlight } from "@/lib/practice/highlights";
+
+type Toolbar =
+  | { kind: "selection"; paragraph: string; start: number; end: number; x: number; y: number; noting: boolean }
+  | { kind: "existing"; id: string; x: number; y: number };
+
+const storageKey = (slug: string) => `ielts:highlights:${slug}`;
+
+function loadHighlights(slug: string): UserHighlight[] {
+  try {
+    const raw = localStorage.getItem(storageKey(slug));
+    return raw ? (JSON.parse(raw) as UserHighlight[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHighlights(slug: string, highlights: UserHighlight[]) {
+  try {
+    localStorage.setItem(storageKey(slug), JSON.stringify(highlights));
+  } catch {
+    /* storage unavailable: highlights last for this visit only */
+  }
+}
+
+/** Character offset of (node, offset) inside container's text. */
+function offsetWithin(container: Element, node: Node, offset: number): number {
+  const range = document.createRange();
+  range.setStart(container, 0);
+  range.setEnd(node, offset);
+  return range.toString().length;
+}
+
+export function PassageReader({
+  slug,
+  title,
+  meta,
+  paragraphs,
+  activeEvidence,
+}: {
+  slug: string;
+  title: string;
+  meta: React.ReactNode;
+  paragraphs: Paragraph[];
+  /** Evidence to highlight after submitting (for the question the learner is looking at). */
+  activeEvidence: { number: number; evidence: Evidence[] } | null;
+}) {
+  const [highlights, setHighlights] = useState<UserHighlight[]>([]);
+  const [toolbar, setToolbar] = useState<Toolbar | null>(null);
+  const [noteDraft, setNoteDraft] = useState("");
+  const [showNotes, setShowNotes] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
+  const loaded = useRef(false);
+
+  // Load saved highlights after mount (localStorage is browser-only).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
+    setHighlights(loadHighlights(slug));
+    loaded.current = true;
+  }, [slug]);
+
+  useEffect(() => {
+    if (loaded.current) saveHighlights(slug, highlights);
+  }, [slug, highlights]);
+
+  // Scroll the evidence into view when the learner asks to see it.
+  useEffect(() => {
+    if (!activeEvidence?.evidence.length) return;
+    const el = articleRef.current?.querySelector("[data-evidence='true']");
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [activeEvidence]);
+
+  const evidenceByParagraph = useMemo(() => {
+    const map = new Map<string, MarkRange[]>();
+    for (const ev of activeEvidence?.evidence ?? []) {
+      const text = paragraphs.find((p) => p.label === ev.paragraph)?.text;
+      const found = text ? findQuote(text, ev.quote) : null;
+      if (!found) continue;
+      map.set(ev.paragraph, [...(map.get(ev.paragraph) ?? []), { ...found, kind: "evidence" }]);
+    }
+    return map;
+  }, [activeEvidence, paragraphs]);
+
+  const handleMouseUp = useCallback(() => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const startEl = (range.startContainer instanceof Element ? range.startContainer : range.startContainer.parentElement)?.closest(
+      "[data-paragraph-text]",
+    );
+    const endEl = (range.endContainer instanceof Element ? range.endContainer : range.endContainer.parentElement)?.closest(
+      "[data-paragraph-text]",
+    );
+    // Highlights stay inside one paragraph.
+    if (!startEl || startEl !== endEl) return;
+    const label = startEl.getAttribute("data-paragraph-text")!;
+    const text = paragraphs.find((p) => p.label === label)?.text ?? "";
+    const trimmed = trimRange(
+      text,
+      offsetWithin(startEl, range.startContainer, range.startOffset),
+      offsetWithin(startEl, range.endContainer, range.endOffset),
+    );
+    if (!trimmed) return;
+    const rect = range.getBoundingClientRect();
+    setNoteDraft("");
+    setToolbar({ kind: "selection", paragraph: label, ...trimmed, x: rect.left + rect.width / 2, y: rect.top, noting: false });
+  }, [paragraphs]);
+
+  const addHighlight = (note: string) => {
+    if (toolbar?.kind !== "selection") return;
+    const h: UserHighlight = {
+      id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+      paragraph: toolbar.paragraph,
+      start: toolbar.start,
+      end: toolbar.end,
+      note: note.trim(),
+    };
+    setHighlights((hs) => [...hs, h]);
+    setToolbar(null);
+    window.getSelection()?.removeAllRanges();
+  };
+
+  const removeHighlight = (id: string) => {
+    setHighlights((hs) => hs.filter((h) => h.id !== id));
+    setToolbar(null);
+  };
+
+  // Close the toolbar on scroll or outside click.
+  useEffect(() => {
+    if (!toolbar) return;
+    const close = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest("[data-reader-toolbar]")) return;
+      if (e.type === "mousedown") setToolbar(null);
+    };
+    const onScroll = () => setToolbar(null);
+    document.addEventListener("mousedown", close);
+    window.addEventListener("scroll", onScroll, true);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      window.removeEventListener("scroll", onScroll, true);
+    };
+  }, [toolbar]);
+
+  const existing = toolbar?.kind === "existing" ? highlights.find((h) => h.id === toolbar.id) : null;
+  const withNotes = highlights.filter((h) => h.note);
+  const quoteOf = (h: UserHighlight) => paragraphs.find((p) => p.label === h.paragraph)?.text.slice(h.start, h.end) ?? "";
+
+  return (
+    <article
+      ref={articleRef}
+      className="rounded-xl border border-line bg-surface p-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
+      onMouseUp={handleMouseUp}
+      onTouchEnd={handleMouseUp}
+    >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2">{meta}</div>
+        <button
+          type="button"
+          onClick={() => setShowNotes((s) => !s)}
+          className="rounded-md border border-line px-2 py-1 text-muted hover:border-accent hover:text-accent"
+          aria-expanded={showNotes}
+        >
+          Highlights & notes ({highlights.length})
+        </button>
+      </div>
+
+      {showNotes && (
+        <div className="mb-5 rounded-lg bg-surface-2 p-3 text-sm">
+          {highlights.length === 0 ? (
+            <p className="text-muted">Select any words in the passage to highlight them or add a note.</p>
+          ) : (
+            <ul className="space-y-2">
+              {highlights.map((h) => (
+                <li key={h.id} className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="mr-1 font-semibold text-accent">{h.paragraph}</span>
+                    <mark className="rounded bg-highlight px-0.5 text-ink">{quoteOf(h)}</mark>
+                    {h.note && <p className="mt-0.5 text-muted">{h.note}</p>}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeHighlight(h.id)}
+                    className="shrink-0 text-xs text-muted hover:text-danger"
+                    aria-label="Remove highlight"
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {withNotes.length > 0 && <p className="mt-2 text-xs text-muted">{withNotes.length} with notes</p>}
+        </div>
+      )}
+
+      <h1 className="font-reading text-3xl font-semibold leading-tight text-ink">{title}</h1>
+
+      <div className="prose-reading mt-6 space-y-5 text-ink">
+        {paragraphs.map((p) => {
+          const ranges: MarkRange[] = [
+            ...highlights
+              .filter((h) => h.paragraph === p.label)
+              .map((h) => ({ start: h.start, end: h.end, kind: "user" as const, id: h.id })),
+            ...(evidenceByParagraph.get(p.label) ?? []),
+          ];
+          return (
+            <div key={p.label} className="flex gap-4" id={`paragraph-${p.label}`}>
+              <span className="mt-1 select-none font-sans text-sm font-bold text-accent">{p.label}</span>
+              <p data-paragraph-text={p.label}>
+                {segmentText(p.text, ranges).map((s) => {
+                  let node: React.ReactNode = s.text;
+                  if (s.evidence)
+                    node = (
+                      <mark data-evidence="true" className="rounded-sm bg-success/20 text-ink underline decoration-success decoration-2 underline-offset-4">
+                        {node}
+                      </mark>
+                    );
+                  if (s.userIds.length > 0) {
+                    const id = s.userIds[s.userIds.length - 1];
+                    const note = highlights.find((h) => h.id === id)?.note;
+                    node = (
+                      <mark
+                        data-hl-id={id}
+                        title={note || "Highlight (click to remove)"}
+                        className="cursor-pointer rounded-sm bg-highlight text-ink"
+                        onClick={(e) => {
+                          const r = (e.target as Element).getBoundingClientRect();
+                          setToolbar({ kind: "existing", id, x: r.left + r.width / 2, y: r.top });
+                        }}
+                      >
+                        {node}
+                        {note && <sup className="ml-0.5 font-sans text-[10px] text-accent">✎</sup>}
+                      </mark>
+                    );
+                  }
+                  return <span key={s.start}>{node}</span>;
+                })}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      {toolbar && (
+        <div
+          data-reader-toolbar
+          role="toolbar"
+          aria-label="Highlight tools"
+          className="fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface p-1.5 font-sans text-sm shadow-lg"
+          style={{ left: toolbar.x, top: toolbar.y - 8 }}
+        >
+          {toolbar.kind === "selection" && !toolbar.noting && (
+            <div className="flex gap-1">
+              <button type="button" className="rounded px-2 py-1 hover:bg-highlight" onClick={() => addHighlight("")}>
+                Highlight
+              </button>
+              <button
+                type="button"
+                className="rounded px-2 py-1 hover:bg-surface-2"
+                onClick={() => setToolbar({ ...toolbar, noting: true })}
+              >
+                Add note
+              </button>
+            </div>
+          )}
+          {toolbar.kind === "selection" && toolbar.noting && (
+            <form
+              className="flex gap-1"
+              onSubmit={(e) => {
+                e.preventDefault();
+                addHighlight(noteDraft);
+              }}
+            >
+              <input
+                autoFocus
+                value={noteDraft}
+                onChange={(e) => setNoteDraft(e.target.value)}
+                placeholder="Your note"
+                aria-label="Note"
+                className="w-48 rounded border border-line bg-surface px-2 py-1 text-ink outline-none focus:border-accent"
+              />
+              <button type="submit" className="rounded bg-accent px-2 py-1 text-surface">
+                Save
+              </button>
+            </form>
+          )}
+          {toolbar.kind === "existing" && existing && (
+            <div className="flex max-w-xs items-center gap-2">
+              {existing.note && <span className="px-1 text-muted">{existing.note}</span>}
+              <button
+                type="button"
+                className="rounded px-2 py-1 text-danger hover:bg-surface-2"
+                onClick={() => removeHighlight(existing.id)}
+              >
+                Remove
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}

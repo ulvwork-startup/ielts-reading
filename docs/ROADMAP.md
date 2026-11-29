@@ -33,7 +33,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 2: Okuma ve soru motoru ⬜ (~2 oturum)
+## Aşama 2: Okuma ve soru motoru 🔄 kod bitti, kullanıcı onayı bekleniyor (~2 oturum)
 **Amaç:** Bir pasajı okuyup soruları çözebilmek ve anlamlı geri bildirim almak.
 **Özellikler:** 11, 12, 13, 14 + 17'nin araçları (vurgulama, not alma)
 

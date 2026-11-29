@@ -66,7 +66,7 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Dev server: `npm run dev` (http://localhost:3000)
 - Lint / types: `npm run lint`, `npm run typecheck`
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
-- E2E tests: `npm run test:e2e`
+- E2E tests: `npm run test:e2e` (builds, serves on :3100 with its own `data/e2e.db`, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
@@ -74,7 +74,9 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Content contract: `src/lib/content/schema.ts` (Zod, 14 question types) + `validate.ts` (cross-checks: evidence quotes exist verbatim, numbering 1..N, answers valid, word limits). Every passage goes through `upsertPassage()`, which runs both; never insert content rows directly.
 - Gaps in templates are written `{{n}}` (n = question number). Multi-select MC items take several numbers (`itemMarks`).
 - Seed passages (`src/content/seed/`) are original, hand-checked, and together must keep covering all 14 types (a test enforces it).
-- Answers live in `questions.answer`, separate from prompt `data`. Never send answers to the client before the learner submits.
+- Answers live in `questions.answer`, separate from prompt `data`. Never send answers to the client before the learner submits: pages pass `toPublicPassage()` output only; grading happens in the server action (`src/app/passages/[slug]/actions.ts` → `recordAttempt`). Unit + e2e tests check for leaks.
+- Scoring lives only in `src/lib/practice/grading.ts` (pure, unit-tested). Over-limit typed answers are wrong; "choose TWO" MC gives one mark per correct letter, zero if too many letters.
+- Highlights/notes are per-browser (localStorage `ielts:highlights:<slug>`); attempts, answers, error log and mastery are in the DB for the single `local` user.
 - Server components that read the DB: wrap in `<Suspense>` and call `await connection()` first (Next 16 Cache Components would otherwise prerender DB data at build time).
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->

@@ -1,9 +1,8 @@
 import { SEED_PASSAGES } from "../content/seed";
 import { createDb, DEFAULT_DATABASE_URL, type Db } from "./client";
 import { upsertPassage } from "./content";
+import { LOCAL_USER_ID } from "./practice";
 import { users } from "./schema";
-
-export const LOCAL_USER_ID = "local";
 
 export async function seed(db: Db) {
   await db.insert(users).values({ id: LOCAL_USER_ID, displayName: "Learner" }).onConflictDoNothing();

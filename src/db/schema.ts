@@ -1,6 +1,7 @@
 import { relations } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { Evidence, Paragraph, QuestionType, Skill } from "../lib/content/schema";
+import { ERROR_TYPES } from "../lib/practice/errors";
 
 const createdAt = () =>
   integer("created_at", { mode: "timestamp" })
@@ -134,7 +135,6 @@ export const skillScores = sqliteTable(
   (t) => [primaryKey({ columns: [t.userId, t.skill] })],
 );
 
-export const ERROR_TYPES = ["vocabulary", "paraphrase", "attention", "time", "strategy", "unknown"] as const;
 
 /** Classified mistakes that resurface later with spacing (feature 13). */
 export const errorLogs = sqliteTable(

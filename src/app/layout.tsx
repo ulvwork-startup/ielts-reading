@@ -34,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/passages" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Passages
               </Link>
+              <Link href="/mistakes" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                My mistakes
+              </Link>
             </div>
           </nav>
         </header>
