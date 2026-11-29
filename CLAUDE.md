@@ -1,0 +1,90 @@
+# IELTS Reading
+
+@AGENTS.md
+
+## Project
+- Learning and practice platform + app focused only on the IELTS Reading section.
+- Learners can start at any level. The app places them by level and trains them step by step, adapting as they improve.
+- It keeps going until the learner reaches the top level (Band 9).
+- Methods must be grounded in learning-science research (what is proven most effective).
+- Workflow: Claude proposes features; only features the user approves get recorded here.
+
+## Approved features
+All 24 approved 2026-11-29. Research basis in parentheses.
+
+**A. Placement & personalization**
+1. Adaptive placement test (IRT/CAT), ~15 min → CEFR level + estimated band.
+2. Skill map: separate score per question type and sub-skill (skimming, scanning, paraphrase recognition, inference); route learner to weakest area.
+3. Mastery-based progression: ~80–85% mastery required to unlock next level (Bloom 1984).
+4. Text difficulty by lexical coverage: learner knows 95–98% of words in a text (Hu & Nation 2000; Laufer & Ravenhorst-Kalovski 2010).
+
+**B. Vocabulary**
+5. Academic vocabulary system: AWL (Coxhead 2000) + frequency lists, spaced repetition (FSRS), always in context (Cepeda et al. 2006).
+6. Tap-a-word while reading: definition + example, one tap adds it to the review deck.
+7. Paraphrase hunter: gamified drills matching question wording to text wording.
+
+**C. Question types**
+8. One lesson per IELTS question type (11+): worked example → guided → independent (worked-example/fading effect).
+9. T/F/NG and Y/N/NG trainer: learner must justify "Not Given".
+10. Interleaved practice: mixed question types after basics are learned (Rohrer & Taylor 2007).
+
+**D. Feedback & metacognition**
+11. Evidence-based feedback: highlight the supporting sentence, show the paraphrase match, explain the error type (Shute 2008).
+12. Confidence rating per answer + calibration report.
+13. Automatic error log, classified (vocabulary, paraphrase, attention, time); similar items resurface with spacing.
+14. Self-explanation prompt after wrong answers (Chi et al. 1994).
+
+**E. Speed & time**
+15. Reading speed (WPM) tracking; timed repeated reading; skimming/scanning drills (Samuels 1979).
+16. Time coach: 20 min per passage target, per-question time analysis.
+
+**F. Exam simulation**
+17. Full mock test in real format: 60 min, 3 passages, 40 questions, computer-delivered tools (highlight, notes), band estimate.
+18. Separate Academic and General Training tracks (different text types and band tables).
+
+**G. Extensive reading**
+19. Leveled pleasure-reading library by interest (Jeon & Day 2016).
+
+**H. AI**
+20. AI tutor: Socratic hints, explains "why", never just gives the answer.
+21. AI-generated passages + questions with quality control. Content must be original: Cambridge IELTS materials are copyrighted.
+
+**I. Motivation & planning**
+22. Personal study plan from target band + exam date; short daily distributed sessions (Dunlosky et al. 2013).
+23. Progress dashboard: band trend, skill radar, moderate streaks/badges.
+24. Design principle: no low-utility methods (passive rereading, highlighting alone); prefer retrieval practice and spacing (Dunlosky et al. 2013).
+
+## Open questions
+- Hosting, database and auth providers: decide later (local SQLite during development).
+
+## Commands
+- Dev server: `npm run dev` (http://localhost:3000)
+- Lint / types: `npm run lint`, `npm run typecheck`
+- Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
+- E2E tests: `npm run test:e2e`
+- Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
+<!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
+
+## Conventions
+<!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
+
+## Decisions
+- Platform: web app first (installable PWA, works on phones). Native mobile maybe later.
+- UI language: English only.
+- Pricing: completely free until the app works end to end; monetization later.
+- LLM provider: OpenRouter (not the direct Claude API). Model IDs come from env vars, never hard-coded, so models can be swapped.
+- OpenRouter API key lives only in `.env.local` (git-ignored). Never commit or print it. `.env.example` lists the variable names.
+- Models (approved 2026-11-29, verify with sample passages before bulk generation):
+  - Content generation (passages + questions, generated once and stored): `anthropic/claude-sonnet-5.5` → `OPENROUTER_MODEL_CONTENT`
+  - AI tutor / feedback (real-time, frequent): `anthropic/claude-haiku-5.5` → `OPENROUTER_MODEL_TUTOR`
+  - Development/testing: `anthropic/claude-haiku-5.5` → `OPENROUTER_MODEL_DEV` (same as the tutor model, so tests match production; ~$0.10/$0.50 per 1M tokens). Switched from `google/gemma-4-31b-it:free` because free tier is 50 req/day and weaker at exact answer keys.
+- Tech stack (approved 2026-11-29): Next.js 16 (App Router, `src/`) + React 19 + TypeScript + Tailwind CSS 4; Serwist (PWA); Drizzle ORM + libSQL/SQLite (local file in dev; Postgres or Turso later, needs a schema dialect change); ts-fsrs (spaced repetition); Zod (validate AI output); `openai` SDK pointed at OpenRouter base URL; Recharts; Vitest (unit) + Playwright (e2e). Auth and hosting deferred.
+- Module order: Academic first. General Training added later as a separate track (its section 3 overlaps Academic skills).
+- Project lives in `C:\dev\ielts_reading` (moved out of OneDrive: syncing node_modules breaks installs).
+
+## Gotchas
+- Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing Next.js code (see AGENTS.md).
+- `@types/node` must stay at ^26 (runtime is Node 26); the template's ^20 conflicts with vitest.
+- npm 11 skips unapproved install scripts (esbuild postinstall). esbuild works without it; don't approve scripts unless something breaks.
+- Internet here is slow (~1 Mbit/s) and npm sometimes gets ECONNRESET: retry with `--fetch-retries=5`.
+<!-- Misleading areas, things that broke before, corrections given more than once -->
