@@ -1,0 +1,306 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-how-camels-survive-in-the-desert",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4529,
+        "completionTokens": 4472,
+        "cost": 0.053778
+      },
+      "verifier": {
+        "promptTokens": 1176,
+        "completionTokens": 1002,
+        "cost": 0.0046395
+      },
+      "totalCost": 0.0584175
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph B explains that contrary to popular belief, a camel's hump contains fat rather than water.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph C describes how camels lose very little water, do not sweat much, and have special blood cells to cope with dehydration.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph D discusses physical features like eyelashes, nostrils, fur, and pads that protect the camel from sun and sand.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph E explains that camels can eat dry, thorny, and salty plants that other animals avoid.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that the belief that a camel's hump is full of water 'is not true' because it is actually full of fat.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A mentions that Bactrian camels live in Central Asia, 'where winters can be very cold.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not compare the running speed of camels to that of horses.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "summary_completion",
+        "verifierAnswer": "hump",
+        "verifierReason": "Paragraph B states that 'The hump is full of fat.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "summary_completion",
+        "verifierAnswer": "sweat",
+        "verifierReason": "Paragraph C states that the camel 'does not sweat much until its body is very hot.'",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "sand",
+        "verifierReason": "Paragraph D notes that two rows of long eyelashes 'keep sand out of its eyes.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:49:35.332Z"
+  },
+  "passage": {
+    "slug": "b45-how-camels-survive-in-the-desert",
+    "title": "How Camels Survive in the Desert",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "Animals and nature",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Camels have lived with people in desert lands for thousands of years. They carry heavy loads across hot sand. They also give milk, wool and meat. There are two main kinds. The dromedary has one hump. The Bactrian camel has two humps. Dromedaries live mostly in the hot deserts of Africa and the Middle East. Bactrian camels live in Central Asia, where winters can be very cold. Both kinds can live in places where most large animals would die."
+      },
+      {
+        "label": "B",
+        "text": "Many people believe a camel's hump is full of water. This is not true. The hump is full of fat. The camel uses this fat for energy when food is hard to find. A camel that has not eaten for a long time has a small, soft hump. The hump may even fall to one side. After the camel eats well for some weeks, the hump becomes firm again. Fat in one place also helps the camel stay cooler, because the rest of its body has less fat."
+      },
+      {
+        "label": "C",
+        "text": "A camel can go many days without a drink. It loses very little water from its body. It does not sweat much until its body is very hot. Its body temperature can rise during the day and fall at night. This saves water. A camel's blood cells are also special. They are oval, not round. This helps the blood flow when the body is short of water. A camel can lose a large part of its body weight as water and still survive. Many other animals would die from such a loss. When water is finally found, a thirsty camel can drink a huge amount in a few minutes."
+      },
+      {
+        "label": "D",
+        "text": "A camel's body is built for sand and sun. It has two rows of long eyelashes. These keep sand out of its eyes. It can close its nostrils during sandstorms. Its thick fur on top of the body protects it from the hot sun. Its wide feet spread out on soft sand, so the camel does not sink. Thick pads on its knees protect it when it kneels on hot ground."
+      },
+      {
+        "label": "E",
+        "text": "Camels can also eat food that other animals avoid. They eat dry grass, thorny bushes and salty plants. Some of these plants are so salty that other animals will not touch them. A camel's lips are tough, so thorns do not hurt it. A camel may walk a long way to find food. It eats quickly, then brings the food back up to chew it again later. This helps it get more from poor food. With these skills, the camel is well suited to life in the desert."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Eating food that others will not eat"
+          },
+          {
+            "key": "ii",
+            "text": "The truth about the hump"
+          },
+          {
+            "key": "iii",
+            "text": "Two kinds of camel and where they live"
+          },
+          {
+            "key": "iv",
+            "text": "Protection from sand and sun"
+          },
+          {
+            "key": "v",
+            "text": "Ways of saving water"
+          },
+          {
+            "key": "vi",
+            "text": "Why camels can be dangerous to people"
+          },
+          {
+            "key": "vii",
+            "text": "The history of camel racing"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Many people believe a camel's hump is full of water. This is not true."
+              }
+            ],
+            "paragraph": "B",
+            "answer": "ii"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "It does not sweat much until its body is very hot."
+              },
+              {
+                "paragraph": "C",
+                "quote": "A camel can go many days without a drink."
+              }
+            ],
+            "paragraph": "C",
+            "answer": "v"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A camel's body is built for sand and sun."
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iv"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Camels can also eat food that other animals avoid."
+              }
+            ],
+            "paragraph": "E",
+            "answer": "i"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT_GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The hump is full of fat."
+              }
+            ],
+            "statement": "A camel's hump is used to store water.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Bactrian camels live in Central Asia, where winters can be very cold."
+              }
+            ],
+            "statement": "Some camels live in places with very cold winters.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Camels can run faster than horses.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How the camel copes with the desert",
+        "text": "A camel's {{8}} is full of fat, which gives it energy when food is hard to find. The camel saves water because it does not {{9}} much until its body is very hot. Its long eyelashes keep {{10}} out of its eyes.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The hump is full of fat."
+              }
+            ],
+            "acceptedAnswers": [
+              "hump"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "It does not sweat much until its body is very hot."
+              }
+            ],
+            "acceptedAnswers": [
+              "sweat"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "These keep sand out of its eyes."
+              }
+            ],
+            "acceptedAnswers": [
+              "sand"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

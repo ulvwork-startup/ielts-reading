@@ -1,0 +1,356 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b50-the-long-journeys-of-migrating-birds",
+    "targetBand": 5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 11672,
+        "completionTokens": 8256,
+        "cost": 0.105904
+      },
+      "verifier": {
+        "promptTokens": 1396,
+        "completionTokens": 987,
+        "cost": 0.00474825
+      },
+      "totalCost": 0.11065225
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph A states that in winter 'the insects disappear' and birds depending on this food must fly south.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B explains that scientists have found some godwits 'fly from Alaska to New Zealand without stopping'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph D mentions that 'at night some use the pattern of the stars' to find their route.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "shorter",
+        "verifierReason": "Paragraph C notes that 'As the days become shorter, birds sense that it is almost time to leave.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "hours",
+        "verifierReason": "Paragraph C states that they begin to eat much more, 'often feeding for many hours each day.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "fat",
+        "verifierReason": "Paragraph C says that 'The extra energy is stored as fat, which works like fuel for the flight.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A explains that 'the far north has long days and plenty of insects, so it is a good place to raise chicks.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph D states that young birds of some species make their first journey without parents and 'must rely on instinct'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph E explains that conservation groups protect places in several countries because 'a bird's survival depends on every part of its route.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:52:09.030Z"
+  },
+  "passage": {
+    "slug": "b50-the-long-journeys-of-migrating-birds",
+    "title": "The Long Journeys of Migrating Birds",
+    "track": "academic",
+    "difficulty": 5,
+    "topic": "Animals and nature",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Every year, billions of birds travel long distances between two parts of the world. This regular journey is called migration. Birds do not migrate for fun. They move because their food supply changes with the seasons. In summer, the far north has long days and plenty of insects, so it is a good place to raise chicks. In winter, however, the insects disappear and the ground may freeze. Birds that depend on this food must fly south to warmer places where they can survive."
+      },
+      {
+        "label": "B",
+        "text": "Some migrations are extraordinary. The Arctic tern travels from the Arctic to the Antarctic and back again each year. Its journey is one of the longest made by any animal. The bar-tailed godwit makes a different kind of record. Scientists who follow these birds with small tracking devices have found that some godwits fly from Alaska to New Zealand without stopping. The journey is more than 10,000 kilometres long and takes over a week. During this time the birds do not eat, drink or rest on land."
+      },
+      {
+        "label": "C",
+        "text": "Such journeys need careful preparation. As the days become shorter, birds sense that it is almost time to leave. They begin to eat much more than usual, often feeding for many hours each day. The extra energy is stored as fat, which works like fuel for the flight. Some small birds nearly double their weight before they set off. Birds also change in other ways. Certain species make their flight muscles stronger, and some even let parts of their digestive system shrink so that they carry less weight."
+      },
+      {
+        "label": "D",
+        "text": "Finding the way is just as difficult as flying far. Birds use several clues to find their route. During the day many species follow the position of the sun, and at night some use the pattern of the stars. Birds can also sense the Earth's magnetic field, which gives them a kind of natural compass. In addition, they may remember landmarks such as rivers, coastlines and mountains. Young birds of some species make their first journey without their parents, so they must rely on instinct rather than learning from adults."
+      },
+      {
+        "label": "E",
+        "text": "Today, migrating birds face growing dangers. Many of the wetlands where they stop to rest and feed have been drained for farming or building. Without these stopping places, birds may become too weak to complete the journey. Bright city lights can confuse birds that fly at night, and climate change is altering the timing of the seasons. Conservation groups therefore try to protect key stopping places in several countries at once, because a bird's survival depends on every part of its route. Their work is difficult, but it gives these remarkable travellers a better chance."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "their insect food disappears."
+          },
+          {
+            "key": "B",
+            "text": "fly from Alaska to New Zealand without stopping."
+          },
+          {
+            "key": "C",
+            "text": "use the pattern of the stars."
+          },
+          {
+            "key": "D",
+            "text": "lose most of their body weight before leaving."
+          },
+          {
+            "key": "E",
+            "text": "rest on the surface of the sea during long flights."
+          },
+          {
+            "key": "F",
+            "text": "are protected by the same laws in every country."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "In winter, however, the insects disappear and the ground may freeze."
+              }
+            ],
+            "beginning": "In winter, many northern birds fly south because",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "some godwits fly from Alaska to New Zealand without stopping"
+              }
+            ],
+            "beginning": "Scientists have found that some godwits",
+            "answer": "B"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "at night some use the pattern of the stars"
+              }
+            ],
+            "beginning": "At night, some birds find their way because they",
+            "answer": "C"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "How birds prepare for migration",
+        "steps": [
+          "The days become {{4}}, and birds sense that it is almost time to leave.",
+          "Birds eat much more than usual, feeding for many {{5}} each day.",
+          "The extra energy is stored as {{6}}, which works like fuel for the flight.",
+          "Birds set off on their journey."
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "As the days become shorter, birds sense that it is almost time to leave."
+              }
+            ],
+            "acceptedAnswers": [
+              "shorter"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "often feeding for many hours each day"
+              }
+            ],
+            "acceptedAnswers": [
+              "hours"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The extra energy is stored as fat"
+              }
+            ],
+            "acceptedAnswers": [
+              "fat"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the far north has long days and plenty of insects, so it is a good place to raise chicks"
+              }
+            ],
+            "question": "Why is the far north a good place for birds in summer?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is warm and the ground is soft."
+              },
+              {
+                "key": "B",
+                "text": "It has long days and many insects."
+              },
+              {
+                "key": "C",
+                "text": "It has few other animals."
+              },
+              {
+                "key": "D",
+                "text": "It is close to the sea."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Young birds of some species make their first journey without their parents, so they must rely on instinct"
+              }
+            ],
+            "question": "What does the writer say about young birds of some species?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They learn the route by following their parents."
+              },
+              {
+                "key": "B",
+                "text": "They travel in large groups of adult birds."
+              },
+              {
+                "key": "C",
+                "text": "They make their first journey alone and use instinct."
+              },
+              {
+                "key": "D",
+                "text": "They use landmarks better than older birds."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a bird's survival depends on every part of its route"
+              }
+            ],
+            "question": "Why do conservation groups work in several countries at once?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Birds need safe places along their whole route."
+              },
+              {
+                "key": "B",
+                "text": "Most wetlands are found in only one country."
+              },
+              {
+                "key": "C",
+                "text": "City lights are brighter in some countries."
+              },
+              {
+                "key": "D",
+                "text": "Farming is only a problem in some countries."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-the-invention-of-paper-money",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4561,
+        "completionTokens": 4400,
+        "cost": 0.053122
+      },
+      "verifier": {
+        "promptTokens": 1178,
+        "completionTokens": 782,
+        "cost": 0.003816
+      },
+      "totalCost": 0.056938
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states, 'Coins were useful, but they had a big problem. They were heavy.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph B explains that 'Some people called these notes \"flying money\" because they were so light.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph C notes that 'At first, private shops made these receipts.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "note_completion",
+        "verifierAnswer": "note",
+        "verifierReason": "Paragraph B states, 'They then took a paper note home.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "iron",
+        "verifierReason": "Paragraph C states that 'In the province of Sichuan, people used heavy iron coins.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "eleventh",
+        "verifierReason": "Paragraph C says the government 'started to print official notes in the early eleventh century.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "mulberry trees",
+        "verifierReason": "Paragraph D states, 'The notes were made from the bark of mulberry trees.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "Sweden",
+        "verifierReason": "Paragraph E reports that 'The first banknotes in Europe came from Sweden in 1661.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "1694",
+        "verifierReason": "Paragraph E states, 'The central bank of England began to issue notes in 1694.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:49:26.010Z"
+  },
+  "passage": {
+    "slug": "b45-the-invention-of-paper-money",
+    "title": "The Invention of Paper Money",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "History of money",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Long ago, people paid for goods with metal coins. Coins were useful, but they had a big problem. They were heavy. A merchant who travelled far needed to carry many coins. This was tiring and also dangerous. Thieves liked to rob traders on the road. In China, most coins were made of copper. People tied them together with string. Even so, a large payment could be very hard to carry."
+      },
+      {
+        "label": "B",
+        "text": "China was the first country to use paper money. The first steps came about 1,200 years ago, in the Tang dynasty. Merchants left their coins with a trusted person in the capital city. They then took a paper note home. An office in their own town would give them coins when they showed the note. This system saved them from carrying heavy bags. Some people called these notes 'flying money' because they were so light."
+      },
+      {
+        "label": "C",
+        "text": "Paper money became more common in the Song dynasty. In the province of Sichuan, people used heavy iron coins. A small purchase needed a large pile of them. Merchants began to leave their coins with shops and get paper receipts. At first, private shops made these receipts. Later, the government took control. It started to print official notes in the early eleventh century. People trusted the notes because the government promised to accept them."
+      },
+      {
+        "label": "D",
+        "text": "Paper money later spread across the country. In the thirteenth century, Kublai Khan ruled China. He used paper notes across his large empire. The notes were made from the bark of mulberry trees. The Italian traveller Marco Polo visited China at this time. He was amazed by what he saw, and he wrote about the notes in his famous book. However, the rulers sometimes printed too many notes. Then prices rose, and people lost trust in the money."
+      },
+      {
+        "label": "E",
+        "text": "Europe was slow to follow. The first banknotes in Europe came from Sweden in 1661. Other countries soon copied the idea. The central bank of England began to issue notes in 1694. Today, many people pay by card or by phone. Even so, paper money is still used in almost every country. It began as a simple way to avoid carrying heavy coins."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Coins were useful, but they had a big problem. They were heavy."
+              }
+            ],
+            "question": "What was the main problem with metal coins?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They were hard to make."
+              },
+              {
+                "key": "B",
+                "text": "They were heavy to carry."
+              },
+              {
+                "key": "C",
+                "text": "Traders would not accept them."
+              },
+              {
+                "key": "D",
+                "text": "People often lost them."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "because they were so light"
+              }
+            ],
+            "question": "Why did some people call Tang notes 'flying money'?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The notes were very light."
+              },
+              {
+                "key": "B",
+                "text": "The notes were sent by air."
+              },
+              {
+                "key": "C",
+                "text": "The notes were easy to lose."
+              },
+              {
+                "key": "D",
+                "text": "The notes were worth a lot of money."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "At first, private shops made these receipts."
+              }
+            ],
+            "question": "Who first made paper receipts in Sichuan?",
+            "options": [
+              {
+                "key": "A",
+                "text": "the government"
+              },
+              {
+                "key": "B",
+                "text": "foreign travellers"
+              },
+              {
+                "key": "C",
+                "text": "private shops"
+              },
+              {
+                "key": "D",
+                "text": "Tang officials"
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "How paper money developed in China",
+        "text": "Tang dynasty\n- Merchants left coins in the capital city and took home a paper {{4}}.\nSong dynasty\n- People in Sichuan used heavy {{5}} coins.\n- The government started to print official notes in the early {{6}} century.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "They then took a paper note home."
+              }
+            ],
+            "acceptedAnswers": [
+              "note"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "people used heavy iron coins"
+              }
+            ],
+            "acceptedAnswers": [
+              "iron"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "It started to print official notes in the early eleventh century."
+              }
+            ],
+            "acceptedAnswers": [
+              "eleventh"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The notes were made from the bark of mulberry trees."
+              }
+            ],
+            "question": "The bark of which trees was used to make Kublai Khan's notes?",
+            "acceptedAnswers": [
+              "mulberry trees",
+              "mulberry"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The first banknotes in Europe came from Sweden in 1661."
+              }
+            ],
+            "question": "Which country produced the first banknotes in Europe?",
+            "acceptedAnswers": [
+              "Sweden"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The central bank of England began to issue notes in 1694."
+              }
+            ],
+            "question": "In which year did the central bank of England begin to issue notes?",
+            "acceptedAnswers": [
+              "1694"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

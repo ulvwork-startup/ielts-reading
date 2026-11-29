@@ -1,0 +1,341 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-how-plate-tectonics-won-acceptance",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4432,
+        "completionTokens": 9998,
+        "cost": 0.108844
+      },
+      "verifier": {
+        "promptTokens": 1876,
+        "completionTokens": 2308,
+        "cost": 0.010062
+      },
+      "totalCost": 0.118906
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C states that although his background may have deepened suspicion, 'their objections were chiefly substantive.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D discusses Hess's paper, but there is no mention of it being rejected by journals.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C notes that the contracting Earth theory 'explained a good deal and it was consistent with the physics of the day.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C states that on the point of crust strength 'their arithmetic was sound', and Paragraph G confirms 'his critics were right about the physics'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph G states that 'it was the capacity of the new theory to make predictions that could be checked... that proved persuasive.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B mentions that orthodox geologists accounted for fossil distribution by positing sunken land bridges.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D notes that Harry Hess characterised his paper as 'geopoetry', acknowledging how speculative it was.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "matching_information",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C explains that the prevailing contracting-Earth framework was taken seriously because it explained a good deal and matched contemporary physics.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "matching_information",
+        "verifierAnswer": "F",
+        "verifierReason": "Paragraph F states that the relative importance of forces driving plate movement 'is still debated'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "inadequate",
+        "verifierReason": "Paragraph B states his proposed mechanism was 'swiftly shown to be physically inadequate.'",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "sentence_completion",
+        "verifierAnswer": "land",
+        "verifierReason": "Paragraph B states orthodox geologists accounted for fossils by 'positing land bridges that had subsequently sunk'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "sentence_completion",
+        "verifierAnswer": "convection",
+        "verifierReason": "Paragraph C states Holmes suggested that 'slow convection currents within the mantle might provide the missing engine.'",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "sentence_completion",
+        "verifierAnswer": "young",
+        "verifierReason": "Paragraph D states that seismic surveys showed the oceanic crust was 'strikingly young and thinly blanketed with sediment.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:08:55.851Z"
+  },
+  "passage": {
+    "slug": "b85-how-plate-tectonics-won-acceptance",
+    "title": "How Plate Tectonics Won Acceptance",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Earth science and the history of science",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Few ideas in the earth sciences now seem as secure as the proposition that the planet's outer shell is divided into rigid plates which slowly shift over the underlying mantle. It is therefore easy to forget that when Alfred Wegener set out his case for continental drift in the years after 1912, the notion was received by most geologists with a scepticism that frequently shaded into ridicule. The standard account of what followed, in which a visionary is vindicated after decades of obstruction by a hidebound establishment, has a satisfying shape, but it flatters our own era and distorts the sequence of events."
+      },
+      {
+        "label": "B",
+        "text": "Wegener's evidence was by no means negligible. The coastlines of South America and Africa fit together with surprising neatness; identical fossil species occur on continents now divided by thousands of kilometres of ocean; and similar rock sequences, as well as traces of ancient glaciation, appear on landmasses that, in his reconstruction, had once been joined. Yet each of these observations admitted a rival explanation. Orthodox geologists accounted for the distribution of fossils by positing land bridges that had subsequently sunk beneath the waves, and they dismissed the jigsaw fit of the coasts as coincidence. What Wegener conspicuously lacked was a credible force capable of shifting continents, and his suggestion that they ploughed through the ocean floor under the influence of the planet's rotation and tidal forces was swiftly shown to be physically inadequate."
+      },
+      {
+        "label": "C",
+        "text": "It would be misleading, however, to attribute the resistance solely to professional conservatism. The prevailing framework, in which a cooling and therefore contracting Earth had crumpled its crust like the skin of a drying apple to form mountain ranges, was not an absurdity; it explained a good deal and it was consistent with the physics of the day. Physicists such as Harold Jeffreys maintained that the Earth's crust was far too strong for continents to move through it, and on that point their arithmetic was sound. That Wegener was a meteorologist rather than a career geologist may have deepened the suspicion of his peers, but their objections were chiefly substantive. Some geologists who knew the southern continents at first hand, such as Alexander du Toit, proved more receptive, and Arthur Holmes, in Britain, suggested that slow convection currents within the mantle might provide the missing engine."
+      },
+      {
+        "label": "D",
+        "text": "The decisive new information came not from argument but from instruments. Naval requirements during and after the Second World War funded an unprecedented programme of ocean-floor exploration, employing echo-sounders and magnetometers developed for military purposes. The seabed, long assumed to be a flat and ancient repository of sediment, proved to be neither. Mapping by Marie Tharp and Bruce Heezen revealed a continuous mountain chain winding through the oceans, with a central rift along its crest, while seismic surveys showed that the oceanic crust was strikingly young and thinly blanketed with sediment. Such findings sat awkwardly with the notion of a static, ancient seabed. Harry Hess reconciled them by proposing that new crust is generated at the ridges and carried away on either side, to be consumed at deep ocean trenches. He himself characterised the paper as an essay in 'geopoetry', a candid acknowledgement of how speculative it was."
+      },
+      {
+        "label": "E",
+        "text": "Speculation hardened into testable prediction when magnetic data were brought to bear. Because rocks that solidify from molten material retain a record of the direction of the Earth's magnetic field at that moment, and because the field has periodically reversed its polarity, new crust forming at a ridge should be magnetised in alternating bands. Survey ships duly found stripes of this kind running parallel to the ridges and arranged symmetrically on each side, and in the early 1960s Fred Vine and Drummond Matthews, and independently Lawrence Morley, recognised that the pattern was precisely what Hess's model required. Meanwhile, studies of magnetism preserved in continental rocks had already suggested, to a minority of researchers, that the continents had wandered relative to the magnetic poles, a conclusion that made sense only if the continents themselves had moved."
+      },
+      {
+        "label": "F",
+        "text": "Confirmation then accumulated from independent directions with remarkable speed. J. Tuzo Wilson identified a new class of fault, the transform fault, which allowed ridges to be offset in just the manner the spreading model implied. A worldwide network of seismographs, installed largely to monitor nuclear explosions, demonstrated that earthquakes cluster in narrow belts that outline the boundaries of the plates. By the end of the 1960s, a theory that had been marginal a decade earlier had become the organising framework of the discipline. Strikingly, the question that had doomed Wegener's proposal remained incompletely answered, and the relative importance of mantle convection, the pull of sinking slabs and the push of ridges is still debated."
+      },
+      {
+        "label": "G",
+        "text": "This last point complicates the tidy lesson often drawn from the episode. It is tempting to invoke a sudden 'paradigm shift', in which a generation of geologists abruptly changed their worldview. Yet the acceptance of plate tectonics owed less to conversion than to the arrival of data that rival theories could not accommodate, and it was the capacity of the new theory to make predictions that could be checked, rather than its mere plausibility, that proved persuasive. Wegener, who died on an expedition to Greenland in 1930, was right about the phenomenon and wrong about its cause; his critics were right about the physics and wrong about its implications. The history rewards neither easy heroism nor easy condemnation."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "their objections were chiefly substantive"
+              }
+            ],
+            "statement": "Wegener's critics objected mainly to his lack of formal training in geology.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Hess's paper on the creation of new crust was rejected by several journals before it was published.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "it was consistent with the physics of the day"
+              }
+            ],
+            "statement": "The idea that mountains formed as the Earth contracted was compatible with the scientific knowledge of the early twentieth century.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "on that point their arithmetic was sound"
+              }
+            ],
+            "statement": "Jeffreys's argument about the strength of the Earth's crust was later shown to be mistaken.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "it was the capacity of the new theory to make predictions that could be checked, rather than its mere plausibility, that proved persuasive"
+              }
+            ],
+            "statement": "The writer argues that plate tectonics gained acceptance chiefly because its predictions could be tested.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "positing land bridges that had subsequently sunk beneath the waves"
+              }
+            ],
+            "statement": "an alternative explanation for the distribution of fossils that did not involve moving continents",
+            "answer": "B"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "an essay in 'geopoetry', a candid acknowledgement of how speculative it was"
+              }
+            ],
+            "statement": "an acknowledgement by a scientist that his own hypothesis was highly tentative",
+            "answer": "D"
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "it explained a good deal and it was consistent with the physics of the day"
+              }
+            ],
+            "statement": "a reason why a theory later abandoned was taken seriously by many geologists",
+            "answer": "C"
+          },
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the push of ridges is still debated"
+              }
+            ],
+            "statement": "a reference to a disagreement among scientists that has still not been resolved",
+            "answer": "F"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "was swiftly shown to be physically inadequate"
+              }
+            ],
+            "sentence": "Wegener's suggestion about the forces moving continents was swiftly shown to be physically {{10}}.",
+            "acceptedAnswers": [
+              "inadequate"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "positing land bridges that had subsequently sunk beneath the waves"
+              }
+            ],
+            "sentence": "Orthodox geologists explained the spread of fossils by suggesting that {{11}} bridges had later sunk beneath the sea.",
+            "acceptedAnswers": [
+              "land"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "slow convection currents within the mantle"
+              }
+            ],
+            "sentence": "Arthur Holmes proposed that slow {{12}} currents in the mantle might drive the movement of continents.",
+            "acceptedAnswers": [
+              "convection"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "strikingly young and thinly blanketed with sediment"
+              }
+            ],
+            "sentence": "Seismic surveys showed that the oceanic crust was unexpectedly {{13}} and covered by only a thin layer of sediment.",
+            "acceptedAnswers": [
+              "young"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

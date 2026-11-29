@@ -1,0 +1,333 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-designing-buildings-to-survive-earthquakes",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4518,
+        "completionTokens": 6648,
+        "cost": 0.075516
+      },
+      "verifier": {
+        "promptTokens": 1504,
+        "completionTokens": 1489,
+        "cost": 0.00671175
+      },
+      "totalCost": 0.08222775
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "core",
+        "verifierReason": "Paragraph C states that a 'solid lead core running through the centre of each bearing absorbs energy'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "rubber",
+        "verifierReason": "Paragraph C mentions that bearings are made from 'alternating layers of rubber and steel plates'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "slab",
+        "verifierReason": "Paragraph C notes that 'a concrete foundation slab is anchored in the ground'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "moat",
+        "verifierReason": "Paragraph C describes 'a narrow gap known as a seismic moat' around the building.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'Most deaths are caused by the collapse of buildings'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A explains that their aim 'is usually not to create a building that suffers no damage at all'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage discusses both base isolation and dampers, but never compares their costs.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B states that 'the steel holds the structure together even after the concrete has begun to crack'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "soft storey",
+        "verifierReason": "Paragraph E identifies this weakness as 'known as a soft storey'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "heat",
+        "verifierReason": "Paragraph D states that dampers operate by 'turning the energy of motion into heat'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "tuned mass damper",
+        "verifierReason": "Paragraph D defines a 'tuned mass damper' as 'a very heavy weight suspended near the top that swings in the opposite direction'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "diagonal braces",
+        "verifierReason": "Paragraph D states that adding 'diagonal braces' stops the walls from distorting into a parallelogram shape.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:55:13.774Z"
+  },
+  "passage": {
+    "slug": "b60-designing-buildings-to-survive-earthquakes",
+    "title": "Designing Buildings to Survive Earthquakes",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Engineering",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Earthquakes themselves rarely kill people directly. Most deaths are caused by the collapse of buildings, which is why engineers have spent more than a century studying how structures behave when the ground beneath them moves. Their aim is usually not to create a building that suffers no damage at all, since this would be extremely expensive. Instead, the goal is to ensure that a building stays standing long enough for everyone inside to escape, even if it must be demolished afterwards."
+      },
+      {
+        "label": "B",
+        "text": "During an earthquake, the ground moves rapidly backwards and forwards, and the foundations of a building move with it. The upper floors, however, tend to stay where they are because of their inertia, so the structure is pulled sideways and bent. Traditional materials cope badly with this kind of force. Stone and unreinforced brick are strong when pressed downwards but crack easily when pulled apart, and heavy walls made from them can fall outwards. Modern engineers therefore prefer materials that are ductile, meaning that they can bend a considerable distance without snapping. Concrete containing embedded steel bars is a common choice, because the steel holds the structure together even after the concrete has begun to crack."
+      },
+      {
+        "label": "C",
+        "text": "One of the most effective modern techniques is base isolation. In a base-isolated building, the structure does not rest directly on its foundations. Instead, it sits on a set of flexible bearings, each made from alternating layers of rubber and steel plates. The steel plates prevent the bearing from bulging under the weight of the building, while the rubber layers allow it to move sideways. A solid lead core running through the centre of each bearing absorbs energy as it deforms. Beneath the bearings, a concrete foundation slab is anchored in the ground, and around the building a narrow gap known as a seismic moat allows the structure to move freely. When the ground shakes, the bearings flex, and the building above moves far less than it otherwise would. For this reason, the method is especially popular for hospitals and other buildings that must keep working after an earthquake."
+      },
+      {
+        "label": "D",
+        "text": "Other systems aim to reduce movement within the building itself. Dampers work in a similar way to the shock absorbers of a car: they contain fluid that is forced through small openings, turning the energy of motion into heat. Tall buildings may also use a tuned mass damper, a very heavy weight suspended near the top that swings in the opposite direction to the building's sway. One well-known skyscraper in Taipei contains a huge steel sphere for this purpose, and it is visible to visitors. Engineers can also strengthen a frame by adding diagonal braces, which stop the walls from distorting into a parallelogram shape."
+      },
+      {
+        "label": "E",
+        "text": "Technology is only part of the answer, because the shape of a building matters as much as its materials. Buildings with an open ground floor, such as those with shops or car parks beneath several storeys of flats, are particularly vulnerable. This weakness, known as a soft storey, means that the lowest level is much less rigid than the floors above, so it tends to bend sharply and collapse. Irregular layouts can also cause a building to twist, which concentrates stress at its corners. Engineers therefore favour simple, symmetrical plans wherever possible. Heavy roofs and upper floors increase the force acting on a structure, so lighter materials are often chosen for the highest levels."
+      },
+      {
+        "label": "F",
+        "text": "Even the best design is of little use if it is not built properly. Many countries with high seismic risk have strict building codes, but enforcement varies, and older buildings constructed before the codes were introduced often remain in use. Retrofitting such buildings, for example by wrapping columns in steel or adding new walls, is possible but costly, and owners in poorer regions may be unable to afford it. Public education also plays a part, since residents who know how to react during shaking are more likely to survive. Researchers generally agree that no building can be made completely earthquake-proof. Nevertheless, the experience of cities that have invested in both good design and careful inspection shows that the loss of life can be reduced dramatically."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "A base isolation system",
+        "description": "A cross-section showing a building supported on flexible bearings above a concrete foundation and surrounded by a gap.",
+        "labels": [
+          "Lead {{1}} running through the centre of each bearing",
+          "Alternating layers of {{2}} and steel plates",
+          "Concrete foundation {{3}} anchored in the ground",
+          "Seismic {{4}} surrounding the building"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "A solid lead core running through the centre of each bearing absorbs energy as it deforms."
+              }
+            ],
+            "acceptedAnswers": [
+              "core"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "each made from alternating layers of rubber and steel plates"
+              }
+            ],
+            "acceptedAnswers": [
+              "rubber"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "a concrete foundation slab is anchored in the ground"
+              }
+            ],
+            "acceptedAnswers": [
+              "slab"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "a narrow gap known as a seismic moat allows the structure to move freely"
+              }
+            ],
+            "acceptedAnswers": [
+              "moat"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Most deaths are caused by the collapse of buildings"
+              }
+            ],
+            "statement": "Falling buildings are responsible for the majority of earthquake deaths.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Their aim is usually not to create a building that suffers no damage at all"
+              }
+            ],
+            "statement": "Engineers usually try to design buildings that suffer no damage in an earthquake.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Base isolation is a cheaper method than installing dampers.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the steel holds the structure together even after the concrete has begun to crack"
+              }
+            ],
+            "statement": "Steel bars can keep a concrete structure together even when the concrete is cracking.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "This weakness, known as a soft storey, means that the lowest level is much less rigid than the floors above"
+              }
+            ],
+            "question": "What name is given to the weakness of a building whose lowest level is much less rigid than the floors above?",
+            "acceptedAnswers": [
+              "soft storey"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "turning the energy of motion into heat"
+              }
+            ],
+            "question": "Into what form of energy do dampers convert the energy of motion?",
+            "acceptedAnswers": [
+              "heat"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "a tuned mass damper, a very heavy weight suspended near the top"
+              }
+            ],
+            "question": "What is the name of the heavy weight suspended near the top of a tall building that swings against its sway?",
+            "acceptedAnswers": [
+              "tuned mass damper"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "adding diagonal braces, which stop the walls from distorting into a parallelogram shape"
+              }
+            ],
+            "question": "What can be added to a frame to stop the walls from distorting into a parallelogram shape?",
+            "acceptedAnswers": [
+              "diagonal braces"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

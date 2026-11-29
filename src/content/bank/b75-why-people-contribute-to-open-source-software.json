@@ -1,0 +1,457 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-why-people-contribute-to-open-source-software",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12966,
+        "completionTokens": 14066,
+        "cost": 0.16659200000000002
+      },
+      "verifier": {
+        "promptTokens": 2033,
+        "completionTokens": 2064,
+        "cost": 0.00926475
+      },
+      "totalCost": 0.17585675
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B states that the signalling explanation 'struggles to explain why individuals continue to contribute long after their professional standing has been established'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C notes that 'such rewards are available only to those who participate, which may explain why contributors often speak of the work as a hobby'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph D explains that after fixing a personal problem, 'they release the solution because doing so costs little and may help others'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph E states that 'some commentators fear that corporate priorities may gradually displace those of independent contributors'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "service",
+        "verifierReason": "Paragraph F refers to 'users who treat the software as a service they are entitled to receive'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "obliged",
+        "verifierReason": "Paragraph F states that 'those who depend on it seldom feel obliged to contribute anything in return'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "requests",
+        "verifierReason": "Paragraph F mentions exhaustion 'caused by a steady stream of requests from users'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "exhaustion",
+        "verifierReason": "Paragraph F states that 'Maintainers of popular projects frequently report exhaustion'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph B notes it 'has considerable support' from survey responses, yet 'struggles to explain' ongoing contributions or pseudonymous work.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph D uses the phrase to describe how contributors start by 'fixing a defect that troubles them personally' before sharing the solution.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E presents both the fear that corporate priorities could displace independent contributors and the benefit that it brings stability.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G states that financial support may relieve maintainers, yet 'could also weaken the intrinsic and communal motives' behind voluntary effort.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:03:45.706Z"
+  },
+  "passage": {
+    "slug": "b75-why-people-contribute-to-open-source-software",
+    "title": "Why People Contribute to Open-Source Software",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Technology and society",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Open-source software, whose underlying code may be freely inspected, modified and redistributed, now underpins a large proportion of the digital infrastructure on which commercial and public services depend. Web servers, mobile operating systems and the tools used to build websites all rely heavily on programs that were written, at least in part, by people who received no direct payment for their labour. To economists accustomed to assuming that individuals pursue material gain, this arrangement long appeared puzzling, and it prompted a substantial body of research into what actually motivates contributors, as well as into why such unpaid collaboration has proved so durable."
+      },
+      {
+        "label": "B",
+        "text": "Early explanations tended to emphasise reputation. A programmer who submits a useful improvement to a widely used project makes that work visible to peers and potential employers, and the resulting recognition may later be converted into career opportunities. This account, sometimes described as the 'signalling' explanation, has considerable support, since many contributors do cite career benefits when surveyed. Nevertheless, it struggles to explain why individuals continue to contribute long after their professional standing has been established, or why some choose to work under pseudonyms, with no obvious prospect of personal credit. Proponents reply that motives need not remain constant, and that early reputation-building may simply have become habitual, but this response is difficult to test empirically."
+      },
+      {
+        "label": "C",
+        "text": "A second line of argument stresses intrinsic enjoyment. Many programmers describe the act of solving a difficult technical problem as inherently satisfying, comparable to completing a puzzle or practising a musical instrument. Such pleasure is difficult to reconcile with a purely financial model of behaviour, since it is the activity rather than its outcome that is valued. Others value the opportunity to learn, because reading experienced developers' code and receiving critical feedback on one's own can accelerate the acquisition of skills that formal education seldom provides. Researchers who favour this view point out that such rewards are available only to those who participate, which may explain why contributors often speak of the work as a hobby rather than a duty."
+      },
+      {
+        "label": "D",
+        "text": "Not all motives are self-regarding, however. A considerable number of contributors begin by fixing a defect that troubles them personally, a pattern often summarised as 'scratching one's own itch'. Having solved the problem for themselves, they release the solution because doing so costs little and may help others, and because the community's earlier generosity has created a sense of obligation to reciprocate. Ideological commitments reinforce this tendency among some participants, who regard the freedom to study and alter software as a principle worth defending irrespective of any personal benefit."
+      },
+      {
+        "label": "E",
+        "text": "The picture has grown more complicated as companies have become major participants. Many firms now employ developers to work on open-source projects full time, reasoning that sharing the cost of maintaining common components is cheaper than building them separately. Such arrangements blur the distinction between volunteers and employees, and some commentators fear that corporate priorities may gradually displace those of independent contributors. Others counter that paid involvement has brought stability to projects that might otherwise have collapsed when unpaid maintainers lost interest. In practice, the largest projects now depend on a mixture of salaried staff and volunteers whose respective contributions are hard to separate."
+      },
+      {
+        "label": "F",
+        "text": "That risk of collapse is not merely theoretical. Maintainers of popular projects frequently report exhaustion, caused by a steady stream of requests from users who treat the software as a service they are entitled to receive. Because the code is free, those who depend on it seldom feel obliged to contribute anything in return, and a few widely used programs have been looked after by one or two overstretched individuals. Several well-known security failures in widely used components have been attributed, at least in part, to this shortage of attention and resources. Researchers sometimes describe the situation as a mismatch between the visibility of the benefits and the invisibility of the labour that sustains them."
+      },
+      {
+        "label": "G",
+        "text": "Taken together, the evidence suggests that no single motive accounts for participation. Individuals' reasons shift over time, so that someone drawn in by curiosity may later be sustained by loyalty to a community or by a salary. Policymakers who wish to protect critical software therefore face a delicate task: financial support may relieve overburdened maintainers, yet it could also weaken the intrinsic and communal motives that have historically made volunteer effort so productive. Whether such incentives would crowd out voluntary work or complement it remains an open question, and the available research does not yet allow a confident answer."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–G, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "it cannot account for contributors who keep working after their reputations are secure."
+          },
+          {
+            "key": "B",
+            "text": "the rewards of the activity can only be obtained by taking part in it."
+          },
+          {
+            "key": "C",
+            "text": "sharing it costs them little and may be of use to other people."
+          },
+          {
+            "key": "D",
+            "text": "the interests of employers could gradually replace those of independent participants."
+          },
+          {
+            "key": "E",
+            "text": "users of the software believe that they are owed a service."
+          },
+          {
+            "key": "F",
+            "text": "financial support may weaken the motives that make volunteer effort productive."
+          },
+          {
+            "key": "G",
+            "text": "their code is too specialised to be of any value to others."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it struggles to explain why individuals continue to contribute long after their professional standing has been established"
+              }
+            ],
+            "beginning": "The reputation-based explanation is regarded as incomplete because",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "such rewards are available only to those who participate"
+              }
+            ],
+            "beginning": "Contributors tend to describe their work as a hobby, which may be because",
+            "answer": "B"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "they release the solution because doing so costs little and may help others"
+              }
+            ],
+            "beginning": "Programmers who have fixed a problem of their own often make the solution public because",
+            "answer": "C"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "some commentators fear that corporate priorities may gradually displace those of independent contributors"
+              }
+            ],
+            "beginning": "Some commentators are concerned that company involvement in projects could mean that",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "How reliance on volunteers can endanger a popular project",
+        "steps": [
+          "Users regard the software as a {{5}} that they are entitled to receive.",
+          "Because the code is free, users seldom feel {{6}} to give anything back.",
+          "Maintainers of popular projects face a steady stream of {{7}} from users.",
+          "Maintainers frequently report {{8}}.",
+          "Unpaid maintainers may lose interest, and the project may collapse."
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "users who treat the software as a service they are entitled to receive"
+              }
+            ],
+            "acceptedAnswers": [
+              "service"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "seldom feel obliged to contribute anything in return"
+              }
+            ],
+            "acceptedAnswers": [
+              "obliged"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "a steady stream of requests"
+              }
+            ],
+            "acceptedAnswers": [
+              "requests"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "frequently report exhaustion"
+              }
+            ],
+            "acceptedAnswers": [
+              "exhaustion"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "many contributors do cite career benefits when surveyed"
+              },
+              {
+                "paragraph": "B",
+                "quote": "it struggles to explain why individuals continue to contribute"
+              }
+            ],
+            "question": "What does the writer suggest about the 'signalling' explanation in paragraph B?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is supported by contributors' own reports but does not cover all their behaviour."
+              },
+              {
+                "key": "B",
+                "text": "It has been disproved by the existence of contributors who use pseudonyms."
+              },
+              {
+                "key": "C",
+                "text": "It applies only to programmers who are actively looking for employment."
+              },
+              {
+                "key": "D",
+                "text": "It was developed by economists who ignored the importance of material gain."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "begin by fixing a defect that troubles them personally"
+              }
+            ],
+            "question": "The phrase 'scratching one's own itch' in paragraph D is used to illustrate",
+            "options": [
+              {
+                "key": "A",
+                "text": "how a contributor's first motive may be practical rather than unselfish."
+              },
+              {
+                "key": "B",
+                "text": "why ideological commitment is the strongest motive for taking part."
+              },
+              {
+                "key": "C",
+                "text": "the reluctance of most programmers to repair faults in software."
+              },
+              {
+                "key": "D",
+                "text": "the enjoyment that programmers find in solving technical puzzles."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "paid involvement has brought stability to projects"
+              },
+              {
+                "paragraph": "E",
+                "quote": "corporate priorities may gradually displace those of independent contributors"
+              }
+            ],
+            "question": "Which of the following best summarises the writer's view of company involvement in open-source projects?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It has made independent volunteers unnecessary for the largest projects."
+              },
+              {
+                "key": "B",
+                "text": "It has brought benefits but may also carry risks for independent contributors."
+              },
+              {
+                "key": "C",
+                "text": "It has proved more expensive than building components separately."
+              },
+              {
+                "key": "D",
+                "text": "It has been accepted without reservation by commentators."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "financial support may relieve overburdened maintainers, yet it could also weaken the intrinsic and communal motives"
+              }
+            ],
+            "question": "What does the writer imply about financial support for maintainers in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It would end maintainers' exhaustion without any adverse effects."
+              },
+              {
+                "key": "B",
+                "text": "It might ease one problem while undermining a source of volunteer commitment."
+              },
+              {
+                "key": "C",
+                "text": "It would certainly reduce the amount of voluntary work done."
+              },
+              {
+                "key": "D",
+                "text": "It ought to be provided only by the companies that use the software."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

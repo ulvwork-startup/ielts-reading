@@ -1,0 +1,424 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-a-short-history-of-timekeeping",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12768,
+        "completionTokens": 13427,
+        "cost": 0.159806
+      },
+      "verifier": {
+        "promptTokens": 1879,
+        "completionTokens": 1422,
+        "cost": 0.00674175
+      },
+      "totalCost": 0.16654775
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states shadow devices were useless at night and on cloudy days, so water clocks were used to overcome this problem.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph B explains that these hours were not equal in length because the length of daylight changes through the year.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph C states that many early mechanical clocks had no dial at all and instead struck a bell to announce the hours.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E explains that calculating longitude required knowing the exact time, but pendulum clocks failed on moving ships.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "sixties",
+        "verifierReason": "Paragraph B notes that the system is traced to the Babylonians, who counted in sixties rather than tens.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "weights",
+        "verifierReason": "Paragraph C mentions that the earliest examples were large iron machines driven by falling weights.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "bell",
+        "verifierReason": "Paragraph C states that many clocks had no dial and struck a bell to announce the hours.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "chronometer",
+        "verifierReason": "Paragraph E states that John Harrison eventually produced a marine chronometer to solve the problem.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "1656",
+        "verifierReason": "Paragraph D states that Christiaan Huygens built the first working pendulum clock in 1656.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "single standard time",
+        "verifierReason": "Paragraph E notes that in the 1840s, British railway companies began to adopt a single standard time.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "caesium",
+        "verifierReason": "Paragraph F states that since 1967 the second has been officially defined using the caesium atom.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "atomic clocks",
+        "verifierReason": "Paragraph F explains that satellite navigation systems depend on atomic clocks carried on the satellites.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:58:01.735Z"
+  },
+  "passage": {
+    "slug": "b65-a-short-history-of-timekeeping",
+    "title": "A Short History of Timekeeping",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "History of science",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Humans have always needed to organise their lives around the passage of time, and the earliest methods relied on the sky. The most basic instrument was the shadow stick, whose shadow shortens towards midday and lengthens again in the afternoon. By about 1500 BCE, the Egyptians had developed more refined shadow clocks, and large obelisks may also have served as public timekeepers. Such devices had an obvious weakness: they were useless at night and on cloudy days. To overcome this problem, people in Egypt, and later in Greece and China, used water clocks, which measured time by the steady flow of water out of a vessel."
+      },
+      {
+        "label": "B",
+        "text": "The units used to divide the day have ancient origins. The Egyptians split the period of daylight into twelve parts, and the night into another twelve. Because the length of daylight changes through the year, however, these hours were not equal in length, and a daytime hour was longer in summer than in winter. The habit of dividing an hour into sixty minutes, and a minute into sixty seconds, is usually traced to the Babylonians, who counted in sixties rather than tens. Greek astronomers later adopted this system for their calculations, and it has survived for thousands of years, despite attempts by reformers to introduce decimal time, most famously in revolutionary France."
+      },
+      {
+        "label": "C",
+        "text": "Mechanical clocks appeared in Europe towards the end of the thirteenth century. The earliest examples were large iron machines driven by falling weights, and they were installed in church towers and monasteries. Many had no dial at all; instead, they struck a bell to announce the hours. The key invention was the escapement, a mechanism that releases the energy of the weight in small, regular steps. These early clocks were not very accurate and needed frequent adjustment against a sundial. Nevertheless, as towns grew wealthier, civic authorities built clock towers, and the equal hour gradually replaced the variable hour in everyday life. For merchants and craftsmen, time became something that could be measured, scheduled and even sold."
+      },
+      {
+        "label": "D",
+        "text": "A major improvement came in the seventeenth century. Galileo had noticed that a swinging pendulum takes almost the same time to complete each small swing, but it was the Dutch scientist Christiaan Huygens who built the first working pendulum clock in 1656. His design reduced errors to less than a minute a day, a dramatic advance on earlier mechanical clocks. Accuracy mattered to astronomers as much as to ordinary citizens, since precise timing allowed them to record the movements of the planets and stars more reliably. Soon afterwards, the minute hand became more common, and clocks that had once been symbols of civic prestige began to appear in private homes."
+      },
+      {
+        "label": "E",
+        "text": "Accurate time mattered most at sea. Sailors could find their latitude by observing the sun or stars, but calculating longitude required knowing the exact time at a fixed reference point, and pendulum clocks failed on moving ships. After shipwrecks had cost many lives, the British Parliament offered a large reward in 1714 for a practical solution. The English clockmaker John Harrison eventually produced a marine chronometer, a spring-driven watch that was unaffected by the motion of the ship and performed impressively on sea trials in the 1760s. On land, the spread of railways created a different problem. Every town kept its own local time, based on the position of the sun, which made timetables confusing. In Britain, railway companies began to adopt a single standard time in the 1840s, and in 1884 an international conference chose the meridian at Greenwich as the world's prime meridian."
+      },
+      {
+        "label": "F",
+        "text": "The twentieth century brought further transformation. Quartz clocks, developed in the 1920s and 1930s, use the regular vibrations of a crystal, and in later decades they made accurate watches cheap enough for almost everyone. Even more precise were atomic clocks, the first accurate version of which was built in England in 1955. They measure time by the natural vibrations of atoms, and since 1967 the second has been officially defined using the caesium atom. By the late twentieth century, the best atomic clocks were so stable that they would neither gain nor lose a second in many millions of years. Today, satellite navigation systems depend on atomic clocks carried on the satellites, because an error of a tiny fraction of a second would produce a position error of many metres on the ground."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "they were useless at night and on cloudy days"
+              }
+            ],
+            "question": "According to paragraph A, why were water clocks developed?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Shadow clocks could not be built in large sizes."
+              },
+              {
+                "key": "B",
+                "text": "Shadow clocks could not work without sunlight."
+              },
+              {
+                "key": "C",
+                "text": "Shadow clocks were too difficult to read accurately."
+              },
+              {
+                "key": "D",
+                "text": "Shadow clocks were unknown outside Egypt."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Because the length of daylight changes through the year, however, these hours were not equal in length"
+              }
+            ],
+            "question": "According to paragraph B, why were the hours of the Egyptian day not equal in length?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The Egyptians counted in sixties rather than tens."
+              },
+              {
+                "key": "B",
+                "text": "Water clocks flowed at different speeds."
+              },
+              {
+                "key": "C",
+                "text": "The amount of daylight varied during the year."
+              },
+              {
+                "key": "D",
+                "text": "Day and night were each divided into different numbers of parts."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Many had no dial at all; instead, they struck a bell to announce the hours."
+              }
+            ],
+            "question": "What does paragraph C say about the earliest mechanical clocks in Europe?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Many announced the hours with a sound instead of showing them on a dial."
+              },
+              {
+                "key": "B",
+                "text": "They were powered by springs and made of wood."
+              },
+              {
+                "key": "C",
+                "text": "They kept time more accurately than sundials."
+              },
+              {
+                "key": "D",
+                "text": "They were first used by merchants in their workshops."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "pendulum clocks failed on moving ships"
+              }
+            ],
+            "question": "According to paragraph E, why was a new kind of clock needed to calculate longitude?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Sailors could not use the sun or stars to find latitude."
+              },
+              {
+                "key": "B",
+                "text": "Pendulum clocks did not work properly on moving ships."
+              },
+              {
+                "key": "C",
+                "text": "Parliament had banned the use of pendulum clocks at sea."
+              },
+              {
+                "key": "D",
+                "text": "Local times differed from one port to another."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Key stages in the history of timekeeping",
+        "text": "Ancient systems\nBabylonians: counted in {{5}}, which explains the 60 minutes in an hour\n\nMedieval Europe\nEarly mechanical clocks were driven by falling {{6}}\nMany had no dial and used a {{7}} to mark the hours\n\nNavigation at sea\nHarrison's solution to the problem of longitude: a marine {{8}}",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "who counted in sixties rather than tens"
+              }
+            ],
+            "acceptedAnswers": [
+              "sixties"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "driven by falling weights"
+              }
+            ],
+            "acceptedAnswers": [
+              "weights"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "they struck a bell to announce the hours"
+              }
+            ],
+            "acceptedAnswers": [
+              "bell"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "John Harrison eventually produced a marine chronometer"
+              }
+            ],
+            "acceptedAnswers": [
+              "chronometer"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "built the first working pendulum clock in 1656"
+              }
+            ],
+            "question": "In which year did Christiaan Huygens build the first working pendulum clock?",
+            "acceptedAnswers": [
+              "1656"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "railway companies began to adopt a single standard time in the 1840s"
+              }
+            ],
+            "question": "What did British railway companies start to adopt in the 1840s?",
+            "acceptedAnswers": [
+              "single standard time",
+              "standard time"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "since 1967 the second has been officially defined using the caesium atom"
+              }
+            ],
+            "question": "Which type of atom has been used since 1967 to define the second?",
+            "acceptedAnswers": [
+              "caesium",
+              "caesium atom",
+              "the caesium atom"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "satellite navigation systems depend on atomic clocks carried on the satellites"
+              }
+            ],
+            "question": "Which type of timekeeping device is carried on satellites used for navigation?",
+            "acceptedAnswers": [
+              "atomic clocks"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

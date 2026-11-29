@@ -1,0 +1,341 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-retreating-glaciers-and-water-supply",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4430,
+        "completionTokens": 7878,
+        "cost": 0.08764
+      },
+      "verifier": {
+        "promptTokens": 1579,
+        "completionTokens": 1286,
+        "cost": 0.00600675
+      },
+      "totalCost": 0.09364675
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states that glaciers store precipitation during cold, wet seasons and release it as meltwater during warm, dry ones.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B explains that accelerated melting actually increases river water volume in the early stages of warming.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B notes that while some catchments have passed this threshold, others will not reach it until later this century.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not compare the number of glacial lakes in the Himalaya with those in the Andes.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph F mentions that some scientists argue the emphasis placed on glaciers has been exaggerated.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B explains the term 'peak water' as the point at which river discharge reaches its maximum.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D describes natural lake barriers failing suddenly and sending floods down valleys with little warning.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E lists critics' objections to building large dams and reservoirs, including cost, displacement, and uncertain inflows.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "matching_information",
+        "verifierAnswer": "G",
+        "verifierReason": "Paragraph G discusses flexible planning strategies that would remain worthwhile whatever the pace of change.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "ice",
+        "verifierReason": "Paragraph A states that glaciers act as a natural reservoir by 'storing precipitation as ice during cold, wet seasons'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "sentence_completion",
+        "verifierAnswer": "irrigation",
+        "verifierReason": "Paragraph C notes that meltwater can be the principal source 'during the months when demand for irrigation is highest'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "sentence_completion",
+        "verifierAnswer": "planting",
+        "verifierReason": "Paragraph D mentions that earlier melt may deliver water prematurely, 'obliging farmers to adapt planting schedules'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "sentence_completion",
+        "verifierAnswer": "inflows",
+        "verifierReason": "Paragraph E explains that critics argue large dams can 'themselves be undermined by uncertain future inflows'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:59:04.912Z"
+  },
+  "passage": {
+    "slug": "b70-retreating-glaciers-and-water-supply",
+    "title": "Retreating Glaciers and Water Supply",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "Environment and water resources",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For centuries, communities living downstream of major mountain ranges have treated glaciers as a kind of natural reservoir, storing precipitation as ice during cold, wet seasons and releasing it as meltwater during warm, dry ones. This seasonal rhythm has allowed farmers, towns and hydroelectric plants to depend on a flow of water at precisely the time when rainfall is scarce. As global temperatures rise and glaciers shrink in most regions of the world, however, there is growing concern that this dependable service may not endure."
+      },
+      {
+        "label": "B",
+        "text": "The relationship between glacial retreat and water availability is considerably less straightforward than is often assumed. In the early stages of warming, accelerated melting actually increases the volume of water flowing in rivers, because ice that accumulated over centuries is released within a few decades. Hydrologists use the term 'peak water' to describe the point at which this discharge reaches its maximum. Beyond that point, the diminishing ice mass can no longer sustain the elevated flow, and river volumes begin a long decline. Some catchments are thought to have passed this threshold already, whereas others are not expected to reach it until later this century. Because the initial increase is both visible and welcome, it can create a misleading impression of abundance, delaying preparation for the shortfall that follows."
+      },
+      {
+        "label": "C",
+        "text": "The significance of this decline depends heavily on local conditions. Mountain ranges differ in how quickly their ice is disappearing, and the rivers they feed differ even more in how much they rely on it. In regions where rainfall is abundant throughout the year, glacial meltwater forms only a small proportion of river flow, and its loss may be absorbed with little disruption. By contrast, in arid or semi-arid basins, where the dry season is long and precipitation unreliable, meltwater can be the principal source of supply during the months when demand for irrigation is highest. Communities in parts of the Andes are frequently described as particularly exposed, since they have few alternative sources on which to draw."
+      },
+      {
+        "label": "D",
+        "text": "Quantity is not the only concern. As glaciers recede, they often leave behind depressions that fill with meltwater, forming lakes held back by loose rock and sediment. Such natural barriers can fail suddenly, sending floods down valleys with little warning. The timing of flow also matters: earlier spring melt may deliver water before crops require it, obliging farmers to adapt planting schedules or to construct storage of their own. Changes of this kind are often harder to manage than a gradual reduction in volume, because infrastructure and customs have been shaped by the old pattern."
+      },
+      {
+        "label": "E",
+        "text": "Engineers have proposed a variety of responses. Some favour building reservoirs to capture meltwater before it escapes downstream, effectively replacing the storage that glaciers once provided. Critics reply that large dams are expensive, may displace residents and can themselves be undermined by uncertain future inflows. In parts of northern India, villagers have experimented with artificial ice structures, known as ice stupas, which hold winter water in frozen form until it is needed for spring sowing, although it is unclear whether the idea could be applied on a larger scale."
+      },
+      {
+        "label": "F",
+        "text": "Predicting future water supplies remains difficult. Models must take account of how much ice actually exists, which is poorly measured in many remote ranges, as well as of uncertain changes in rainfall. Some scientists argue that the emphasis on glaciers has been exaggerated, pointing out that groundwater, snowpack and rainfall often contribute more to river flow than ice does. Others counter that even a modest contribution can prove decisive in a drought year, when other sources fail. Disagreement of this kind does not necessarily imply that either side is mistaken, since the answer may vary considerably from one basin to another."
+      },
+      {
+        "label": "G",
+        "text": "What seems clear is that planners cannot simply wait for certainty. Policy-makers increasingly favour flexible strategies, such as improving irrigation efficiency, protecting wetlands and monitoring glaciers more closely, that would remain worthwhile whatever the pace of change. Such measures will not restore the vanishing ice, but they may allow communities to adjust gradually rather than in response to crisis. Nevertheless, the absence of precise forecasts has too often been used as a reason for inaction, a tendency that some researchers regard as the greatest risk of all."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "releasing it as meltwater during warm, dry ones"
+              }
+            ],
+            "statement": "Glaciers traditionally release most of their water during the cold, wet part of the year.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "accelerated melting actually increases the volume of water flowing in rivers"
+              }
+            ],
+            "statement": "River volumes may rise during the early period of glacial warming.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "others are not expected to reach it until later this century"
+              }
+            ],
+            "statement": "Every glacier-fed catchment has already passed the point of peak water.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Glacial lakes are more numerous in the Himalaya than in the Andes.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the emphasis on glaciers has been exaggerated"
+              }
+            ],
+            "statement": "Some scientists believe that the importance of glaciers to river flow has been overstated.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 6,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "to describe the point at which this discharge reaches its maximum"
+              }
+            ],
+            "statement": "an explanation of the term used for the maximum level of river discharge",
+            "answer": "B"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Such natural barriers can fail suddenly, sending floods down valleys with little warning."
+              }
+            ],
+            "statement": "a hazard that can occur without much advance notice",
+            "answer": "D"
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Critics reply that large dams are expensive, may displace residents"
+              }
+            ],
+            "statement": "objections to a proposal for large-scale water storage",
+            "answer": "E"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "would remain worthwhile whatever the pace of change"
+              }
+            ],
+            "statement": "an approach to planning that would be valuable regardless of how quickly conditions alter",
+            "answer": "G"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "storing precipitation as ice during cold, wet seasons"
+              }
+            ],
+            "sentence": "During cold, wet seasons, glaciers act as a natural reservoir by storing precipitation as {{10}}.",
+            "acceptedAnswers": [
+              "ice"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "demand for irrigation is highest"
+              }
+            ],
+            "sentence": "In arid basins, meltwater may be the main source of supply when the demand for {{11}} is at its highest.",
+            "acceptedAnswers": [
+              "irrigation"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "obliging farmers to adapt planting schedules"
+              }
+            ],
+            "sentence": "If spring melt arrives earlier, farmers may be obliged to change their {{12}} schedules.",
+            "acceptedAnswers": [
+              "planting"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "can themselves be undermined by uncertain future inflows"
+              }
+            ],
+            "sentence": "Opponents of large dams point out that they can be undermined by uncertain future {{13}}.",
+            "acceptedAnswers": [
+              "inflows"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

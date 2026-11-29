@@ -1,0 +1,341 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-listening-to-ecosystems-soundscape-ecology",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4439,
+        "completionTokens": 8232,
+        "cost": 0.091198
+      },
+      "verifier": {
+        "promptTokens": 1600,
+        "completionTokens": 1287,
+        "cost": 0.00602625
+      },
+      "totalCost": 0.09722425
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that sound was treated largely as a means of identifying individual species.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C notes that evidence for the hypothesis is 'suggestive rather than conclusive'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D discusses the advantages of passive acoustic monitoring without mentioning its cost compared to human surveys.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph E explicitly states their performance is inconsistent across different habitats, such as temperate woodland versus tropical wetland.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C states critics suggest patterns could arise from the influence of body size on vocal anatomy.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C discusses critics' counter-arguments to the acoustic niche hypothesis regarding body size and chance.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D explains that a single recorder can generate thousands of hours of audio, so collecting data has outstripped interpreting it.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E states machine-learning algorithms depend on large libraries of labelled recordings, which exist for only a few regions.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "matching_information",
+        "verifierAnswer": "G",
+        "verifierReason": "Paragraph G mentions conservationists proposing that the recovery of a soundscape could measure restoration success.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "geophony",
+        "verifierReason": "Paragraph B introduces the threefold distinction as biophony, geophony, and anthropophony.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "sentence_completion",
+        "verifierAnswer": "permanent",
+        "verifierReason": "Paragraph D states that passive recorders 'create a permanent record that can be re-analysed'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "sentence_completion",
+        "verifierAnswer": "inflate",
+        "verifierReason": "Paragraph E states that 'rain, wind and insect choruses may inflate the values they produce'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "sentence_completion",
+        "verifierAnswer": "libraries",
+        "verifierReason": "Paragraph E states that machine-learning methods 'depend on large libraries of labelled recordings'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:03:48.924Z"
+  },
+  "passage": {
+    "slug": "b75-listening-to-ecosystems-soundscape-ecology",
+    "title": "Listening to Ecosystems",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Soundscape ecology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For most of its history, ecology has been a visual discipline, in which researchers counted animals, mapped vegetation and measured the extent of forest canopies. Sound, by contrast, was treated largely as a means of identifying individual species, as when an ornithologist distinguishes one warbler from another by its song. Over the past two decades, however, a growing number of scientists have argued that the acoustic environment as a whole deserves study in its own right, and the field that has emerged from this argument is known as soundscape ecology."
+      },
+      {
+        "label": "B",
+        "text": "The vocabulary of the field draws on a threefold distinction popularised by the musician and bioacoustician Bernie Krause. Biophony refers to sounds produced by living organisms, geophony to non-biological natural sounds such as wind, rain and flowing water, and anthropophony to sounds generated by human activity. Soundscape ecologists propose that the relative contribution of each component can reveal much about the condition of a landscape, in the same way that the balance of instruments in a recording reveals the character of a piece of music. Because a river in flood can mask the calls of frogs, however, the three components are rarely heard in isolation, and the categories are better regarded as analytical conveniences than as sharp boundaries."
+      },
+      {
+        "label": "C",
+        "text": "One of Krause's most discussed proposals is the acoustic niche hypothesis. It suggests that, in long-established habitats, species have gradually adjusted the frequencies and timing of their calls so as to avoid masking one another, rather as the instruments of an orchestra occupy different registers. The evidence is suggestive rather than conclusive. Some recordings from relatively undisturbed forests do show calls divided between frequency bands and times of day, but critics point out that similar patterns could arise by chance, or from the influence of body size on vocal anatomy rather than from competition for acoustic space."
+      },
+      {
+        "label": "D",
+        "text": "The practical appeal of the approach lies largely in passive acoustic monitoring, whereby recorders are left in the field for weeks or months at a time. Unlike human observers, they do not tire, they cause little disturbance to wildlife, and they create a permanent record that can be re-analysed as techniques improve. This is particularly valuable for species that are nocturnal, secretive or confined to dense vegetation or deep water. The same strength, however, produces a difficulty: a single recorder can generate thousands of hours of audio, and the capacity to collect data has far outstripped the capacity to interpret it."
+      },
+      {
+        "label": "E",
+        "text": "To cope with this surplus, researchers devised acoustic indices, mathematical summaries that compress a recording into a single figure intended to express, for example, the diversity of sounds present. In certain habitats, some indices have been found to correlate with the number of species. Their performance is nevertheless inconsistent, since rain, wind and insect choruses may inflate the values they produce, and an index that works well in temperate woodland may mislead in a tropical wetland. Many researchers now combine indices with machine-learning algorithms trained to recognise particular calls, although such methods depend on large libraries of labelled recordings, which exist for only a few regions of the world."
+      },
+      {
+        "label": "F",
+        "text": "Anthropophony has attracted particular attention because it is the component most clearly open to change. Studies of urban birds have found that several species sing at a higher pitch in noisy cities, probably because this allows their songs to be heard above the low-frequency rumble of traffic. Such adjustments illustrate the flexibility of animal communication, yet whether they fully compensate for the interference remains uncertain. In the oceans, similar concerns have been raised about the effect of shipping noise on animals, such as whales, that rely on sound to communicate and navigate."
+      },
+      {
+        "label": "G",
+        "text": "Some conservationists now suggest that the recovery of a soundscape could serve as a measure of restoration success, on the grounds that a returning chorus indicates that animals have genuinely recolonised a site and not merely that trees have been planted. Sceptics respond that sound is only a proxy for ecological health, and that a lively dawn chorus may conceal the absence of quieter, rarer species. The most defensible position is probably that acoustic monitoring complements, rather than replaces, conventional surveys, adding a dimension of information that the eye alone cannot supply."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "treated largely as a means of identifying individual species"
+              }
+            ],
+            "statement": "Ecologists have traditionally regarded sound chiefly as a tool for telling species apart.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The evidence is suggestive rather than conclusive."
+              }
+            ],
+            "statement": "Recordings from undisturbed forests have conclusively confirmed the acoustic niche hypothesis.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Passive acoustic monitoring is cheaper than traditional field surveys carried out by people.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "an index that works well in temperate woodland may mislead in a tropical wetland"
+              }
+            ],
+            "statement": "Acoustic indices can be relied on to perform equally well in every type of habitat.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "from the influence of body size on vocal anatomy rather than from competition for acoustic space"
+              }
+            ],
+            "statement": "Some critics of the acoustic niche hypothesis believe that the physical size of an animal may help to explain patterns in its calls.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "critics point out that similar patterns could arise by chance"
+              }
+            ],
+            "statement": "a criticism of an explanation offered for the way animals' calls are arranged",
+            "answer": "C"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the capacity to collect data has far outstripped the capacity to interpret it"
+              }
+            ],
+            "statement": "an explanation of why gathering recordings has proved easier than analysing them",
+            "answer": "D"
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "such methods depend on large libraries of labelled recordings, which exist for only a few regions of the world"
+              }
+            ],
+            "statement": "a limitation of automated methods for recognising particular calls",
+            "answer": "E"
+          },
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "the recovery of a soundscape could serve as a measure of restoration success"
+              }
+            ],
+            "statement": "a proposal that sound could indicate whether a damaged habitat has recovered",
+            "answer": "G"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "geophony to non-biological natural sounds such as wind, rain and flowing water"
+              }
+            ],
+            "sentence": "Krause distinguishes biophony, anthropophony and {{10}} as the three main types of sound in a landscape.",
+            "acceptedAnswers": [
+              "geophony"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "they create a permanent record that can be re-analysed as techniques improve"
+              }
+            ],
+            "sentence": "Recorders left in the field produce a {{11}} record that can be re-analysed as techniques improve.",
+            "acceptedAnswers": [
+              "permanent"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "may inflate the values they produce"
+              }
+            ],
+            "sentence": "Rain, wind and insect choruses may {{12}} the values produced by acoustic indices.",
+            "acceptedAnswers": [
+              "inflate"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "depend on large libraries of labelled recordings"
+              }
+            ],
+            "sentence": "Machine-learning methods for recognising calls depend on large {{13}} of labelled recordings.",
+            "acceptedAnswers": [
+              "libraries"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

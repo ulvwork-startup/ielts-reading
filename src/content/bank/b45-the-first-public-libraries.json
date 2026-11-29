@@ -1,0 +1,316 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-the-first-public-libraries",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 10866,
+        "completionTokens": 7374,
+        "cost": 0.095472
+      },
+      "verifier": {
+        "promptTokens": 1139,
+        "completionTokens": 803,
+        "cost": 0.0038655
+      },
+      "totalCost": 0.0993375
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph D states that the Public Libraries Act 'let town councils use money from local taxes to build libraries'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C explains that Benjamin Franklin and his friends started the Library Company of Philadelphia and 'Each member paid a fee to join'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph E states that Andrew Carnegie 'became rich in the steel business' and 'paid for well over 2,000 new library buildings'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "table_completion",
+        "verifierAnswer": "merchant",
+        "verifierReason": "Paragraph B states that 'Humphrey Chetham, a rich merchant, left money in his will for it'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "fee",
+        "verifierReason": "Paragraph C states that 'Each member paid a fee to join'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "city",
+        "verifierReason": "Paragraph D states regarding Boston Public Library that 'The city paid for it'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B explicitly says 'readers could not take the books home'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C states that 'Members could borrow the books and read them at home'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph E mentions Carnegie paid for library buildings in the United States and Britain, but does not say whether most were in large cities.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph E states that a town 'also had to pay for the running costs'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:50:18.546Z"
+  },
+  "passage": {
+    "slug": "b45-the-first-public-libraries",
+    "title": "The First Public Libraries",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "History",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Today, almost every town has a public library. Anyone can walk in and read. This was not always true. In ancient times, books belonged to kings and priests. Some of these early libraries were very large. Kings collected clay tablets and scrolls. But ordinary people were not welcome. Later, monasteries and universities kept books too. Most people could not read. Books were also very expensive, because each one was copied by hand."
+      },
+      {
+        "label": "B",
+        "text": "Things began to change when printing arrived in Europe in the 1400s. Books became cheaper, and more people learned to read. In 1653, Chetham's Library opened in Manchester, in England. Humphrey Chetham, a rich merchant, left money in his will for it. Anyone could go there to read. However, readers could not take the books home. They had to read them in the building."
+      },
+      {
+        "label": "C",
+        "text": "A different idea began in Philadelphia in 1731. Benjamin Franklin and his friends started the Library Company of Philadelphia. Each member paid a fee to join. The money was used to buy books. Members could borrow the books and read them at home. But the library was not free, so poor people could not use it."
+      },
+      {
+        "label": "D",
+        "text": "In the 1800s, many people said that libraries should be free. In 1850, Britain passed the Public Libraries Act. This law let town councils use money from local taxes to build libraries. Before this, many workers had no books at home. In the United States, Boston Public Library opened in 1854. The city paid for it. It was one of the first big free libraries in the country. Ordinary families could now borrow books."
+      },
+      {
+        "label": "E",
+        "text": "Andrew Carnegie also helped. He was born in Scotland and became rich in the steel business in the United States. He paid for well over 2,000 new library buildings. Many were in the United States and Britain. A town had to provide the land. It also had to pay for the running costs. Today, public libraries lend books, music and films. Many also offer free computers. Libraries have changed over time, but the main idea is the same. They are a place where everyone can learn."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct person, place or law, A–E. You do not need to use every letter.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "Chetham's Library"
+          },
+          {
+            "key": "B",
+            "text": "The Library Company of Philadelphia"
+          },
+          {
+            "key": "C",
+            "text": "Boston Public Library"
+          },
+          {
+            "key": "D",
+            "text": "Andrew Carnegie"
+          },
+          {
+            "key": "E",
+            "text": "The Public Libraries Act"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "This law let town councils use money from local taxes to build libraries."
+              }
+            ],
+            "statement": "It allowed town councils to use local taxes to build libraries.",
+            "answer": "E"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Each member paid a fee to join."
+              }
+            ],
+            "statement": "It was started by a group of people who each paid to join.",
+            "answer": "B"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "He paid for well over 2,000 new library buildings."
+              }
+            ],
+            "statement": "He was a businessman who paid for many new library buildings.",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Early libraries",
+        "columns": [
+          "Library",
+          "Place",
+          "Key fact"
+        ],
+        "rows": [
+          [
+            "Chetham's Library",
+            "Manchester",
+            "Money was left in a will by a rich {{4}}"
+          ],
+          [
+            "Library Company of Philadelphia",
+            "Philadelphia",
+            "Members paid a {{5}} to join"
+          ],
+          [
+            "Boston Public Library",
+            "Boston",
+            "Paid for by the {{6}}"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Humphrey Chetham, a rich merchant, left money in his will for it."
+              }
+            ],
+            "acceptedAnswers": [
+              "merchant"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Each member paid a fee to join."
+              }
+            ],
+            "acceptedAnswers": [
+              "fee"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The city paid for it."
+              }
+            ],
+            "acceptedAnswers": [
+              "city"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "However, readers could not take the books home."
+              }
+            ],
+            "statement": "Readers at Chetham's Library were allowed to take books home.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Members could borrow the books and read them at home."
+              }
+            ],
+            "statement": "Members of the Library Company of Philadelphia could borrow books.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Most of Carnegie's libraries were built in large cities.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "It also had to pay for the running costs."
+              }
+            ],
+            "statement": "A town that received a Carnegie library had to pay its running costs.",
+            "answer": "TRUE"
+          }
+        ]
+      }
+    ]
+  }
+}

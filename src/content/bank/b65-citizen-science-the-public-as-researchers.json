@@ -1,0 +1,423 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-citizen-science-the-public-as-researchers",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4580,
+        "completionTokens": 7540,
+        "cost": 0.08456
+      },
+      "verifier": {
+        "promptTokens": 1754,
+        "completionTokens": 1371,
+        "cost": 0.00645675
+      },
+      "totalCost": 0.09101675
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A states that in the eighteenth and nineteenth centuries, many discoveries were made by amateurs.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage notes that smartphones have made participation easier, but does not state whether they made the Christmas Bird Count more accurate.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph C explains that computer programs at the time were poor at the task, whereas people recognised patterns quickly.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph D confirms that statisticians have devised methods to adjust for uneven coverage.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph D indicates that carefully designed projects yield volunteer data matching professional standards for many purposes.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph A states that as science became a career during the twentieth century, the amateur was gradually pushed to the margins.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C notes that computer programs at the time were poor at classifying galaxies by shape.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E states that projects providing regular feedback tend to keep participants for longer.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "D"
+        ],
+        "verifierReason": "Paragraph F concludes that the long-term success of citizen science may depend on treating volunteers as partners in a shared enterprise.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "cluster",
+        "verifierReason": "Paragraph D mentions that volunteers' records 'tend to cluster in places that are convenient to visit'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "short training",
+        "verifierReason": "Paragraph D states that project designers 'provide short training'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "sample",
+        "verifierReason": "Paragraph D explains that designers 'have experts check a sample of records'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "adjust",
+        "verifierReason": "Paragraph D states that statisticians have 'devised methods to adjust for uneven coverage'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:58:35.720Z"
+  },
+  "passage": {
+    "slug": "b65-citizen-science-the-public-as-researchers",
+    "title": "Citizen Science: The Public as Researchers",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "Science and society",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The idea that scientific research is carried out only by professionals in laboratories is relatively recent. In the eighteenth and nineteenth centuries, many discoveries were made by amateurs, such as clergymen who kept weather records or collectors who catalogued beetles, and who pursued their interests alongside other occupations. Their notebooks and collections still provide valuable information for modern researchers. As science became a career during the twentieth century, however, the amateur was gradually pushed to the margins. Over the past two decades, ordinary people have returned to research in large numbers, a trend usually described as citizen science."
+      },
+      {
+        "label": "B",
+        "text": "Citizen science takes many forms, but the most common involves volunteers collecting or processing data for projects designed by professional scientists. One of the oldest examples is the Christmas Bird Count, which began in North America in 1900 and still depends on volunteers who count the birds they see each winter. Today, smartphones have made participation far easier. People can photograph a plant and upload the image to a database, or record the calls of frogs near their homes. Digital technology therefore allows information to be gathered from thousands of locations at a scale that a small research team could never afford, however many assistants it employed."
+      },
+      {
+        "label": "C",
+        "text": "Online projects show that volunteers can offer judgement as well as data. In Galaxy Zoo, launched in 2007, participants classified galaxies according to their shapes, using images taken by telescopes. The task was repetitive, and a small team of astronomers would have needed years to complete it alone. Computer programs at the time were poor at this task, whereas people could recognise patterns quickly after minimal training. Another project, Foldit, presents the problem of protein structure as an online puzzle game. Its players are not necessarily scientists, but some of their solutions have contributed to published work in biochemistry."
+      },
+      {
+        "label": "D",
+        "text": "Critics often question whether amateurs can produce reliable results. Volunteers may misidentify a species or misread an instruction, and their records tend to cluster in places that are convenient to visit, such as areas near roads and towns, leaving remote regions poorly covered. Project designers have developed several responses. They write simple protocols and provide short training; they ask several volunteers to classify the same image, accepting only the answer on which most agree; and they have experts check a sample of records. Statisticians have also devised methods to adjust for uneven coverage. Researchers have found that, when projects are carefully designed, volunteer data can match professional standards closely enough for many purposes."
+      },
+      {
+        "label": "E",
+        "text": "The value of citizen science is not limited to data. Participants often learn a great deal about the subject they are studying, and some develop a lasting interest in science more generally. In some communities, residents have used their own measurements of local air or water quality to draw attention to problems that official monitoring had missed, and the evidence they gathered has encouraged authorities to act. Projects that give volunteers regular feedback about how their contributions have been used tend to keep participants for longer than those that do not, which matters because experienced volunteers usually make fewer mistakes."
+      },
+      {
+        "label": "F",
+        "text": "Citizen science nevertheless faces difficulties. Many projects struggle to hold on to participants, and a small minority of volunteers often provide most of the contributions. There are also questions of fairness: volunteers give time and skill without payment, and they are not always named in the publications that result. Some researchers therefore argue that volunteers should be treated as partners, with a say in how projects develop and a share of the credit. If this view prevails, citizen science may become less a source of free labour than a genuinely shared enterprise, and its long-term success may depend on that change."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the reading passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT_GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "many discoveries were made by amateurs"
+              }
+            ],
+            "statement": "Amateurs made important discoveries before the twentieth century.",
+            "answer": "YES"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "Smartphone technology has made the Christmas Bird Count more accurate than it used to be.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Computer programs at the time were poor at this task"
+              }
+            ],
+            "statement": "In Galaxy Zoo, computer programs classified galaxies more successfully than volunteers did.",
+            "answer": "NO"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Statisticians have also devised methods to adjust for uneven coverage."
+              }
+            ],
+            "statement": "Statisticians have found ways to compensate for the uneven geographical coverage of volunteer records.",
+            "answer": "YES"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "volunteer data can match professional standards closely enough for many purposes"
+              }
+            ],
+            "statement": "The writer believes that data gathered by volunteers cannot be trusted.",
+            "answer": "NO"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "As science became a career during the twentieth century, however, the amateur was gradually pushed to the margins."
+              }
+            ],
+            "question": "What does the writer say about amateur scientists in the twentieth century?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Their role declined as science turned into a profession."
+              },
+              {
+                "key": "B",
+                "text": "Their discoveries were found to contain serious errors."
+              },
+              {
+                "key": "C",
+                "text": "They lost interest in recording natural phenomena."
+              },
+              {
+                "key": "D",
+                "text": "They were prevented from entering laboratories."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Computer programs at the time were poor at this task, whereas people could recognise patterns quickly after minimal training."
+              }
+            ],
+            "question": "Why did the Galaxy Zoo project rely on volunteers?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Professional astronomers were unwilling to do repetitive work."
+              },
+              {
+                "key": "B",
+                "text": "Computers were not good at recognising the shapes of galaxies."
+              },
+              {
+                "key": "C",
+                "text": "Volunteers had received extensive scientific training."
+              },
+              {
+                "key": "D",
+                "text": "The telescope images were too few for computers to analyse."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "tend to keep participants for longer than those that do not"
+              }
+            ],
+            "question": "According to paragraph E, what is one effect of giving volunteers regular feedback?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They are paid for their contributions."
+              },
+              {
+                "key": "B",
+                "text": "They are more likely to move on to professional research."
+              },
+              {
+                "key": "C",
+                "text": "They stay involved in a project for a longer time."
+              },
+              {
+                "key": "D",
+                "text": "They choose to measure local air quality rather than water quality."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "volunteers should be treated as partners, with a say in how projects develop and a share of the credit"
+              }
+            ],
+            "question": "What is the writer's main point in paragraph F?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Most volunteers leave projects because they are not paid."
+              },
+              {
+                "key": "B",
+                "text": "Publications should list every volunteer as an author."
+              },
+              {
+                "key": "C",
+                "text": "A few volunteers are more skilled than professional scientists."
+              },
+              {
+                "key": "D",
+                "text": "Citizen science may improve if volunteers are treated as partners."
+              }
+            ],
+            "answer": [
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Concerns about the quality of volunteer data",
+        "text": "Critics doubt the reliability of volunteers' work. As well as making mistakes, volunteers' records tend to {{10}} in convenient places, so that remote regions are poorly covered. To improve reliability, project designers provide {{11}} for volunteers, ask several people to classify the same image, and have experts check a {{12}} of records. In addition, statisticians have devised methods to {{13}} for uneven coverage.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "their records tend to cluster in places that are convenient to visit"
+              }
+            ],
+            "acceptedAnswers": [
+              "cluster"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "They write simple protocols and provide short training"
+              }
+            ],
+            "acceptedAnswers": [
+              "short training"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "they have experts check a sample of records"
+              }
+            ],
+            "acceptedAnswers": [
+              "sample"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "methods to adjust for uneven coverage"
+              }
+            ],
+            "acceptedAnswers": [
+              "adjust"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

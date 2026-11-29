@@ -1,0 +1,447 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-the-origins-of-writing-systems",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 13138,
+        "completionTokens": 14951,
+        "cost": 0.175786
+      },
+      "verifier": {
+        "promptTokens": 2005,
+        "completionTokens": 1603,
+        "cost": 0.007515
+      },
+      "totalCost": 0.183301
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph A states that scholars distinguish true writing from earlier practices like scratching notches on bones or painting cave walls, as these did not record language itself.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph B explains that the apparent independence of writing in different regions suggests that complex societies faced pressure to invent writing that was difficult to resist.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph C states that writing emerged not from a desire to preserve stories or beliefs but from the practical need to manage an expanding economy.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph G mentions scribal training lasting for years, but makes no comparison regarding whether training in Mesopotamia was more demanding than in any other early society.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph G directly contradicts this by stating that some complex societies flourished without any script in the strict sense, citing the Inca empire.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C notes that the tablets are administrative records emerging from the practical need to manage an expanding economy.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that critics observe the shapes of tokens correspond only loosely to early signs and that their precise function remains uncertain.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E explains that pictorial scripts struggled to express names, abstract ideas, or grammatical relationships, which the rebus principle enabled scribes to record.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G begins by stating it would be misleading to treat writing as an inevitable stage of social progress and gives examples to support this.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "practical",
+        "verifierReason": "Paragraph C states that writing emerged 'from the practical need to manage an expanding economy'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "tokens",
+        "verifierReason": "Paragraph D mentions the proposal that 'the ancestors of cuneiform were small clay tokens'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "rebus",
+        "verifierReason": "Paragraph E identifies the decisive advance as 'the rebus principle, whereby a sign representing an object is borrowed to represent its sound'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "stylus",
+        "verifierReason": "Paragraph E states that scribes 'pressed a reed stylus into wet clay, which produced wedge-shaped marks'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:03:04.651Z"
+  },
+  "passage": {
+    "slug": "b75-the-origins-of-writing-systems",
+    "title": "The Origins of Writing Systems",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Linguistics and archaeology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The invention of writing is often presented as a single moment of inspiration, yet the surviving evidence points towards a gradual and uneven process. Scholars generally distinguish true writing, which is a system of visible marks capable of representing the words of a particular spoken language, from earlier practices such as scratching notches on bones or painting images on cave walls. Such devices may have helped people to remember or to communicate ideas, but they did not record language itself, and it is precisely this capacity that makes writing so distinctive a technology."
+      },
+      {
+        "label": "B",
+        "text": "Most historians accept that writing arose independently in at least a few regions of the world. The earliest known examples come from the Mesopotamian city of Uruk, where clay tablets were inscribed in the late fourth millennium BCE. Egyptian hieroglyphs appeared at roughly the same time, although whether Egypt developed its script wholly alone, or was prompted by the Mesopotamian example, remains disputed. Chinese writing is securely attested from around 1200 BCE, in inscriptions on animal bones and turtle shells used for divination, and a separate tradition emerged in Mesoamerica during the first millennium BCE. The apparent independence of these developments suggests that, once societies reached a certain level of complexity, the pressure to invent some form of writing became difficult to resist."
+      },
+      {
+        "label": "C",
+        "text": "The Uruk tablets are striking for what they are not. They contain no myths, laws or royal boasts; the great majority are administrative records listing rations, livestock, textiles and land. Writing therefore seems to have emerged not from a desire to preserve stories or beliefs but from the practical need to manage an expanding economy, in which temple institutions collected and redistributed goods on a scale that exceeded what any official could reliably remember. Literary compositions, in the sense we would recognise, appeared only several centuries later."
+      },
+      {
+        "label": "D",
+        "text": "How the first signs were devised has been debated for decades. The archaeologist Denise Schmandt-Besserat proposed that the ancestors of cuneiform were small clay tokens, which had been used across the Near East for thousands of years to represent quantities of particular goods. According to her account, tokens were eventually sealed inside clay envelopes, and impressing them on the outside to indicate their contents led, by degrees, to marks on flat tablets. The theory has been influential, but critics observe that the shapes of the tokens correspond only loosely to the earliest written signs, and that the tokens' precise function remains uncertain."
+      },
+      {
+        "label": "E",
+        "text": "Early signs were largely pictorial, and a purely pictorial script is severely limited, since it can show a bird or a barley stalk but struggles to express names, abstract ideas or grammatical relationships. The decisive advance was the rebus principle, whereby a sign representing an object is borrowed to represent its sound. An English equivalent would be to write the word 'belief' by drawing a bee followed by a leaf. Once signs could stand for sounds, scribes could record personal names and verbs, and the script became a flexible instrument rather than a list of things. In Mesopotamia, scribes also pressed a reed stylus into wet clay, which produced wedge-shaped marks and gradually replaced the curved lines that were awkward to draw in such a material."
+      },
+      {
+        "label": "F",
+        "text": "Writing systems differ in the units of language that their signs represent. Some signs, called logograms, stand for whole words or meaningful elements; others stand for syllables; in alphabets, signs correspond roughly to individual sounds. Few early scripts were pure examples of any one type. Chinese characters, for instance, typically combine a component that hints at meaning with another that suggests pronunciation, and Egyptian and Mesopotamian scripts likewise blended several principles. The first alphabetic scripts are generally thought to have been devised during the second millennium BCE by speakers of Semitic languages who had encountered Egyptian writing, although the details of that process are far from settled."
+      },
+      {
+        "label": "G",
+        "text": "It would be misleading, however, to treat writing as an inevitable stage of social progress. For centuries, literacy remained confined to a small class of scribes, whose training could last for years and whose skills gave them considerable influence. Moreover, some complex societies flourished without any script in the strict sense. The Inca administered a vast empire using knotted cords known as khipu, whose precise nature is still debated, with some researchers arguing that they recorded only numerical information and others suspecting that they encoded narrative as well. Such cases remind us that writing was one solution to the problem of storing information, not the only one."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the reading passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT_GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "from earlier practices such as scratching notches on bones or painting images on cave walls"
+              },
+              {
+                "paragraph": "A",
+                "quote": "they did not record language itself"
+              }
+            ],
+            "statement": "Scholars regard marks scratched on bones and images painted on cave walls as examples of true writing.",
+            "answer": "NO"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The apparent independence of these developments suggests that"
+              },
+              {
+                "paragraph": "B",
+                "quote": "the pressure to invent some form of writing became difficult to resist"
+              }
+            ],
+            "statement": "The writer regards the separate appearance of writing in different regions as a sign that complex societies were likely to develop it.",
+            "answer": "YES"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "not from a desire to preserve stories or beliefs but from the practical need to manage an expanding economy"
+              }
+            ],
+            "statement": "The first writing in Mesopotamia appears to have been prompted by practical economic management rather than by a wish to record stories.",
+            "answer": "YES"
+          },
+          {
+            "number": 4,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Scribal training in Mesopotamia was more demanding than in any other early society.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "some complex societies flourished without any script in the strict sense"
+              }
+            ],
+            "statement": "The writer argues that a complex society cannot be administered effectively without writing.",
+            "answer": "NO"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the great majority are administrative records listing rations, livestock, textiles and land"
+              },
+              {
+                "paragraph": "C",
+                "quote": "the practical need to manage an expanding economy"
+              }
+            ],
+            "question": "What does the writer suggest about the Uruk tablets in paragraph C?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They show that writing was first developed to preserve literary and religious works."
+              },
+              {
+                "key": "B",
+                "text": "They indicate that writing responded to the demands of administering a growing economy."
+              },
+              {
+                "key": "C",
+                "text": "They demonstrate that temples used writing mainly to enforce laws."
+              },
+              {
+                "key": "D",
+                "text": "They prove that early scribes were employed chiefly by the ruling monarch."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the shapes of the tokens correspond only loosely to the earliest written signs"
+              },
+              {
+                "paragraph": "D",
+                "quote": "the tokens' precise function remains uncertain"
+              }
+            ],
+            "question": "What objection do critics raise to Schmandt-Besserat's theory?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Clay tokens were not used in the Near East until after cuneiform had developed."
+              },
+              {
+                "key": "B",
+                "text": "The tokens do not clearly resemble the earliest signs, and their purpose is not fully understood."
+              },
+              {
+                "key": "C",
+                "text": "Clay envelopes were unknown in the regions where early tablets were found."
+              },
+              {
+                "key": "D",
+                "text": "The tokens were used only to represent quantities of goods and never anything else."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "it can show a bird or a barley stalk but struggles to express names, abstract ideas or grammatical relationships"
+              },
+              {
+                "paragraph": "E",
+                "quote": "Once signs could stand for sounds, scribes could record personal names and verbs"
+              }
+            ],
+            "question": "According to paragraph E, why was the rebus principle so important?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It made pictorial signs unnecessary in early scripts."
+              },
+              {
+                "key": "B",
+                "text": "It enabled scripts to express elements of language that pictures could not easily show."
+              },
+              {
+                "key": "C",
+                "text": "It encouraged scribes to adopt the reed stylus."
+              },
+              {
+                "key": "D",
+                "text": "It allowed English and Mesopotamian scripts to develop in similar ways."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "It would be misleading, however, to treat writing as an inevitable stage of social progress."
+              }
+            ],
+            "question": "What is the writer's main purpose in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "to prove that the Inca khipu were a true form of writing"
+              },
+              {
+                "key": "B",
+                "text": "to caution against assuming that writing was a necessary development"
+              },
+              {
+                "key": "C",
+                "text": "to explain why scribes gradually lost their influence"
+              },
+              {
+                "key": "D",
+                "text": "to compare Inca administration with that of Mesopotamia"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary using NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "The development of early writing in Mesopotamia",
+        "text": "Writing in Mesopotamia appears to have been driven by the {{10}} need to manage an expanding economy, since most surviving early tablets list goods such as rations and livestock. One influential explanation for the first signs points to small clay {{11}}, although it has attracted criticism. A decisive step was the {{12}} principle, which allowed a sign to represent a sound, and the use of a reed {{13}} pressed into wet clay gradually produced wedge-shaped marks.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the practical need to manage an expanding economy"
+              }
+            ],
+            "acceptedAnswers": [
+              "practical"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "small clay tokens"
+              }
+            ],
+            "acceptedAnswers": [
+              "tokens"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The decisive advance was the rebus principle"
+              }
+            ],
+            "acceptedAnswers": [
+              "rebus"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "pressed a reed stylus into wet clay"
+              }
+            ],
+            "acceptedAnswers": [
+              "stylus"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

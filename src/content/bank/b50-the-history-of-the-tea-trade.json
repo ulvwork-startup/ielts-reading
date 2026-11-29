@@ -1,0 +1,339 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b50-the-history-of-the-tea-trade",
+    "targetBand": 5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4566,
+        "completionTokens": 5650,
+        "cost": 0.065632
+      },
+      "verifier": {
+        "promptTokens": 1399,
+        "completionTokens": 1236,
+        "cost": 0.00568425
+      },
+      "totalCost": 0.07131625
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A states that 'early Chinese writers described tea as a medicine.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph B explains that when Dutch traders first brought tea, 'it was very expensive, and only rich families could buy it.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph B mentions Dutch traders shipping tea, but does not state whether they made large profits.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph D states that 'Britain did not want to depend on China for its tea.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that 'Buddhist monks drank it to stay awake during long hours of prayer.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph C notes that 'The government placed high taxes on it, so many people bought smuggled tea instead.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph D states that 'farmers in Ceylon, now Sri Lanka, turned to tea after a disease destroyed their coffee plants.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "summary_completion",
+        "verifierAnswer": "silver",
+        "verifierReason": "Paragraph C states that 'Britain paid for tea mostly with silver.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "summary_completion",
+        "verifierAnswer": "opium",
+        "verifierReason": "Paragraph C notes that 'British merchants began to sell opium to China to balance the trade.'",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "Assam",
+        "verifierReason": "Paragraph D explains that Britain started growing tea 'in the region of Assam, where a local type of tea plant grew wild.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:51:33.956Z"
+  },
+  "passage": {
+    "slug": "b50-the-history-of-the-tea-trade",
+    "title": "The History of the Tea Trade",
+    "track": "academic",
+    "difficulty": 5,
+    "topic": "History and trade",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Tea has been part of life in China for a very long time. An old story says that a Chinese emperor discovered it by accident, when leaves from a wild tree blew into his pot of hot water. Whatever the truth, early Chinese writers described tea as a medicine. Over many centuries it became an ordinary drink for people of all classes. Buddhist monks drank it to stay awake during long hours of prayer. They also carried tea plants and seeds to Japan, where tea became an important part of the culture. For a long time, however, almost no one outside Asia had heard of the drink."
+      },
+      {
+        "label": "B",
+        "text": "Europeans first met tea in the sixteenth century. In the early 1600s, Dutch traders began to ship small amounts from China to Europe. At first, tea was very expensive, and only rich families could buy it. It reached Britain in the middle of the seventeenth century. Its popularity grew after 1662, when King Charles II married Catherine of Braganza, a Portuguese princess who loved tea. She drank it at court, and many noble families copied her. Soon tea shops and coffee houses in London were selling it to the public."
+      },
+      {
+        "label": "C",
+        "text": "By the eighteenth century, the British were buying huge amounts of tea. The government placed high taxes on it, so many people bought smuggled tea instead. Later, the taxes were lowered, and prices fell. Tea then became the national drink for rich and poor alike. There was a problem, though. China wanted very few British goods, so Britain paid for tea mostly with silver. This was costly. In the early nineteenth century, British merchants began to sell opium to China to balance the trade. The opium was grown in India. This led to serious conflict, and Britain and China fought two wars over trade in the middle of the century."
+      },
+      {
+        "label": "D",
+        "text": "Britain did not want to depend on China for its tea. In the 1830s, it started to grow tea in India, in the region of Assam, where a local type of tea plant grew wild. In 1848, a Scottish plant collector named Robert Fortune travelled in China and took plants and seeds to India. Tea farms soon spread across the hills of northern India. Later, in the 1870s, farmers in Ceylon, now Sri Lanka, turned to tea after a disease destroyed their coffee plants. At the same time, fast sailing ships called clippers carried each new season's tea to London. Their owners raced one another, and the first ship home earned the best price."
+      },
+      {
+        "label": "E",
+        "text": "Today, tea is the most popular drink in the world after water. India, China, Kenya and Sri Lanka are among the largest producers. The way people drink tea has changed too. In the early twentieth century, tea bags appeared, and they made tea quicker and easier to prepare. Yet the story of tea shows how a simple leaf can shape trade, farming and even war. A drink that began as a local medicine in one country has become part of daily life almost everywhere."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views or claims of the writer in the passage? Write YES, NO or NOT GIVEN.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "early Chinese writers described tea as a medicine"
+              }
+            ],
+            "statement": "The first Chinese writers to mention tea saw it as a kind of medicine.",
+            "answer": "YES"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "only rich families could buy it"
+              }
+            ],
+            "statement": "Ordinary European families could afford tea when Dutch traders first brought it.",
+            "answer": "NO"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Dutch traders made large profits from selling tea in Europe.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Britain did not want to depend on China for its tea."
+              }
+            ],
+            "statement": "Britain wished to stop relying on China for its tea supply.",
+            "answer": "YES"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Buddhist monks drank it to stay awake during long hours of prayer."
+              }
+            ],
+            "question": "Why did Buddhist monks drink tea?",
+            "options": [
+              {
+                "key": "A",
+                "text": "to treat illness"
+              },
+              {
+                "key": "B",
+                "text": "to stay awake while they prayed"
+              },
+              {
+                "key": "C",
+                "text": "to please the emperor"
+              },
+              {
+                "key": "D",
+                "text": "to sell it in Japan"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The government placed high taxes on it, so many people bought smuggled tea instead."
+              }
+            ],
+            "question": "Why did many British people buy smuggled tea?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Legal tea carried high taxes."
+              },
+              {
+                "key": "B",
+                "text": "Legal tea was hard to find in shops."
+              },
+              {
+                "key": "C",
+                "text": "Smuggled tea tasted better."
+              },
+              {
+                "key": "D",
+                "text": "The government encouraged it."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "turned to tea after a disease destroyed their coffee plants"
+              }
+            ],
+            "question": "What made farmers in Ceylon begin to grow tea?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They copied the farmers of Assam."
+              },
+              {
+                "key": "B",
+                "text": "They wanted to win the clipper races."
+              },
+              {
+                "key": "C",
+                "text": "Their coffee plants had been destroyed by a disease."
+              },
+              {
+                "key": "D",
+                "text": "Robert Fortune gave them seeds from China."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How Britain got its tea",
+        "text": "At first, Britain bought tea from China and paid for it mostly with {{8}}. Later, British merchants sold {{9}}, which was grown in India, to China to balance the trade. To avoid depending on China, Britain began to grow tea in {{10}}, where a local plant grew wild.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "so Britain paid for tea mostly with silver"
+              }
+            ],
+            "acceptedAnswers": [
+              "silver"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "began to sell opium to China to balance the trade"
+              }
+            ],
+            "acceptedAnswers": [
+              "opium"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "in the region of Assam"
+              }
+            ],
+            "acceptedAnswers": [
+              "Assam"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

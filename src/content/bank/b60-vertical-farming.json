@@ -1,0 +1,378 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-vertical-farming",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 11940,
+        "completionTokens": 11490,
+        "cost": 0.13878000000000001
+      },
+      "verifier": {
+        "promptTokens": 1590,
+        "completionTokens": 1364,
+        "cost": 0.0063075
+      },
+      "totalCost": 0.1450875
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C explains that aeroponics 'suspends the roots in the air and sprays them with a fine mist of nutrients'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C states that in aquaponics, 'Waste produced by the fish is converted by bacteria into nutrients that feed the plants'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph C notes that 'The most common method is hydroponics'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph C begins by stating that 'Most vertical farms do not use soil at all.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "electricity",
+        "verifierReason": "Paragraph D states that 'Artificial lighting, ventilation and cooling all require electricity'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "herbs",
+        "verifierReason": "Paragraph D mentions that 'Leafy vegetables such as lettuce and spinach, together with herbs... dominate production'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "light",
+        "verifierReason": "Paragraph D states that staple crops 'take longer to mature and require far more light'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "initial investment",
+        "verifierReason": "Paragraph E states that 'Building and equipping a vertical farm demands heavy initial investment'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B explains that because the growing area is sealed, 'farmers rarely need to apply chemical pesticides'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph C compares aeroponics to hydroponics regarding water use, but does not compare water usage between aquaponics and hydroponics.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph E states that 'several well-funded companies have closed after failing to reach profitability'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph E mentions critics arguing that 'the poorest consumers are unlikely to afford such produce'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph F directly states that 'Few experts, however, imagine that vertical farms will replace traditional agriculture.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:55:14.356Z"
+  },
+  "passage": {
+    "slug": "b60-vertical-farming",
+    "title": "Growing Upwards: The Promise of Vertical Farming",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Vertical farming",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Farming has traditionally required large areas of land, yet the world's cities continue to expand while the amount of fertile soil available per person declines. Vertical farming offers one possible response to this problem. In a vertical farm, crops are grown in stacked layers inside a building, such as a warehouse, a shipping container or a purpose-built tower, rather than in open fields. Because plants are arranged on top of one another, a single hectare of floor space can in theory produce as much food as many hectares of conventional farmland. Supporters believe that the approach could help to feed a global population that is expected to approach ten billion by the middle of the century."
+      },
+      {
+        "label": "B",
+        "text": "The main attraction of growing food indoors is control. Sunlight is replaced by light-emitting diodes (LEDs), which can be tuned to provide the particular wavelengths that plants use most efficiently, and temperature and humidity are adjusted by computer. As a result, crops can be harvested throughout the year, regardless of the weather outside. Since the growing area is sealed, insects are largely kept out, and farmers rarely need to apply chemical pesticides. Drought, flooding and frost, which regularly damage outdoor harvests, are no longer a threat. In addition, farms located inside or beside cities can supply shops and restaurants within hours of harvesting, reducing the distance that fresh produce must travel."
+      },
+      {
+        "label": "C",
+        "text": "Most vertical farms do not use soil at all. The most common method is hydroponics, in which plant roots sit in a solution of water and dissolved nutrients. A second technique, aeroponics, suspends the roots in the air and sprays them with a fine mist of nutrients; it generally uses even less water than hydroponics, although the equipment is more complicated. A third system, aquaponics, combines the growing of plants with the raising of fish. Waste produced by the fish is converted by bacteria into nutrients that feed the plants, which in turn help to clean the water that returns to the fish tanks. Each method recycles water, so vertical farms consume only a small fraction of the water used in field agriculture."
+      },
+      {
+        "label": "D",
+        "text": "Despite these benefits, vertical farming faces serious obstacles. The most significant is energy. Artificial lighting, ventilation and cooling all require electricity, and in many countries this is generated by burning fossil fuels, which weakens the environmental case for indoor production. Energy bills can account for a large share of a farm's running costs. The technology also limits the choice of crops. Leafy vegetables such as lettuce and spinach, together with herbs, grow quickly and need little vertical space, so they dominate production. Staple crops such as wheat, rice and maize are much taller, take longer to mature and require far more light, which makes growing them indoors uneconomic at present."
+      },
+      {
+        "label": "E",
+        "text": "Financial risk is a further concern. Building and equipping a vertical farm demands heavy initial investment, and several well-funded companies have closed after failing to reach profitability. Those that have survived tend to concentrate on premium products, such as pre-washed salad leaves or specialist herbs, which can be sold to supermarkets and restaurants at higher prices than field-grown equivalents. Critics argue that this limits the contribution vertical farming can make to food security, since the poorest consumers are unlikely to afford such produce. Defenders reply that costs have already started to fall as the technology matures and as farms become larger and more automated."
+      },
+      {
+        "label": "F",
+        "text": "The future of the industry may depend on developments in energy. If LEDs become still more efficient and farms can draw on cheap solar or wind power, running costs would fall substantially. Some analysts expect the greatest benefits in places where conventional agriculture is difficult, such as deserts, polar regions and densely populated island states that import most of their food. Few experts, however, imagine that vertical farms will replace traditional agriculture. A more realistic view is that they will supplement it, supplying fresh, locally grown vegetables to cities while fields continue to produce the bulk of the world's calories."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct growing method, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "Hydroponics"
+          },
+          {
+            "key": "B",
+            "text": "Aeroponics"
+          },
+          {
+            "key": "C",
+            "text": "Aquaponics"
+          },
+          {
+            "key": "D",
+            "text": "Soil-based cultivation"
+          },
+          {
+            "key": "E",
+            "text": "Greenhouse cultivation"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "suspends the roots in the air and sprays them with a fine mist of nutrients"
+              }
+            ],
+            "statement": "The roots of the plants hang in the air and are covered with a spray containing nutrients.",
+            "answer": "B"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Waste produced by the fish is converted by bacteria into nutrients that feed the plants"
+              }
+            ],
+            "statement": "The nutrients for the plants come from the waste of animals.",
+            "answer": "C"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The most common method is hydroponics"
+              }
+            ],
+            "statement": "It is the technique used most often in vertical farms.",
+            "answer": "A"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Most vertical farms do not use soil at all."
+              }
+            ],
+            "statement": "It is not used in the majority of vertical farms.",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Challenges facing vertical farming",
+        "columns": [
+          "Challenge",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Energy use",
+            "Lighting, ventilation and cooling all use {{5}}, which is often produced from fossil fuels"
+          ],
+          [
+            "Limited range of crops",
+            "Output is dominated by leafy vegetables such as lettuce and spinach, and by {{6}}"
+          ],
+          [
+            "Staple crops",
+            "Wheat, rice and maize need much more {{7}} and take longer to mature"
+          ],
+          [
+            "Financial risk",
+            "Building and equipping a farm requires heavy {{8}}"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Artificial lighting, ventilation and cooling all require electricity"
+              }
+            ],
+            "acceptedAnswers": [
+              "electricity"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Leafy vegetables such as lettuce and spinach, together with herbs"
+              }
+            ],
+            "acceptedAnswers": [
+              "herbs"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "take longer to mature and require far more light"
+              }
+            ],
+            "acceptedAnswers": [
+              "light"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Building and equipping a vertical farm demands heavy initial investment"
+              }
+            ],
+            "acceptedAnswers": [
+              "initial investment"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "farmers rarely need to apply chemical pesticides"
+              }
+            ],
+            "statement": "Chemical pesticides are seldom necessary on vertical farms.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Aquaponic systems use more water than hydroponic systems.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "several well-funded companies have closed after failing to reach profitability"
+              }
+            ],
+            "statement": "No vertical farming company has ever closed because of financial problems.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 12,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the poorest consumers are unlikely to afford such produce"
+              }
+            ],
+            "statement": "Critics believe that people on very low incomes are unlikely to be able to buy much vertical-farm produce.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Few experts, however, imagine that vertical farms will replace traditional agriculture."
+              }
+            ],
+            "statement": "Most experts expect vertical farms to replace traditional agriculture eventually.",
+            "answer": "FALSE"
+          }
+        ]
+      }
+    ]
+  }
+}

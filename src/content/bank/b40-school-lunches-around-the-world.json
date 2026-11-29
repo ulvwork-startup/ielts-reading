@@ -1,0 +1,357 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b40-school-lunches-around-the-world",
+    "targetBand": 4,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 11151,
+        "completionTokens": 7026,
+        "cost": 0.092562
+      },
+      "verifier": {
+        "promptTokens": 1200,
+        "completionTokens": 743,
+        "cost": 0.00368625
+      },
+      "totalCost": 0.09624825000000001
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B states that the children 'serve their classmates'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph C states that 'Many schools try to use fresh food from local farms.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph D states that 'The government began it to help poor families.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "white coats",
+        "verifierReason": "Paragraph B notes that 'Children wear white coats and caps'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "kitchen",
+        "verifierReason": "Paragraph B mentions that children 'collect the food from the kitchen'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "serve",
+        "verifierReason": "Paragraph B explicitly states, 'They serve their classmates.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that a school meal 'shows how much a government cares about children's health.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph C explains that 'Children are expected to sit at the table and taste every dish.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph D states that 'Some families say that more children now come to school because of it.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:49:08.222Z"
+  },
+  "passage": {
+    "slug": "b40-school-lunches-around-the-world",
+    "title": "School Lunches Around the World",
+    "track": "academic",
+    "difficulty": 4,
+    "topic": "Food and education",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "School lunches are different in every country. In some places, children eat at school every day. In other places, they bring food from home. A school meal can tell us a lot about a country's culture. It also shows how much a government cares about children's health. Food at school matters because hungry children cannot learn well."
+      },
+      {
+        "label": "B",
+        "text": "In Japan, lunch is part of the school day. Students do not go to a canteen. They eat in their own classroom. Children wear white coats and caps and collect the food from the kitchen. They serve their classmates. Then everyone eats together. The food is usually hot, and it often includes rice, soup and fish. After the meal, the students clean the room. Teachers say this teaches children to respect work."
+      },
+      {
+        "label": "C",
+        "text": "In France, lunch is a long and careful meal. It often has several courses. A child may eat a starter, a main dish, cheese and fruit. Lunch can last an hour. Cooks plan the menus in advance. Many schools try to use fresh food from local farms. Sweet drinks are rare. Children are expected to sit at the table and taste every dish."
+      },
+      {
+        "label": "D",
+        "text": "In India, a large programme feeds millions of children. It is called the mid-day meal scheme. The government began it to help poor families. Meals are cooked at school, often in big pots. They often include rice and lentils. Parents like the programme because their children get a hot meal every day. Some families say that more children now come to school because of it."
+      },
+      {
+        "label": "E",
+        "text": "In Finland, every child receives a free lunch. Children take a plate and fill it themselves. Teachers often eat with the children. In other countries, parents must pay for the meal. In the United States, many students buy lunch in a large dining hall. Some students receive help with the cost. Some families find the cost hard. Prices and menus are different everywhere. However, the goal is the same. Every child needs good food to learn well."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "give every child a free lunch."
+          },
+          {
+            "key": "B",
+            "text": "serve the food to their classmates."
+          },
+          {
+            "key": "C",
+            "text": "help poor families."
+          },
+          {
+            "key": "D",
+            "text": "use fresh food from local farms."
+          },
+          {
+            "key": "E",
+            "text": "let children eat in the street."
+          },
+          {
+            "key": "F",
+            "text": "ask parents to pay each day."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "They serve their classmates."
+              }
+            ],
+            "beginning": "In Japan, the students",
+            "answer": "B"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Many schools try to use fresh food from local farms."
+              }
+            ],
+            "beginning": "Many French schools try to",
+            "answer": "D"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The government began it to help poor families."
+              }
+            ],
+            "beginning": "The Indian government began its meal programme to",
+            "answer": "C"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "A school lunch in Japan",
+        "steps": [
+          "Students stay in their own classroom.",
+          "They put on caps and {{4}}.",
+          "They collect the food from the {{5}}.",
+          "They {{6}} their classmates.",
+          "Everyone eats together, and then the students clean the room."
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Children wear white coats and caps"
+              }
+            ],
+            "acceptedAnswers": [
+              "white coats"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "collect the food from the kitchen"
+              }
+            ],
+            "acceptedAnswers": [
+              "kitchen"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "They serve their classmates."
+              }
+            ],
+            "acceptedAnswers": [
+              "serve"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "how much a government cares about children's health"
+              }
+            ],
+            "question": "According to paragraph A, a school meal shows",
+            "options": [
+              {
+                "key": "A",
+                "text": "how much money a family has."
+              },
+              {
+                "key": "B",
+                "text": "how much a government cares about children's health."
+              },
+              {
+                "key": "C",
+                "text": "how good the teachers are."
+              },
+              {
+                "key": "D",
+                "text": "how far children live from school."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Children are expected to sit at the table and taste every dish."
+              }
+            ],
+            "question": "In France, children are expected to",
+            "options": [
+              {
+                "key": "A",
+                "text": "choose their own food."
+              },
+              {
+                "key": "B",
+                "text": "finish lunch in ten minutes."
+              },
+              {
+                "key": "C",
+                "text": "taste every dish."
+              },
+              {
+                "key": "D",
+                "text": "drink sweet drinks."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "more children now come to school because of it"
+              }
+            ],
+            "question": "Some families in India say that the meal programme has",
+            "options": [
+              {
+                "key": "A",
+                "text": "made more children come to school."
+              },
+              {
+                "key": "B",
+                "text": "closed many small schools."
+              },
+              {
+                "key": "C",
+                "text": "made meals cost more."
+              },
+              {
+                "key": "D",
+                "text": "taught children to cook."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

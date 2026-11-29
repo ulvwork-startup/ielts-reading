@@ -1,0 +1,440 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-ocean-acidification",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4572,
+        "completionTokens": 9837,
+        "cost": 0.107514
+      },
+      "verifier": {
+        "promptTokens": 1996,
+        "completionTokens": 1567,
+        "cost": 0.00737325
+      },
+      "totalCost": 0.11488725
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph A states the phrase has the 'merit of commanding attention and the defect of being slightly misleading'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B explains that 'the mechanism that has shielded the climate has done so at the expense of marine chemistry'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D notes that seeps provide a 'partial remedy' but differ because they 'are local and often fluctuate in acidity'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E states 'the analogy is imperfect' because carbon was released 'far more slowly than at present'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "shells",
+        "verifierReason": "Paragraph C states that larval oysters and other molluscs 'grow more slowly and produce thinner shells'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "benefit",
+        "verifierReason": "Paragraph C notes that 'Some photosynthesising organisms may benefit from the additional dissolved carbon'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "energy",
+        "verifierReason": "Paragraph C mentions calcifiers maintaining shell growth 'by diverting energy from other functions'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "decades",
+        "verifierReason": "Paragraph D contrasts changes lasting weeks with real change that 'is unfolding over decades'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "0.1 units",
+        "verifierReason": "Paragraph A states that 'the average pH of surface seawater has fallen by about 0.1 units'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "a quarter",
+        "verifierReason": "Paragraph B states the oceans have absorbed 'something like a quarter of the carbon dioxide released by human activity'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "sediments",
+        "verifierReason": "Paragraph E explains that the slower release allowed 'sediments on the sea floor time to dissolve'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "a cautionary tale",
+        "verifierReason": "Paragraph F states that 'the dispute has become a cautionary tale about how fragile striking findings from small experiments can be'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:09:14.674Z"
+  },
+  "passage": {
+    "slug": "b85-ocean-acidification",
+    "title": "The Chemistry of a Changing Sea",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Ocean acidification",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The phrase 'ocean acidification' has the merit of commanding attention and the defect of being slightly misleading. The surface waters of the open ocean are mildly alkaline and will remain so for the foreseeable future; what is changing is the direction of their chemistry rather than its sign. Since the Industrial Revolution the average pH of surface seawater has fallen by about 0.1 units, which, because the scale is logarithmic, represents an increase of roughly 30 per cent in the concentration of hydrogen ions. A more accurate, if less arresting, description would be a progressive erosion of the ocean's alkalinity, yet the older term has proved impossible to dislodge."
+      },
+      {
+        "label": "B",
+        "text": "The underlying process is simple in outline. The oceans have taken up something like a quarter of the carbon dioxide released by human activity, and in doing so have tempered the warming of the atmosphere. Once dissolved, the gas reacts with water to form carbonic acid, which releases hydrogen ions. These ions bind with carbonate ions, converting them into bicarbonate and so reducing the supply of the very material that many organisms use to build shells and skeletons of calcium carbonate. The irony is plain: the mechanism that has shielded the climate has done so at the expense of marine chemistry, and the shielding itself will weaken as the water's capacity to absorb further gas diminishes."
+      },
+      {
+        "label": "C",
+        "text": "Laboratory experiments have repeatedly shown that, when carbonate is scarce, larval oysters and other molluscs grow more slowly and produce thinner shells. Free-swimming marine snails known as pteropods, an important food for some commercially valuable fish, have shown shell damage in water of low carbonate saturation. Yet the picture is far from uniform. Some photosynthesising organisms may benefit from the additional dissolved carbon, and a number of calcifiers can maintain shell growth by diverting energy from other functions, so that the cost appears not as dead animals but as diminished growth or reproduction elsewhere in the life cycle."
+      },
+      {
+        "label": "D",
+        "text": "Extrapolating from tank to ecosystem is hazardous. Most experiments subject organisms to abrupt changes lasting weeks, whereas the real change is unfolding over decades, which may give populations scope to adapt; conversely, few experiments reproduce the combined stresses of warming, falling oxygen levels and pollution that animals face simultaneously in the wild. Natural volcanic seeps, where carbon dioxide bubbles up through the seabed, offer a partial remedy. Communities living around such vents tend to contain fewer calcifying species and less variety overall, which is consistent with the laboratory findings. Sceptics point out, however, that seeps are local and often fluctuate in acidity, so that conditions there differ from the steady, global shift now under way."
+      },
+      {
+        "label": "E",
+        "text": "Competing interpretations of the likely outcome divide broadly into two camps. Optimists stress the adaptability of marine life, noting that coastal organisms already endure wide natural swings in pH and may therefore tolerate more than tanks suggest. Pessimists respond that tolerance of fluctuation is not the same as tolerance of a permanent shift, and that food webs may unravel suddenly once a few sensitive species fail. Palaeontologists often cite the Palaeocene-Eocene Thermal Maximum, some 56 million years ago, when a vast release of carbon coincided with the extinction of many deep-sea foraminifera. The analogy is imperfect, however: the carbon then appears to have been released far more slowly than at present, allowing sediments on the sea floor time to dissolve and restore the ocean's alkalinity. If anything, the comparison suggests that today's disturbance is more abrupt than that ancient event."
+      },
+      {
+        "label": "F",
+        "text": "More contentious still are claims that raised carbon dioxide levels disturb the behaviour of fish, impairing their ability to detect predators. Early reports were dramatic, but attempts by independent teams to repeat them have produced mixed results, and the dispute has become a cautionary tale about how fragile striking findings from small experiments can be. The episode should not be taken to show that the effects are illusory; it demonstrates only that confidence ought to be proportionate to the weight of replicated evidence."
+      },
+      {
+        "label": "G",
+        "text": "What is not in dispute is the chemistry, which follows from basic physical principles and has been confirmed by decades of measurement. What remains uncertain is the biological response, and it is this uncertainty, rather than any doubt about the cause, that complicates policy. Proposals to add alkaline minerals to seawater remain untested on any useful scale, and may carry ecological risks of their own. Local measures have had some success: shellfish hatcheries on the Pacific coast of North America have protected their larvae by adjusting the chemistry of the water they draw in. Such measures, though, treat a symptom. Only a reduction in emissions addresses the cause, and the longer it is postponed, the narrower the margin for the adaptation on which optimists rely."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "has the merit of commanding attention and the defect of being slightly misleading"
+              },
+              {
+                "paragraph": "A",
+                "quote": "the older term has proved impossible to dislodge"
+              }
+            ],
+            "question": "What is the writer's view of the term 'ocean acidification' in paragraph A?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is so inaccurate that scientists have abandoned it."
+              },
+              {
+                "key": "B",
+                "text": "It describes the chemistry correctly but exaggerates the danger."
+              },
+              {
+                "key": "C",
+                "text": "It draws public attention although it does not fully describe the change."
+              },
+              {
+                "key": "D",
+                "text": "It has been superseded by a more precise expression in general use."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the mechanism that has shielded the climate has done so at the expense of marine chemistry"
+              }
+            ],
+            "question": "What does the writer mean by 'The irony is plain' in paragraph B?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The oceans release more carbon dioxide than they absorb."
+              },
+              {
+                "key": "B",
+                "text": "The process that has limited atmospheric warming has damaged the ocean's chemistry."
+              },
+              {
+                "key": "C",
+                "text": "Carbonic acid is more harmful to organisms than carbon dioxide itself."
+              },
+              {
+                "key": "D",
+                "text": "Shell-building organisms contribute to the carbon dioxide that harms them."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "offer a partial remedy"
+              },
+              {
+                "paragraph": "D",
+                "quote": "seeps are local and often fluctuate in acidity"
+              }
+            ],
+            "question": "What is the writer's attitude to evidence from natural volcanic seeps in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It conclusively confirms what laboratory experiments have shown."
+              },
+              {
+                "key": "B",
+                "text": "It is helpful but limited by differences from the real global change."
+              },
+              {
+                "key": "C",
+                "text": "It is worthless because seeps are too small to contain living communities."
+              },
+              {
+                "key": "D",
+                "text": "It contradicts the findings of most laboratory experiments."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the carbon then appears to have been released far more slowly than at present"
+              },
+              {
+                "paragraph": "E",
+                "quote": "today's disturbance is more abrupt than that ancient event"
+              }
+            ],
+            "question": "What does the writer conclude about the Palaeocene-Eocene Thermal Maximum in paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It proves that mass extinctions will follow present-day carbon emissions."
+              },
+              {
+                "key": "B",
+                "text": "It is an imperfect guide because the earlier change was more gradual."
+              },
+              {
+                "key": "C",
+                "text": "It is irrelevant because only deep-sea species were affected."
+              },
+              {
+                "key": "D",
+                "text": "It shows that oceans recover so quickly that current concern is unnecessary."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Marine organisms and the limits of experiments",
+        "text": "Findings from laboratory experiments\n- Larval oysters and other molluscs grow more slowly and form thinner {{5}}\n- Some photosynthesising organisms may {{6}} from extra dissolved carbon\n- Some calcifiers divert {{7}} from other functions in order to keep growing\n\nLimitations of experiments\n- Most involve abrupt changes lasting weeks, whereas real change is happening over {{8}}",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "larval oysters and other molluscs grow more slowly and produce thinner shells"
+              }
+            ],
+            "acceptedAnswers": [
+              "shells"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Some photosynthesising organisms may benefit from the additional dissolved carbon"
+              }
+            ],
+            "acceptedAnswers": [
+              "benefit"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "by diverting energy from other functions"
+              }
+            ],
+            "acceptedAnswers": [
+              "energy"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the real change is unfolding over decades"
+              }
+            ],
+            "acceptedAnswers": [
+              "decades"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the average pH of surface seawater has fallen by about 0.1 units"
+              }
+            ],
+            "question": "By approximately how many units has the average pH of surface seawater fallen since the Industrial Revolution?",
+            "acceptedAnswers": [
+              "0.1 units",
+              "0.1"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The oceans have taken up something like a quarter of the carbon dioxide released by human activity"
+              }
+            ],
+            "question": "What proportion of the carbon dioxide released by human activity have the oceans absorbed?",
+            "acceptedAnswers": [
+              "a quarter",
+              "quarter"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "allowing sediments on the sea floor time to dissolve and restore the ocean's alkalinity"
+              }
+            ],
+            "question": "What material on the sea floor dissolved to restore the ocean's alkalinity after the ancient release of carbon?",
+            "acceptedAnswers": [
+              "sediments"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the dispute has become a cautionary tale about how fragile striking findings from small experiments can be"
+              }
+            ],
+            "question": "What, in the writer's words, has the dispute over fish behaviour become?",
+            "acceptedAnswers": [
+              "a cautionary tale",
+              "cautionary tale"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

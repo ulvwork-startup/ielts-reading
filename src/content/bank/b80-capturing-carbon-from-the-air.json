@@ -1,0 +1,339 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-capturing-carbon-from-the-air",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4530,
+        "completionTokens": 8395,
+        "cost": 0.09301
+      },
+      "verifier": {
+        "promptTokens": 1719,
+        "completionTokens": 1558,
+        "cost": 0.00713175
+      },
+      "totalCost": 0.10014175
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "fans",
+        "verifierReason": "Paragraph B states that 'Large fans draw ambient air into a structure known as a contactor.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "chemical sorbent",
+        "verifierReason": "Paragraph B explains that inside the contactor, air passes over a 'chemical sorbent' which 'binds selectively to carbon dioxide'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "regeneration chamber",
+        "verifierReason": "Paragraph B notes that the saturated sorbent is transferred to a 'regeneration chamber, where heat releases the captured gas... and restores the sorbent'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "injection well",
+        "verifierReason": "Paragraph B mentions the gas is sent by pipeline to an 'injection well, through which it is pumped into porous rock formations deep underground'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states exhaust contains carbon dioxide at a far higher concentration, whereas capturing it from the open atmosphere 'demands the processing of enormous volumes of air'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph D states that unlike trees, 'the stored carbon cannot be released by wildfire or drought'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage mentions siting plants near renewable or geothermal power, but never compares the cost of geothermal power with solar power.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph G states that whether the technology works is not in doubt, as 'in a narrow sense it demonstrably does'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "mitigation deterrence",
+        "verifierReason": "Paragraph E refers to the deferral of difficult decisions due to expectations of later removals as 'a phenomenon sometimes called mitigation deterrence'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "agriculture",
+        "verifierReason": "Paragraph D identifies 'aviation, cement production and agriculture' as sectors that will be extraordinarily hard to decarbonise fully.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "heat management",
+        "verifierReason": "Paragraph F states that capture plants are installations 'whose largest costs lie in heat management and bulk materials'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "purchases of credits",
+        "verifierReason": "Paragraph F explains that revenue depends almost entirely on subsidies or on 'purchases of credits' by offsetting companies.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:06:19.536Z"
+  },
+  "passage": {
+    "slug": "b80-capturing-carbon-from-the-air",
+    "title": "Capturing Carbon from the Air",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Environmental technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Every serious scenario for limiting global warming to the targets of the Paris Agreement now includes the deliberate removal of carbon dioxide from the atmosphere, a fact that has transformed a once-marginal engineering idea into a subject of intense political argument. Among the proposed methods, direct air capture, in which machines extract the gas straight from ambient air, is the most conceptually straightforward and, many would argue, the most seductive. It is also, for reasons that are fundamentally thermodynamic, among the most difficult. Carbon dioxide makes up only about 0.04 per cent of the air, whereas the exhaust from a gas-fired power station contains it at a concentration many times higher. Capturing the gas from such exhaust is therefore a comparatively modest task; finding the rare molecules in the open atmosphere demands the processing of enormous volumes of air."
+      },
+      {
+        "label": "B",
+        "text": "The basic architecture of a plant is simple enough to be sketched in a few lines. Large fans draw ambient air into a structure known as a contactor. Inside it, the air passes over a chemical sorbent, either a solid material spread across a filter-like surface or a liquid solution, which binds selectively to carbon dioxide while allowing nitrogen and oxygen to pass through. When the sorbent is saturated, it is transferred to a sealed regeneration chamber, where heat releases the captured gas in a concentrated stream and restores the sorbent for reuse. The gas is then compressed and sent by pipeline to an injection well, through which it is pumped into porous rock formations deep underground, where it is intended to remain for very long periods."
+      },
+      {
+        "label": "C",
+        "text": "The difficulty lies less in this sequence than in its energy bill. Heating the sorbent accounts for the greater part of the energy consumed, and compressing the gas and running the fans add further demands. If that energy comes from burning fossil fuels, a plant may release a significant fraction of the carbon dioxide it removes, and in the worst case the exercise becomes self-defeating. Developers therefore tend to site plants near abundant renewable or geothermal power, a constraint that ties the prospects of the technology to the broader decarbonisation of electricity supplies rather than freeing it from them."
+      },
+      {
+        "label": "D",
+        "text": "Advocates present direct air capture as indispensable rather than merely desirable. Some sectors, notably aviation, cement production and agriculture, will be extraordinarily hard to decarbonise fully, and their residual emissions will have to be offset by removals if net-zero is to be reached. Moreover, since carbon dioxide persists in the atmosphere for centuries, historical emissions cannot be undone by reducing current output alone. Compared with planting forests, machines occupy little land, their effect can be measured with relative precision, and the stored carbon cannot be released by wildfire or drought, as carbon held in trees can be."
+      },
+      {
+        "label": "E",
+        "text": "Critics advance two distinct objections, which are often conflated. The first concerns scale. To make a meaningful difference, the industry would need to capture billions of tonnes annually, several orders of magnitude beyond what current facilities achieve, and the electricity required would be substantial; sceptics contend that this clean power would cut more emissions if it were used to displace fossil generation directly. The second objection is political rather than technical. The promise of future removals, they argue, may weaken the urgency of cutting emissions now, allowing governments and companies to defer difficult decisions in the expectation that later technology will compensate, a phenomenon sometimes called mitigation deterrence. Whether this effect operates in practice is disputed, because it rests largely on modelling and conjecture rather than observed behaviour."
+      },
+      {
+        "label": "F",
+        "text": "Cost is the point at which the two camps most visibly diverge. Optimists observe that solar panels and batteries became dramatically cheaper as production expanded, and they expect the same learning effect to bring down the price of capture. The analogy is seductive but imperfect. Solar panels are manufactured in vast numbers of near-identical units, whereas capture plants are chemical installations whose largest costs lie in heat management and bulk materials, which are less susceptible to rapid improvement. Nor is there an obvious source of revenue. Some firms sell captured gas for use in fuels or drinks, but gas used in this way generally returns to the atmosphere within a short time, so it does little to remove carbon permanently. Revenue from permanent storage therefore depends almost entirely on subsidies or on purchases of credits by companies seeking to offset their emissions."
+      },
+      {
+        "label": "G",
+        "text": "It would be a mistake, then, to regard direct air capture either as a panacea or as a mere distraction. Its value is conditional: it is worth pursuing as a complement to, and not a substitute for, rapid reductions in emissions, and only if the energy it consumes is genuinely clean. The more productive debate may therefore concern not whether the technology works, which in a narrow sense it demonstrably does, but how governments might support it in ways that reward permanent removal without eroding the pressure to cut emissions at source."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "Stages of a direct air capture plant",
+        "description": "A flow diagram showing how air enters a capture plant, is stripped of carbon dioxide and the gas is sent underground.",
+        "labels": [
+          "Large {{1}} pull ambient air into the contactor",
+          "A {{2}} inside the contactor binds to carbon dioxide",
+          "{{3}}: heat frees the captured gas and restores the sorbent",
+          "Compressed gas is piped to an {{4}} leading to rock formations"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Large fans draw ambient air into a structure known as a contactor."
+              }
+            ],
+            "acceptedAnswers": [
+              "fans"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the air passes over a chemical sorbent"
+              }
+            ],
+            "acceptedAnswers": [
+              "chemical sorbent",
+              "sorbent"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it is transferred to a sealed regeneration chamber, where heat releases the captured gas"
+              }
+            ],
+            "acceptedAnswers": [
+              "regeneration chamber"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "sent by pipeline to an injection well"
+              }
+            ],
+            "acceptedAnswers": [
+              "injection well"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "finding the rare molecules in the open atmosphere demands the processing of enormous volumes of air"
+              }
+            ],
+            "statement": "Removing carbon dioxide from power-station exhaust requires the handling of far less gas than removing it from the open atmosphere.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the stored carbon cannot be released by wildfire or drought"
+              }
+            ],
+            "statement": "Carbon stored by capture plants is as vulnerable to wildfire as carbon held in forests.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "Geothermal power is a cheaper way of running capture plants than solar power.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 8,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "which in a narrow sense it demonstrably does"
+              }
+            ],
+            "statement": "The writer accepts that direct air capture functions in a limited technical sense.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a phenomenon sometimes called mitigation deterrence"
+              }
+            ],
+            "question": "What term is used for the possibility that promised future removals may reduce the urgency of cutting emissions now?",
+            "acceptedAnswers": [
+              "mitigation deterrence"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "notably aviation, cement production and agriculture"
+              }
+            ],
+            "question": "Besides aviation and cement production, which sector is named as especially hard to decarbonise?",
+            "acceptedAnswers": [
+              "agriculture"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "whose largest costs lie in heat management and bulk materials"
+              }
+            ],
+            "question": "Along with bulk materials, which aspect of a capture plant is said to account for its largest costs?",
+            "acceptedAnswers": [
+              "heat management"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "depends almost entirely on subsidies or on purchases of credits by companies"
+              }
+            ],
+            "question": "Apart from subsidies, what does revenue from permanent storage chiefly depend on?",
+            "acceptedAnswers": [
+              "purchases of credits",
+              "credits"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

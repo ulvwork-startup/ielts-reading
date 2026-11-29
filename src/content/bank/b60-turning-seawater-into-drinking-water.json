@@ -1,0 +1,376 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-turning-seawater-into-drinking-water",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4526,
+        "completionTokens": 7389,
+        "cost": 0.082942
+      },
+      "verifier": {
+        "promptTokens": 1506,
+        "completionTokens": 580,
+        "cost": 0.0033045
+      },
+      "totalCost": 0.0862465
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph B explains how the old idea used by sailors was developed by twentieth-century engineers into large thermal plants.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph C describes reverse osmosis, a membrane-based technique that has become the most widely used method.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph D discusses how improved membranes and energy-recovery devices have narrowed the cost gap and cut electricity consumption.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph E outlines problems including concentrated brine harming marine life and emissions contributing to climate change.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph F covers ways researchers are making desalination cleaner and emphasizes that it should supplement wider water conservation measures.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'much of that is locked in glaciers and ice caps or lies deep underground'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states these plants were built in the Middle East 'where fuel was cheap'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage compares the energy requirements and modular nature of reverse osmosis plants, but does not compare the construction costs of the two types of plants.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph F states that 'many experts argue that desalination should supplement rather than replace measures such as repairing leaking pipes, recycling wastewater'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "high pressure",
+        "verifierReason": "Paragraph C states that 'seawater is forced at high pressure against a thin membrane'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "microscopic pores",
+        "verifierReason": "Paragraph C describes 'a thin membrane with microscopic pores'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "energy",
+        "verifierReason": "Paragraph C notes that 'reverse osmosis generally requires less energy than thermal distillation'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "sections",
+        "verifierReason": "Paragraph C states that 'Modern plants can also be built in sections, which makes it easier to increase output as demand rises'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:56:09.722Z"
+  },
+  "passage": {
+    "slug": "b60-turning-seawater-into-drinking-water",
+    "title": "Turning Seawater into Drinking Water",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Environment and technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Although about seventy per cent of the Earth's surface is covered by water, nearly all of it is too salty to drink or to use for irrigating crops. Fresh water makes up only a small fraction of the total, and much of that is locked in glaciers and ice caps or lies deep underground. As populations grow and cities expand, many dry regions are struggling to find enough water to meet their needs. For these places, removing salt from the sea, a process known as desalination, has become an increasingly attractive option."
+      },
+      {
+        "label": "B",
+        "text": "The idea is far from new. Sailors have long known that seawater can be boiled and the steam collected as fresh water, and ships used simple versions of this method for centuries. In the twentieth century, engineers developed large thermal plants that heated seawater and passed it through a series of chambers, each kept at a lower pressure than the last, so that the water evaporated more easily. These plants were built mainly in the oil-rich countries of the Middle East, where fuel was cheap and fresh water was scarce. However, they consumed enormous quantities of energy, which limited their use in other parts of the world."
+      },
+      {
+        "label": "C",
+        "text": "Over recent decades, a different technique known as reverse osmosis has become the most widely used method. In this process, seawater is forced at high pressure against a thin membrane with microscopic pores. Water molecules pass through, but most of the salt does not. Because the water does not have to be heated or turned into steam, reverse osmosis generally requires less energy than thermal distillation. Modern plants can also be built in sections, which makes it easier to increase output as demand rises. For this reason, new projects in many countries, including those with limited fuel supplies, now favour the technology."
+      },
+      {
+        "label": "D",
+        "text": "Cost has always been the main obstacle. Producing a cubic metre of desalinated water is still usually more expensive than taking the same amount from a river or an underground aquifer. Yet the gap has narrowed considerably. Improved membranes have increased the amount of drinking water obtained from each unit of seawater, and devices that capture energy from the pressurised waste stream and reuse it have cut electricity consumption substantially. As a result, desalinated water has become affordable for cities that have few alternatives, although it remains out of reach for many poorer communities."
+      },
+      {
+        "label": "E",
+        "text": "The most frequently cited problem is the leftover brine. For every litre of drinking water produced, a plant also creates a stream of concentrated salty waste. If this is discharged into shallow coastal waters without being diluted, it can raise local salinity and harm organisms that cannot tolerate the change. Intake pipes may also trap small marine creatures. Moreover, when plants run on electricity generated from fossil fuels, they add to greenhouse gas emissions, which contribute to the climate change that is itself worsening droughts in some regions. Careful design, such as diffusers that spread the brine over a wide area, can reduce the damage, but it does not remove it."
+      },
+      {
+        "label": "F",
+        "text": "Researchers are therefore looking at ways to make desalination cleaner. Some plants already draw part of their power from solar or wind farms, and others are being designed to operate when renewable electricity is abundant and cheapest. Scientists are also testing new membrane materials that might allow water to pass through at lower pressure. Even so, many experts argue that desalination should supplement rather than replace measures such as repairing leaking pipes, recycling wastewater and encouraging households to use less. Fresh water from the sea is, in their view, one tool among several rather than a universal solution."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "An old idea adapted for industrial use"
+          },
+          {
+            "key": "ii",
+            "text": "A membrane-based method takes the lead"
+          },
+          {
+            "key": "iii",
+            "text": "How the cost of desalinated water has been reduced"
+          },
+          {
+            "key": "iv",
+            "text": "Hazards for coastal ecosystems and the climate"
+          },
+          {
+            "key": "v",
+            "text": "The search for cleaner methods and wider solutions"
+          },
+          {
+            "key": "vi",
+            "text": "The growing shortage of fresh water in the world's cities"
+          },
+          {
+            "key": "vii",
+            "text": "Disagreement over who should pay for new plants"
+          },
+          {
+            "key": "viii",
+            "text": "The health risks of drinking desalinated water"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "engineers developed large thermal plants that heated seawater and passed it through a series of chambers"
+              }
+            ],
+            "paragraph": "B",
+            "answer": "i"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "reverse osmosis has become the most widely used method"
+              }
+            ],
+            "paragraph": "C",
+            "answer": "ii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "devices that capture energy from the pressurised waste stream and reuse it have cut electricity consumption substantially"
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iii"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "it can raise local salinity and harm organisms that cannot tolerate the change"
+              },
+              {
+                "paragraph": "E",
+                "quote": "they add to greenhouse gas emissions"
+              }
+            ],
+            "paragraph": "E",
+            "answer": "iv"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Researchers are therefore looking at ways to make desalination cleaner."
+              },
+              {
+                "paragraph": "F",
+                "quote": "desalination should supplement rather than replace measures such as repairing leaking pipes"
+              }
+            ],
+            "paragraph": "F",
+            "answer": "v"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "much of that is locked in glaciers and ice caps or lies deep underground"
+              }
+            ],
+            "statement": "A large share of the Earth's fresh water is found in frozen form or beneath the ground.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "where fuel was cheap and fresh water was scarce"
+              }
+            ],
+            "statement": "The first large thermal desalination plants were built in countries where fuel was expensive.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Reverse osmosis plants are cheaper to construct than thermal plants.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "desalination should supplement rather than replace measures such as repairing leaking pipes, recycling wastewater"
+              }
+            ],
+            "statement": "Many experts believe that desalination should replace other water-saving measures such as recycling wastewater.",
+            "answer": "FALSE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How reverse osmosis works",
+        "text": "In reverse osmosis, seawater is forced at {{10}} against a thin membrane that contains {{11}}. Water molecules pass through, but most of the salt is left behind. Since the water does not need to be heated, the method generally uses less {{12}} than thermal distillation. Plants can also be built in {{13}}, so output can be increased as demand rises.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "seawater is forced at high pressure against a thin membrane"
+              }
+            ],
+            "acceptedAnswers": [
+              "high pressure"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "a thin membrane with microscopic pores"
+              }
+            ],
+            "acceptedAnswers": [
+              "microscopic pores"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "reverse osmosis generally requires less energy than thermal distillation"
+              }
+            ],
+            "acceptedAnswers": [
+              "energy"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Modern plants can also be built in sections"
+              }
+            ],
+            "acceptedAnswers": [
+              "sections"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

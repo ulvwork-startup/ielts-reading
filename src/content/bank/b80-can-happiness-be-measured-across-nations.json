@@ -1,0 +1,427 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-can-happiness-be-measured-across-nations",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12964,
+        "completionTokens": 16595,
+        "cost": 0.191878
+      },
+      "verifier": {
+        "promptTokens": 2054,
+        "completionTokens": 1546,
+        "cost": 0.007338
+      },
+      "totalCost": 0.199216
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A notes that Simon Kuznets cautioned against inferring national welfare from income as early as the 1930s.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph C explicitly concludes that the debate surrounding the Easterlin paradox 'remains unresolved'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D explains the distinction between evaluative and experienced wellbeing, but does not state that governments should prioritise one over the other.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph F agrees that 'rankings attract attention out of proportion to their precision', which critics 'rightly stress'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph E states that statisticians can adjust for only 'some such tendencies' and that those adjustments rest on assumptions that cannot easily be tested.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B explains that proponents counter sceptics by arguing that 'imperfect instruments can still be informative'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that a high salary may lead people to rate their lives favourably without making ordinary afternoons any more pleasant.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C states that critics contend the paradox owes more to the 'limitations of early statistics' than to human psychology.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G states that wellbeing figures should be treated as 'prompts for inquiry rather than verdicts'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "connotations",
+        "verifierReason": "Paragraph E states that 'Words for happiness carry different connotations in different languages'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "admired",
+        "verifierReason": "Paragraph E observes that 'cultures differ in how far self-enhancement is admired'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "assumptions",
+        "verifierReason": "Paragraph E states that 'the adjustments themselves rest on assumptions that cannot easily be tested'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "harmony",
+        "verifierReason": "Paragraph E notes that some traditions place greater emphasis on 'harmony, duty and balance'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:05:35.711Z"
+  },
+  "passage": {
+    "slug": "b80-can-happiness-be-measured-across-nations",
+    "title": "Can Happiness Be Measured Across Nations?",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Economics and society",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For most of the twentieth century, governments judged national success by a single yardstick: gross domestic product. Yet the economist Simon Kuznets, who helped to devise the modern system of national accounts, cautioned as early as the 1930s that the welfare of a nation can scarcely be inferred from a measurement of national income. His warning went largely unheeded for decades, but it has returned with force. A growing number of officials and scholars now argue that if the purpose of public policy is to improve lives, then the quality of those lives, as experienced by citizens themselves, deserves to be measured directly."
+      },
+      {
+        "label": "B",
+        "text": "The practical difficulty is obvious. Happiness is not a physical quantity, and the standard method of assessing it is to ask people. Surveys such as the Gallup World Poll invite respondents to imagine a ladder whose top rung represents the best possible life and whose bottom rung represents the worst, and to say where they currently stand. Averaged across thousands of respondents, the answers yield a national score that can be set beside those of other countries. Sceptics object that a single number cannot possibly capture something as private and variable as contentment. Proponents counter that imperfect instruments can still be informative, since people's answers tend to correspond reasonably well with independent indicators, such as the impressions of friends and relatives."
+      },
+      {
+        "label": "C",
+        "text": "A more fundamental puzzle emerged in the 1970s, when the economist Richard Easterlin observed that, within any one country at a given moment, wealthier people typically report greater happiness than poorer ones, yet over several decades the average happiness of the United States did not appear to rise as its citizens grew far richer. The finding, since known as the Easterlin paradox, has been debated ever since. One explanation is that people judge their circumstances against shifting reference points, so that rising incomes are quickly taken for granted. Critics, however, contend that with better data covering more countries a clear relationship between national income and life satisfaction can be detected, and that the paradox owes more to the limitations of early statistics than to human psychology. The question remains unresolved."
+      },
+      {
+        "label": "D",
+        "text": "Part of the disagreement stems from the fact that 'happiness' covers quite distinct phenomena. Daniel Kahneman and others have distinguished between evaluative wellbeing, which is how people assess their lives when invited to reflect on them, and experienced wellbeing, the daily flow of enjoyment, worry and pain. The two do not always move together. Income, for example, appears to be more closely tied to the former than to the latter: a high salary may lead people to rate their lives favourably without making their ordinary afternoons any more pleasant. A nation that scores well on a ladder question may therefore not be the one whose citizens laugh most."
+      },
+      {
+        "label": "E",
+        "text": "Comparison between nations raises a further difficulty: whether the same question means the same thing everywhere. Words for happiness carry different connotations in different languages, and cultures differ in how far self-enhancement is admired. In some societies, declaring oneself delighted is a social norm; in others, modesty makes moderate answers more seemly, so that identical inner states may produce different scores. Statisticians can adjust for some such tendencies, but the adjustments themselves rest on assumptions that cannot easily be tested. Beyond language lies philosophy: where Western traditions often treat happiness as a personal feeling to be pursued, some other traditions place greater emphasis on harmony, duty and balance, which a ladder question may register poorly."
+      },
+      {
+        "label": "F",
+        "text": "Despite these reservations, governments have not waited for the theory to be settled. Bhutan's promotion of 'Gross National Happiness' as a guiding principle, which dates from the 1970s, is the best-known example, though it draws on a broad set of indicators rather than a single survey question. Since 2012 the annual World Happiness Report has ranked countries by life evaluations and attempted to explain the differences by factors such as social support, healthy life expectancy, freedom and perceived corruption. Several national statistical offices now also collect wellbeing data routinely. The danger, which critics rightly stress, is that rankings attract attention out of proportion to their precision: small differences between neighbouring countries may fall within the margin of error, yet are often reported as if they were meaningful."
+      },
+      {
+        "label": "G",
+        "text": "The most defensible position lies between enthusiasm and dismissal. Happiness measures are imperfect, but so is GDP, which counts the cost of cleaning up an oil spill as economic activity while ignoring unpaid care at home. What matters is that such figures should be treated as prompts for inquiry rather than verdicts: a sudden decline in reported wellbeing in a prosperous region, for instance, may reveal problems that income statistics conceal. The risk is not that governments will measure happiness, but that they will mistake the measurement for the thing itself, or will be tempted to manipulate scores rather than address the conditions that produce them."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the reading passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "cautioned as early as the 1930s that the welfare of a nation can scarcely be inferred from a measurement of national income"
+              }
+            ],
+            "statement": "The writer suggests that doubts about relying on GDP alone as a measure of progress are not a recent development.",
+            "answer": "YES"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The question remains unresolved."
+              }
+            ],
+            "statement": "The writer believes that the Easterlin paradox has been conclusively disproved.",
+            "answer": "NO"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "The writer believes that governments should give priority to experienced wellbeing over evaluative wellbeing.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "rankings attract attention out of proportion to their precision"
+              }
+            ],
+            "statement": "The writer considers that national happiness rankings are sometimes given more attention than their accuracy justifies.",
+            "answer": "YES"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the adjustments themselves rest on assumptions that cannot easily be tested"
+              }
+            ],
+            "statement": "The writer maintains that statistical adjustments have removed the problem of cultural differences in the way people answer happiness questions.",
+            "answer": "NO"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Proponents counter that imperfect instruments can still be informative"
+              }
+            ],
+            "question": "How, according to paragraph B, do proponents of happiness surveys respond to sceptics?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They argue that surveys eliminate the influence of personal opinion."
+              },
+              {
+                "key": "B",
+                "text": "They argue that imperfect measures can still provide useful information."
+              },
+              {
+                "key": "C",
+                "text": "They accept that national scores cannot be compared across countries."
+              },
+              {
+                "key": "D",
+                "text": "They claim that contentment is less variable than sceptics assume."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "a high salary may lead people to rate their lives favourably without making their ordinary afternoons any more pleasant"
+              }
+            ],
+            "question": "What point does the writer make with the example of a high salary in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "People with high incomes tend to have more demanding working days."
+              },
+              {
+                "key": "B",
+                "text": "A favourable view of one's life does not guarantee pleasant everyday experience."
+              },
+              {
+                "key": "C",
+                "text": "Evaluative wellbeing cannot be influenced by income."
+              },
+              {
+                "key": "D",
+                "text": "Experienced wellbeing is easier to measure than evaluative wellbeing."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the paradox owes more to the limitations of early statistics than to human psychology"
+              }
+            ],
+            "question": "What do critics of the Easterlin paradox suggest in paragraph C?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Rising incomes are soon taken for granted by those who receive them."
+              },
+              {
+                "key": "B",
+                "text": "The early evidence may have been too limited to reveal the true relationship."
+              },
+              {
+                "key": "C",
+                "text": "Wealth has no connection with happiness within a single country."
+              },
+              {
+                "key": "D",
+                "text": "Happiness cannot meaningfully be compared over long periods."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "such figures should be treated as prompts for inquiry rather than verdicts"
+              }
+            ],
+            "question": "What is the writer's conclusion in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Happiness measures should be abandoned in favour of GDP."
+              },
+              {
+                "key": "B",
+                "text": "Happiness figures should be used as starting points for investigation."
+              },
+              {
+                "key": "C",
+                "text": "Governments should be judged mainly by their position in happiness rankings."
+              },
+              {
+                "key": "D",
+                "text": "Happiness scores should be adjusted until they match income statistics."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Cultural obstacles to comparing happiness",
+        "text": "Comparing happiness across nations is complicated by culture. Words for happiness have different {{10}} in different languages, and societies differ in the degree to which self-enhancement is {{11}}. Statisticians can compensate for some of these differences, but their adjustments depend on {{12}} that are difficult to verify. Some traditions also emphasise duty, balance and {{13}} rather than individual feeling, which a ladder question may not capture well.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "vocabulary",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Words for happiness carry different connotations in different languages"
+              }
+            ],
+            "acceptedAnswers": [
+              "connotations"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "cultures differ in how far self-enhancement is admired"
+              }
+            ],
+            "acceptedAnswers": [
+              "admired"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the adjustments themselves rest on assumptions that cannot easily be tested"
+              }
+            ],
+            "acceptedAnswers": [
+              "assumptions"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "place greater emphasis on harmony, duty and balance"
+              }
+            ],
+            "acceptedAnswers": [
+              "harmony"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-microplastics-in-the-ocean",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4523,
+        "completionTokens": 6424,
+        "cost": 0.073286
+      },
+      "verifier": {
+        "promptTokens": 1514,
+        "completionTokens": 1433,
+        "cost": 0.00650925
+      },
+      "totalCost": 0.07979525
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph B explains the different origins of microplastics, including primary, secondary, clothing fibres, and tyre particles.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph C describes how floating particles sink to the seabed after being coated with algae and bacteria or consumed by small animals.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph D covers the physical and chemical dangers to marine organisms while noting that long-term wild consequences remain poorly understood.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph E explains how differing sampling methods and mesh sizes lead to conflicting survey results for the same stretch of sea.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph F outlines regulatory and technical steps, noting that measures like microbead bans tackle only a fraction of the problem.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states that microplastics have been found not only in surface waters, but also in deep-sea sediments and polar sea ice.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B mentions that synthetic clothing releases tiny fibres every time it is washed.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage discusses effects on marine animals but does not mention the health effects of eating seafood on humans.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph E explains that because mesh sizes differ, two surveys of the same stretch of sea can produce very different results.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "currents",
+        "verifierReason": "Paragraph C states that microplastics 'are moved by currents and wind over very long distances'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "gyres",
+        "verifierReason": "Paragraph C notes that particles collect in rotating systems of currents 'known as gyres'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "algae",
+        "verifierReason": "Paragraph C states that many fragments 'become coated with algae and bacteria, which makes them heavier'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "sediments",
+        "verifierReason": "Paragraph C reports that scientists believe 'sediments on the ocean floor may hold far more plastic than the surface waters'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:58:06.667Z"
+  },
+  "passage": {
+    "slug": "b65-microplastics-in-the-ocean",
+    "title": "Microplastics in the Ocean",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "Microplastics in the ocean",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Plastic has become so widespread in modern life that it is easy to forget how recently it entered everyday use. Large-scale production began only in the middle of the twentieth century, yet plastic debris is now found in almost every marine environment that scientists have examined. Attention has traditionally focused on visible items such as bottles and fishing nets. More recently, researchers have turned to a less obvious form of pollution: microplastics, usually defined as fragments smaller than five millimetres across. These particles have been recorded in surface waters, in deep-sea sediments and even in sea ice in polar regions."
+      },
+      {
+        "label": "B",
+        "text": "Microplastics fall into two broad categories according to their origin. Primary microplastics are manufactured at a small size, for example the tiny beads once added to some face scrubs and toothpastes, or the pellets that factories melt down to make larger plastic goods. Secondary microplastics, by contrast, form when bigger objects break apart. Sunlight, waves and friction gradually make a discarded bag or bottle brittle, so that it splits into ever smaller pieces. Two further sources are often overlooked. Synthetic clothing releases tiny fibres every time it is washed, and the wear of road tyres produces particles that rain can carry into drains and rivers."
+      },
+      {
+        "label": "C",
+        "text": "Once in the water, microplastics are moved by currents and wind over very long distances. Rivers deliver a large share from the land, and some particles collect in huge rotating systems of currents known as gyres. However, floating particles on the surface represent only part of the picture. Many fragments become coated with algae and bacteria, which makes them heavier, and they gradually sink. Others are swallowed by small animals and may reach the seabed in their waste. As a result, scientists believe that sediments on the ocean floor may hold far more plastic than the surface waters above, and that counts made from surface samples alone are likely to underestimate the total."
+      },
+      {
+        "label": "D",
+        "text": "The effects on marine life are a major concern. Laboratory experiments have shown that a wide range of animals, from tiny zooplankton to oysters and fish, will swallow microplastics, often mistaking them for food. Once inside the body, particles may block or damage the digestive system, or create a false sensation of fullness so that an animal eats less nutritious food. Plastics can also carry harmful chemicals, both those added during manufacture and pollutants that stick to their surfaces from seawater. Nevertheless, most of these findings come from experiments using concentrations that may be higher than those in the open ocean, and the long-term consequences for wild populations remain poorly understood."
+      },
+      {
+        "label": "E",
+        "text": "Part of the difficulty is that studying microplastics is technically demanding. Researchers have not agreed on a single standard method for collecting and counting particles. Some use fine nets towed behind a ship, while others filter water samples or sieve beach sand, and the size of the mesh determines which particles are caught. Smaller fragments pass straight through coarser nets, so two surveys of the same stretch of sea can produce very different results. This makes it hard to compare studies or to judge whether pollution is rising in a particular region. Identifying the type of plastic in each sample also requires expensive laboratory equipment."
+      },
+      {
+        "label": "F",
+        "text": "Policy responses have so far been uneven. Several countries have banned microbeads in cosmetics, and these measures have been widely welcomed. Yet such bans deal with only one small source, since most microplastics probably originate from the breakdown of larger waste. Engineers are developing filters that capture fibres from washing machines, and some textile manufacturers are exploring fabrics that shed less. Many experts argue, however, that lasting progress will depend on reducing the amount of plastic produced and on improving waste collection, especially in regions where rubbish management is limited. Without such changes, the quantity of microplastics in the oceans is expected to continue growing as existing debris fragments."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Why scientific surveys give inconsistent results"
+          },
+          {
+            "key": "ii",
+            "text": "Where tiny plastic particles come from"
+          },
+          {
+            "key": "iii",
+            "text": "The journey of particles from the surface to the seabed"
+          },
+          {
+            "key": "iv",
+            "text": "Possible harm to animals and gaps in current knowledge"
+          },
+          {
+            "key": "v",
+            "text": "Efforts to limit the problem and their shortcomings"
+          },
+          {
+            "key": "vi",
+            "text": "The history of plastic manufacture"
+          },
+          {
+            "key": "vii",
+            "text": "The success of bans on cosmetic microbeads"
+          },
+          {
+            "key": "viii",
+            "text": "The cost of cleaning plastic from beaches"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Primary microplastics are manufactured at a small size"
+              }
+            ],
+            "paragraph": "B",
+            "answer": "ii"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Many fragments become coated with algae and bacteria, which makes them heavier, and they gradually sink."
+              }
+            ],
+            "paragraph": "C",
+            "answer": "iii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the long-term consequences for wild populations remain poorly understood"
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iv"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Researchers have not agreed on a single standard method for collecting and counting particles."
+              }
+            ],
+            "paragraph": "E",
+            "answer": "i"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "such bans deal with only one small source"
+              }
+            ],
+            "paragraph": "F",
+            "answer": "v"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "These particles have been recorded in surface waters, in deep-sea sediments and even in sea ice in polar regions."
+              }
+            ],
+            "statement": "Microplastics have so far been found only in surface waters.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Synthetic clothing releases tiny fibres every time it is washed"
+              }
+            ],
+            "statement": "Washing clothes made from synthetic materials adds to microplastic pollution.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "Eating seafood that contains microplastics is harmful to human health.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "two surveys of the same stretch of sea can produce very different results"
+              }
+            ],
+            "statement": "Surveys of the same area of sea can give different results depending on the equipment used.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How microplastics travel through the ocean",
+        "text": "Microplastics are carried across oceans by {{10}} and wind, and some collect in rotating systems called {{11}}. Over time, many particles become coated with {{12}} and bacteria, which makes them heavier so that they sink. Consequently, the {{13}} on the ocean floor may contain more plastic than the surface waters above.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "microplastics are moved by currents and wind over very long distances"
+              }
+            ],
+            "acceptedAnswers": [
+              "currents"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "huge rotating systems of currents known as gyres"
+              }
+            ],
+            "acceptedAnswers": [
+              "gyres"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Many fragments become coated with algae and bacteria"
+              }
+            ],
+            "acceptedAnswers": [
+              "algae"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "sediments on the ocean floor may hold far more plastic than the surface waters above"
+              }
+            ],
+            "acceptedAnswers": [
+              "sediments"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

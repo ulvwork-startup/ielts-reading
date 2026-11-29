@@ -1,0 +1,430 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-the-printing-press-and-the-spread-of-ideas",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12614,
+        "completionTokens": 12437,
+        "cost": 0.149598
+      },
+      "verifier": {
+        "promptTokens": 1807,
+        "completionTokens": 835,
+        "cost": 0.0044865
+      },
+      "totalCost": 0.1540845
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that what distinguished the European development was 'a combination of elements' working together.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B explains that scholars had to travel because 'the range of texts available in any single place remained narrow'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph D states Eisenstein argued the decisive feature was fixity, where 'identical copies allowed scholars in distant places to compare observations, correct mistakes'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G concludes that the consequences of printing depended on social factors and were shaped as much by societies as by technical properties.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "scribes",
+        "verifierReason": "Paragraph B mentions books were copied by hand 'usually by monks or by professional scribes'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "compounded",
+        "verifierReason": "Paragraph B notes that small errors were reproduced and 'sometimes compounded, by the next copyist'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "entrepreneurs",
+        "verifierReason": "Paragraph C states that 'Printers were commercial entrepreneurs as well as craftsmen'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "households",
+        "verifierReason": "Paragraph C notes that 'books remained beyond the means of the poorest households'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "oil-based ink",
+        "verifierReason": "Paragraph A mentions 'oil-based ink and type cast in moulds' as part of the combination.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "1979",
+        "verifierReason": "Paragraph D notes that Eisenstein's study was 'published in 1979'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "wealthy patrons",
+        "verifierReason": "Paragraph E states manuscripts continued to be produced 'partly because wealthy patrons regarded them as more prestigious'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "German",
+        "verifierReason": "Paragraph F notes Luther's pamphlets were 'written largely in German rather than Latin'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:59:58.620Z"
+  },
+  "passage": {
+    "slug": "b70-the-printing-press-and-the-spread-of-ideas",
+    "title": "The Printing Press and the Spread of Ideas",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "History of technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Few technological innovations are credited with such a profound influence on intellectual history as the printing press developed by Johannes Gutenberg in Mainz around 1450, yet the invention was less sudden than popular accounts suggest. Woodblock printing had been practised in East Asia for centuries, and movable metal type had already been used in Korea before Gutenberg began his experiments. What distinguished the European development was a combination of elements, including a press adapted from those used for wine and olives, oil-based ink and type cast in moulds, which together allowed text to be reproduced rapidly and with considerable uniformity."
+      },
+      {
+        "label": "B",
+        "text": "Before this, every book had to be copied by hand, usually by monks or by professional scribes working in university towns. The process was slow and expensive, and each copy inevitably contained small errors that were then reproduced, and sometimes compounded, by the next copyist. Materials added to the cost, since parchment was made from animal skins, although paper was becoming more common by the fifteenth century. As a result, a scholar who wished to consult a particular work frequently had to travel to the library that owned it, and the range of texts available in any single place remained narrow."
+      },
+      {
+        "label": "C",
+        "text": "Printing transformed this situation within a remarkably short time. Within a few decades presses had been established in hundreds of European towns, and historians generally estimate that millions of volumes had been produced by 1500. Prices fell because the cost of setting up a job was spread across an entire print run, although books remained beyond the means of the poorest households. Printers were commercial entrepreneurs as well as craftsmen, and they tended to select texts that they expected to sell, so that market demand began to shape what was published in a way that had rarely been true of the monastic scriptorium."
+      },
+      {
+        "label": "D",
+        "text": "The historian Elizabeth Eisenstein, in her influential study The Printing Press as an Agent of Change, published in 1979, argued that the decisive feature of print was fixity: identical copies allowed scholars in distant places to compare observations, correct mistakes and build cumulatively upon one another's findings. In her view, this capacity underpinned such developments as the Renaissance, the Reformation and the emergence of modern science, none of which could have progressed as quickly had knowledge remained dependent on fallible handwritten copies."
+      },
+      {
+        "label": "E",
+        "text": "Other scholars have been more cautious. They observe that literacy remained low in much of fifteenth-century Europe, so that the audience for printed books was initially restricted to a minority, and that manuscripts continued to be produced for decades, partly because wealthy patrons regarded them as more prestigious. Moreover, the press disseminated error and superstition as efficiently as it did knowledge; manuals on astrology and witch-hunting circulated widely. Some historians therefore argue that attributing change to the technology alone overlooks the social conditions, such as expanding trade and growing towns, which created a demand for printed material in the first place."
+      },
+      {
+        "label": "F",
+        "text": "The Reformation illustrates both sides of this debate. After 1517 the pamphlets of Martin Luther, written largely in German rather than Latin, were reprinted in many towns and reached readers far beyond the university, which helped to turn a theological dispute into a mass movement. Yet printing also provoked attempts at control. Rulers introduced licensing requirements, and in 1559 the Catholic Church issued a formal Index of Prohibited Books, a list of titles that the faithful were forbidden to read. Authorities evidently recognised that the new technology could carry dangerous ideas faster than they could be suppressed."
+      },
+      {
+        "label": "G",
+        "text": "Perhaps the most defensible conclusion is that printing was a necessary rather than a sufficient condition for intellectual change. It lowered the cost and increased the speed of circulation, but the consequences depended upon who could read, what authorities tolerated and what readers wished to know. In this respect, the press resembles later communication technologies, whose effects have likewise been shaped as much by the societies that adopted them as by their technical properties, and whose significance is therefore rarely apparent in the years immediately following their introduction."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "What distinguished the European development was a combination of elements"
+              }
+            ],
+            "question": "What does the writer say about Gutenberg's invention in paragraph A?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It was the first occasion on which printing had been used anywhere in the world."
+              },
+              {
+                "key": "B",
+                "text": "Its distinctive quality lay in the way several features were brought together."
+              },
+              {
+                "key": "C",
+                "text": "It depended on metal type that Korean printers had adopted from Europe."
+              },
+              {
+                "key": "D",
+                "text": "It was based on a mechanical principle that had never been used before."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "had to travel to the library that owned it"
+              },
+              {
+                "paragraph": "B",
+                "quote": "the range of texts available in any single place remained narrow"
+              }
+            ],
+            "question": "Why did scholars often have to travel in order to consult a work, according to paragraph B?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Monks usually refused to lend books to scholars from other towns."
+              },
+              {
+                "key": "B",
+                "text": "A given text was likely to be held in only a few places."
+              },
+              {
+                "key": "C",
+                "text": "Copyists made so many errors that originals had to be checked."
+              },
+              {
+                "key": "D",
+                "text": "Universities charged fees for the use of their manuscripts."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the decisive feature of print was fixity: identical copies allowed scholars in distant places to compare observations"
+              }
+            ],
+            "question": "According to Eisenstein, what was the most important characteristic of printing?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It made books cheap enough for most households to buy."
+              },
+              {
+                "key": "B",
+                "text": "It allowed texts to be produced far more quickly than before."
+              },
+              {
+                "key": "C",
+                "text": "It gave scholars identical texts that could be compared and corrected."
+              },
+              {
+                "key": "D",
+                "text": "It encouraged printers to publish whatever the market wanted."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "the consequences depended upon who could read, what authorities tolerated and what readers wished to know"
+              }
+            ],
+            "question": "What is the writer's overall conclusion in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Printing was sufficient in itself to bring about intellectual change."
+              },
+              {
+                "key": "B",
+                "text": "The effects of printing were shaped by conditions beyond the technology itself."
+              },
+              {
+                "key": "C",
+                "text": "Later communication technologies have had less influence than the press."
+              },
+              {
+                "key": "D",
+                "text": "The importance of printing has been greatly exaggerated by historians."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Hand copying and early printing",
+        "text": "Before printing\n- Books were copied by hand by monks or professional {{5}}\n- Mistakes were sometimes {{6}} by later copyists\nAfter printing\n- Printers acted as commercial {{7}} and chose texts likely to sell\n- Books were still too expensive for the poorest {{8}}",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "usually by monks or by professional scribes working in university towns"
+              }
+            ],
+            "acceptedAnswers": [
+              "scribes"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "reproduced, and sometimes compounded, by the next copyist"
+              }
+            ],
+            "acceptedAnswers": [
+              "compounded"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Printers were commercial entrepreneurs as well as craftsmen"
+              }
+            ],
+            "acceptedAnswers": [
+              "entrepreneurs"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "beyond the means of the poorest households"
+              }
+            ],
+            "acceptedAnswers": [
+              "households"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "oil-based ink and type cast in moulds"
+              }
+            ],
+            "question": "What type of ink was part of the combination that distinguished the European press?",
+            "acceptedAnswers": [
+              "oil-based ink",
+              "oil-based"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "published in 1979"
+              }
+            ],
+            "question": "In which year was Eisenstein's study of printing published?",
+            "acceptedAnswers": [
+              "1979"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "wealthy patrons regarded them as more prestigious"
+              }
+            ],
+            "question": "Which group of people continued to prefer manuscripts because they seemed more prestigious?",
+            "acceptedAnswers": [
+              "wealthy patrons"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "written largely in German rather than Latin"
+              }
+            ],
+            "question": "Which language, rather than Latin, did Martin Luther mostly use in his pamphlets?",
+            "acceptedAnswers": [
+              "German"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

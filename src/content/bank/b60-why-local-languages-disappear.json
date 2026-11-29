@@ -1,0 +1,421 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-why-local-languages-disappear",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4556,
+        "completionTokens": 7478,
+        "cost": 0.083892
+      },
+      "verifier": {
+        "promptTokens": 1751,
+        "completionTokens": 1596,
+        "cost": 0.00729825
+      },
+      "totalCost": 0.09119025
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that 'the loss of a language is usually gradual and is often unnoticed by outsiders'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B states that researchers regard 'the passing of a language from parents to children as the most important factor in its survival'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C explains that in cities young people mix with speakers of different languages and 'need a shared one in order to communicate'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D explains that 'Even after the rules have been removed, the sense of shame can persist for decades'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "market",
+        "verifierReason": "Paragraph C notes that a local language 'may seem to offer no practical advantage in the job market'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "punished",
+        "verifierReason": "Paragraph D states that 'schools in the past punished children for speaking their mother tongue'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "decades",
+        "verifierReason": "Paragraph D notes that 'the sense of shame can persist for decades'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "writing",
+        "verifierReason": "Paragraph E states that 'Some languages lack a standard writing system'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "7,000",
+        "verifierReason": "Paragraph A mentions that 'approximately 7,000 languages are spoken in the world today'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "language nests",
+        "verifierReason": "Paragraph F refers to 'pre-schools called language nests, in which young children are immersed in Maori'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "religious contexts",
+        "verifierReason": "Paragraph F notes that Hebrew was for centuries 'used mainly in religious contexts'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "daily life",
+        "verifierReason": "Paragraph F states that revival succeeds 'when the language is used in daily life rather than only in classrooms'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:56:17.769Z"
+  },
+  "passage": {
+    "slug": "b60-why-local-languages-disappear",
+    "title": "Why Local Languages Disappear",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Linguistics and society",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Linguists estimate that approximately 7,000 languages are spoken in the world today, but they are distributed very unevenly. A small number of languages, including Mandarin Chinese, Spanish and English, are used by hundreds of millions of people, while many others have only a few hundred speakers. This imbalance is not new, but it has accelerated over the past two centuries as populations have become more closely connected. Researchers warn that a large proportion of these smaller languages may fall silent within a few generations. Unlike the extinction of an animal species, which can follow a sudden disaster, the loss of a language is usually gradual and is often unnoticed by outsiders until very few speakers remain."
+      },
+      {
+        "label": "B",
+        "text": "Language death rarely occurs because speakers are forced to stop talking overnight. More commonly, it follows a pattern of shift that unfolds over three generations. The grandparents speak the local language fluently; their children understand it but reply in the dominant language; and the grandchildren know only a few words. Researchers regard the passing of a language from parents to children as the most important factor in its survival, yet in this pattern the chain is broken without anyone having decided to break it. Because each stage seems natural to the family involved, the shift often passes without any open conflict or debate."
+      },
+      {
+        "label": "C",
+        "text": "Economic pressure lies behind many of these everyday decisions. Parents in rural communities often see the national or international language as the key to education and well-paid work. Migration to cities intensifies this effect, since young people there mix with speakers of many different languages and need a shared one in order to communicate. A local language, however much it is loved, may seem to offer no practical advantage in the job market, so families gradually stop using it at home. In some regions, tourism creates a similar incentive, as guides and shopkeepers learn the languages of their visitors rather than preserving their own. Paradoxically, the people who make this choice often continue to value their heritage language highly."
+      },
+      {
+        "label": "D",
+        "text": "Government policy has also played a part. In several countries, schools in the past punished children for speaking their mother tongue, and official business could be conducted only in the national language. In other cases, governments simply gave no recognition to minority languages, leaving them out of textbooks, courts and broadcasting. Such policies were frequently intended to promote unity, but they taught children that the language of their home was inferior. Even after the rules have been removed, the sense of shame can persist for decades, and adults who were disciplined as children may hesitate to pass the language on to their own sons and daughters."
+      },
+      {
+        "label": "E",
+        "text": "Technology has added a newer pressure. Most software, websites and digital services are designed first for a handful of major languages, so speakers of small languages must use these in order to take part in online life. Some languages lack a standard writing system, which makes it difficult to produce keyboards, dictionaries or teaching materials. Young people in particular spend much of their free time online, and if their language is absent from the screen they may come to see it as old-fashioned. On the other hand, digital tools can also help. Communities have used audio recordings, mobile applications and social media to document their languages and to teach them to younger people who live far from home."
+      },
+      {
+        "label": "F",
+        "text": "The picture is not entirely bleak. Hebrew, which for centuries was used mainly in religious contexts, became an everyday spoken language again during the twentieth century. In New Zealand, pre-schools called language nests, in which young children are immersed in Maori, have operated since the 1980s. Experts generally agree that revival succeeds only when the community itself is committed to the effort and when the language is used in daily life rather than only in classrooms. Without that commitment, even generous funding is unlikely to prevent a language from disappearing. Revival is therefore slow, and its results are measured over decades rather than years."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the loss of a language is usually gradual and is often unnoticed by outsiders until very few speakers remain"
+              }
+            ],
+            "question": "According to paragraph A, how does the loss of a language differ from the extinction of an animal species?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is usually caused by a sudden disaster."
+              },
+              {
+                "key": "B",
+                "text": "It tends to happen slowly and without outsiders noticing."
+              },
+              {
+                "key": "C",
+                "text": "It affects only languages with a few hundred speakers."
+              },
+              {
+                "key": "D",
+                "text": "It is reported more widely by researchers."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Researchers regard the passing of a language from parents to children as the most important factor in its survival"
+              }
+            ],
+            "question": "What do researchers regard as the most important factor in the survival of a language?",
+            "options": [
+              {
+                "key": "A",
+                "text": "the fluency of the oldest generation"
+              },
+              {
+                "key": "B",
+                "text": "the passing of the language from parents to children"
+              },
+              {
+                "key": "C",
+                "text": "the ability of children to understand the language"
+              },
+              {
+                "key": "D",
+                "text": "the use of the dominant language in the family"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "need a shared one in order to communicate"
+              }
+            ],
+            "question": "Why does migration to cities intensify the economic pressure on local languages?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Urban schools teach only the national language."
+              },
+              {
+                "key": "B",
+                "text": "Young people need a common language to communicate with each other."
+              },
+              {
+                "key": "C",
+                "text": "City employers refuse to hire speakers of local languages."
+              },
+              {
+                "key": "D",
+                "text": "Migrants stop valuing their heritage language."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the sense of shame can persist for decades"
+              }
+            ],
+            "question": "What point does the writer make about government policy in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Policies intended to promote unity were welcomed by most minority speakers."
+              },
+              {
+                "key": "B",
+                "text": "The harmful effects of punishing children may continue after the rules end."
+              },
+              {
+                "key": "C",
+                "text": "Schools today still punish children for speaking their mother tongue."
+              },
+              {
+                "key": "D",
+                "text": "Adults who were disciplined as children always refuse to use the language."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Pressures on local languages",
+        "text": "Economic pressure\n- A local language may seem to offer no practical advantage in the job {{5}}\nGovernment policy\n- Schools in the past {{6}} children for speaking their mother tongue\n- Feelings of shame can last for {{7}}\nTechnology\n- Some languages have no standard {{8}} system",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "no practical advantage in the job market"
+              }
+            ],
+            "acceptedAnswers": [
+              "market"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "schools in the past punished children for speaking their mother tongue"
+              }
+            ],
+            "acceptedAnswers": [
+              "punished"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the sense of shame can persist for decades"
+              }
+            ],
+            "acceptedAnswers": [
+              "decades"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Some languages lack a standard writing system"
+              }
+            ],
+            "acceptedAnswers": [
+              "writing"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "approximately 7,000 languages are spoken in the world today"
+              }
+            ],
+            "question": "Approximately how many languages are spoken in the world today?",
+            "acceptedAnswers": [
+              "7,000"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "pre-schools called language nests"
+              }
+            ],
+            "question": "What are the New Zealand pre-schools that immerse young children in Maori called?",
+            "acceptedAnswers": [
+              "language nests"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "for centuries was used mainly in religious contexts"
+              }
+            ],
+            "question": "In what kind of contexts was Hebrew mainly used for centuries before it became an everyday language again?",
+            "acceptedAnswers": [
+              "religious contexts"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the language is used in daily life rather than only in classrooms"
+              }
+            ],
+            "question": "Besides classrooms, where must a language be used if its revival is to succeed?",
+            "acceptedAnswers": [
+              "daily life"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

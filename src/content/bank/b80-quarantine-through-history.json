@@ -1,0 +1,435 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-quarantine-through-history",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4573,
+        "completionTokens": 9959,
+        "cost": 0.108736
+      },
+      "verifier": {
+        "promptTokens": 1999,
+        "completionTokens": 1452,
+        "cost": 0.00694425
+      },
+      "totalCost": 0.11568025
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that the figure of forty 'owed as much to religious symbolism as to any empirical finding'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B states that calling this the birth of public health 'may flatter the officials concerned' because the period was chosen by analogy rather than experiment and the medical reasoning was not novel.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph D explains that officials 'resolved the contradiction pragmatically: they imposed isolation because it seemed to work, and left the philosophers to argue about why'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E cites the 1851 Paris conference to support the view that quarantine was 'a continuing contest between commerce and caution'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "islands",
+        "verifierReason": "Paragraph B states that arrivals were ordered to 'wait thirty days on offshore islands before entering the city'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "hospital",
+        "verifierReason": "Paragraph C states that in 1423 Venice 'founded a plague hospital on a small island in its lagoon'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "disease",
+        "verifierReason": "Paragraph C notes that ships carried a bill of health 'certifying that their port of departure was free of disease'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "fleas",
+        "verifierReason": "Paragraph D states that 'Plague is carried chiefly by fleas living on rats, and these could slip through a cordon unnoticed'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "thirty days",
+        "verifierReason": "Paragraph B mentions that in 1377 Ragusa ordered arrivals to 'wait thirty days on offshore islands'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "miasma theory",
+        "verifierReason": "Paragraph D refers to 'miasma theory, which held that illness arose from corrupted air rising from rotting matter'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "Paris",
+        "verifierReason": "Paragraph E states that 'delegates assembled in Paris in 1851 to harmonise quarantine regulations'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "federal court",
+        "verifierReason": "Paragraph F states that 'a federal court later ruled the measure discriminatory'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:06:57.243Z"
+  },
+  "passage": {
+    "slug": "b80-quarantine-through-history",
+    "title": "Forty Days and Beyond: The Uneasy History of Quarantine",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Quarantine through history",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The word 'quarantine' preserves in its etymology a compromise between observation and superstition. It derives from the Italian quaranta giorni, forty days, the period for which ships were reputedly detained in Venetian ports in the fourteenth and fifteenth centuries. Yet the practice is considerably older than the word, and the figure of forty owed as much to religious symbolism as to any empirical finding. Scriptural rules about isolating people with skin disorders, together with the forty days of Lent, supplied a precedent that medieval authorities found congenial, even though nobody at the time understood how plague was transmitted."
+      },
+      {
+        "label": "B",
+        "text": "The first systematic measures are usually associated with the Black Death, which reached Mediterranean ports in the late 1340s. In 1377 the maritime republic of Ragusa, now Dubrovnik, ordered that arrivals from infected regions wait thirty days on offshore islands before entering the city, a period that was later extended to forty. Historians sometimes present this as the birth of public health, but such a reading may flatter the officials concerned. The original period was chosen by analogy rather than by experiment, and nobody could have tested whether it was adequate. What was genuinely novel was not the medical reasoning but the readiness of a secular government to restrict the movement of people and goods by law."
+      },
+      {
+        "label": "C",
+        "text": "Venice turned improvisation into institution. In 1423 it founded a plague hospital on a small island in its lagoon, and it later added a second island facility for those who had been exposed to infection but had not yet fallen ill. Other ports soon copied the model, and health boards, empowered to inspect vessels and to burn suspect cargo, became permanent features of Mediterranean administration. Ships were expected to carry a bill of health, a document certifying that their port of departure was free of disease; a clean bill allowed rapid entry, whereas a tainted or missing one condemned a crew to weeks of confinement."
+      },
+      {
+        "label": "D",
+        "text": "It is tempting to assume that these measures succeeded because their designers grasped the nature of contagion, but the evidence does not support so flattering a conclusion. Throughout the period, many physicians subscribed to miasma theory, which held that illness arose from corrupted air rising from rotting matter, and this doctrine sat awkwardly with the idea that disease could be passed from one person to another. Officials appear to have resolved the contradiction pragmatically: they imposed isolation because it seemed to work, and left the philosophers to argue about why. Its success was, in any case, only partial. Plague is carried chiefly by fleas living on rats, and these could slip through a cordon unnoticed in grain sacks or ships' timbers, whatever restrictions were placed on human passengers."
+      },
+      {
+        "label": "E",
+        "text": "Quarantine was also always an economic question. Merchants resented the delays, which tied up capital and spoiled perishable goods, and port authorities were under constant pressure to shorten the periods or to grant exemptions to influential traders. Some historians therefore argue that the history of quarantine is better understood as a continuing contest between commerce and caution than as a steady march of scientific enlightenment. The nineteenth century lends support to this view. When delegates assembled in Paris in 1851 to harmonise quarantine regulations against epidemic diseases, they failed to reach lasting agreement, partly because governments disagreed about whether cholera was contagious at all; it has been suggested that states with the most to lose from interrupted trade were notably reluctant to accept that it was."
+      },
+      {
+        "label": "F",
+        "text": "The acceptance of germ theory in the later nineteenth century gave quarantine a firmer rationale, allowing periods to be tied to the incubation times of particular diseases rather than to a symbolic number. It did not, however, make the practice fairer. Quarantine had long fallen hardest on the poor and on foreigners, and the new confidence of bacteriology sometimes licensed fresh prejudice. When plague was suspected in San Francisco in 1900, officials cordoned off Chinatown, though the disease was not confined to its residents, and a federal court later ruled the measure discriminatory. Such episodes illustrate a recurrent danger: that a procedure justified by collective safety becomes a means of singling out groups already viewed with suspicion."
+      },
+      {
+        "label": "G",
+        "text": "Recent outbreaks, from SARS in 2003 onwards, have revived these old debates. Modern states can enforce isolation with technologies unimaginable to the Ragusan magistrates, yet history suggests that coercion alone is a fragile foundation. Where people distrust the authorities, or cannot afford to forgo income, they find ways of evading restrictions, and the measure forfeits the very protection it was designed to provide. The lesson of six centuries is therefore less about the optimal number of days than about legitimacy: quarantine works best when it is perceived as fair, when its burdens are shared, and when those confined are supported rather than merely contained."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the figure of forty owed as much to religious symbolism as to any empirical finding"
+              }
+            ],
+            "question": "What does the writer suggest about the forty-day period associated with quarantine?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It was derived from careful observation of how long plague took to develop."
+              },
+              {
+                "key": "B",
+                "text": "It was shaped by religious tradition at least as much as by evidence."
+              },
+              {
+                "key": "C",
+                "text": "It was first imposed by Venetian authorities on the basis of Scripture."
+              },
+              {
+                "key": "D",
+                "text": "It was adopted because earlier, shorter periods had proved ineffective."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "such a reading may flatter the officials concerned"
+              },
+              {
+                "paragraph": "B",
+                "quote": "chosen by analogy rather than by experiment"
+              }
+            ],
+            "question": "What is the writer's attitude towards the view that Ragusa's regulation marked the birth of public health?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It overlooks the originality of the city's legal approach."
+              },
+              {
+                "key": "B",
+                "text": "It credits the officials with more scientific understanding than they possessed."
+              },
+              {
+                "key": "C",
+                "text": "It ignores the fact that the thirty-day period had been tested."
+              },
+              {
+                "key": "D",
+                "text": "It is contradicted by the later extension of the period to forty days."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "they imposed isolation because it seemed to work, and left the philosophers to argue about why"
+              }
+            ],
+            "question": "According to paragraph D, how did officials deal with the conflict between miasma theory and the practice of isolation?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They rejected miasma theory in favour of a theory of contagion."
+              },
+              {
+                "key": "B",
+                "text": "They developed a new doctrine combining both ideas."
+              },
+              {
+                "key": "C",
+                "text": "They acted on practical results without settling the theoretical question."
+              },
+              {
+                "key": "D",
+                "text": "They waited for philosophers to explain the disease before acting."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The nineteenth century lends support to this view."
+              },
+              {
+                "paragraph": "E",
+                "quote": "a continuing contest between commerce and caution"
+              }
+            ],
+            "question": "Why does the writer refer to the Paris conference of 1851?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To show that a scientific consensus on contagion had emerged"
+              },
+              {
+                "key": "B",
+                "text": "To provide support for the view that commercial interests shaped quarantine policy"
+              },
+              {
+                "key": "C",
+                "text": "To demonstrate that cholera was considered more dangerous than plague"
+              },
+              {
+                "key": "D",
+                "text": "To argue that international cooperation on quarantine is impossible"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Early quarantine institutions",
+        "text": "Ragusa, 1377\n- Arrivals from infected regions had to wait on offshore {{5}} before entering the city\nVenice, 1423\n- A plague {{6}} was founded on a small island in the lagoon\n- Ships needed a bill of health certifying that the port of departure was free of {{7}}\nLimits of early quarantine\n- The main carriers of plague were {{8}} living on rats, which could evade a cordon",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "wait thirty days on offshore islands before entering the city"
+              }
+            ],
+            "acceptedAnswers": [
+              "islands"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "it founded a plague hospital on a small island in its lagoon"
+              }
+            ],
+            "acceptedAnswers": [
+              "hospital"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "certifying that their port of departure was free of disease"
+              }
+            ],
+            "acceptedAnswers": [
+              "disease"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Plague is carried chiefly by fleas living on rats"
+              }
+            ],
+            "acceptedAnswers": [
+              "fleas"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "wait thirty days on offshore islands"
+              }
+            ],
+            "question": "For how long were arrivals at Ragusa originally required to wait?",
+            "acceptedAnswers": [
+              "thirty days",
+              "thirty"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "miasma theory, which held that illness arose from corrupted air rising from rotting matter"
+              }
+            ],
+            "question": "Which theory held that illness arose from corrupted air rising from rotting matter?",
+            "acceptedAnswers": [
+              "miasma theory",
+              "miasma"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "When delegates assembled in Paris in 1851 to harmonise quarantine regulations"
+              }
+            ],
+            "question": "In which city did delegates meet in 1851 to harmonise quarantine regulations?",
+            "acceptedAnswers": [
+              "Paris"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "a federal court later ruled the measure discriminatory"
+              }
+            ],
+            "question": "What kind of court later ruled the San Francisco quarantine of Chinatown discriminatory?",
+            "acceptedAnswers": [
+              "federal court"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

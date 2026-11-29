@@ -1,0 +1,426 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b55-how-the-ancient-egyptian-pyramids-were-built",
+    "targetBand": 5.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4569,
+        "completionTokens": 6261,
+        "cost": 0.071748
+      },
+      "verifier": {
+        "promptTokens": 1583,
+        "completionTokens": 1182,
+        "cost": 0.00561975
+      },
+      "totalCost": 0.07736775000000001
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B states that 'Early writers believed that thousands of slaves built the pyramids.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph C notes that cutting blocks from nearby quarries 'saved a great deal of effort.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that scientists 'found that wet sand is easier to pull a load across than dry sand.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E explains that 'Nobody knows exactly how the blocks were lifted into place' but 'Most experts agree that ramps were used.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "town",
+        "verifierReason": "Paragraph B mentions that 'archaeologists have found the remains of a town where the builders lived.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "meat",
+        "verifierReason": "Paragraph B states that 'Workers were given bread, beer and meat.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "Aswan",
+        "verifierReason": "Paragraph C states that granite for the burial chambers 'was brought from Aswan'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "boat",
+        "verifierReason": "Paragraph D explains that the papyri describe Merer's crew 'carrying limestone by boat along the Nile to Giza.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "copper tools",
+        "verifierReason": "Paragraph C states that 'They cut the softer stone with copper tools'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "2013",
+        "verifierReason": "Paragraph D notes that 'In 2013, archaeologists found papyrus documents at Wadi al-Jarf'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "water",
+        "verifierReason": "Paragraph D mentions a wall painting showing 'a man pouring water onto sand in front of a sledge.'",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "white limestone",
+        "verifierReason": "Paragraph F states that 'workers added a smooth outer layer of white limestone.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:54:14.882Z"
+  },
+  "passage": {
+    "slug": "b55-how-the-ancient-egyptian-pyramids-were-built",
+    "title": "How the Ancient Egyptian Pyramids Were Built",
+    "track": "academic",
+    "difficulty": 5.5,
+    "topic": "History and archaeology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The pyramids of Egypt are among the oldest large stone buildings in the world. Most were built more than 4,000 years ago as tombs for kings, who were called pharaohs. The largest, the Great Pyramid at Giza, was built for a pharaoh named Khufu. It was originally about 146 metres high and contains more than two million stone blocks. For many years, people have asked a simple question. How did the Egyptians build such a huge structure without modern machines?"
+      },
+      {
+        "label": "B",
+        "text": "Early writers believed that thousands of slaves built the pyramids. Modern evidence does not support this idea. Near the Giza pyramids, archaeologists have found the remains of a town where the builders lived. The town had bakeries, a brewery and sleeping areas. Workers were given bread, beer and meat. Some builders were buried in simple tombs close to the pyramids, which was an honour. Experts think a small group of skilled workers stayed all year. Farmers may have joined them when the Nile flooded their fields and they could not grow crops."
+      },
+      {
+        "label": "C",
+        "text": "The stone came from several places. Most of the blocks were cut from limestone quarries very close to the building site. This saved a great deal of effort. Finer white limestone came from Tura, on the other side of the Nile. Hard granite, used for the burial chambers, was brought from Aswan, about 800 kilometres to the south. The workers had no iron tools. They cut the softer stone with copper tools and used harder stone pounders to shape the granite."
+      },
+      {
+        "label": "D",
+        "text": "Moving the blocks was a major task. On land, workers placed them on wooden sledges and pulled them with ropes. A wall painting from a later tomb shows a man pouring water onto sand in front of a sledge. Scientists have tested this method. They found that wet sand is easier to pull a load across than dry sand. Boats were also important. In 2013, archaeologists found papyrus documents at Wadi al-Jarf, near the Red Sea. They were written by an official called Merer. They describe his crew carrying limestone by boat along the Nile to Giza. The best time for this work was the flood season, when higher water let boats travel closer to the building site."
+      },
+      {
+        "label": "E",
+        "text": "Nobody knows exactly how the blocks were lifted into place. Most experts agree that ramps were used. Some think a long straight ramp was built against the side of the pyramid. Others suggest a ramp that wound around the pyramid like a spiral. A third idea is that a ramp was built inside the structure. Each theory has problems, and the real method may have combined several ideas. The builders also had to plan carefully. The sides of the Great Pyramid face almost exactly north, south, east and west. Its base is also nearly level. This shows that Egyptian surveyors were highly skilled."
+      },
+      {
+        "label": "F",
+        "text": "When the main structure was finished, workers added a smooth outer layer of white limestone. This made the pyramid shine in the sunlight. Most of this casing has since been removed, and much of it was reused in later buildings. The Great Pyramid remained the tallest human-made structure in the world for many centuries. Today, discoveries such as the workers' town and Merer's papyri continue to change how we understand this achievement."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Early writers believed that thousands of slaves built the pyramids."
+              }
+            ],
+            "question": "According to the writer, who did early writers believe built the pyramids?",
+            "options": [
+              {
+                "key": "A",
+                "text": "paid farmers"
+              },
+              {
+                "key": "B",
+                "text": "slaves"
+              },
+              {
+                "key": "C",
+                "text": "foreign soldiers"
+              },
+              {
+                "key": "D",
+                "text": "priests"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "This saved a great deal of effort."
+              }
+            ],
+            "question": "Why were most of the blocks cut from quarries close to the building site?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It reduced the amount of work needed."
+              },
+              {
+                "key": "B",
+                "text": "The stone there was harder than granite."
+              },
+              {
+                "key": "C",
+                "text": "The stone there was whiter and finer."
+              },
+              {
+                "key": "D",
+                "text": "It meant fewer copper tools were needed."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "wet sand is easier to pull a load across than dry sand"
+              }
+            ],
+            "question": "What did scientists discover when they tested the wall painting method?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Sledges move faster on dry sand."
+              },
+              {
+                "key": "B",
+                "text": "Wet sand is easier to pull a load across."
+              },
+              {
+                "key": "C",
+                "text": "Water makes ropes stronger."
+              },
+              {
+                "key": "D",
+                "text": "Sand slows boats on the Nile."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Nobody knows exactly how the blocks were lifted into place."
+              },
+              {
+                "paragraph": "E",
+                "quote": "Most experts agree that ramps were used."
+              }
+            ],
+            "question": "What does the writer say about how the blocks were lifted into place?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Experts agree that a spiral ramp was used."
+              },
+              {
+                "key": "B",
+                "text": "Cranes were used on the highest levels."
+              },
+              {
+                "key": "C",
+                "text": "Experts are not sure of the method, although they favour ramps."
+              },
+              {
+                "key": "D",
+                "text": "The method was described in Merer's papyri."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Building the Great Pyramid",
+        "text": "Workers\n- Archaeologists found a {{5}} where the builders lived.\n- Builders were given bread, beer and {{6}}.\nStone\n- Granite for the burial chambers came from {{7}}.\nTransport\n- Merer's crew carried limestone to Giza by {{8}}.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "archaeologists have found the remains of a town where the builders lived"
+              }
+            ],
+            "acceptedAnswers": [
+              "town"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Workers were given bread, beer and meat."
+              }
+            ],
+            "acceptedAnswers": [
+              "meat"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Hard granite, used for the burial chambers, was brought from Aswan"
+              }
+            ],
+            "acceptedAnswers": [
+              "Aswan"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "They describe his crew carrying limestone by boat along the Nile to Giza."
+              }
+            ],
+            "acceptedAnswers": [
+              "boat"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "They cut the softer stone with copper tools"
+              }
+            ],
+            "question": "What did the workers use to cut the softer stone?",
+            "acceptedAnswers": [
+              "copper tools"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "In 2013, archaeologists found papyrus documents at Wadi al-Jarf"
+              }
+            ],
+            "question": "In which year did archaeologists find the papyrus documents at Wadi al-Jarf?",
+            "acceptedAnswers": [
+              "2013"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "shows a man pouring water onto sand in front of a sledge"
+              }
+            ],
+            "question": "What does the wall painting show a man pouring onto sand?",
+            "acceptedAnswers": [
+              "water"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "workers added a smooth outer layer of white limestone"
+              }
+            ],
+            "question": "What material formed the smooth outer layer of the finished pyramid?",
+            "acceptedAnswers": [
+              "white limestone",
+              "limestone"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

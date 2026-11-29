@@ -1,0 +1,450 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-fairness-in-algorithmic-decision-making",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 13137,
+        "completionTokens": 12620,
+        "cost": 0.152474
+      },
+      "verifier": {
+        "promptTokens": 1988,
+        "completionTokens": 1658,
+        "cost": 0.0077085
+      },
+      "totalCost": 0.1601825
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph B explains that removing protected characteristics has little effect because other variables, such as postcode, act as proxies that reconstruct the denied information.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph D states that the disagreement was over which kind of fairness ought to take precedence, as different measures cannot generally be satisfied at the same time.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph E notes that embedding one definition in code means taking a political decision while appearing to make a technical one.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "F",
+        "verifierReason": "Paragraph F notes that a formula can be tested repeatedly and its disparities measured, whereas the intuitions of human decision-makers cannot.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "historical",
+        "verifierReason": "Paragraph B refers to a 'model trained on historical hiring records'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "merit",
+        "verifierReason": "Paragraph B states the model may treat the pattern 'as a predictor of merit rather than as a legacy of discrimination'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "postcode",
+        "verifierReason": "Paragraph B mentions 'postcode being the commonly cited example' of variables acting as proxies.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "reflection",
+        "verifierReason": "Paragraph B states the bias is 'a faithful reflection of the world the data describe'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D explains that attempting to equalise one fairness measure forces others apart, meaning both parties' distinct fairness claims could be true at once.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E states the objection is reinforced by opacity, which 'makes it hard for those affected to contest a decision they cannot understand'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph F notes defenders argue the relevant comparison is not with an ideal judge but with real, flawed human decision-makers.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "D"
+        ],
+        "verifierReason": "Paragraph G concludes that fairness 'is better understood as a matter of accountable procedure than of mathematical proof'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:08:21.059Z"
+  },
+  "passage": {
+    "slug": "b85-fairness-in-algorithmic-decision-making",
+    "title": "Can an Algorithm Be Fair?",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Fairness in algorithmic decision-making",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Algorithms now assist with decisions that were once reserved for human judgement: who is granted a loan, which applicants are shortlisted for interview, how likely a defendant is to reoffend. Their advocates argue that such systems are, by their nature, more consistent than the officials they supplement, since a formula does not tire, harbour prejudice or favour acquaintances. Yet a series of public controversies over the past decade has undermined the assumption that computation guarantees impartiality, and has prompted a more searching question: what, precisely, would it mean for an automated decision to be fair?"
+      },
+      {
+        "label": "B",
+        "text": "The most intuitive source of unfairness lies in the data from which systems learn. A model trained on historical hiring records, for instance, will detect that certain kinds of candidates were rarely hired in the past, and may treat that pattern as a predictor of merit rather than as a legacy of discrimination. Removing a protected characteristic such as race or sex from the inputs offers little remedy, because other variables, postcode being the commonly cited example, can act as proxies that allow the model to reconstruct the very information it was denied. The bias is thus not an aberration to be filtered out but a faithful reflection of the world the data describe."
+      },
+      {
+        "label": "C",
+        "text": "It might be supposed that the solution is simply to define fairness mathematically and to require systems to satisfy the definition. Computer scientists have indeed proposed numerous candidates. One demands that people from different groups have the same chance of receiving a favourable outcome; another demands that, among those who genuinely merit a favourable outcome, the same proportion in each group actually receives it; a third requires that a given risk score should mean the same thing whichever group an individual belongs to. Each definition captures a plausible moral intuition, and each has its defenders."
+      },
+      {
+        "label": "D",
+        "text": "The difficulty is that these definitions cannot, in general, be satisfied simultaneously. Researchers have demonstrated that, except in highly artificial circumstances, namely where the system is perfectly accurate or where the underlying rates of the predicted outcome are identical across groups, any attempt to equalise one measure will force others apart. This result helps to explain a dispute over a widely used recidivism tool. Critics observed that its errors fell unevenly on different groups, while its developers replied that its scores were equally predictive for all. Both claims could be true at once. The disagreement was therefore not about arithmetic but about which kind of fairness ought to take precedence, a question that mathematics alone cannot settle."
+      },
+      {
+        "label": "E",
+        "text": "Some philosophers conclude that the search for a single technical standard is misconceived. Fairness, they contend, is a contested social value whose meaning shifts with context: in a medical screening programme, a false negative may be far graver than a false positive, whereas in criminal justice the reverse may hold. To embed one definition in code is thus to take a political decision while appearing to make a technical one. This objection is reinforced by a further problem, that of opacity. Many of the most accurate models are so complex that even their designers cannot readily explain individual outcomes, which makes it hard for those affected to contest a decision they cannot understand."
+      },
+      {
+        "label": "F",
+        "text": "Not everyone accepts that the case against algorithms is so damning. Defenders point out that the relevant comparison is not between an algorithm and an ideal, impartial judge, but between an algorithm and the human decision-makers it replaces, whose prejudices are undeniably real and far harder to audit. A formula can be tested repeatedly on fresh cases and its disparities measured; the intuitions of an interviewer cannot. On this view, the scrutiny forced upon automated systems may ultimately make discrimination easier to detect than it ever was when decisions were taken behind closed doors, even if it cannot make discrimination vanish."
+      },
+      {
+        "label": "G",
+        "text": "What emerges from these competing positions is not a technical fix but a need for institutional arrangements. Organisations could be required to state which conception of fairness a system embodies, to publish evidence about its performance across different groups, and to offer individuals a meaningful route of appeal. Such measures would not dissolve the underlying trade-offs, but they would ensure that those trade-offs are made openly and answerably, rather than being quietly buried in software. Fairness, in short, is better understood as a matter of accountable procedure than of mathematical proof."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "it turns a contested social judgement into an apparently technical one."
+          },
+          {
+            "key": "B",
+            "text": "the groups concerned have identical underlying rates of the predicted outcome."
+          },
+          {
+            "key": "C",
+            "text": "other variables can allow the model to recover the information that was removed."
+          },
+          {
+            "key": "D",
+            "text": "the designers deliberately conceal how the model reaches its decisions."
+          },
+          {
+            "key": "E",
+            "text": "they gave priority to different conceptions of fairness."
+          },
+          {
+            "key": "F",
+            "text": "their disparities can be measured in a way that human prejudices cannot."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "other variables, postcode being the commonly cited example, can act as proxies"
+              }
+            ],
+            "beginning": "Deleting a protected characteristic from a model's inputs is of limited value because",
+            "answer": "C"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "not about arithmetic but about which kind of fairness ought to take precedence"
+              }
+            ],
+            "beginning": "The critics and the developers of the recidivism tool disagreed because",
+            "answer": "E"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "To embed one definition in code is thus to take a political decision while appearing to make a technical one."
+              }
+            ],
+            "beginning": "Writing a single definition of fairness into software is problematic because",
+            "answer": "A"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "A formula can be tested repeatedly on fresh cases and its disparities measured; the intuitions of an interviewer cannot."
+              }
+            ],
+            "beginning": "Defenders of algorithmic decision-making maintain that",
+            "answer": "F"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "How bias can enter an automated hiring system",
+        "steps": [
+          "A model is trained on {{5}} hiring records.",
+          "The model detects that certain kinds of candidates were rarely hired in the past.",
+          "The pattern is treated as a predictor of {{6}}, not as evidence of discrimination.",
+          "A protected characteristic is removed from the inputs.",
+          "Other variables, such as {{7}}, act as proxies and allow the information to be reconstructed.",
+          "The resulting bias is a faithful {{8}} of the world described by the data."
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "A model trained on historical hiring records"
+              }
+            ],
+            "acceptedAnswers": [
+              "historical"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "may treat that pattern as a predictor of merit rather than as a legacy of discrimination"
+              }
+            ],
+            "acceptedAnswers": [
+              "merit"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "postcode being the commonly cited example"
+              }
+            ],
+            "acceptedAnswers": [
+              "postcode"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "a faithful reflection of the world the data describe"
+              }
+            ],
+            "acceptedAnswers": [
+              "reflection"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "any attempt to equalise one measure will force others apart"
+              },
+              {
+                "paragraph": "D",
+                "quote": "Both claims could be true at once."
+              }
+            ],
+            "question": "According to paragraph D, why could both the critics and the developers of the recidivism tool be correct?",
+            "options": [
+              {
+                "key": "A",
+                "text": "One side had made an arithmetical error that did not affect the overall result."
+              },
+              {
+                "key": "B",
+                "text": "They were using different measures of fairness, which generally cannot be equalised together."
+              },
+              {
+                "key": "C",
+                "text": "The tool was perfectly accurate, so no group could be disadvantaged."
+              },
+              {
+                "key": "D",
+                "text": "The underlying rates of reoffending were identical across the groups."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "which makes it hard for those affected to contest a decision they cannot understand"
+              }
+            ],
+            "question": "What does the writer suggest about the opacity of complex models in paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It affects only the least accurate systems."
+              },
+              {
+                "key": "B",
+                "text": "It strengthens the objection by making it harder for people to challenge outcomes."
+              },
+              {
+                "key": "C",
+                "text": "It is caused by designers' reluctance to share information."
+              },
+              {
+                "key": "D",
+                "text": "It could be removed if fairness were defined more narrowly."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the relevant comparison is not between an algorithm and an ideal, impartial judge"
+              }
+            ],
+            "question": "How does the writer present the argument of the defenders of algorithms in paragraph F?",
+            "options": [
+              {
+                "key": "A",
+                "text": "As proof that automated systems are fairer than human decision-makers."
+              },
+              {
+                "key": "B",
+                "text": "As a shift towards a more realistic basis of comparison."
+              },
+              {
+                "key": "C",
+                "text": "As an argument that overlooks how difficult human bias is to audit."
+              },
+              {
+                "key": "D",
+                "text": "As dependent on decisions continuing to be made in private."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "Fairness, in short, is better understood as a matter of accountable procedure than of mathematical proof."
+              }
+            ],
+            "question": "Which statement best reflects the writer's conclusion in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Institutional measures can remove the trade-offs between different kinds of fairness."
+              },
+              {
+                "key": "B",
+                "text": "Organisations should stop using algorithms until a single definition of fairness is agreed."
+              },
+              {
+                "key": "C",
+                "text": "The right of appeal matters more than any publication of evidence about performance."
+              },
+              {
+                "key": "D",
+                "text": "Fairness is secured more by answerable procedures than by mathematical demonstration."
+              }
+            ],
+            "answer": [
+              "D"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

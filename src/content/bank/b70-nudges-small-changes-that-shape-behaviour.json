@@ -1,0 +1,431 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-nudges-small-changes-that-shape-behaviour",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4605,
+        "completionTokens": 9289,
+        "cost": 0.1021
+      },
+      "verifier": {
+        "promptTokens": 2036,
+        "completionTokens": 1821,
+        "cost": 0.00835575
+      },
+      "totalCost": 0.11045574999999999
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph G states that nudges are 'one instrument among several' and 'a valuable supplement to older tools', rather than a replacement.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph C explains that defaults work largely because 'inertia is powerful: most people accept whatever demands the least effort'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D mentions the establishment of specialist units such as the Behavioural Insights Team, but does not compare their financial savings to their operating costs.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph E notes that experiments show informing people about a default 'does not always diminish its influence'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph F notes that published estimates 'may be inflated' because studies with dramatic findings are more likely to appear in journals.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states a nudge alters behaviour 'without forbidding any option or significantly changing economic incentives', whereas a substantial tax alters economic incentives.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph B states advocates argue that 'because such errors are predictable, careful design can steer people away from them'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C notes that although presumed consent tends to produce higher rates, 'other factors, including hospital practice, also matter'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E explains defenders' view that 'every environment influences behaviour' and the question is not whether choices are shaped, but in whose interest.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "manipulation",
+        "verifierReason": "Paragraph E states critics see steering people by exploiting cognitive weaknesses as 'a subtle form of manipulation'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "larger scale",
+        "verifierReason": "Paragraph F notes that 'attempts to reproduce them at larger scale have frequently yielded smaller effects'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "journals",
+        "verifierReason": "Paragraph F explains that 'studies reporting dramatic results are more likely to appear in journals'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "structural measures",
+        "verifierReason": "Paragraph F mentions the concern that nudges may 'divert attention from structural measures, such as stricter regulation'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:00:30.536Z"
+  },
+  "passage": {
+    "slug": "b70-nudges-small-changes-that-shape-behaviour",
+    "title": "Nudges: Small Changes That Shape Behaviour",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "Behavioural science and public policy",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For most of the twentieth century, governments seeking to change public behaviour relied on three broad instruments: laws that forbid or require certain actions, taxes and subsidies that alter the financial cost of choices, and information campaigns that try to persuade. Since the early 2000s, a fourth approach has attracted considerable attention. Popularised by Richard Thaler and Cass Sunstein in their 2008 book Nudge, it involves redesigning the setting in which decisions are made, so that the option judged to be beneficial becomes easier or more natural to choose. Thaler and Sunstein defined a nudge as a feature of that setting which predictably alters behaviour without forbidding any option or significantly changing economic incentives."
+      },
+      {
+        "label": "B",
+        "text": "The intellectual foundation of the idea lies in behavioural economics, which questions the assumption that individuals weigh costs and benefits with perfect consistency. Research in psychology has repeatedly shown that human attention is limited, that people dislike losses more than they value equivalent gains, and that they are strongly influenced by what others around them are doing. To cope with this complexity, people rely on mental shortcuts, which generally serve them well but can produce systematic errors in particular circumstances. Advocates of nudging argue that, because such errors are predictable, careful design can steer people away from them without requiring anyone to give up their freedom of choice."
+      },
+      {
+        "label": "C",
+        "text": "The best-known nudge is the default option. In many countries, employees are now enrolled automatically in a workplace pension scheme and must take action if they wish to leave it, whereas previously they had to take action in order to join. Participation rates rose markedly after such reforms, even though workers' freedom to opt out remained intact. A similar logic has been applied to organ donation, where countries that presume consent have tended to report higher consent rates than those requiring explicit agreement, although other factors, including hospital practice, also matter. Defaults seem to work largely because inertia is powerful: most people accept whatever demands the least effort, especially when a decision feels complicated or unimportant."
+      },
+      {
+        "label": "D",
+        "text": "Other nudges draw on social comparison or on the way information is presented. Tax authorities in several countries have found that reminder letters stating that most people in the recipient's locality had already paid on time prompted more prompt payments than standard demands did. Cafeterias that place fruit at eye level and confectionery at the back of the display tend to sell more of the former. Such interventions are attractive to policymakers because they are typically inexpensive, can be tested rapidly on small groups and do not require new legislation. Several governments have therefore established specialist units to apply these methods systematically, and one of the earliest, the Behavioural Insights Team, was set up in the United Kingdom in 2010."
+      },
+      {
+        "label": "E",
+        "text": "Nudging has nevertheless provoked ethical objections. Critics contend that steering people by exploiting their cognitive weaknesses is a subtle form of manipulation, particularly when individuals are unaware that their choices are being shaped. Some also argue that governments should treat citizens as capable of reasoned deliberation rather than as subjects to be managed. Defenders respond that every environment influences behaviour, so that a cafeteria must arrange its food in some order and a form must have some default; the real question, they say, is not whether choices will be shaped but in whose interest. Experiments have also indicated that informing people about a default does not always diminish its influence, which weakens the claim that nudges depend on concealment."
+      },
+      {
+        "label": "F",
+        "text": "A separate line of criticism concerns evidence. Early demonstrations of nudges were often striking, yet attempts to reproduce them at larger scale have frequently yielded smaller effects. Some reviews have suggested that published estimates may be inflated, because studies reporting dramatic results are more likely to appear in journals than those finding little or nothing. Context also matters: a nudge that works in one country or population may fail in another where norms, institutions or incomes differ. There is a further concern that emphasis on modest individual-level interventions may divert attention from structural measures, such as stricter regulation, which could achieve larger changes in problems like obesity or pollution."
+      },
+      {
+        "label": "G",
+        "text": "It would be mistaken, however, to conclude that nudges are either a revolution in public policy or a passing fashion. The more defensible position is that they are one instrument among several, most useful where the desired behaviour is widely endorsed but undermined by inertia or inattention, and least useful where it conflicts with strong interests or habits. Their proper use therefore demands rigorous trials, openness about methods and a willingness to combine them with conventional measures. If those conditions are met, nudges may prove a valuable supplement to older tools; if they are not, they risk offering the appearance of action in place of its substance."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the reading passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "a fourth approach has attracted considerable attention"
+              },
+              {
+                "paragraph": "G",
+                "quote": "they are one instrument among several"
+              }
+            ],
+            "statement": "The writer suggests that nudges have replaced the older instruments of public policy.",
+            "answer": "NO"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Defaults seem to work largely because inertia is powerful"
+              }
+            ],
+            "statement": "The writer regards people's tendency to follow the easiest course as the main reason why default options are effective.",
+            "answer": "YES"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Government units that apply nudges have saved more public money than they have cost to run.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "informing people about a default does not always diminish its influence"
+              }
+            ],
+            "statement": "The writer claims that telling people about a nudge always weakens its influence.",
+            "answer": "NO"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "published estimates may be inflated"
+              }
+            ],
+            "statement": "The writer considers that the reported success of nudges may give an over-optimistic impression.",
+            "answer": "YES"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "without forbidding any option or significantly changing economic incentives"
+              }
+            ],
+            "question": "Which of the following would fall outside Thaler and Sunstein's definition of a nudge?",
+            "options": [
+              {
+                "key": "A",
+                "text": "placing healthier foods at the start of a canteen counter"
+              },
+              {
+                "key": "B",
+                "text": "introducing a substantial tax on sugary drinks"
+              },
+              {
+                "key": "C",
+                "text": "telling residents how their energy use compares with that of their neighbours"
+              },
+              {
+                "key": "D",
+                "text": "pre-selecting a choice on an application form that people can change"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "because such errors are predictable, careful design can steer people away from them"
+              }
+            ],
+            "question": "According to paragraph B, why do advocates believe that careful design can improve decisions?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The mistakes people make follow patterns, so they can be anticipated and countered."
+              },
+              {
+                "key": "B",
+                "text": "People are generally unable to make sensible decisions without guidance."
+              },
+              {
+                "key": "C",
+                "text": "Mental shortcuts are harmful and should be removed from decision-making."
+              },
+              {
+                "key": "D",
+                "text": "Freedom of choice is the main source of poor decisions."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "although other factors, including hospital practice, also matter"
+              }
+            ],
+            "question": "What does the writer imply about organ donation figures in paragraph C?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Presumed consent guarantees a higher rate of donation."
+              },
+              {
+                "key": "B",
+                "text": "Differences between countries may not be explained by defaults alone."
+              },
+              {
+                "key": "C",
+                "text": "Hospital practice has no effect on how many organs are donated."
+              },
+              {
+                "key": "D",
+                "text": "The way consent is requested has no influence on registration."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "every environment influences behaviour, so that a cafeteria must arrange its food in some order"
+              }
+            ],
+            "question": "What is the defenders' main argument in response to the charge of manipulation in paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Nudges are acceptable provided that people are not told about them."
+              },
+              {
+                "key": "B",
+                "text": "Since settings always influence behaviour, avoiding all influence is impossible."
+              },
+              {
+                "key": "C",
+                "text": "Citizens usually prefer to be managed by their governments."
+              },
+              {
+                "key": "D",
+                "text": "Commercial organisations manipulate people more than governments do."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Doubts about nudging",
+        "text": "Critics raise both ethical and empirical concerns. Some see nudging as a subtle form of {{10}}, especially when people do not realise that their choices are being shaped. On the evidence, attempts to reproduce early results at {{11}} have often produced smaller effects, and published estimates may be inflated because dramatic findings are more likely to appear in {{12}}. A further worry is that a focus on individual behaviour may distract attention from {{13}}, such as stricter regulation.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a subtle form of manipulation"
+              }
+            ],
+            "acceptedAnswers": [
+              "manipulation"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "attempts to reproduce them at larger scale have frequently yielded smaller effects"
+              }
+            ],
+            "acceptedAnswers": [
+              "larger scale"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "studies reporting dramatic results are more likely to appear in journals than those finding little or nothing"
+              }
+            ],
+            "acceptedAnswers": [
+              "journals"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "may divert attention from structural measures, such as stricter regulation"
+              }
+            ],
+            "acceptedAnswers": [
+              "structural measures"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

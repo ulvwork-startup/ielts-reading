@@ -64,6 +64,9 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - First-time / reset DB: `npm run db:setup` (migrate + seed into `data/local.db`)
 - After changing `src/db/schema.ts`: `npm run db:generate` then `npm run db:migrate`
 - Dev server: `npm run dev` (http://localhost:3000)
+- Generate content (costs OpenRouter credit): `npm run content:generate -- --trial` (2 passages) | `-- --limit N` | `-- --only <spec-id>` | no flag = rest of the 60-passage plan (resumable). Summary: `npm run content:report`. Log: `data/generation-log.jsonl`.
+- After generating or reviewing: `npm run content:export` writes the bank to `src/content/bank/*.json` (commit it; `db:seed` restores it, `db:seed -- --no-bank` skips it). `npm run content:reprofile` recomputes vocabulary profiles.
+- Rebuild word lists from the official CSVs: `npx tsx scripts/build-wordlists.ts <folder>`
 - Lint / types: `npm run lint`, `npm run typecheck`
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
 - E2E tests: `npm run test:e2e` (builds, serves on :3100 with its own `data/e2e.db`, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
@@ -78,6 +81,11 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Scoring lives only in `src/lib/practice/grading.ts` (pure, unit-tested). Over-limit typed answers are wrong; "choose TWO" MC gives one mark per correct letter, zero if too many letters.
 - Highlights/notes are per-browser (localStorage `ielts:highlights:<slug>`); attempts, answers, error log and mastery are in the DB for the single `local` user.
 - Server components that read the DB: wrap in `<Suspense>` and call `await connection()` first (Next 16 Cache Components would otherwise prerender DB data at build time).
+- Content pipeline (`src/lib/generation/`): generator (`OPENROUTER_MODEL_CONTENT`) writes JSON → `checkCandidate` (Zod + `validatePassage` + group plan) with up to 2 repair rounds → a different model (`OPENROUTER_MODEL_VERIFY`, default `google/gemini-3.8-flash`) answers blind from `toPublicPassage` → `decideStatus`: full agreement + vocabulary within ±1.5 band = approved; ≤3 disagreements and ≤20% of marks = needs_review; more = rejected. Only `approved` passages reach learners (`listPassages`/`getPassageBySlug` default).
+- Bank plan: `src/lib/generation/plan.ts` (10 bands × 6 topics, spec id = slug). Generator prompt forbids invented statistics/studies/people; spot-check facts when reviewing.
+- `/review` (approve/reject) has no auth yet: gate it behind an admin role when auth lands.
+- OpenRouter is called with plain `fetch` (`src/lib/generation/openrouter.ts`); `usage.cost` comes back on every response.
+- Lexical profile (`src/lib/content/lexical.ts`) is computed in `upsertPassage`. `estimateDifficulty` is a vocabulary-only sanity check (frequency lists miss concrete everyday words); the passage's `difficulty` is the target band.
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 

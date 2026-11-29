@@ -1,0 +1,423 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-the-science-of-animal-camouflage",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4575,
+        "completionTokens": 7232,
+        "cost": 0.08147
+      },
+      "verifier": {
+        "promptTokens": 1748,
+        "completionTokens": 1642,
+        "cost": 0.0074685
+      },
+      "totalCost": 0.0889385
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph A states that for a long time, scientists assumed the aim was simply to match surroundings, not realising it was far more complicated.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A explains that what looks like a perfect disguise to one species may be obvious to another.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage discusses disruptive colouration in paragraph C, but does not compare its prevalence between tropical and cooler regions.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph D states that countershading is found in many fish, birds and mammals, not only in aquatic animals.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph F notes that dazzle patterns did not make ships invisible, but were intended to make it harder for an observer to judge speed and direction.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph A notes that scientists initially assumed the aim of camouflage was simply to match the surroundings.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph B states that the example suggests natural selection can alter the appearance of a whole population within a relatively small number of generations.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C states that patterns reaching the edge of the body were more effective at breaking up the outline than those kept away from the edge.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "D"
+        ],
+        "verifierReason": "Paragraph D explains that countershading reduces the gradient of shading that makes an animal look solid, making the body appear flatter.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "pigment sacs",
+        "verifierReason": "Paragraph E states that cuttlefish contain thousands of tiny pigment sacs in the skin.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "muscles",
+        "verifierReason": "Paragraph E explains that these sacs are expanded or contracted by muscles.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "colour-blind",
+        "verifierReason": "Paragraph E notes that curiously, cuttlefish appear to be colour-blind.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "communication",
+        "verifierReason": "Paragraph E states that chameleons' colour changes are used largely for communication between individuals rather than for concealment.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:56:30.934Z"
+  },
+  "passage": {
+    "slug": "b60-the-science-of-animal-camouflage",
+    "title": "The Science of Animal Camouflage",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Biology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Camouflage is one of the most widespread defences in the natural world. Many animals have evolved colours and patterns that make them difficult to detect against their background. For a long time, scientists assumed that the aim was simply to match the surroundings, but research over the past century has shown that the reality is far more complicated. Predators do not all see the world in the same way, and what looks like a perfect disguise to one species may be obvious to another. Birds, for example, can detect ultraviolet light, which humans cannot, while many mammals have much poorer colour vision than people."
+      },
+      {
+        "label": "B",
+        "text": "The simplest form of concealment is background matching, in which an animal's colour and texture resemble the surface on which it usually rests. The peppered moth is a classic illustration. In the nineteenth century, dark forms of this British moth became common near industrial cities, where soot had blackened tree trunks, and many biologists link this change to predation by birds, which found pale moths easier to see. When air pollution later fell, pale forms became more frequent again. The example suggests that natural selection can alter the appearance of a whole population within a relatively small number of generations."
+      },
+      {
+        "label": "C",
+        "text": "Matching the background is not always enough, however, because a predator can still recognise an animal by its shape. Many species therefore carry bold markings that break up the outline of the body, a strategy known as disruptive colouration. Predators searching for a familiar outline may overlook an animal whose shape has been visually fragmented in this way. Experiments using artificial prey placed in woodland have found that patterns which reach the edge of the body are more effective at breaking up the outline than similar patterns kept away from the edge. Such results help to explain why the markings on many animals run right to the margin of the body."
+      },
+      {
+        "label": "D",
+        "text": "A third strategy deals with the problem of light. In sunlight, the upper surface of a three-dimensional body is bright while the underside falls into shadow, and this gradient of shading makes the animal look solid. Many fish, birds and mammals are darker on their backs and paler underneath, an arrangement known as countershading, which reduces the gradient and makes the body appear flatter. The American artist Abbott Thayer described the principle more than a century ago, although some of his wider claims about camouflage were later rejected by other scientists."
+      },
+      {
+        "label": "E",
+        "text": "Some animals do not rely on a fixed appearance at all. Cuttlefish contain thousands of tiny pigment sacs in the skin, known as chromatophores, which are expanded or contracted by muscles so that the pattern can change in a fraction of a second. Curiously, cuttlefish appear to be colour-blind, yet they match their surroundings with remarkable accuracy, and how they achieve this remains debated. Chameleons are often assumed to be equally skilled, but their colour changes are used largely for communication between individuals, such as signalling aggression, rather than for concealment."
+      },
+      {
+        "label": "F",
+        "text": "Human designers have borrowed from these ideas. During the First World War, warships were painted in bold geometric patterns known as dazzle camouflage. These did not make the ships invisible; instead, they were intended to make it harder for an observer to judge a vessel's speed and direction, and so to aim a torpedo accurately. Modern military clothing also uses disruptive patterns. Yet the study of animals shows that no disguise is perfect. Movement can reveal an otherwise well-hidden animal, and a pattern that works in one habitat, at one distance or under one kind of light may fail in another. Camouflage is therefore best understood as a compromise shaped by the vision of the predators involved."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "scientists assumed that the aim was simply to match the surroundings"
+              }
+            ],
+            "statement": "Early researchers realised that camouflage involved much more than matching the surroundings.",
+            "answer": "NO"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "what looks like a perfect disguise to one species may be obvious to another"
+              }
+            ],
+            "statement": "A disguise that works against one type of predator may not work against another.",
+            "answer": "YES"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "Disruptive colouration is more common in tropical animals than in those from cooler regions.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Many fish, birds and mammals are darker on their backs and paler underneath"
+              }
+            ],
+            "statement": "Countershading is found only in animals that live in water.",
+            "answer": "NO"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "make it harder for an observer to judge a vessel's speed and direction"
+              }
+            ],
+            "statement": "Dazzle camouflage was intended to confuse observers rather than to hide ships.",
+            "answer": "YES"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "assumed that the aim was simply to match the surroundings"
+              }
+            ],
+            "question": "According to paragraph A, what did scientists once believe about camouflage?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It helped animals to resemble their surroundings."
+              },
+              {
+                "key": "B",
+                "text": "It depended on the eyesight of predators."
+              },
+              {
+                "key": "C",
+                "text": "It was developed over only a short period."
+              },
+              {
+                "key": "D",
+                "text": "It was most useful for animals with poor vision."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "natural selection can alter the appearance of a whole population within a relatively small number of generations"
+              }
+            ],
+            "question": "What does the writer suggest the peppered moth example shows?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Birds prefer to hunt moths that are dark in colour."
+              },
+              {
+                "key": "B",
+                "text": "Pollution is the only cause of changes in moth colour."
+              },
+              {
+                "key": "C",
+                "text": "The appearance of a population can change fairly quickly through natural selection."
+              },
+              {
+                "key": "D",
+                "text": "Pale moths cannot survive in industrial areas."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "patterns which reach the edge of the body are more effective at breaking up the outline"
+              }
+            ],
+            "question": "What did the experiments with artificial prey find?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Prey placed in woodland was rarely noticed by predators."
+              },
+              {
+                "key": "B",
+                "text": "Markings reaching the edge of the body hid the outline better."
+              },
+              {
+                "key": "C",
+                "text": "Bold patterns were less useful than plain colours."
+              },
+              {
+                "key": "D",
+                "text": "Predators ignored prey with a familiar shape."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "reduces the gradient and makes the body appear flatter"
+              }
+            ],
+            "question": "What is the effect of countershading, according to paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It makes the animal look larger."
+              },
+              {
+                "key": "B",
+                "text": "It increases the shadow beneath the animal."
+              },
+              {
+                "key": "C",
+                "text": "It helps the animal to absorb sunlight."
+              },
+              {
+                "key": "D",
+                "text": "It makes the animal's body look less solid."
+              }
+            ],
+            "answer": [
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Colour change in cuttlefish and chameleons",
+        "text": "Cuttlefish can change their pattern in a fraction of a second because their skin contains thousands of tiny {{10}}, which are expanded or contracted by {{11}}. It is surprising that they match their surroundings so accurately, since they appear to be {{12}}. Chameleons, by contrast, change colour mainly for {{13}} rather than to hide.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Cuttlefish contain thousands of tiny pigment sacs in the skin"
+              }
+            ],
+            "acceptedAnswers": [
+              "pigment sacs"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "which are expanded or contracted by muscles"
+              }
+            ],
+            "acceptedAnswers": [
+              "muscles"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "cuttlefish appear to be colour-blind"
+              }
+            ],
+            "acceptedAnswers": [
+              "colour-blind"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "their colour changes are used largely for communication between individuals"
+              }
+            ],
+            "acceptedAnswers": [
+              "communication"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

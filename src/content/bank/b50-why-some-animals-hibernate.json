@@ -1,0 +1,336 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b50-why-some-animals-hibernate",
+    "targetBand": 5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4550,
+        "completionTokens": 5262,
+        "cost": 0.06172
+      },
+      "verifier": {
+        "promptTokens": 1313,
+        "completionTokens": 1111,
+        "cost": 0.005151
+      },
+      "totalCost": 0.066871
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that 'Cold weather makes food scarce, so there is little to eat' before explaining that some animals sleep through the cold months.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph B states that as body functions slow down, 'the animal uses very little energy.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C notes that 'Scientists often say that bears sleep more lightly than small animals such as dormice.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "note_completion",
+        "verifierAnswer": "fat",
+        "verifierReason": "Paragraph C states that 'The extra energy is stored as fat under the skin and around the organs.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "burrows",
+        "verifierReason": "Paragraph C mentions that chipmunks 'collect food and keep it in their burrows.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "spell",
+        "verifierReason": "Paragraph D states that 'If a warm spell wakes animals too early, they may use up their fat'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "estivation",
+        "verifierReason": "Paragraph E states that when animals rest through hot and dry seasons, 'This is called estivation.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "dormice",
+        "verifierReason": "Paragraph C mentions that 'bears sleep more lightly than small animals such as dormice.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "doctors",
+        "verifierReason": "Paragraph E states that 'One day, this knowledge may help doctors to treat patients in new ways.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:52:16.623Z"
+  },
+  "passage": {
+    "slug": "b50-why-some-animals-hibernate",
+    "title": "Why Some Animals Hibernate",
+    "track": "academic",
+    "difficulty": 5,
+    "topic": "Animals and nature",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Winter is a hard time for many animals. Cold weather makes food scarce, so there is little to eat. Plants stop growing, and snow covers the ground. In northern countries, winter can last for many months. Some animals solve this problem by travelling to warmer places. Others stay where they are and sleep through the cold months. This long sleep is called hibernation. It is very different from ordinary sleep, because the animal's body changes in important ways."
+      },
+      {
+        "label": "B",
+        "text": "During hibernation, the body slows down. The heart beats much more slowly, and breathing also becomes much slower. Body temperature falls until it is close to the temperature of the air around the animal. As a result, the animal uses very little energy. Scientists sometimes compare the body to a machine that has been turned down to its lowest setting. A small mammal that would need food every day in summer can survive for months without eating. In this way, hibernation lets an animal wait for spring, when food returns."
+      },
+      {
+        "label": "C",
+        "text": "Preparation begins long before winter. In autumn, hibernating animals eat far more than usual. The extra energy is stored as fat under the skin and around the organs. This fat works like a store of fuel, and an animal may lose a large part of its weight by spring. Some animals, such as chipmunks, also collect food and keep it in their burrows. They wake from time to time and eat some of it. Other animals rely on fat alone. Bears are famous for their winter sleep, but their body temperature falls only a little. Scientists often say that bears sleep more lightly than small animals such as dormice."
+      },
+      {
+        "label": "D",
+        "text": "Hibernation is not without danger. Researchers have found that hibernating animals wake up several times during the winter. Waking uses a great deal of energy, so an animal needs enough fat to last until spring. Animals that enter winter thin are at greatest risk, because they have less fat to use. A sleeping animal also cannot escape quickly if a predator finds its nest. In addition, changes in the weather can cause trouble. If a warm spell wakes animals too early, they may use up their fat before food becomes available again."
+      },
+      {
+        "label": "E",
+        "text": "Not all long sleeps are caused by cold. Some animals rest through very hot and dry seasons instead, when water and food are hard to find. This is called estivation. Examples include some snails and frogs. Scientists continue to study sleeping animals closely. They hope to learn how the body can slow down safely for so long. One day, this knowledge may help doctors to treat patients in new ways. Hibernation also reminds us how well animals can adapt to difficult conditions."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Cold weather makes food scarce, so there is little to eat."
+              }
+            ],
+            "question": "Why do some animals hibernate in winter?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Plants grow too quickly in cold weather."
+              },
+              {
+                "key": "B",
+                "text": "There is very little food to eat."
+              },
+              {
+                "key": "C",
+                "text": "They want to travel to warmer places."
+              },
+              {
+                "key": "D",
+                "text": "They need more sleep than other animals."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "As a result, the animal uses very little energy."
+              }
+            ],
+            "question": "What happens to an animal's body during hibernation?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It makes more heat than usual."
+              },
+              {
+                "key": "B",
+                "text": "Its heart beats faster."
+              },
+              {
+                "key": "C",
+                "text": "It uses very little energy."
+              },
+              {
+                "key": "D",
+                "text": "Its temperature rises above the air around it."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "bears sleep more lightly than small animals such as dormice"
+              }
+            ],
+            "question": "What does the writer say about bears?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Their body temperature drops a great deal."
+              },
+              {
+                "key": "B",
+                "text": "They sleep more lightly than dormice."
+              },
+              {
+                "key": "C",
+                "text": "They keep food in burrows."
+              },
+              {
+                "key": "D",
+                "text": "They do not need to store fat."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Hibernation: preparation and risks",
+        "text": "Preparation\n- In autumn, animals eat much more food than usual.\n- Extra energy is kept as {{4}} in the body.\n- Chipmunks also keep food in their {{5}}.\n\nRisks\n- Waking up uses a lot of energy.\n- A warm {{6}} may wake animals too early.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The extra energy is stored as fat under the skin and around the organs."
+              }
+            ],
+            "acceptedAnswers": [
+              "fat"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "collect food and keep it in their burrows"
+              }
+            ],
+            "acceptedAnswers": [
+              "burrows"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "If a warm spell wakes animals too early"
+              }
+            ],
+            "acceptedAnswers": [
+              "spell"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "This is called estivation."
+              }
+            ],
+            "question": "What is the name for resting through hot and dry seasons?",
+            "acceptedAnswers": [
+              "estivation"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "small animals such as dormice"
+              }
+            ],
+            "question": "Which small animal is named as sleeping more deeply than bears?",
+            "acceptedAnswers": [
+              "dormice",
+              "dormouse"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "this knowledge may help doctors to treat patients in new ways"
+              }
+            ],
+            "question": "Who might one day use knowledge gained from studying sleeping animals?",
+            "acceptedAnswers": [
+              "doctors"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

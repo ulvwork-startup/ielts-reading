@@ -1,0 +1,336 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b40-why-people-need-sleep",
+    "targetBand": 4,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4559,
+        "completionTokens": 4314,
+        "cost": 0.052258
+      },
+      "verifier": {
+        "promptTokens": 1112,
+        "completionTokens": 959,
+        "cost": 0.00443025
+      },
+      "totalCost": 0.056688249999999996
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that 'Most adults need between seven and nine hours each night.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph B explains that at night, 'the brain sorts this information.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C notes that 'While we sleep, the body repairs itself.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "note_completion",
+        "verifierAnswer": "attention",
+        "verifierReason": "Paragraph B states that 'A tired brain finds it hard to pay attention.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "colds",
+        "verifierReason": "Paragraph C states that 'People who sleep too little catch colds more easily.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "sad",
+        "verifierReason": "Paragraph D states that 'Tired people often feel angry or sad.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "eight to ten",
+        "verifierReason": "Paragraph A states that 'Teenagers need eight to ten hours.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "tired drivers",
+        "verifierReason": "Paragraph D states that 'Many road accidents each year are linked to tired drivers.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "caffeine",
+        "verifierReason": "Paragraph E states that 'Caffeine keeps the brain awake.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:48:19.917Z",
+    "reviewedAt": "2026-11-29T18:50:34.850Z"
+  },
+  "passage": {
+    "slug": "b40-why-people-need-sleep",
+    "title": "Why People Need Sleep",
+    "track": "academic",
+    "difficulty": 4,
+    "topic": "Health and the body",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Everyone needs to sleep. Most adults need between seven and nine hours each night. Teenagers need eight to ten hours. Young children need even more than that. Babies sleep for much of the day and night. Some people think sleep is a waste of time. This is not true. Sleep is something the body needs to stay healthy. Scientists still have much to learn about sleep. However, they all agree that it is vital."
+      },
+      {
+        "label": "B",
+        "text": "Sleep is very important for the brain. During the day, we take in a lot of new information. At night, the brain sorts this information. It keeps what is useful and drops what is not. This helps us to learn and remember. Students who sleep well often do better in tests. A tired brain finds it hard to pay attention. It also has trouble solving problems. For this reason, students should not stay up late before an exam."
+      },
+      {
+        "label": "C",
+        "text": "Sleep also helps the body. While we sleep, the body repairs itself. Muscles and other body parts grow stronger. Sleep also helps the body fight illness. People who sleep too little catch colds more easily. Over many years, poor sleep can also lead to heart problems. Children need good sleep to grow well, too. Their bodies are very busy while they rest."
+      },
+      {
+        "label": "D",
+        "text": "Lack of sleep changes our mood. Tired people often feel angry or sad. They may find small problems very hard to deal with. Tiredness is also dangerous. A sleepy driver reacts slowly and may have an accident. Many road accidents each year are linked to tired drivers. Workers who are tired also make more mistakes. A good night of sleep makes life safer and happier."
+      },
+      {
+        "label": "E",
+        "text": "There are simple ways to sleep better. Go to bed at the same time every night. Keep the bedroom dark, quiet and cool. Do not use a phone or watch television just before bed. Avoid drinks with caffeine, such as coffee, in the evening. Caffeine keeps the brain awake. Exercise during the day can also help. With good habits, most people can sleep well and feel better the next day."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Most adults need between seven and nine hours each night."
+              }
+            ],
+            "question": "How much sleep do most adults need each night?",
+            "options": [
+              {
+                "key": "A",
+                "text": "five to seven hours"
+              },
+              {
+                "key": "B",
+                "text": "seven to nine hours"
+              },
+              {
+                "key": "C",
+                "text": "eight to ten hours"
+              },
+              {
+                "key": "D",
+                "text": "ten to twelve hours"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "At night, the brain sorts this information."
+              }
+            ],
+            "question": "What does the brain do at night?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It sorts the day's information."
+              },
+              {
+                "key": "B",
+                "text": "It stops all work."
+              },
+              {
+                "key": "C",
+                "text": "It makes new problems."
+              },
+              {
+                "key": "D",
+                "text": "It forgets everything."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "While we sleep, the body repairs itself."
+              }
+            ],
+            "question": "What does the body do while we sleep?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It gets weaker."
+              },
+              {
+                "key": "B",
+                "text": "It repairs itself."
+              },
+              {
+                "key": "C",
+                "text": "It stops growing."
+              },
+              {
+                "key": "D",
+                "text": "It feels angry."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Effects of too little sleep",
+        "text": "Brain: it is hard to pay {{4}}\nBody: people catch {{5}} more easily\nMood: tired people often feel angry or {{6}}",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "A tired brain finds it hard to pay attention."
+              }
+            ],
+            "acceptedAnswers": [
+              "attention"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "People who sleep too little catch colds more easily."
+              }
+            ],
+            "acceptedAnswers": [
+              "colds"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Tired people often feel angry or sad."
+              }
+            ],
+            "acceptedAnswers": [
+              "sad"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Teenagers need eight to ten hours."
+              }
+            ],
+            "question": "How many hours of sleep do teenagers need?",
+            "acceptedAnswers": [
+              "eight to ten"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Many road accidents each year are linked to tired drivers."
+              }
+            ],
+            "question": "Which kind of drivers are linked to many road accidents?",
+            "acceptedAnswers": [
+              "tired drivers"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Caffeine keeps the brain awake."
+              }
+            ],
+            "question": "Which substance in some drinks keeps the brain awake?",
+            "acceptedAnswers": [
+              "caffeine"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

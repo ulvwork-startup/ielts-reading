@@ -1,0 +1,376 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-urban-heat-islands",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12796,
+        "completionTokens": 13774,
+        "cost": 0.163332
+      },
+      "verifier": {
+        "promptTokens": 1828,
+        "completionTokens": 1423,
+        "cost": 0.00670725
+      },
+      "totalCost": 0.17003925
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph B explains that city materials, geometry, and human activity absorb, trap, and produce heat.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph C describes how calm, clear nights and specific local factors magnify the urban-rural temperature difference.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph D discusses health risks, hospital admissions, energy grid strain, and ozone pollution caused by heat islands.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph E outlines various mitigation strategies alongside the drawbacks and complications each presents.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "vi",
+        "verifierReason": "Paragraph F explores debate over whether heat islands have seasonal benefits or are entirely negative.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C states that the temperature difference tends to be greatest during the 'absence of wind', not when it is windy.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph D notes that epidemiological studies have 'repeatedly linked hot nights in cities with increased hospital admissions and deaths during heatwaves'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph E mentions both reflective roofs and green roofs, but does not compare their relative effectiveness.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph F states that urban areas' contribution to global warming is negligible and acts as a local amplifier 'rather than as a cause of it'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "slowly",
+        "verifierReason": "Paragraph B states that urban materials absorb incoming solar radiation and 'release it only slowly after sunset'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "vegetated soil",
+        "verifierReason": "Paragraph B explains that 'vegetated soil stays cooler because water evaporating from the ground... consumes energy'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "intercepted",
+        "verifierReason": "Paragraph B states that heat radiated at night is 'partly intercepted by neighbouring walls'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "industry",
+        "verifierReason": "Paragraph B lists 'waste heat from vehicles, industry and, ironically, the air-conditioning units'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:02:05.437Z"
+  },
+  "passage": {
+    "slug": "b75-urban-heat-islands",
+    "title": "Urban Heat Islands",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Urban climate and environment",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The observation that cities are warmer than their surroundings is by no means recent. In the early nineteenth century, the London pharmacist and amateur meteorologist Luke Howard compared temperature records from the capital with those from nearby rural sites and concluded that the city was noticeably warmer, particularly at night. It was only later, however, that the phenomenon acquired the label 'urban heat island', and only in recent decades has it shifted from a meteorological curiosity to a pressing question of public policy. More than half of the world's population now lives in urban areas, a proportion that is projected to rise, while the global climate continues to warm."
+      },
+      {
+        "label": "B",
+        "text": "The principal explanation lies in the materials from which cities are built. Asphalt, concrete and dark roofing absorb a large proportion of incoming solar radiation and release it only slowly after sunset, whereas vegetated soil stays cooler because water evaporating from the ground and transpiring from leaves consumes energy that would otherwise raise the temperature of the air. Urban geometry compounds the problem: tall buildings flanking narrow streets obstruct the view of the sky, so that heat radiated from surfaces at night is partly intercepted by neighbouring walls rather than escaping into the atmosphere. To this must be added waste heat from vehicles, industry and, ironically, the air-conditioning units installed to provide relief. The relative importance of these factors varies from city to city, and researchers continue to debate how they should be weighted."
+      },
+      {
+        "label": "C",
+        "text": "The magnitude of the effect is far from constant. Researchers usually define heat-island intensity as the difference between urban and rural air temperatures, and this difference tends to be greatest on calm, clear nights, when the absence of wind prevents the mixing of air and the absence of cloud allows heat to radiate freely into space. Somewhat counter-intuitively, the contrast in air temperature is often larger after dark than during the afternoon, even though daytime surface temperatures in built-up areas can far exceed those of nearby fields. Nor does the size of a city reliably predict the intensity of its heat island; local factors such as the density of buildings, the proportion of paved ground and the proximity of the sea or of hills can matter at least as much."
+      },
+      {
+        "label": "D",
+        "text": "The consequences extend well beyond discomfort. Elevated night-time temperatures are especially worrying because the human body relies on a period of cooler conditions to recover from daytime heat stress, and epidemiological studies have repeatedly linked hot nights in cities with increased hospital admissions and deaths during heatwaves. The burden falls unevenly: older people, those with chronic illnesses and residents of poorly insulated housing are particularly vulnerable. There are secondary effects, too. Greater demand for cooling raises electricity consumption at precisely the moments when power networks are under most strain, and higher temperatures accelerate the chemical reactions that produce ground-level ozone, a pollutant harmful to the lungs."
+      },
+      {
+        "label": "E",
+        "text": "A variety of countermeasures have been proposed, most of them aimed at altering the properties of urban surfaces. Reflective 'cool' roofs return a greater share of sunlight to the sky, green roofs and street trees provide shade and encourage evaporative cooling, and permeable paving allows rainwater to be retained in the ground where it can later evaporate. Yet none of these measures is without complication. Reflective surfaces may redirect glare towards pedestrians and, in cooler climates, can deprive buildings of welcome warmth in winter, while urban trees require irrigation, which may be difficult to justify in regions already short of water. Their benefits, moreover, depend on being implemented at sufficient scale; a handful of planted streets is unlikely to alter the temperature of an entire district."
+      },
+      {
+        "label": "F",
+        "text": "Whether the heat island should be regarded as an unambiguous problem is itself contested. Some analysts point out that in cold regions the additional warmth may reduce heating demand and the risk of frost, and that a thorough assessment must therefore weigh seasonal gains against summer losses. Others reply that such benefits are modest by comparison with the dangers posed by extreme heat, which is expected to become more frequent as the climate changes. A separate dispute concerns measurement: critics argue that the rural weather stations used as baselines may themselves have been affected by nearby development, which could lead to the urban–rural difference being underestimated. Since urban areas occupy only a small fraction of the planet's land surface, their contribution to global warming is negligible; the heat island is best understood as a local amplifier of a global trend rather than as a cause of it."
+      },
+      {
+        "label": "G",
+        "text": "Recent research has drawn attention to the fact that heat is not distributed evenly within cities either. Satellite imagery and networks of low-cost sensors indicate that districts with little tree cover and extensive paving can be several degrees hotter than leafier neighbourhoods only a short distance away, and such districts are frequently those inhabited by lower-income households. Consequently, some planners argue that cooling initiatives should be directed first to the places where vulnerability and exposure coincide, rather than being distributed uniformly across a municipality. Such work also suggests that average city-wide figures can conceal as much as they reveal. Whether political systems will prove capable of this kind of targeting remains an open question."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "A historical observation that has gained fresh urgency"
+          },
+          {
+            "key": "ii",
+            "text": "Why built environments retain and generate warmth"
+          },
+          {
+            "key": "iii",
+            "text": "Conditions that sharpen the contrast between city and countryside"
+          },
+          {
+            "key": "iv",
+            "text": "Human and practical costs that go beyond discomfort"
+          },
+          {
+            "key": "v",
+            "text": "Remedies that bring complications of their own"
+          },
+          {
+            "key": "vi",
+            "text": "Disagreement over whether the phenomenon is wholly detrimental"
+          },
+          {
+            "key": "vii",
+            "text": "The unequal distribution of heat within a single city"
+          },
+          {
+            "key": "viii",
+            "text": "Why rural stations provide the most reliable data"
+          },
+          {
+            "key": "ix",
+            "text": "Cities as the principal drivers of global warming"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The principal explanation lies in the materials from which cities are built."
+              }
+            ],
+            "paragraph": "B",
+            "answer": "ii"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "this difference tends to be greatest on calm, clear nights"
+              }
+            ],
+            "paragraph": "C",
+            "answer": "iii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The consequences extend well beyond discomfort."
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iv"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Yet none of these measures is without complication."
+              }
+            ],
+            "paragraph": "E",
+            "answer": "v"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Whether the heat island should be regarded as an unambiguous problem is itself contested."
+              }
+            ],
+            "paragraph": "F",
+            "answer": "vi"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "this difference tends to be greatest on calm, clear nights"
+              }
+            ],
+            "statement": "The difference between urban and rural air temperatures is usually largest when the weather is windy.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "epidemiological studies have repeatedly linked hot nights in cities with increased hospital admissions and deaths during heatwaves"
+              }
+            ],
+            "statement": "Health research has established a repeated connection between warm urban nights and harm to people during heatwaves.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Reflective roofs reduce urban temperatures more effectively than green roofs do.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "their contribution to global warming is negligible"
+              }
+            ],
+            "statement": "The writer regards urban heat islands as a significant cause of global warming.",
+            "answer": "FALSE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Why cities are warmer than the countryside",
+        "text": "Asphalt and concrete absorb much of the sun's radiation but release it only {{10}} once the sun has set. By contrast, {{11}} remains cooler, since the evaporation of water consumes energy. In narrow streets between tall buildings, heat radiated at night is partly {{12}} by nearby walls. Further warmth comes from vehicles, {{13}} and air-conditioning units.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "release it only slowly after sunset"
+              }
+            ],
+            "acceptedAnswers": [
+              "slowly"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "whereas vegetated soil stays cooler"
+              }
+            ],
+            "acceptedAnswers": [
+              "vegetated soil"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "vocabulary",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "is partly intercepted by neighbouring walls"
+              }
+            ],
+            "acceptedAnswers": [
+              "intercepted"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "waste heat from vehicles, industry and, ironically, the air-conditioning units"
+              }
+            ],
+            "acceptedAnswers": [
+              "industry"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

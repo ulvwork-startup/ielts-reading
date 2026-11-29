@@ -1,0 +1,444 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-sleep-and-memory",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12869,
+        "completionTokens": 12711,
+        "cost": 0.15284799999999998
+      },
+      "verifier": {
+        "promptTokens": 1876,
+        "completionTokens": 1681,
+        "cost": 0.00771075
+      },
+      "totalCost": 0.16055874999999997
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B states that slow-wave sleep provides ideal conditions because the brain is relatively free from the flood of new sensory input.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph C notes that patterns of neural activity displayed during task learning are often repeated during subsequent sleep.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C explains that some researchers argue the benefit reflects the absence of new experiences that might interfere with memory.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph F states that correlational evidence makes it difficult to establish that sleep features cause improved recall rather than merely accompanying it.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "hippocampus",
+        "verifierReason": "Paragraph B mentions that newly acquired memories depend heavily on the hippocampus, which acts as a temporary store.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "sensory",
+        "verifierReason": "Paragraph B describes slow-wave sleep as a time when the brain is relatively free from the flood of new sensory input.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "neocortex",
+        "verifierReason": "Paragraph B states that the information is gradually transferred to the neocortex.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "existing knowledge",
+        "verifierReason": "Paragraph B explains that in the neocortex, information becomes integrated with existing knowledge.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that discovering active sleep stages made it seem reasonable to ask what the sleeping brain was doing.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph D states that detecting hidden rules implies memories are not merely copied or preserved, but transformed and reorganised.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E explicitly notes that the evidence concerning dreams is far less secure compared to other areas.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "D"
+        ],
+        "verifierReason": "Paragraph G states it would be premature to prescribe precise schedules because mechanisms are still imperfectly understood.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:01:42.618Z"
+  },
+  "passage": {
+    "slug": "b70-sleep-and-memory",
+    "title": "Sleep and the Making of Memory",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "Sleep and memory",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For much of the twentieth century, sleep was regarded by many scientists as a period of passive rest, during which the brain simply recovered from the demands of wakefulness. This view began to change in the 1950s, when researchers discovered that sleep is divided into distinct stages, including a phase marked by rapid eye movements in which brain activity closely resembles that of a waking person. If the sleeping brain was so active, it seemed reasonable to ask what it was doing, and one of the most influential answers to emerge since then is that it is organising our memories."
+      },
+      {
+        "label": "B",
+        "text": "The central proposal, usually called the consolidation hypothesis, holds that newly acquired memories are initially fragile and depend heavily on the hippocampus, a structure deep within the brain that acts as a temporary store. Over time, according to this account, the information is gradually transferred to the neocortex, where it becomes integrated with existing knowledge and less vulnerable to disruption. Sleep, and in particular the deep stage known as slow-wave sleep, is thought to provide ideal conditions for this transfer, since the brain is relatively free from the flood of new sensory input that characterises waking life."
+      },
+      {
+        "label": "C",
+        "text": "Evidence for the hypothesis comes from several directions. In experiments with animals, recordings have shown that patterns of neural activity displayed while an animal learns a task are often repeated during subsequent sleep, as though the brain were rehearsing the experience. In human studies, volunteers who sleep after learning lists of word pairs typically recall more of them than those who spend the same interval awake. Some researchers have argued, however, that part of this benefit reflects the absence of new experiences that might interfere with the memory, rather than any active process taking place during sleep itself."
+      },
+      {
+        "label": "D",
+        "text": "Sleep may do more than preserve memories; it may also transform them. Several studies have suggested that people who sleep after learning are more likely to detect hidden rules or patterns in the material than those who remain awake, which implies that memories are not merely copied but reorganised. One influential proposal is that, during sleep, the brain weakens many of the connections between neurons that were strengthened during the day, so that what remains is a more efficient and more general version of the original experience. This idea remains controversial, partly because it is difficult to measure such changes directly in living human brains."
+      },
+      {
+        "label": "E",
+        "text": "Not all memories appear to benefit equally. Emotionally charged material is often retained better after sleep than neutral material, and some work indicates that rapid eye movement sleep is especially important in this respect. Skills involving movement, such as typing a particular sequence of keys, also seem to improve after a night's sleep even without further practice. By contrast, the evidence concerning dreams is far less secure, and researchers disagree about whether dreaming serves any function for memory or is merely a by-product of the brain's nocturnal activity."
+      },
+      {
+        "label": "F",
+        "text": "Critics of the consolidation hypothesis raise several objections. Much of the evidence is correlational, which makes it difficult to establish that particular features of sleep cause improved recall rather than merely accompanying it. Laboratory tasks, such as memorising word lists, may also differ considerably from the complex, emotionally rich memories that people form in everyday life. Furthermore, some people who take medications that suppress rapid eye movement sleep are reported to show little obvious memory impairment, a finding that sits uneasily with strong claims about the importance of that stage."
+      },
+      {
+        "label": "G",
+        "text": "Whatever the eventual verdict, these debates have prompted discussion of practical consequences, particularly for students, who are often tempted to sacrifice sleep in order to revise for longer. The available research suggests that this strategy may well be counterproductive, since information studied late at night may never be properly consolidated. Nevertheless, most specialists caution that it would be premature to prescribe precise sleep schedules for learning, because individual needs vary and the underlying mechanisms are still imperfectly understood."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "is less disturbed by incoming information from the senses."
+          },
+          {
+            "key": "B",
+            "text": "may partly reflect the absence of experiences that interfere with memory."
+          },
+          {
+            "key": "C",
+            "text": "makes it hard to show that features of sleep actually cause better recall."
+          },
+          {
+            "key": "D",
+            "text": "suggests that memories are reorganised rather than simply copied."
+          },
+          {
+            "key": "E",
+            "text": "are often repeated while the animal sleeps afterwards."
+          },
+          {
+            "key": "F",
+            "text": "has been proved to be unnecessary for the retention of emotional material."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "since the brain is relatively free from the flood of new sensory input"
+              }
+            ],
+            "beginning": "Slow-wave sleep is believed to assist the transfer of memories because the brain during this stage",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "patterns of neural activity displayed while an animal learns a task are often repeated during subsequent sleep"
+              }
+            ],
+            "beginning": "The patterns of neural activity recorded in animals that are learning a task",
+            "answer": "E"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "part of this benefit reflects the absence of new experiences that might interfere with the memory"
+              }
+            ],
+            "beginning": "According to some researchers, the better recall of word pairs after sleep",
+            "answer": "B"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Much of the evidence is correlational, which makes it difficult to establish that particular features of sleep cause improved recall"
+              }
+            ],
+            "beginning": "The correlational nature of much of the evidence",
+            "answer": "C"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "The consolidation hypothesis",
+        "steps": [
+          "A newly acquired memory is fragile and depends heavily on the {{5}}, which serves as a temporary store.",
+          "Slow-wave sleep provides favourable conditions because there is little new {{6}} input.",
+          "The information is gradually transferred to the {{7}}.",
+          "There it is combined with {{8}} and becomes less open to disruption."
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "depend heavily on the hippocampus"
+              }
+            ],
+            "acceptedAnswers": [
+              "hippocampus"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the flood of new sensory input"
+              }
+            ],
+            "acceptedAnswers": [
+              "sensory"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "gradually transferred to the neocortex"
+              }
+            ],
+            "acceptedAnswers": [
+              "neocortex"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "integrated with existing knowledge and less vulnerable to disruption"
+              }
+            ],
+            "acceptedAnswers": [
+              "existing knowledge"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "If the sleeping brain was so active, it seemed reasonable to ask what it was doing"
+              }
+            ],
+            "question": "What does the writer suggest about the discovery of the rapid eye movement phase of sleep?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It showed conclusively that sleep is used to organise memories."
+              },
+              {
+                "key": "B",
+                "text": "It encouraged scientists to investigate what the sleeping brain actually does."
+              },
+              {
+                "key": "C",
+                "text": "It confirmed the earlier view that sleep is a period of passive rest."
+              },
+              {
+                "key": "D",
+                "text": "It revealed that waking people are less active than sleeping ones."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "which implies that memories are not merely copied but reorganised"
+              }
+            ],
+            "question": "What do the studies on hidden rules and patterns, described in paragraph D, imply?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Memories may be changed during sleep rather than merely stored."
+              },
+              {
+                "key": "B",
+                "text": "People who remain awake are unable to detect patterns."
+              },
+              {
+                "key": "C",
+                "text": "Neural connections cannot be measured in living brains."
+              },
+              {
+                "key": "D",
+                "text": "Memories become less accurate the longer a person sleeps."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the evidence concerning dreams is far less secure"
+              }
+            ],
+            "question": "What is the writer's view of research into dreams, as presented in paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It has shown that dreams are a by-product of memory formation."
+              },
+              {
+                "key": "B",
+                "text": "It has proved that dreaming is essential for emotional memories."
+              },
+              {
+                "key": "C",
+                "text": "It is less well established than research into other aspects of sleep and memory."
+              },
+              {
+                "key": "D",
+                "text": "It has been abandoned because researchers disagree about its value."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "it would be premature to prescribe precise sleep schedules for learning"
+              }
+            ],
+            "question": "What is the writer's attitude towards giving students firm advice about sleep, in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Students should be told to avoid revising in the evening."
+              },
+              {
+                "key": "B",
+                "text": "Sacrificing sleep has been proved to damage examination results."
+              },
+              {
+                "key": "C",
+                "text": "Individual differences make any advice about sleep worthless."
+              },
+              {
+                "key": "D",
+                "text": "Detailed recommendations would be unwise until the mechanisms are better understood."
+              }
+            ],
+            "answer": [
+              "D"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

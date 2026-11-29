@@ -1,0 +1,274 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-the-health-benefits-of-walking",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4409,
+        "completionTokens": 3822,
+        "cost": 0.047038
+      },
+      "verifier": {
+        "promptTokens": 1035,
+        "completionTokens": 790,
+        "cost": 0.00373875
+      },
+      "totalCost": 0.05077675
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states that walking 'needs no special equipment'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B states that 'Regular walking can also lower blood pressure.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not mention swimming or compare it to walking.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph D clarifies that 30 minutes of walking 'does not have to happen all at once.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B explains that keeping bones strong is important for older people 'because bones become weaker with age.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C mentions that walking 'can also help people sleep better at night.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E mentions using 'a step counter to see how far they walk each day.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "sentence_completion",
+        "verifierAnswer": "weight",
+        "verifierReason": "Paragraph B states, 'It uses energy, so it can help people keep a healthy weight.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "sentence_completion",
+        "verifierAnswer": "worry",
+        "verifierReason": "Paragraph C states, 'A walk can reduce stress and worry.'",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "slowly",
+        "verifierReason": "Paragraph D advises that 'Beginners should start slowly and add a few minutes each week.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:50:20.252Z"
+  },
+  "passage": {
+    "slug": "b45-the-health-benefits-of-walking",
+    "title": "The Health Benefits of Walking",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "Health",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Walking is one of the simplest ways to stay healthy. It needs no special equipment. You do not have to join a gym or pay any money. Most people can walk almost anywhere, at any time of day. Doctors often tell their patients to walk more. Even a short walk each day can make a difference. Many people already walk a little, but few walk enough. Here are some of the reasons why walking is so good for us."
+      },
+      {
+        "label": "B",
+        "text": "Walking is good for the heart. When you walk fast, your heart beats faster. Over time, this makes the heart stronger. Regular walking can also lower blood pressure. It uses energy, so it can help people keep a healthy weight. Walking also makes the muscles in the legs stronger. In addition, walking helps keep bones strong. This is important for older people, because bones become weaker with age."
+      },
+      {
+        "label": "C",
+        "text": "Walking is good for the mind as well. Many people feel happier after a walk. A walk can reduce stress and worry. Some people say they think more clearly when they are walking. Walking in a park or near trees can be very pleasant. Walking can also help people sleep better at night. People who feel tired after a walk often fall asleep more easily. Good sleep gives the body time to rest and repair itself."
+      },
+      {
+        "label": "D",
+        "text": "Many health experts suggest 30 minutes of walking on most days. This does not have to happen all at once. Three walks of ten minutes can work well. You should walk fast enough to breathe a little harder, but you should still be able to talk. Beginners should start slowly and add a few minutes each week. Good shoes are important to protect your feet. Comfortable clothes also make walking more enjoyable, especially when the weather changes."
+      },
+      {
+        "label": "E",
+        "text": "It is easy to add more walking to a normal day. You can get off the bus one stop early. You can take the stairs instead of the lift. You can walk to the shops instead of driving. Some people walk with a friend, which makes the time pass quickly. Others use a step counter to see how far they walk each day. Small changes add up over weeks and months. The best exercise is the kind that you will do again and again."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "It needs no special equipment."
+              }
+            ],
+            "statement": "Walking needs a lot of special equipment.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Regular walking can also lower blood pressure."
+              }
+            ],
+            "statement": "Regular walking can help to lower blood pressure.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Walking is a better form of exercise than swimming.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "This does not have to happen all at once."
+              }
+            ],
+            "statement": "Experts say that people must walk for 30 minutes without stopping.",
+            "answer": "FALSE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has five paragraphs, A–E. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 5,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "This is important for older people, because bones become weaker with age."
+              }
+            ],
+            "statement": "a reason why strong bones matter for older people",
+            "answer": "B"
+          },
+          {
+            "number": 6,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Walking can also help people sleep better at night."
+              }
+            ],
+            "statement": "a mention of how walking can improve rest at night",
+            "answer": "C"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Others use a step counter to see how far they walk each day."
+              }
+            ],
+            "statement": "a way of checking how far you have walked",
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it can help people keep a healthy weight"
+              }
+            ],
+            "sentence": "Walking uses energy, so it can help people keep a healthy {{8}}.",
+            "acceptedAnswers": [
+              "weight"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "A walk can reduce stress and worry."
+              }
+            ],
+            "sentence": "A walk can reduce stress and {{9}}.",
+            "acceptedAnswers": [
+              "worry"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Beginners should start slowly and add a few minutes each week."
+              }
+            ],
+            "sentence": "Beginners should start {{10}} and add a few minutes each week.",
+            "acceptedAnswers": [
+              "slowly"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

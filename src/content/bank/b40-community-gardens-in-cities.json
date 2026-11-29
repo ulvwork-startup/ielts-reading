@@ -1,0 +1,310 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b40-community-gardens-in-cities",
+    "targetBand": 4,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4524,
+        "completionTokens": 4078,
+        "cost": 0.049828
+      },
+      "verifier": {
+        "promptTokens": 1071,
+        "completionTokens": 970,
+        "cost": 0.00444075
+      },
+      "totalCost": 0.05426875
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph B explains that community gardens are not new, tracing their history back to the 1890s and both world wars.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph C focuses on the food produced to feed families and save money, as well as the exercise and mental health benefits.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph D describes how gardens give neighbours a reason to meet, talk, and make friends.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph E outlines the problems that community gardens face, including expensive land, poor soil, and a lack of volunteers.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'Others are on roofs or beside railway lines.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that 'Community gardens are not new' and were previously popular in the 1890s and during the world wars.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage states anyone can usually join in, but it does not mention whether gardeners must pay a yearly fee.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "summary_completion",
+        "verifierAnswer": "costly",
+        "verifierReason": "Paragraph E states, 'Land in cities is costly.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "summary_completion",
+        "verifierAnswer": "builders",
+        "verifierReason": "Paragraph E states, 'Owners may sell the land to builders, and then the garden is lost.'",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "soil",
+        "verifierReason": "Paragraph E states, 'Some gardens have poor soil, so gardeners must bring in new soil.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:48:19.239Z"
+  },
+  "passage": {
+    "slug": "b40-community-gardens-in-cities",
+    "title": "Community Gardens in Cities",
+    "track": "academic",
+    "difficulty": 4,
+    "topic": "Urban life and the environment",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "A community garden is a piece of land where local people grow plants together. Many of these gardens are in cities, where space is small. Some are on empty land between buildings. Others are on roofs or beside railway lines. Often the land was once dirty and unused. Neighbours clean it, dig the soil and make it green. Anyone in the area can usually join in, and the work is shared between many people."
+      },
+      {
+        "label": "B",
+        "text": "Community gardens are not new. In the 1890s, some American cities let poor families grow food on empty land. During the two world wars, people in Britain grew vegetables in parks and gardens. Food was short, and the government asked everyone to help. After the wars, many of these gardens disappeared. Today, the idea is popular again. More and more city people want to grow their own food."
+      },
+      {
+        "label": "C",
+        "text": "Gardeners grow fresh vegetables, fruit and herbs. Many take the food home to their families. Some gardens also give extra food to people who need it. This can save families money. Working outside is good exercise, too. Many gardeners say they feel calmer and happier after time with plants. For people who sit at a desk all week, a few hours in the garden is a nice change."
+      },
+      {
+        "label": "D",
+        "text": "People who live near each other often never meet. A garden gives them a reason to talk. Children and older people can work side by side. Older gardeners show young ones how to plant seeds. Some gardens hold parties, classes and small markets. The street often looks cleaner and friendlier. New neighbours can also make friends quickly, because everyone shares the same interest."
+      },
+      {
+        "label": "E",
+        "text": "Community gardens also have problems. Land in cities is costly. Owners may sell the land to builders, and then the garden is lost. Some gardens have poor soil, so gardeners must bring in new soil. Gardens also need volunteers to water the plants every week. Without enough helpers, weeds soon grow. Still, many cities now help by offering land at a low price, and new gardens open every year."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Gardens with a long past"
+          },
+          {
+            "key": "ii",
+            "text": "What a community garden is"
+          },
+          {
+            "key": "iii",
+            "text": "Gains for food and health"
+          },
+          {
+            "key": "iv",
+            "text": "Bringing neighbours together"
+          },
+          {
+            "key": "v",
+            "text": "Difficulties that gardens face"
+          },
+          {
+            "key": "vi",
+            "text": "Rules for growing vegetables"
+          },
+          {
+            "key": "vii",
+            "text": "How to design a roof garden"
+          },
+          {
+            "key": "viii",
+            "text": "Famous gardens around the world"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Community gardens are not new."
+              }
+            ],
+            "paragraph": "B",
+            "answer": "i"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Gardeners grow fresh vegetables, fruit and herbs."
+              },
+              {
+                "paragraph": "C",
+                "quote": "Working outside is good exercise, too."
+              }
+            ],
+            "paragraph": "C",
+            "answer": "iii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A garden gives them a reason to talk."
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iv"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Community gardens also have problems."
+              }
+            ],
+            "paragraph": "E",
+            "answer": "v"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Others are on roofs or beside railway lines."
+              }
+            ],
+            "statement": "Some community gardens are found on roofs.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Community gardens are not new."
+              }
+            ],
+            "statement": "Community gardens became popular for the first time in recent years.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Gardeners have to pay a yearly fee to join a community garden.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Problems for community gardens",
+        "text": "Community gardens can have several problems. Land in cities is {{8}}, so gardens are not easy to keep. Owners may sell the land to {{9}}, and then the garden is lost. Some gardens have poor {{10}}, so gardeners must bring in new soil.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Land in cities is costly."
+              }
+            ],
+            "acceptedAnswers": [
+              "costly"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Owners may sell the land to builders, and then the garden is lost."
+              }
+            ],
+            "acceptedAnswers": [
+              "builders"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Some gardens have poor soil, so gardeners must bring in new soil."
+              }
+            ],
+            "acceptedAnswers": [
+              "soil"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

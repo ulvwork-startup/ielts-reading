@@ -1,0 +1,312 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b40-the-life-of-the-octopus",
+    "targetBand": 4,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4440,
+        "completionTokens": 4458,
+        "cost": 0.05346
+      },
+      "verifier": {
+        "promptTokens": 1071,
+        "completionTokens": 806,
+        "cost": 0.00382575
+      },
+      "totalCost": 0.05728575
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph A states, 'The only hard part of its body is the beak.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph B states, 'It has three hearts.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph C mentions, 'Its skin can change colour very quickly.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "table_completion",
+        "verifierAnswer": "ink",
+        "verifierReason": "Paragraph C states that if an enemy comes close, the octopus 'may shoot out a cloud of dark ink.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "fish",
+        "verifierReason": "Paragraph D states, 'They catch crabs, shellfish and small fish.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "eating",
+        "verifierReason": "Paragraph E states, 'In many kinds, she stops eating while she waits.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A confirms that 'each arm is covered with small suckers.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph E states that 'Most octopuses live alone.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not state whether octopuses hunt mainly at night.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph E says, 'She often dies soon after the eggs hatch.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:48:58.497Z"
+  },
+  "passage": {
+    "slug": "b40-the-life-of-the-octopus",
+    "title": "The Life of the Octopus",
+    "track": "academic",
+    "difficulty": 4,
+    "topic": "Animals",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The octopus is a sea animal with a soft body. It has no bones at all. It has eight long arms, and each arm is covered with small suckers. The suckers help the octopus to hold food and to move along the sea floor. The only hard part of its body is the beak. The octopus uses its beak to cut up food. Because the body is so soft, an octopus can squeeze through very small gaps. This is useful when it needs to hide."
+      },
+      {
+        "label": "B",
+        "text": "The body of an octopus is quite unusual. It has three hearts. Two of the hearts send blood to the gills, where the blood takes in oxygen. The third heart sends blood around the rest of the body. The blood of an octopus is blue, not red. An octopus also has two large eyes, and it can see well. Many people think the octopus looks strange, but its body works very well for life in the sea."
+      },
+      {
+        "label": "C",
+        "text": "The octopus has clever ways to stay safe. Its skin can change colour very quickly. In this way, it can look like the rocks or sand around it. Some octopuses can also make their skin look rough or smooth. If an enemy comes close, the octopus may shoot out a cloud of dark ink. The ink hides the octopus for a short time, and it swims away fast."
+      },
+      {
+        "label": "D",
+        "text": "Octopuses are good hunters. They catch crabs, shellfish and small fish. They use their arms to search for food in holes among the rocks. An octopus is also a very clever animal. In tanks, some octopuses have learned to open jars to get food. Some wild octopuses carry coconut shells with them and use the shells as a shelter. Scientists find this behaviour very interesting."
+      },
+      {
+        "label": "E",
+        "text": "Most octopuses live alone. Their lives are short. Many kinds live for only one or two years. A female lays her eggs in a safe place, such as a small cave. She guards the eggs and keeps them clean. In many kinds, she stops eating while she waits. She often dies soon after the eggs hatch. The baby octopuses then have to look after themselves from the very start."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct part of the octopus, A–E.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "arms"
+          },
+          {
+            "key": "B",
+            "text": "beak"
+          },
+          {
+            "key": "C",
+            "text": "hearts"
+          },
+          {
+            "key": "D",
+            "text": "skin"
+          },
+          {
+            "key": "E",
+            "text": "eyes"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "The only hard part of its body is the beak."
+              }
+            ],
+            "statement": "It is the only hard part of the body.",
+            "answer": "B"
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "It has three hearts."
+              }
+            ],
+            "statement": "The octopus has three of these.",
+            "answer": "C"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Its skin can change colour very quickly."
+              }
+            ],
+            "statement": "It can change colour very fast.",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "What the octopus does",
+        "columns": [
+          "Situation",
+          "What the octopus does"
+        ],
+        "rows": [
+          [
+            "An enemy comes close",
+            "It may shoot out a cloud of dark {{4}}"
+          ],
+          [
+            "It looks for food",
+            "It catches crabs, shellfish and small {{5}}"
+          ],
+          [
+            "A female is guarding her eggs",
+            "She stops {{6}} while she waits"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the octopus may shoot out a cloud of dark ink"
+              }
+            ],
+            "acceptedAnswers": [
+              "ink"
+            ]
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "They catch crabs, shellfish and small fish."
+              }
+            ],
+            "acceptedAnswers": [
+              "fish"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "she stops eating while she waits"
+              }
+            ],
+            "acceptedAnswers": [
+              "eating"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "each arm is covered with small suckers"
+              }
+            ],
+            "statement": "The arms of an octopus are covered with suckers.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Most octopuses live alone."
+              }
+            ],
+            "statement": "Most octopuses live in groups.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Octopuses hunt mainly at night.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "She often dies soon after the eggs hatch."
+              }
+            ],
+            "statement": "A female octopus often dies soon after her eggs hatch.",
+            "answer": "TRUE"
+          }
+        ]
+      }
+    ]
+  }
+}

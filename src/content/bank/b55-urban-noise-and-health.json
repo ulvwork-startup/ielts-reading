@@ -1,0 +1,368 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b55-urban-noise-and-health",
+    "targetBand": 5.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4511,
+        "completionTokens": 6005,
+        "cost": 0.069072
+      },
+      "verifier": {
+        "promptTokens": 1372,
+        "completionTokens": 1081,
+        "cost": 0.00508275
+      },
+      "totalCost": 0.07415474999999999
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph B discusses how noise disrupts sleep and makes reading and learning harder for schoolchildren.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph C focuses on how noise harms the heart and is linked to heart disease.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph D explains that sudden or uncontrollable sounds cause more stress than steady sounds.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "vi",
+        "verifierReason": "Paragraph E outlines various measures taken by city governments and planners to reduce urban noise.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "vii",
+        "verifierReason": "Paragraph F describes actions individuals can take, such as installing double glazing or wearing headphones.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B states that a person may not wake up, but their heart beats faster and sleep becomes lighter.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage mentions children, but makes no comparison between older and younger people.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph D notes that a steady hum is usually easier to ignore than a sudden sound.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph F states that plants and trees have only a small effect on sound unless planted in thick bands.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "heart",
+        "verifierReason": "Paragraph B states that 'The heart beats faster, and sleep becomes lighter.'",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "concentrate",
+        "verifierReason": "Paragraph B explains that poor sleep can leave people 'tired, bad-tempered and unable to concentrate during the day.'",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "hormones",
+        "verifierReason": "Paragraph C states that the body 'treats a loud sound as a possible danger and releases stress hormones.'",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "pressure",
+        "verifierReason": "Paragraph C notes that 'If this happens again and again, blood pressure may rise.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:54:20.453Z"
+  },
+  "passage": {
+    "slug": "b55-urban-noise-and-health",
+    "title": "Urban Noise and Health",
+    "track": "academic",
+    "difficulty": 5.5,
+    "topic": "Urban noise and health",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Cities have always been noisy places. In ancient Rome, wealthy citizens complained about carts rolling over the stone streets at night. Today the sounds are different, but the problem is just as real. Traffic, aircraft, building work and loud music fill the air of almost every large city. Many residents say they have simply got used to it. However, doctors now believe that constant noise may be more harmful than most people realise. This is a growing concern as more of the world's population moves into towns and cities."
+      },
+      {
+        "label": "B",
+        "text": "The most obvious effect of noise is on sleep. A person may not wake up when a lorry passes the window, but the body still reacts. The heart beats faster, and sleep becomes lighter. Over many nights, this can leave people tired, bad-tempered and unable to concentrate during the day. Children suffer too. Researchers have found that pupils in schools near airports or busy roads often find reading and learning harder than pupils in quiet areas. Poor sleep may be one reason, but noise in the classroom also makes it difficult to hear the teacher."
+      },
+      {
+        "label": "C",
+        "text": "Noise can also harm the heart. The body treats a loud sound as a possible danger and releases stress hormones. If this happens again and again, blood pressure may rise. The World Health Organization has reported that long-term exposure to traffic noise is linked to heart disease. However, scientists warn that noise may not be the only cause. Air pollution from the same traffic may also play a part, so the two problems are difficult to separate. Even so, many experts think that the evidence is strong enough to justify action."
+      },
+      {
+        "label": "D",
+        "text": "Not all noise is equally annoying. The type of sound often matters more than how loud it is. A steady hum from a motorway is usually easier to ignore than a sudden sound, such as a car alarm or a barking dog. People also feel more stress when they cannot control a sound. For example, a neighbour's party is generally more upsetting than the same music played in one's own home. This helps to explain why two people living on the same street may describe the same noise in very different ways."
+      },
+      {
+        "label": "E",
+        "text": "City governments are now looking for solutions. Some have built walls beside busy roads to block the sound. Others use a special road surface that makes less noise when tyres pass over it. Planners can also design buildings so that bedrooms face away from the street. In a few places, lower speed limits have been introduced, because slower vehicles are generally quieter. These measures can be costly, but supporters argue that they save money in the long term by reducing health problems."
+      },
+      {
+        "label": "F",
+        "text": "Individuals can protect themselves as well. Double glazing keeps out much of the street noise, although it is expensive. Plants and trees look pleasant, but they have only a small effect on sound unless they are planted in thick bands. Some people wear headphones that cancel noise, but doctors warn that playing loud music through headphones can damage hearing. The best approach is for governments and residents to work together. Quiet should be seen as a part of public health, not as a luxury."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Why people stop noticing the sounds around them"
+          },
+          {
+            "key": "ii",
+            "text": "How noise disturbs sleep and learning"
+          },
+          {
+            "key": "iii",
+            "text": "The cost of noise to city businesses"
+          },
+          {
+            "key": "iv",
+            "text": "Links between noise and heart problems"
+          },
+          {
+            "key": "v",
+            "text": "Why some sounds are more upsetting than others"
+          },
+          {
+            "key": "vi",
+            "text": "Steps taken by city authorities"
+          },
+          {
+            "key": "vii",
+            "text": "What people can do for themselves"
+          },
+          {
+            "key": "viii",
+            "text": "New technology for measuring sound"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The most obvious effect of noise is on sleep."
+              }
+            ],
+            "paragraph": "B",
+            "answer": "ii"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Noise can also harm the heart."
+              }
+            ],
+            "paragraph": "C",
+            "answer": "iv"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The type of sound often matters more than how loud it is."
+              }
+            ],
+            "paragraph": "D",
+            "answer": "v"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "City governments are now looking for solutions."
+              }
+            ],
+            "paragraph": "E",
+            "answer": "vi"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Individuals can protect themselves as well."
+              }
+            ],
+            "paragraph": "F",
+            "answer": "vii"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "A person may not wake up when a lorry passes the window, but the body still reacts."
+              }
+            ],
+            "statement": "Noise can affect a person's sleep even if the person does not wake up.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Older people are affected by noise more than young people.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A steady hum from a motorway is usually easier to ignore than a sudden sound"
+              }
+            ],
+            "statement": "Sudden noises are usually harder to ignore than steady ones.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "they have only a small effect on sound unless they are planted in thick bands"
+              }
+            ],
+            "statement": "Plants and trees are a very effective way of blocking street noise.",
+            "answer": "FALSE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How noise affects the body",
+        "text": "Noise affects the body even during sleep. The {{10}} beats faster and sleep becomes lighter. After many nights, people may feel tired and find it hard to {{11}} during the day. A loud sound is treated by the body as a possible danger, so it releases stress {{12}}. If this happens often, blood {{13}} may rise.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The heart beats faster, and sleep becomes lighter."
+              }
+            ],
+            "acceptedAnswers": [
+              "heart"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "unable to concentrate during the day"
+              }
+            ],
+            "acceptedAnswers": [
+              "concentrate"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "releases stress hormones"
+              }
+            ],
+            "acceptedAnswers": [
+              "hormones"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "blood pressure may rise"
+              }
+            ],
+            "acceptedAnswers": [
+              "pressure"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

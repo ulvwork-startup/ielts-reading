@@ -1,0 +1,372 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-the-economics-of-attention",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4536,
+        "completionTokens": 8847,
+        "cost": 0.097542
+      },
+      "verifier": {
+        "promptTokens": 1776,
+        "completionTokens": 1604,
+        "cost": 0.007347
+      },
+      "totalCost": 0.10488900000000001
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph B outlines how classical economics applies to assembling audiences and selling them to advertisers.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph C describes the conceptual problems of treating attention as a commodity, noting it cannot be stored or treated as homogeneous.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph D discusses the dispute over whether people's observed choices reflect true preferences or are manipulated by platform environments.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph E focuses on aggregate externalities and burdens on public deliberation that affect third parties beyond the individual user.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph F explores varied intervention proposals and explains why drawing the line between persuasion and manipulation is inherently difficult.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states that Simon 'was thinking of organisations overwhelmed by reports rather than of smartphones'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C states that unlike grain or oil, attention 'cannot be stored, lent or accumulated by the individual'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph F mentions the subscription model as an alternative, but does not compare user numbers with advertising-funded services.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph G notes that anxiety about information overload is not new, citing sixteenth-century scholars complaining about an abundance of printed books.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "audiences",
+        "verifierReason": "Paragraph B states that media discovered 'that audiences could be assembled and sold to advertisers'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "gaze",
+        "verifierReason": "Paragraph B mentions that digital platforms can observe 'what holds a person's gaze and adjust what is offered accordingly'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "distraction",
+        "verifierReason": "Paragraph B states that economists argue 'that users pay in time and, more diffusely, in distraction'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "proxies",
+        "verifierReason": "Paragraph C explains that metrics relied upon by advertisers 'are therefore proxies' that lose reliability when optimised.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:09:31.361Z"
+  },
+  "passage": {
+    "slug": "b85-the-economics-of-attention",
+    "title": "The Economics of Attention",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Economics and technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "In 1971 the economist and psychologist Herbert Simon observed that a wealth of information creates a poverty of attention, since information consumes the attention of those who receive it. He was thinking of organisations overwhelmed by reports rather than of smartphones, yet his remark has become the founding text of a body of thought that treats human attention as a scarce resource to be allocated, priced and, increasingly, harvested. The premise is deceptively simple. The supply of information has become effectively unlimited, whereas the hours in a day have not lengthened, so the binding constraint on any message is no longer its production or distribution but whether anyone will notice it. Information, in other words, is never truly free to receive; the cost is merely paid in a different currency."
+      },
+      {
+        "label": "B",
+        "text": "Classical economics supplies a ready framework: a scarce resource, competing uses, and prices that ration the one among the other. Newspapers and commercial broadcasters discovered long ago that audiences could be assembled and sold to advertisers, the content serving as a lure and the reader or viewer as the true product. Digital platforms have refined this arrangement to an unprecedented degree, because they can observe, second by second, what holds a person's gaze and adjust what is offered accordingly. That users hand over no money has led some commentators to describe the services as free; economists are more inclined to reply that users pay in time and, more diffusely, in distraction."
+      },
+      {
+        "label": "C",
+        "text": "Treating attention as a commodity nevertheless raises awkward conceptual problems. Unlike grain or oil, it cannot be stored, lent or accumulated by the individual; an hour not spent attending is simply lost. Nor is it homogeneous. A passing glance at a banner advertisement and the sustained concentration of a student working through a proof are both called attention, yet they are hardly interchangeable. The metrics on which advertisers rely, such as clicks, impressions and seconds viewed, are therefore proxies, and a proxy that has become the object of optimisation tends to lose its reliability. Platforms that are rewarded for engagement may consequently promote whatever provokes the strongest reaction, which is not necessarily what users value most."
+      },
+      {
+        "label": "D",
+        "text": "Whether this matters is the subject of a persistent dispute. One school holds that the market is functioning as it should: people reveal their preferences by choosing how to spend their time, and the services they choose deliver genuine benefits in entertainment, communication and information. Critics, many of them drawing on behavioural economics, reply that preferences are not fixed quantities waiting to be revealed but are shaped by the very environments that claim to satisfy them. Features such as endless scrolling and unpredictable notifications exploit well-documented quirks of human cognition, so that what people do may diverge from what they would endorse on reflection. The disagreement ultimately turns on whether observed behaviour is a trustworthy guide to wellbeing, a question that economics has never settled to general satisfaction."
+      },
+      {
+        "label": "E",
+        "text": "Even if each individual choice were defensible, the aggregate consequences might not be. Attention is also the raw material of public deliberation, and if it is steadily diverted towards the sensational, the quality of collective decision-making could suffer in ways that no single user bears alone. Environmental economists would call such burdens externalities, and the analogy with pollution is tempting, since in both cases costs fall on third parties who were not party to the transaction. It should be treated with caution, however. Evidence for such harms remains contested, and heavy users of social media may differ from light users in ways unconnected with the platforms themselves, which makes causal claims difficult to establish."
+      },
+      {
+        "label": "F",
+        "text": "Proposals for intervention are correspondingly varied. Some advocate taxing advertising revenue; others favour restrictions on particular design features, mandatory transparency about how content is ranked, or a guaranteed option to use a simple chronological feed. Sceptics respond that regulating design is intrinsically hard, because the boundary between persuasion and manipulation is blurred: a bookseller arranging a shop window is also competing for attention. A market-based alternative is the subscription model, in which payment replaces attention and the incentives of provider and user become better aligned. Yet this may entrench inequality, since those unable to pay would remain exposed to the advertising-driven version of the service."
+      },
+      {
+        "label": "G",
+        "text": "The most defensible position is neither alarmist nor complacent. Scarcity of attention is real, but it is not new: scholars in the sixteenth century complained of an overwhelming abundance of printed books, and each subsequent communications technology has provoked comparable anxiety. Those anxieties proved partly justified and partly exaggerated, since readers gradually developed new habits and institutions, such as reviews and editorial selection, to filter abundance, although the adjustment was rarely painless. What is genuinely novel today is the precision and scale with which attention can be measured and steered. The central question for economists, then, is perhaps less whether attention is scarce than who should be entitled to direct it, and on what terms."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Why attention fits awkwardly into the category of commodity"
+          },
+          {
+            "key": "ii",
+            "text": "Selling audiences: how the exchange is structured"
+          },
+          {
+            "key": "iii",
+            "text": "Do people really get what they choose?"
+          },
+          {
+            "key": "iv",
+            "text": "Social costs borne beyond the individual user"
+          },
+          {
+            "key": "v",
+            "text": "Remedies and the difficulty of drawing lines"
+          },
+          {
+            "key": "vi",
+            "text": "A historical warning that was ignored"
+          },
+          {
+            "key": "vii",
+            "text": "The technological origins of information overload"
+          },
+          {
+            "key": "viii",
+            "text": "Why advertisers have abandoned traditional media"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "audiences could be assembled and sold to advertisers"
+              }
+            ],
+            "paragraph": "B",
+            "answer": "ii"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "it cannot be stored, lent or accumulated by the individual"
+              }
+            ],
+            "paragraph": "C",
+            "answer": "i"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "whether observed behaviour is a trustworthy guide to wellbeing"
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iii"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "costs fall on third parties who were not party to the transaction"
+              }
+            ],
+            "paragraph": "E",
+            "answer": "iv"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "regulating design is intrinsically hard, because the boundary between persuasion and manipulation is blurred"
+              }
+            ],
+            "paragraph": "F",
+            "answer": "v"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "He was thinking of organisations overwhelmed by reports rather than of smartphones"
+              }
+            ],
+            "statement": "Herbert Simon made his observation about information chiefly with personal electronic devices in mind.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "it cannot be stored, lent or accumulated by the individual"
+              }
+            ],
+            "statement": "Unlike some other resources, attention cannot be kept in reserve by an individual for later use.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Subscription-based services have so far attracted more users than those funded by advertising.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "scholars in the sixteenth century complained of an overwhelming abundance of printed books"
+              }
+            ],
+            "statement": "The writer suggests that concern about an excess of information predates digital technology.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "The attention business model",
+        "text": "Newspapers and broadcasters learned that {{10}} could be assembled and sold to advertisers. Digital platforms improve on this because they can observe what holds a person's {{11}} and alter the content accordingly. Although users pay no money, economists argue that they pay in time and in {{12}}. However, the measurements on which advertisers depend are merely {{13}} for genuine attention, and so may become unreliable once companies seek to optimise them.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "audiences could be assembled and sold to advertisers"
+              }
+            ],
+            "acceptedAnswers": [
+              "audiences"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "what holds a person's gaze"
+              }
+            ],
+            "acceptedAnswers": [
+              "gaze"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "users pay in time and, more diffusely, in distraction"
+              }
+            ],
+            "acceptedAnswers": [
+              "distraction"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "are therefore proxies"
+              }
+            ],
+            "acceptedAnswers": [
+              "proxies"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

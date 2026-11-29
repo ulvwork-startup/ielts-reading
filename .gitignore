@@ -27,9 +27,11 @@ next-env.d.ts
 /playwright-report/
 /playwright/.cache/
 
-# local database
+# local database and generation logs
 *.db
 *.db-journal
+data/*.jsonl
+data/*.log
 
 # logs
 npm-debug.log*

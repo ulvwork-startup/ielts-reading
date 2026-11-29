@@ -1,0 +1,441 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-why-people-procrastinate",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12458,
+        "completionTokens": 12692,
+        "cost": 0.151836
+      },
+      "verifier": {
+        "promptTokens": 1806,
+        "completionTokens": 1681,
+        "cost": 0.00765825
+      },
+      "totalCost": 0.15949425
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B explains that turning to something more enjoyable provides immediate relief from negative feelings, which rewards the avoidance.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C notes that as the moment approaches, present bias causes the balance to shift, explaining why people who plan to start often wait instead.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph D states that some perfectionists delay out of fear of not meeting standards, while others begin promptly and finish early.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D indicates that work lacking clear steps is delayed more often than work broken into small, well-defined stages.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "self-doubt",
+        "verifierReason": "Paragraph B states that tasks 'produce unpleasant feelings such as anxiety or self-doubt'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "enjoyable",
+        "verifierReason": "Paragraph B explains that 'Turning to something more enjoyable brings immediate relief from these feelings'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "relief",
+        "verifierReason": "Paragraph B says turning to something more enjoyable 'brings immediate relief from these feelings'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "avoidance",
+        "verifierReason": "Paragraph B states that 'this relief rewards the avoidance'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that procrastination differs because people postpone a task 'even though they expect to be worse off as a result'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph C mentions that people imagine their future selves as strangers who 'will cope with the work more willingly than they do themselves'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E states there is a debate about cause and effect regarding whether stress results from procrastination or vice versa.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph F reports that students who forgave themselves for putting off revision 'were less likely to delay the next time'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:57:36.951Z"
+  },
+  "passage": {
+    "slug": "b65-why-people-procrastinate",
+    "title": "Why People Procrastinate",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "Psychology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Procrastination is often dismissed as laziness or poor time management, but psychologists increasingly regard it as a more complex problem. The word comes from Latin and means to put something off until tomorrow, and the habit is far from new; writers in ancient Greece and Rome complained about it. What distinguishes procrastination from sensible delay is that people knowingly postpone a task even though they expect to be worse off as a result. It is this irrational element, rather than the delay itself, that has attracted the attention of researchers."
+      },
+      {
+        "label": "B",
+        "text": "One influential explanation focuses on emotion rather than time. Tasks that seem boring, difficult or likely to expose our weaknesses produce unpleasant feelings such as anxiety or self-doubt. Turning to something more enjoyable brings immediate relief from these feelings, and this relief rewards the avoidance. Because the reward arrives at once, the pattern is likely to be repeated and, over time, becomes a habit. According to this view, procrastinators are not so much poor planners as people who are trying, unsuccessfully, to manage their mood. The task, meanwhile, remains untouched, and the feelings that it provokes usually grow stronger as the deadline draws closer."
+      },
+      {
+        "label": "C",
+        "text": "A second explanation draws on the human tendency to favour immediate rewards over future ones, which economists call present bias. When a deadline is distant, the effort of starting seems small compared with the benefits of finishing, so people make firm plans. As the moment approaches, however, the cost of effort becomes immediate while the reward remains far away, and the balance shifts. This helps to explain why people who sincerely intend to begin a project on Monday morning so often find reasons to wait until Tuesday. Researchers have also suggested that people tend to imagine their future selves as strangers who will cope with the work more willingly than they do themselves. Since that stranger will have to do the work, the present self feels little guilt about passing it on."
+      },
+      {
+        "label": "D",
+        "text": "Personality and circumstances also play a part. Studies have linked procrastination with impulsiveness, and also with perfectionism, although the second connection is less straightforward than it first appears. Some perfectionists delay because they fear that their work will not reach the standard they have set, whereas others in the same group begin promptly and finish early. The nature of the task matters too. Work that lacks clear steps or offers few interim rewards is delayed more often than work that is broken into small, well-defined stages, which gives people a sense of progress and a series of achievable goals."
+      },
+      {
+        "label": "E",
+        "text": "The consequences extend beyond missed deadlines. Surveys of students and employees have found that chronic procrastinators report higher levels of stress, and some studies associate the habit with poorer sleep and weaker health. Putting off a visit to the doctor, for instance, can allow a minor problem to become serious. There is, however, a debate about cause and effect: stress may result from procrastination, but people who are already anxious may also be more likely to put things off. Some researchers distinguish 'active' procrastinators, who delay deliberately because they believe they work better under pressure, from the more common passive type. Yet the evidence that active delay genuinely improves performance is limited."
+      },
+      {
+        "label": "F",
+        "text": "Advice based on these findings tends to target emotion as much as organisation. Dividing a large task into small steps reduces the discomfort of starting, and deciding in advance exactly when and where to begin makes the decision less dependent on mood. Some psychologists also recommend self-forgiveness. Research on university students suggests that those who forgave themselves for putting off their revision were less likely to delay the next time, perhaps because they felt less distress about their earlier failure. Critics warn that excuses could replace effort, yet the finding fits the broader picture: if procrastination is a way of escaping bad feelings, then harsh self-criticism is likely to make it worse, not better."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "rewarded by a short-term improvement in their mood."
+          },
+          {
+            "key": "B",
+            "text": "not all affected in the same way by their own high standards."
+          },
+          {
+            "key": "C",
+            "text": "inclined to change their plans as the moment to start approaches."
+          },
+          {
+            "key": "D",
+            "text": "less likely to be postponed than work with no clear steps."
+          },
+          {
+            "key": "E",
+            "text": "more likely to suffer from serious physical illness."
+          },
+          {
+            "key": "F",
+            "text": "shown to perform better when they delay deliberately."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Turning to something more enjoyable brings immediate relief from these feelings"
+              }
+            ],
+            "beginning": "People who avoid an unpleasant task are",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "As the moment approaches, however, the cost of effort becomes immediate"
+              }
+            ],
+            "beginning": "People who are influenced by present bias are",
+            "answer": "C"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "whereas others in the same group begin promptly and finish early"
+              }
+            ],
+            "beginning": "Perfectionists are",
+            "answer": "B"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "is delayed more often than work that is broken into small, well-defined stages"
+              }
+            ],
+            "beginning": "Work that is broken into small, well-defined stages is",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "The emotional explanation of procrastination",
+        "steps": [
+          "A task seems boring, difficult or threatening to the person's self-image",
+          "The task produces anxiety or {{5}}",
+          "The person turns to something more {{6}}",
+          "This brings immediate {{7}} from the unpleasant feelings",
+          "The relief rewards the {{8}}, so the behaviour is repeated until it becomes a habit"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "unpleasant feelings such as anxiety or self-doubt"
+              }
+            ],
+            "acceptedAnswers": [
+              "self-doubt"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Turning to something more enjoyable brings immediate relief from these feelings"
+              }
+            ],
+            "acceptedAnswers": [
+              "enjoyable"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "brings immediate relief from these feelings"
+              }
+            ],
+            "acceptedAnswers": [
+              "relief"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "this relief rewards the avoidance"
+              }
+            ],
+            "acceptedAnswers": [
+              "avoidance"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "people knowingly postpone a task even though they expect to be worse off as a result"
+              }
+            ],
+            "question": "According to the writer, what makes procrastination different from sensible delay?",
+            "options": [
+              {
+                "key": "A",
+                "text": "People postpone tasks that they regard as unimportant."
+              },
+              {
+                "key": "B",
+                "text": "People delay even though they expect negative consequences."
+              },
+              {
+                "key": "C",
+                "text": "People lack the skills needed to organise their time."
+              },
+              {
+                "key": "D",
+                "text": "People put tasks off for only a short period."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "imagine their future selves as strangers who will cope with the work more willingly than they do themselves"
+              }
+            ],
+            "question": "What does the writer suggest about the way people think of their future selves?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They expect them to deal with the work more willingly."
+              },
+              {
+                "key": "B",
+                "text": "They feel guilty about leaving work for them to do."
+              },
+              {
+                "key": "C",
+                "text": "They find them difficult to picture at all."
+              },
+              {
+                "key": "D",
+                "text": "They believe they will be less concerned about deadlines."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "stress may result from procrastination, but people who are already anxious may also be more likely to put things off"
+              }
+            ],
+            "question": "What point does the writer make about the link between procrastination and stress?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Stress is clearly the main cause of procrastination."
+              },
+              {
+                "key": "B",
+                "text": "Procrastination has been proved to be the cause of stress."
+              },
+              {
+                "key": "C",
+                "text": "It is uncertain which of the two leads to the other."
+              },
+              {
+                "key": "D",
+                "text": "Anxious people are no more likely to delay than others."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "those who forgave themselves for putting off their revision were less likely to delay the next time"
+              }
+            ],
+            "question": "What does the writer say about self-forgiveness?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It was found to reduce later delay among some students."
+              },
+              {
+                "key": "B",
+                "text": "It works only when combined with strict deadlines."
+              },
+              {
+                "key": "C",
+                "text": "It encourages students to replace effort with excuses."
+              },
+              {
+                "key": "D",
+                "text": "It makes people feel more distress about earlier failures."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-recycling-plastic-bottles",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4579,
+        "completionTokens": 5518,
+        "cost": 0.064338
+      },
+      "verifier": {
+        "promptTokens": 1238,
+        "completionTokens": 905,
+        "cost": 0.00432225
+      },
+      "totalCost": 0.06866025
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph B explicitly states that 'PET is also easy to recycle.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A states that plastic in rivers and the sea 'harms fish, birds and other animals.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not compare the recycling rates between cities and villages.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph E states, 'The best choice, however, is to use fewer bottles.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph B states that PET 'is light, strong and clear.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph B states that first at the plant, 'machines and workers sort the bottles by type and colour.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "A"
+        ],
+        "verifierReason": "Paragraph D states that 'Making things from recycled plastic often uses less energy than making new plastic.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "summary_completion",
+        "verifierAnswer": "labels",
+        "verifierReason": "Paragraph B notes that 'Caps and labels are removed.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "summary_completion",
+        "verifierAnswer": "flakes",
+        "verifierReason": "Paragraph C mentions a machine cuts them into 'small pieces called flakes.'",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "pellets",
+        "verifierReason": "Paragraph C states that the flakes are melted and 'made into tiny balls called pellets.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:49:50.296Z"
+  },
+  "passage": {
+    "slug": "b45-recycling-plastic-bottles",
+    "title": "Giving Plastic Bottles a Second Life",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "Recycling plastic bottles",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "People use millions of plastic bottles every day. Many bottles are used once and then thrown away. Plastic does not rot like food or paper. It can stay in the ground for hundreds of years. Some plastic ends up in rivers and the sea. This harms fish, birds and other animals. In some cities, old bottles also fill the streets and parks. Recycling is one way to solve this problem. It gives old bottles a new life."
+      },
+      {
+        "label": "B",
+        "text": "Most drink bottles are made from a plastic called PET. It is light, strong and clear. PET is also easy to recycle. The process starts at home. People put empty bottles in a recycling bin. Many towns now put clear signs on their bins. These show which items can go inside. Trucks take the bottles to a recycling plant. At the plant, machines and workers sort the bottles by type and colour. Caps and labels are removed. Bottles that are not PET are put aside."
+      },
+      {
+        "label": "C",
+        "text": "Next, the bottles are washed to remove dirt and old drink. Then a machine cuts them into small pieces called flakes. The flakes are washed again and dried. This work needs a lot of clean water. After that, the flakes are melted and made into tiny balls called pellets. The pellets are cooled and packed into big bags. Factories buy the bags and use the pellets to make new things."
+      },
+      {
+        "label": "D",
+        "text": "Recycled plastic has many uses. Some pellets become new bottles. Others are made into thread. This thread can be used to make clothes, such as warm fleece jackets. Some sports shirts are also made this way. Recycled plastic is also used for carpets, bags and garden chairs. Making things from recycled plastic often uses less energy than making new plastic. This helps to save oil, because most plastic is made from oil."
+      },
+      {
+        "label": "E",
+        "text": "Recycling still has some problems. Not everyone puts bottles in the right bin. A dirty bottle can spoil a whole batch of plastic. Some countries have a deposit scheme to help. Shoppers pay a little extra when they buy a drink. They get the money back when they return the empty bottle. In these countries, more bottles are returned. The best choice, however, is to use fewer bottles. A refillable bottle can be used again and again. Schools can also help by teaching children good habits."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views or claims of the writer in the passage? Write YES, NO or NOT GIVEN.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "PET is also easy to recycle."
+              }
+            ],
+            "statement": "PET is a difficult plastic to recycle.",
+            "answer": "NO"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "This harms fish, birds and other animals."
+              }
+            ],
+            "statement": "Plastic waste can be bad for animals.",
+            "answer": "YES"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Plastic bottles are recycled more often in cities than in villages.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The best choice, however, is to use fewer bottles."
+              }
+            ],
+            "statement": "The writer thinks that using fewer bottles is the best choice.",
+            "answer": "YES"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "It is light, strong and clear."
+              }
+            ],
+            "question": "What is PET like?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is heavy but clear."
+              },
+              {
+                "key": "B",
+                "text": "It is light and strong."
+              },
+              {
+                "key": "C",
+                "text": "It is soft and coloured."
+              },
+              {
+                "key": "D",
+                "text": "It is hard to see through."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "machines and workers sort the bottles by type and colour"
+              }
+            ],
+            "question": "What happens to the bottles first at the recycling plant?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They are washed."
+              },
+              {
+                "key": "B",
+                "text": "They are cut into flakes."
+              },
+              {
+                "key": "C",
+                "text": "They are sorted."
+              },
+              {
+                "key": "D",
+                "text": "They are melted."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Making things from recycled plastic often uses less energy than making new plastic."
+              }
+            ],
+            "question": "What does paragraph D say about energy?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Recycled plastic often needs less energy to make than new plastic."
+              },
+              {
+                "key": "B",
+                "text": "Recycled plastic often needs more energy to make than new plastic."
+              },
+              {
+                "key": "C",
+                "text": "Recycled plastic and new plastic need the same energy."
+              },
+              {
+                "key": "D",
+                "text": "Factories make their own energy from old plastic."
+              }
+            ],
+            "answer": [
+              "A"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "How plastic bottles are recycled",
+        "text": "At the recycling plant, the bottles are sorted, and the caps and {{8}} are removed. The bottles are washed and then cut into small pieces called {{9}}. These pieces are melted and made into tiny balls called {{10}}. Factories then use them to make new products.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Caps and labels are removed."
+              }
+            ],
+            "acceptedAnswers": [
+              "labels"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Then a machine cuts them into small pieces called flakes."
+              }
+            ],
+            "acceptedAnswers": [
+              "flakes"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "melted and made into tiny balls called pellets"
+              }
+            ],
+            "acceptedAnswers": [
+              "pellets"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

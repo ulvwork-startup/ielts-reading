@@ -1,0 +1,425 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-the-ethics-of-bringing-back-extinct-species",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4589,
+        "completionTokens": 10189,
+        "cost": 0.111068
+      },
+      "verifier": {
+        "promptTokens": 2000,
+        "completionTokens": 1352,
+        "cost": 0.00657
+      },
+      "totalCost": 0.117638
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph A states that 'de-extinction' is a misnomer because what emerges is likely to be 'a proxy rather than an exact replica'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D explains that if extinction is seen as reversible, the urgency of safeguarding habitats may diminish.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E states that a mammoth-like calf raised among elephants 'might never learn the habits that defined its predecessors'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph F notes that the bird depended on enormous flocks and vast forests that no longer exist, so recreating it without its habitat produces only a curiosity.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "note_completion",
+        "verifierAnswer": "ancestral",
+        "verifierReason": "Paragraph B states that back-breeding selects living relatives retaining 'traces of ancestral characteristics'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "note_completion",
+        "verifierAnswer": "recent",
+        "verifierReason": "Paragraph B states that cloning's need for viable cells 'restricts it to very recent losses'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "note_completion",
+        "verifierAnswer": "defect",
+        "verifierReason": "Paragraph B notes that the cloned ibex survived only minutes 'because of a lung defect'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "note_completion",
+        "verifierAnswer": "genome",
+        "verifierReason": "Paragraph B describes the third approach as 'editing the genome of a living relative'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "opportunity cost",
+        "verifierReason": "Paragraph D notes that the most frequently voiced objection from sceptics 'concerns opportunity cost'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "behaviour",
+        "verifierReason": "Paragraph E states that 'social animals acquire much of their behaviour from parents and herd members'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "fenced reserves",
+        "verifierReason": "Paragraph F states that defenders reply trials could be conducted 'in fenced reserves'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "1914",
+        "verifierReason": "Paragraph F mentions the passenger pigeon, 'whose last representative died in 1914'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:47:15.312Z"
+  },
+  "passage": {
+    "slug": "b75-the-ethics-of-bringing-back-extinct-species",
+    "title": "The Ethics of Bringing Back Extinct Species",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Ethics and conservation",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The prospect of resurrecting vanished species, once confined to science fiction, has acquired a scientific plausibility that few biologists anticipated a generation ago. Advances in genome sequencing, the recovery of ancient DNA from preserved remains and increasingly precise gene-editing techniques have together prompted several research groups to ask not merely whether extinct animals could be recreated, but whether they ought to be. The term 'de-extinction' is, strictly speaking, a misnomer, since what would emerge is likely to be a proxy rather than an exact replica of the lost species. Public fascination has been fuelled by the commercial interest of private companies, which have been quick to publicise their ambitions, yet many academic specialists insist that the ethical questions deserve at least as much attention as the laboratory challenges."
+      },
+      {
+        "label": "B",
+        "text": "The methods under discussion differ considerably in their ambition and their likelihood of success. Back-breeding selects living relatives that retain traces of ancestral characteristics and mates them over successive generations; the Quagga Project in South Africa has pursued this strategy with zebras. Cloning, by contrast, requires viable cells from the extinct animal, which restricts it to very recent losses. In 2003 a clone of the Pyrenean ibex was born, three years after the last known individual had died, but it survived for only a few minutes because of a lung defect. The third and most ambitious approach involves editing the genome of a living relative until it carries the genes of its vanished cousin, a route proposed for the woolly mammoth using the Asian elephant."
+      },
+      {
+        "label": "C",
+        "text": "Proponents advance several justifications. The most intuitive is moral: because many extinctions resulted from human hunting or habitat destruction, it can be argued that we owe a debt of restitution to the species we eliminated. Others stress ecological benefits, suggesting that returning large herbivores to degraded landscapes might restore processes, such as grazing and seed dispersal, that have lapsed in their absence. Some philosophers go further, claiming that diversity of life possesses intrinsic value, independent of any benefit to humans, so that every species recovered enlarges a world worth preserving. A further argument holds that the techniques developed could be redirected towards endangered species whose genetic diversity has dwindled to a dangerous degree, so that even a failed resurrection might yield dividends for living animals."
+      },
+      {
+        "label": "D",
+        "text": "Sceptics respond that these arguments are less persuasive than they first appear. The most frequently voiced objection concerns opportunity cost: conservation budgets are finite, and money devoted to a single spectacular resurrection might otherwise protect many living species whose survival remains in the balance. Critics also warn of a moral hazard. If the public comes to believe that extinction can be reversed, the urgency of safeguarding habitats may diminish, since governments and industries could come to regard the loss of a species as a temporary inconvenience rather than a permanent catastrophe. Some also contend that the project reflects a misplaced confidence in technological solutions, diverting attention from the underlying pressures, such as agriculture and climate change, that continue to drive species towards extinction."
+      },
+      {
+        "label": "E",
+        "text": "Animal welfare raises a separate set of concerns. Any resurrected animal would have to be carried by a surrogate of a different species, and the early failures of cloning suggest that many embryos would either perish or develop abnormalities. Moreover, social animals acquire much of their behaviour from parents and herd members, so a mammoth-like calf raised among elephants might never learn the habits that defined its predecessors. Whether it is justifiable to expose sentient creatures to such uncertainty for the sake of a scientific experiment is a question that cannot easily be dismissed, even by those who are otherwise enthusiastic about the project."
+      },
+      {
+        "label": "F",
+        "text": "Ecological risk is equally contentious. Environments have changed profoundly since many species disappeared, and a creature reintroduced into a habitat that can no longer accommodate it might behave like an invasive species, displacing native animals instead of restoring balance. Defenders reply that trials could be conducted in fenced reserves, where any damage would be limited and reversible. Yet critics observe that the passenger pigeon, whose last representative died in 1914, is thought to have depended on enormous flocks and vast forests that no longer exist; recreating the bird without its habitat might therefore merely produce a captive curiosity. Moreover, reintroduction would require the consent of local communities, who might bear the costs of living alongside large animals that their ancestors never encountered."
+      },
+      {
+        "label": "G",
+        "text": "Perhaps the most productive reading of the controversy is that it concerns priorities rather than technical feasibility. Some ethicists propose that each proposal be judged individually, with species lost recently through human action, and whose habitats survive, regarded as stronger candidates than those that vanished many millennia ago. Others doubt that such distinctions can be applied consistently, noting that the public tends to be drawn to charismatic animals rather than to those whose return would be ecologically most valuable. What seems widely accepted, at least, is that open public deliberation ought to precede the first release rather than follow it. Whatever the outcome, the debate has already had one useful effect: it has compelled conservationists to articulate why species matter at all."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "likely to be a proxy rather than an exact replica of the lost species"
+              }
+            ],
+            "question": "According to paragraph A, why is 'de-extinction' an inaccurate term?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The animals produced would be hybrids of two living species."
+              },
+              {
+                "key": "B",
+                "text": "The result would probably be a substitute rather than a true duplicate of the lost species."
+              },
+              {
+                "key": "C",
+                "text": "The process would not make use of any ancient DNA."
+              },
+              {
+                "key": "D",
+                "text": "Many of the species concerned have not in fact disappeared."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the urgency of safeguarding habitats may diminish"
+              }
+            ],
+            "question": "What does the writer mean by the 'moral hazard' mentioned in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Funds may be diverted from living species to a single resurrected one."
+              },
+              {
+                "key": "B",
+                "text": "People may become complacent about protecting habitats if extinction seems reversible."
+              },
+              {
+                "key": "C",
+                "text": "Resurrected animals may pose a physical danger to human communities."
+              },
+              {
+                "key": "D",
+                "text": "Governments may ban research into extinct species altogether."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "might never learn the habits that defined its predecessors"
+              }
+            ],
+            "question": "What welfare concern about a mammoth-like calf is raised in paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It would be rejected by the elephants that raised it."
+              },
+              {
+                "key": "B",
+                "text": "It would grow too slowly to survive in a herd."
+              },
+              {
+                "key": "C",
+                "text": "It might fail to acquire the behaviour typical of its extinct predecessors."
+              },
+              {
+                "key": "D",
+                "text": "It would be unable to digest the food available to elephants."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "is thought to have depended on enormous flocks and vast forests that no longer exist"
+              }
+            ],
+            "question": "Why does the writer refer to the passenger pigeon in paragraph F?",
+            "options": [
+              {
+                "key": "A",
+                "text": "To show that trials in fenced reserves have already failed"
+              },
+              {
+                "key": "B",
+                "text": "To suggest that a recreated species may lack the conditions on which it once depended"
+              },
+              {
+                "key": "C",
+                "text": "To prove that hunting was the main cause of extinction"
+              },
+              {
+                "key": "D",
+                "text": "To illustrate the technical difficulty of cloning birds"
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "note_completion",
+        "title": "Methods of de-extinction",
+        "text": "Back-breeding: living relatives with traces of {{5}} characteristics are mated over many generations\nCloning: needs viable cells, so only suitable for {{6}} losses\nPyrenean ibex clone: lived only minutes owing to a lung {{7}}\nGene editing: changes the {{8}} of a living relative",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "retain traces of ancestral characteristics"
+              }
+            ],
+            "acceptedAnswers": [
+              "ancestral"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "which restricts it to very recent losses"
+              }
+            ],
+            "acceptedAnswers": [
+              "recent"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it survived for only a few minutes because of a lung defect"
+              }
+            ],
+            "acceptedAnswers": [
+              "defect"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "editing the genome of a living relative"
+              }
+            ],
+            "acceptedAnswers": [
+              "genome"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The most frequently voiced objection concerns opportunity cost"
+              }
+            ],
+            "question": "What kind of cost do sceptics say is incurred when money is spent on one resurrection instead of on living species?",
+            "acceptedAnswers": [
+              "opportunity cost"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "social animals acquire much of their behaviour from parents and herd members"
+              }
+            ],
+            "question": "What do social animals acquire largely from parents and herd members?",
+            "acceptedAnswers": [
+              "behaviour"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "trials could be conducted in fenced reserves"
+              }
+            ],
+            "question": "Where do defenders say trial releases could be carried out to limit any damage?",
+            "acceptedAnswers": [
+              "fenced reserves"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "whose last representative died in 1914"
+              }
+            ],
+            "question": "In which year did the last passenger pigeon die?",
+            "acceptedAnswers": [
+              "1914"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

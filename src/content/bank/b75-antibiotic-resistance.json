@@ -1,0 +1,386 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b75-antibiotic-resistance",
+    "targetBand": 7.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4454,
+        "completionTokens": 8760,
+        "cost": 0.096508
+      },
+      "verifier": {
+        "promptTokens": 1765,
+        "completionTokens": 1491,
+        "cost": 0.006915
+      },
+      "totalCost": 0.103423
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph F states that stewardship programmes 'audit prescriptions and encourage clinicians to choose narrow-spectrum drugs'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph F notes that bacteriophages are 'viruses that infect only specific bacteria and can evolve alongside their targets'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph F explains that rapid diagnostic tests 'address the uncertainty that often leads doctors to prescribe \"just in case\"'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph F states that with subscription-style payments, a manufacturer receives a fixed sum 'irrespective of how many doses are actually sold'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "pressure",
+        "verifierReason": "Paragraph C mentions that antibiotics are prescribed 'sometimes because doctors feel under pressure from patients who expect treatment'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "crowded",
+        "verifierReason": "Paragraph D states that antibiotics are administered to livestock 'to prevent disease in crowded conditions'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "disentangle",
+        "verifierReason": "Paragraph D notes that the various transmission routes 'are notoriously difficult to disentangle'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "reserve",
+        "verifierReason": "Paragraph E explains that a new antibiotic 'is likely to be held in reserve by clinicians'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states Fleming cautioned in 1945 'that careless use of penicillin might encourage microbes to become resistant'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B explains that protective genes 'evolved long before humans began manufacturing such drugs'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C notes that while some argue shorter courses are sufficient, 'others maintain that stopping too early risks a relapse'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D mentions the EU ban but does not state whether it resulted in a measurable reduction in human resistant infections.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph E states that a number of small firms have 'gone bankrupt even after securing regulatory approval for their products'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:02:47.493Z"
+  },
+  "passage": {
+    "slug": "b75-antibiotic-resistance",
+    "title": "The Slow Erosion of a Medical Miracle",
+    "track": "academic",
+    "difficulty": 7.5,
+    "topic": "Medicine and public health",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "When Alexander Fleming noticed in 1928 that a mould had killed the bacteria surrounding it on a laboratory dish, few could have anticipated how thoroughly the resulting drugs would transform medicine. Within two decades, infections that had once been routinely fatal became treatable, and surgery, cancer chemotherapy and organ transplantation all came to depend on the assurance that bacterial infection could be controlled. Yet Fleming himself cautioned, in his Nobel Prize lecture of 1945, that careless use of penicillin might encourage microbes to become resistant. His warning has proved remarkably prescient."
+      },
+      {
+        "label": "B",
+        "text": "Resistance is not, strictly speaking, a modern invention. Bacteria have competed with one another for millions of years, and many of the genes that confer protection against antibiotics evolved long before humans began manufacturing such drugs. What human activity has changed is the intensity of selection. When an antibiotic is administered, susceptible bacteria are killed while any individuals that happen to carry a protective mutation survive and multiply, so that resistance becomes progressively more common within the population. Moreover, bacteria can pass resistance genes to unrelated species on small circular fragments of DNA called plasmids, which means that a trait emerging in one organism may spread far more quickly than mutation alone would allow. This distinction matters because it implies that resistance can never be eliminated, only managed."
+      },
+      {
+        "label": "C",
+        "text": "Inappropriate prescribing in human medicine is widely regarded as a principal driver of the problem. Antibiotics are ineffective against viruses, yet they continue to be prescribed for colds and influenza, sometimes because doctors feel under pressure from patients who expect treatment. Even the long-standing advice to complete every course of tablets, once considered beyond dispute, has recently been questioned. Some researchers argue that shorter treatments are sufficient for many infections and that prolonged exposure merely gives surviving bacteria more opportunity to adapt, although others maintain that stopping too early risks a relapse that is harder to treat. The disagreement illustrates how much remains uncertain about optimal dosing."
+      },
+      {
+        "label": "D",
+        "text": "Farming complicates the picture further. In many countries, a large proportion of the antibiotics produced is given to livestock, not only to treat sick animals but also to prevent disease in crowded conditions and, historically, to promote faster growth. The European Union prohibited the use of antibiotics as growth promoters in 2006, and several other countries have followed suit. Nevertheless, the extent to which resistant infections in people can be traced to farm animals is contested, since transmission may occur through food, water, soil or direct contact, and these routes are notoriously difficult to disentangle. Policymakers have therefore tended to act on the precautionary principle rather than on conclusive evidence."
+      },
+      {
+        "label": "E",
+        "text": "Scientific and behavioural factors are compounded by an economic paradox. A new antibiotic that is effective against resistant strains is likely to be held in reserve by clinicians, who wish to delay the emergence of resistance to it, and it is then taken for only a few days by each patient. Consequently, the revenue it generates is typically modest compared with that of medicines for chronic conditions, which are taken for years. Many large pharmaceutical companies have accordingly scaled back their research in this area, leaving the work largely to small firms, a number of which have gone bankrupt even after securing regulatory approval for their products."
+      },
+      {
+        "label": "F",
+        "text": "A range of responses is now being pursued. Stewardship programmes in hospitals, which audit prescriptions and encourage clinicians to choose narrow-spectrum drugs, have reduced unnecessary use in several settings. Rapid diagnostic tests, which can distinguish bacterial from viral infections within hours rather than days, address the uncertainty that often leads doctors to prescribe 'just in case'. Meanwhile, interest has revived in bacteriophages, viruses that infect only specific bacteria and can evolve alongside their targets, although regulatory frameworks designed for conventional drugs fit them awkwardly. To address the economic problem, a few governments have begun to trial subscription-style payments, under which a manufacturer receives a fixed sum for access to an antibiotic irrespective of how many doses are actually sold."
+      },
+      {
+        "label": "G",
+        "text": "None of these measures is likely to be sufficient in isolation. Resistant bacteria do not respect national borders, and a country that regulates prescribing carefully may still be affected by the practices of its neighbours. Furthermore, in many low-income regions the more immediate difficulty is not excessive use but inadequate access, with many patients unable to obtain any effective antibiotic at all. Reconciling the need to conserve existing drugs with the obligation to make them available is therefore perhaps the most delicate challenge facing those who design policy. Estimates of the future death toll vary considerably, and they rest on assumptions that are impossible to verify. Whether the world can slow the advance of resistance sufficiently to preserve the gains of the past century remains an open question."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct approach, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "Stewardship programmes"
+          },
+          {
+            "key": "B",
+            "text": "Rapid diagnostic tests"
+          },
+          {
+            "key": "C",
+            "text": "Bacteriophage therapy"
+          },
+          {
+            "key": "D",
+            "text": "Subscription-style payments"
+          },
+          {
+            "key": "E",
+            "text": "Bans on growth promoters"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "audit prescriptions and encourage clinicians to choose narrow-spectrum drugs"
+              }
+            ],
+            "statement": "It involves checking what clinicians have prescribed and steering them towards more targeted drugs.",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "viruses that infect only specific bacteria and can evolve alongside their targets"
+              }
+            ],
+            "statement": "It relies on agents that attack particular bacteria and are able to change over time in step with them.",
+            "answer": "C"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "can distinguish bacterial from viral infections within hours rather than days"
+              }
+            ],
+            "statement": "It reduces the guesswork that can lead doctors to prescribe antibiotics as a precaution.",
+            "answer": "B"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "a manufacturer receives a fixed sum for access to an antibiotic irrespective of how many doses are actually sold"
+              }
+            ],
+            "statement": "It makes a company's income independent of the quantity of a drug that is used.",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Obstacles to controlling antibiotic resistance",
+        "columns": [
+          "Area",
+          "Problem"
+        ],
+        "rows": [
+          [
+            "Human prescribing",
+            "Antibiotics are sometimes given for viral illnesses because doctors face {{5}} from patients who expect treatment"
+          ],
+          [
+            "Livestock use",
+            "Drugs are given to animals to prevent disease in {{6}} conditions"
+          ],
+          [
+            "Disease transmission",
+            "The routes by which resistance reaches people are notoriously difficult to {{7}}"
+          ],
+          [
+            "Drug development",
+            "Clinicians tend to keep new antibiotics in {{8}}, which limits the revenue they produce"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "sometimes because doctors feel under pressure from patients who expect treatment"
+              }
+            ],
+            "acceptedAnswers": [
+              "pressure"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "to prevent disease in crowded conditions"
+              }
+            ],
+            "acceptedAnswers": [
+              "crowded"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "notoriously difficult to disentangle"
+              }
+            ],
+            "acceptedAnswers": [
+              "disentangle"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "likely to be held in reserve by clinicians"
+              }
+            ],
+            "acceptedAnswers": [
+              "reserve"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Fleming himself cautioned, in his Nobel Prize lecture of 1945, that careless use of penicillin might encourage microbes to become resistant"
+              }
+            ],
+            "statement": "Fleming expressed concern that misuse of penicillin could lead to resistance.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "many of the genes that confer protection against antibiotics evolved long before humans began manufacturing such drugs"
+              }
+            ],
+            "statement": "Genes that protect bacteria against antibiotics appeared only after humans started producing such drugs.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Some researchers argue that shorter treatments are sufficient for many infections"
+              },
+              {
+                "paragraph": "C",
+                "quote": "others maintain that stopping too early risks a relapse that is harder to treat"
+              }
+            ],
+            "statement": "All researchers now accept that patients no longer need to complete a full course of antibiotics.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "The European Union's ban on growth promoters led to a measurable fall in resistant infections among people.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a number of which have gone bankrupt even after securing regulatory approval for their products"
+              }
+            ],
+            "statement": "Some small companies developing antibiotics have failed financially even though their products were approved by regulators.",
+            "answer": "TRUE"
+          }
+        ]
+      }
+    ]
+  }
+}

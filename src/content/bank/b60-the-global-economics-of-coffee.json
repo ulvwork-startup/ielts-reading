@@ -1,0 +1,444 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b60-the-global-economics-of-coffee",
+    "targetBand": 6,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12677,
+        "completionTokens": 11482,
+        "cost": 0.14017400000000002
+      },
+      "verifier": {
+        "promptTokens": 1792,
+        "completionTokens": 1185,
+        "cost": 0.00578775
+      },
+      "totalCost": 0.14596175000000003
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B explains that this long delay means that farmers cannot quickly increase output when prices rise.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "F",
+        "verifierReason": "Paragraph E states that because these stages take place largely in importing countries, a large proportion of the final price stays there rather than returning to growers.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph E mentions that fair trade schemes address the imbalance by guaranteeing farmers a minimum price for certified coffee.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph F notes that because arabica is sensitive to heat, some farmers have already begun to move their plantations to higher ground.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "hand",
+        "verifierReason": "Paragraph C states that cherries are picked, 'usually by hand on steep hillsides'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "pulp",
+        "verifierReason": "Paragraph C explains that after picking, 'the pulp is removed and the beans are left to dry'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "exporters",
+        "verifierReason": "Paragraph C states that dried beans are sold to 'exporters, who arrange shipment to importing countries'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "supermarkets",
+        "verifierReason": "Paragraph C notes that the roasted coffee is sold on to 'supermarkets and cafés'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph A highlights that coffee is grown in tropical/subtropical regions while the biggest markets are in wealthier countries in Europe and North America.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph B points out that robusta is 'hardier and cheaper to produce'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that most growers have no influence over these price movements, making it difficult to plan or invest.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph E states that critics argue 'the costs of obtaining certification can be high, and that the benefits do not always reach the poorest producers'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:55:33.084Z"
+  },
+  "passage": {
+    "slug": "b60-the-global-economics-of-coffee",
+    "title": "The Global Economics of Coffee",
+    "track": "academic",
+    "difficulty": 6,
+    "topic": "Economics",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Coffee is one of the most valuable agricultural commodities traded across international borders, and people drink it in enormous quantities every day. Yet the geography of coffee is strikingly unequal. The plant can be grown commercially only in tropical and subtropical regions, mainly in Latin America, Africa and Asia, whereas the biggest markets for the drink are in wealthier countries in Europe and North America. Brazil has long been the world's largest producer. Much of the world's coffee is grown not on large plantations but on small family farms, and millions of households in developing countries depend on it for their income."
+      },
+      {
+        "label": "B",
+        "text": "Two species dominate the global trade. Arabica is generally considered to have a finer flavour, but it is delicate and grows best at higher altitudes with moderate temperatures. Robusta is hardier and cheaper to produce, and it is widely used in instant coffee and in commercial blends. Many farms are only a few hectares in size, which limits the money their owners can invest in equipment or training. Whichever species is planted, a new coffee tree takes about three years to bear its first crop. This long delay means that farmers cannot quickly increase output when prices rise, nor can they easily abandon their land when prices fall."
+      },
+      {
+        "label": "C",
+        "text": "The journey from farm to cup involves many stages. Coffee beans are the seeds of a fruit known as the coffee cherry. After the cherries are picked, usually by hand on steep hillsides, the pulp is removed and the beans are left to dry. Local traders or farmers' cooperatives then sell the dried beans to exporters, who arrange shipment to importing countries. There, specialist companies roast the beans, and the roasted coffee is sold on to supermarkets and cafés. Roasting is the stage at which the characteristic flavour and aroma develop. Each stage adds cost, and each is controlled by different businesses, so the farmer is only the first of many participants."
+      },
+      {
+        "label": "D",
+        "text": "Prices are set not by individual farmers but on international commodity exchanges, where they rise and fall according to expected supply and demand. Bad weather in a major producing country, such as a frost in Brazil, can reduce the harvest and push prices sharply upwards, while a large crop can have the opposite effect. Because most growers have no influence over these movements, their incomes can change dramatically from one year to the next, making it difficult to plan or to invest in their farms. Some producers try to protect themselves by selling part of their harvest in advance at an agreed price, but this option is mainly open to larger businesses."
+      },
+      {
+        "label": "E",
+        "text": "The distribution of income along the supply chain has been a long-standing concern. Roasting, packaging, branding and retail all take place largely in the importing countries, so a large proportion of the final price of a cup of coffee stays there rather than returning to the growers. Fair trade schemes attempt to address this imbalance by guaranteeing farmers a minimum price for certified coffee. Critics, however, argue that the costs of obtaining certification can be high, and that the benefits do not always reach the poorest producers. Some roasting companies now buy directly from farms and pay premium prices for high-quality beans, although such arrangements remain the exception."
+      },
+      {
+        "label": "F",
+        "text": "A newer threat is climate change. Because arabica is sensitive to heat, rising temperatures could reduce the area suitable for growing it. Some farmers have already begun to move their plantations to higher ground, where the air is cooler, but land at greater altitude is limited and often covered by forest. Warmer conditions are also thought to help the spread of pests and diseases such as coffee leaf rust, which damages the leaves and reduces yields. Researchers and development agencies are therefore encouraging growers to plant more resistant varieties and to earn income from other crops, so that they are less dependent on a single product."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "farmers cannot quickly raise production when prices go up."
+          },
+          {
+            "key": "B",
+            "text": "most coffee is now drunk in the countries where it is grown."
+          },
+          {
+            "key": "C",
+            "text": "promising growers a minimum price for certified coffee."
+          },
+          {
+            "key": "D",
+            "text": "some growers have started to move to higher ground."
+          },
+          {
+            "key": "E",
+            "text": "exporters prefer to buy from large plantations."
+          },
+          {
+            "key": "F",
+            "text": "most of the value of a cup of coffee stays outside the growing regions."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "farmers cannot quickly increase output when prices rise"
+              }
+            ],
+            "beginning": "Because coffee trees take several years to produce a first crop,",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a large proportion of the final price of a cup of coffee stays there rather than returning to the growers"
+              }
+            ],
+            "beginning": "Because roasting and retail take place largely in importing countries,",
+            "answer": "F"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "guaranteeing farmers a minimum price for certified coffee"
+              }
+            ],
+            "beginning": "Fair trade schemes try to help growers by",
+            "answer": "C"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Some farmers have already begun to move their plantations to higher ground"
+              }
+            ],
+            "beginning": "Since arabica is sensitive to heat,",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "From coffee farm to café",
+        "steps": [
+          "The cherries are picked, usually by {{5}}, on steep hillsides",
+          "The {{6}} is removed and the beans are left to dry",
+          "Traders or cooperatives sell the dried beans to {{7}}, who arrange shipment",
+          "The beans are roasted in importing countries and sold on to cafés and {{8}}"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "usually by hand on steep hillsides"
+              }
+            ],
+            "acceptedAnswers": [
+              "hand"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the pulp is removed and the beans are left to dry"
+              }
+            ],
+            "acceptedAnswers": [
+              "pulp"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "sell the dried beans to exporters"
+              }
+            ],
+            "acceptedAnswers": [
+              "exporters"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "sold on to supermarkets and cafés"
+              }
+            ],
+            "acceptedAnswers": [
+              "supermarkets"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the biggest markets for the drink are in wealthier countries in Europe and North America"
+              }
+            ],
+            "question": "What point does the writer make about coffee in paragraph A?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is mainly consumed in the regions where it is grown."
+              },
+              {
+                "key": "B",
+                "text": "It is mostly produced on large plantations."
+              },
+              {
+                "key": "C",
+                "text": "Its production and its main markets are in different parts of the world."
+              },
+              {
+                "key": "D",
+                "text": "Brazil is the biggest consumer as well as the biggest producer."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Robusta is hardier and cheaper to produce"
+              }
+            ],
+            "question": "According to paragraph B, why is robusta widely used?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It has a finer flavour than arabica."
+              },
+              {
+                "key": "B",
+                "text": "It grows best at high altitudes."
+              },
+              {
+                "key": "C",
+                "text": "It is tougher and less expensive to grow."
+              },
+              {
+                "key": "D",
+                "text": "It produces its first crop sooner than arabica."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Because most growers have no influence over these movements"
+              },
+              {
+                "paragraph": "D",
+                "quote": "making it difficult to plan or to invest in their farms"
+              }
+            ],
+            "question": "What does the writer suggest about coffee price changes in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They are caused mainly by decisions made by individual farmers."
+              },
+              {
+                "key": "B",
+                "text": "They are beyond the control of most growers and make planning hard."
+              },
+              {
+                "key": "C",
+                "text": "They are always caused by frost in Brazil."
+              },
+              {
+                "key": "D",
+                "text": "They are avoided by most small farms through advance sales."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the costs of obtaining certification can be high, and that the benefits do not always reach the poorest producers"
+              }
+            ],
+            "question": "What do critics of fair trade schemes say, according to paragraph E?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The coffee they certify is of lower quality."
+              },
+              {
+                "key": "B",
+                "text": "Certification can be costly and may not help the poorest farmers."
+              },
+              {
+                "key": "C",
+                "text": "Guaranteed prices encourage farmers to grow too much coffee."
+              },
+              {
+                "key": "D",
+                "text": "Roasting companies refuse to buy certified coffee."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

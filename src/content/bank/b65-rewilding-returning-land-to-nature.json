@@ -1,0 +1,337 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-rewilding-returning-land-to-nature",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4410,
+        "completionTokens": 7071,
+        "cost": 0.07953
+      },
+      "verifier": {
+        "promptTokens": 1488,
+        "completionTokens": 1460,
+        "cost": 0.006591
+      },
+      "totalCost": 0.086121
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states that some projects involve little more than ending farming or forestry, while only others reintroduce lost species.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A explains that traditional conservation has often tried to keep a landscape in a fixed, preserved condition.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that scientists disagree about how much of the recovery can be attributed to the wolves themselves.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage discusses changes at Knepp and mentions tourism elsewhere, but makes no comparison of Knepp's tourism income to farming income.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph D states that proposals to reintroduce the lynx to Britain have met resistance from some sheep farmers.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C describes how beaver dams in Devon slow water flow after heavy rain, potentially reducing the risk of flooding downstream.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E mentions critics arguing that because European landscapes have been shaped by humans for millennia, there is no original, untouched state.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B lists climate, numbers of other predators, and human hunting of elk outside the park as additional influences.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "matching_information",
+        "verifierAnswer": "F",
+        "verifierReason": "Paragraph F notes that projects seem to succeed where local residents are involved from the start.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "processes",
+        "verifierReason": "Paragraph A mentions 'allowing natural processes to shape the land once more'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "sentence_completion",
+        "verifierAnswer": "pigs",
+        "verifierReason": "Paragraph C states that the owners 'allowed free-roaming cattle, ponies and pigs to graze the land'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "sentence_completion",
+        "verifierAnswer": "water",
+        "verifierReason": "Paragraph C states that 'their dams slow the flow of water after heavy rain'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "sentence_completion",
+        "verifierAnswer": "carbon",
+        "verifierReason": "Paragraph E states that 'some landowners receive payments for storing carbon or managing water'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:57:14.596Z"
+  },
+  "passage": {
+    "slug": "b65-rewilding-returning-land-to-nature",
+    "title": "Rewilding: Returning Land to Nature",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "Rewilding: returning land to nature",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Rewilding is a relatively new term in conservation, and its precise meaning is still debated. In its broadest sense, it describes the restoration of ecosystems by reducing human control and allowing natural processes to shape the land once more. Some projects involve little more than ending farming or forestry on a site and observing what happens. Others reintroduce species that have been lost, particularly large predators and grazing animals, because these animals influence the whole ecosystem around them. Supporters argue that this approach is more ambitious than traditional conservation, which has often tried to keep a landscape in a fixed, preserved condition."
+      },
+      {
+        "label": "B",
+        "text": "The best-known example of species reintroduction is the return of wolves to Yellowstone National Park in the United States. Wolves had been eliminated from the park by the 1920s, and they were brought back in the mid-1990s. Researchers have reported that elk altered their behaviour in response, avoiding some open valleys, and that willow and aspen trees began to recover in certain areas. These changes, it has been suggested, benefited birds, beavers and other wildlife. However, scientists disagree about how much of the recovery can be attributed to the wolves themselves. Climate, the numbers of other predators and human hunting of elk outside the park have all been proposed as additional influences."
+      },
+      {
+        "label": "C",
+        "text": "In Britain, where large predators disappeared long ago, rewilding has taken different forms. On the Knepp estate in Sussex, the owners abandoned intensive farming at the start of the century and allowed free-roaming cattle, ponies and pigs to graze the land. Scrub and wetland spread across the former fields, and birds such as the nightingale and the turtle dove have since become more common. Elsewhere, beavers have returned to a number of English rivers. Monitoring in Devon suggested that their dams slow the flow of water after heavy rain, which may reduce the risk of flooding in villages downstream."
+      },
+      {
+        "label": "D",
+        "text": "Not everyone welcomes these developments. Farmers often fear that predators will kill their livestock, and proposals to reintroduce the lynx to Britain have met resistance from some sheep farmers. Others worry that productive farmland, which helps to feed a growing population, is being given up for projects that benefit wildlife rather than people. There is also concern that rural communities may feel excluded when decisions are made by distant organisations or wealthy landowners. Such objections, conservationists accept, cannot be dismissed as mere prejudice, because they reflect real economic risks for people whose livelihoods depend on the land."
+      },
+      {
+        "label": "E",
+        "text": "A more philosophical criticism concerns the word 'wild' itself. Most European landscapes have been shaped by human activity for thousands of years, so critics argue that there is no original, untouched state to which land can return. Advocates respond that the aim is not to recreate a particular moment in the past but to restore the processes, such as grazing, flooding and the natural spread of trees, that make ecosystems resilient. On a practical level, they also point out that rewilding can generate income. Visitors pay to stay near wildlife, and some landowners receive payments for storing carbon or managing water."
+      },
+      {
+        "label": "F",
+        "text": "The future of rewilding is likely to depend on scale and on cooperation. Small, isolated areas can support only limited populations of animals, so many ecologists now favour linking protected sites with corridors of suitable habitat. Equally important, projects seem to succeed where local residents are involved from the start, sharing in both decisions and benefits. Where they are not, the resulting resentment can undermine even a scientifically sound plan. Rewilding, in other words, is as much a social undertaking as an ecological one, and its supporters increasingly accept that people must be part of the picture."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Some projects involve little more than ending farming or forestry on a site and observing what happens."
+              }
+            ],
+            "statement": "Every rewilding project involves bringing back species that have disappeared.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "which has often tried to keep a landscape in a fixed, preserved condition"
+              }
+            ],
+            "statement": "Traditional conservation has frequently aimed to maintain a landscape in one unchanging state.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "scientists disagree about how much of the recovery can be attributed to the wolves themselves"
+              }
+            ],
+            "statement": "Scientists agree that wolves were the main reason for the recovery of vegetation in Yellowstone.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Income from tourism at Knepp now exceeds what the estate earns from farming.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "proposals to reintroduce the lynx to Britain have met resistance from some sheep farmers"
+              }
+            ],
+            "statement": "Some sheep farmers in Britain have objected to plans to bring back the lynx.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has six paragraphs, A–F. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 6,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "which may reduce the risk of flooding in villages downstream"
+              }
+            ],
+            "statement": "a possible benefit of animal activity in reducing the danger of floods",
+            "answer": "C"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "there is no original, untouched state to which land can return"
+              }
+            ],
+            "statement": "an argument that the idea of untouched nature is unrealistic in Europe",
+            "answer": "E"
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Climate, the numbers of other predators and human hunting of elk outside the park have all been proposed as additional influences."
+              }
+            ],
+            "statement": "a list of factors other than a reintroduced animal that might explain ecological change",
+            "answer": "B"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "projects seem to succeed where local residents are involved from the start"
+              }
+            ],
+            "statement": "an indication that a project's success may depend on involving local residents from the beginning",
+            "answer": "F"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "allowing natural processes to shape the land once more"
+              }
+            ],
+            "sentence": "Rewilding aims to reduce human control so that natural {{10}} can shape the land.",
+            "acceptedAnswers": [
+              "processes"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "free-roaming cattle, ponies and pigs to graze the land"
+              }
+            ],
+            "sentence": "At Knepp, cattle, ponies and {{11}} were allowed to roam freely and graze the former farmland.",
+            "acceptedAnswers": [
+              "pigs"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "their dams slow the flow of water after heavy rain"
+              }
+            ],
+            "sentence": "In Devon, beaver dams appear to slow the flow of {{12}} after heavy rain.",
+            "acceptedAnswers": [
+              "water"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "some landowners receive payments for storing carbon or managing water"
+              }
+            ],
+            "sentence": "Some landowners who rewild their land are paid for storing {{13}} or managing water.",
+            "acceptedAnswers": [
+              "carbon"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

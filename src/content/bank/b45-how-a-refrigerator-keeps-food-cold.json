@@ -1,0 +1,272 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b45-how-a-refrigerator-keeps-food-cold",
+    "targetBand": 4.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4523,
+        "completionTokens": 4334,
+        "cost": 0.052386
+      },
+      "verifier": {
+        "promptTokens": 1110,
+        "completionTokens": 1028,
+        "cost": 0.0046875
+      },
+      "totalCost": 0.0570735
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "compressor",
+        "verifierReason": "Paragraph C states that the compressor is 'a small pump at the back of the fridge' that 'squeezes the refrigerant gas'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "condenser",
+        "verifierReason": "Paragraph C explains that the condenser is 'a set of long, thin pipes on the back of the fridge' where the gas 'turns into a liquid'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "evaporator",
+        "verifierReason": "Paragraph D states that the evaporator is 'a set of pipes inside the fridge' where the refrigerant 'takes in heat from the food'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A clearly states, 'Cold does not kill bacteria.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B states that 'A refrigerator moves heat from the inside to the outside.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage discusses how a thermostat saves electricity, but does not compare modern refrigerators with older ones.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "refrigerant",
+        "verifierReason": "Paragraph B states that 'A special liquid does this work. It is called refrigerant.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "4 degrees Celsius",
+        "verifierReason": "Paragraph A states that 'Most fridges stay at about 4 degrees Celsius.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "thermostat",
+        "verifierReason": "Paragraph E states that 'When the fridge is cold enough, the thermostat switches off the compressor.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:50:23.360Z"
+  },
+  "passage": {
+    "slug": "b45-how-a-refrigerator-keeps-food-cold",
+    "title": "How a Refrigerator Keeps Food Cold",
+    "track": "academic",
+    "difficulty": 4.5,
+    "topic": "Household technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Food goes bad when tiny living things grow on it. These are called bacteria. They grow very fast in warm places. A refrigerator keeps food cold, so the bacteria grow slowly. Cold does not kill bacteria. It only makes them grow more slowly. Most fridges stay at about 4 degrees Celsius. At this temperature, milk, meat and vegetables stay fresh for days longer. Without a fridge, many families would have to buy food every day."
+      },
+      {
+        "label": "B",
+        "text": "Many people think a fridge makes cold air. In fact, it does not. A refrigerator moves heat from the inside to the outside. The heat in the food is taken out and sent into the room. This is why the back of a fridge often feels warm. Heat moves from a warm place to a cold place by itself. A fridge makes it go the other way. A special liquid does this work. It is called refrigerant. The refrigerant flows round and round in a closed set of pipes. It never leaves the fridge."
+      },
+      {
+        "label": "C",
+        "text": "The refrigerant passes through three main parts. The first part is the compressor. It is a small pump at the back of the fridge. It squeezes the refrigerant gas, and the gas becomes hot. The hot gas then moves into the condenser. This is a set of long, thin pipes on the back of the fridge. Air in the room cools the pipes. The gas loses its heat and turns into a liquid."
+      },
+      {
+        "label": "D",
+        "text": "Next, the liquid goes through a very narrow valve. Its pressure drops suddenly, and it becomes very cold. The cold liquid then flows into the evaporator. The evaporator is a set of pipes inside the fridge. Here the refrigerant takes in heat from the food and the air. As it gets warmer, it turns back into a gas. The gas then returns to the compressor, and the cycle starts again. Because heat is always being removed, the inside of the fridge stays cold."
+      },
+      {
+        "label": "E",
+        "text": "A fridge also needs a way to control the cold. A small device called a thermostat measures the temperature inside. When the fridge is cold enough, the thermostat switches off the compressor. When the fridge becomes too warm, it switches the compressor on again. This saves electricity. The door also matters. A rubber seal around the door keeps warm air out. If you leave the door open, the fridge must work much harder. You should also let hot food cool before you put it inside."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "Parts of a refrigerator",
+        "description": "A simple diagram showing the three main parts that the refrigerant passes through in a refrigerator.",
+        "labels": [
+          "Small pump that squeezes the gas: {{1}}",
+          "Thin pipes at the back where the gas turns into a liquid: {{2}}",
+          "Pipes inside the fridge that take in heat from the food: {{3}}"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The first part is the compressor. It is a small pump at the back of the fridge."
+              }
+            ],
+            "acceptedAnswers": [
+              "compressor"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The hot gas then moves into the condenser."
+              },
+              {
+                "paragraph": "C",
+                "quote": "The gas loses its heat and turns into a liquid."
+              }
+            ],
+            "acceptedAnswers": [
+              "condenser"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The evaporator is a set of pipes inside the fridge."
+              }
+            ],
+            "acceptedAnswers": [
+              "evaporator"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Cold does not kill bacteria. It only makes them grow more slowly."
+              }
+            ],
+            "statement": "Cold temperatures kill the bacteria in food.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "A refrigerator moves heat from the inside to the outside."
+              }
+            ],
+            "statement": "A refrigerator works by moving heat from inside to outside.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Modern refrigerators use less electricity than old ones.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "A special liquid does this work. It is called refrigerant."
+              }
+            ],
+            "question": "What is the special liquid that carries heat in a fridge called?",
+            "acceptedAnswers": [
+              "refrigerant"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Most fridges stay at about 4 degrees Celsius."
+              }
+            ],
+            "question": "At about what temperature do most fridges stay?",
+            "acceptedAnswers": [
+              "4 degrees Celsius"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "When the fridge is cold enough, the thermostat switches off the compressor."
+              }
+            ],
+            "question": "Which device switches off the compressor when the fridge is cold enough?",
+            "acceptedAnswers": [
+              "thermostat"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b65-the-domestication-of-the-dog",
+    "targetBand": 6.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4437,
+        "completionTokens": 8650,
+        "cost": 0.095374
+      },
+      "verifier": {
+        "promptTokens": 1646,
+        "completionTokens": 1319,
+        "cost": 0.00618075
+      },
+      "totalCost": 0.10155475
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B states that according to self-domestication, 'the wolves effectively chose people rather than the other way round.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C notes critics argue that adult wolves 'consume large quantities of meat, which would have been a heavy burden'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph D states the Siberian fox experiment suggests 'some of the physical differences between dogs and wolves may be by-products of selection for behaviour.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph E explains that careful burials imply dogs 'were valued companions and not merely working animals.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "common ancestor",
+        "verifierReason": "Paragraph A states that 'the two share a common ancestor in an extinct population of wolves.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "curled",
+        "verifierReason": "Paragraph D states that later generations developed 'floppy ears, curled tails and patchy coats'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "snout",
+        "verifierReason": "Paragraph E mentions that 'Features such as a shorter snout appear to develop only later'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "starch",
+        "verifierReason": "Paragraph F notes that dogs carry extra copies of a gene 'that helps them digest starch'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A confirms that 'Dogs were the first animals to be domesticated by humans'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph A states it is widely accepted that 'modern dogs are not descended from today's grey wolves.'",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states domestication began 'without any human planning' and 'required no skill or intention from the people involved'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D describes the Siberian fox experiment but mentions nothing about the foxes' lifespan compared to wild foxes.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph F explains that 'Dogs are also generally better than wolves raised by people at following a pointing gesture'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:59:08.967Z"
+  },
+  "passage": {
+    "slug": "b65-the-domestication-of-the-dog",
+    "title": "The Domestication of the Dog",
+    "track": "academic",
+    "difficulty": 6.5,
+    "topic": "Animals and evolution",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Dogs were the first animals to be domesticated by humans, and they are probably the only species domesticated by hunter-gatherers before the invention of farming. Yet when, where and how the partnership began remain matters of dispute. Genetic studies of ancient and modern dogs have produced estimates ranging from about 15,000 to more than 30,000 years ago, and some researchers suspect that dogs may have been domesticated in more than one region. The question matters because the answer reveals how one of the most important relationships between people and animals first developed. One point is now widely accepted: modern dogs are not descended from today's grey wolves. Instead, the two share a common ancestor in an extinct population of wolves."
+      },
+      {
+        "label": "B",
+        "text": "One explanation holds that domestication began without any human planning. Camps occupied by hunter-gatherers produced a steady supply of discarded bones and scraps, and wolves that were less fearful of people could exploit this food more successfully than their shyer relatives. Because these bolder animals survived and reproduced more often, each generation living near settlements tended to be a little tamer than the last. The process would have required no skill or intention from the people involved, who may simply have tolerated animals that lingered at the edge of their camps. According to this view, sometimes called self-domestication, the wolves effectively chose people rather than the other way round."
+      },
+      {
+        "label": "C",
+        "text": "A rival explanation gives people a far more active role. Its supporters argue that hunters took in orphaned wolf pups and raised them, valuing the animals' acute sense of smell and their skill at tracking and cornering prey. Groups that kept such animals would have hunted more successfully, which would have encouraged them to breed the most useful individuals. Such cooperation, supporters say, could have given the first dogs a clear practical value. Critics respond that this scenario is unrealistic. Adult wolves are difficult to control, and they consume large quantities of meat, which would have been a heavy burden for communities that often had little food to spare."
+      },
+      {
+        "label": "D",
+        "text": "Evidence that selection for tameness alone can change an animal's body comes from a long-running experiment in Siberia, which began in the 1950s. Researchers bred foxes, choosing as parents only those individuals that reacted most calmly to humans. After several generations, many of the foxes wagged their tails and actively sought human company. Later generations also developed floppy ears, curled tails and patchy coats, features that are common in domestic dogs but were not selected for directly. The experiment is often cited because it shows how far selection can alter an animal when the target trait is temperament. The results suggest that some of the physical differences between dogs and wolves may be by-products of selection for behaviour."
+      },
+      {
+        "label": "E",
+        "text": "Archaeology provides a different kind of evidence. At several ancient sites, dogs were buried with care, occasionally beside human graves, which implies that they were valued companions and not merely working animals. Such burials are important because they show a relationship that went beyond practical use, although they cannot reveal when that relationship began. Moreover, the oldest remains are difficult to interpret, because early dogs and wolves had very similar skeletons. Features such as a shorter snout appear to develop only later, so many scientists now combine the study of bones with DNA analysis rather than relying on either method alone."
+      },
+      {
+        "label": "F",
+        "text": "Dogs also differ from wolves in ways that suggest a long period of adaptation to life with people. Compared with wolves, dogs carry additional copies of a gene that helps them digest starch, which may reflect a diet that included human leftovers such as cooked grain. Dogs are also generally better than wolves raised by people at following a pointing gesture, a skill that seems to have developed during domestication. It is therefore possible that no single explanation is correct, and that several of these processes combined over thousands of years to produce the animal that now lives in our homes. The debate is far from settled, and new fossil discoveries and improved DNA techniques may change the picture considerably."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct explanation or type of evidence, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "the self-domestication explanation"
+          },
+          {
+            "key": "B",
+            "text": "the hunting partnership explanation"
+          },
+          {
+            "key": "C",
+            "text": "the Siberian fox experiment"
+          },
+          {
+            "key": "D",
+            "text": "ancient burial sites"
+          },
+          {
+            "key": "E",
+            "text": "the gene linked to starch digestion"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the wolves effectively chose people rather than the other way round"
+              }
+            ],
+            "statement": "It suggests that the wolves, rather than people, began the process of domestication.",
+            "answer": "A"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "they consume large quantities of meat, which would have been a heavy burden"
+              }
+            ],
+            "statement": "It has been criticised because of the amount of food the animals would have needed.",
+            "answer": "B"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "features that are common in domestic dogs but were not selected for directly"
+              }
+            ],
+            "statement": "It indicates that choosing animals for one behavioural quality can also change their appearance.",
+            "answer": "C"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "they were valued companions and not merely working animals"
+              }
+            ],
+            "statement": "It indicates that early dogs were treated as more than working animals.",
+            "answer": "D"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Evidence about the origins of dogs",
+        "columns": [
+          "Source of evidence",
+          "What it suggests"
+        ],
+        "rows": [
+          [
+            "Genetic studies",
+            "Estimates of the date of domestication vary widely, and modern dogs and wolves share a {{5}} in an extinct wolf population"
+          ],
+          [
+            "Siberian fox experiment",
+            "Breeding for calm behaviour also produced floppy ears and {{6}} tails"
+          ],
+          [
+            "Skeletal remains",
+            "Early dogs and wolves looked alike, and a shorter {{7}} appears only later"
+          ],
+          [
+            "Dog genes",
+            "Extra copies of a gene help dogs to digest {{8}}"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the two share a common ancestor in an extinct population of wolves"
+              }
+            ],
+            "acceptedAnswers": [
+              "common ancestor"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "developed floppy ears, curled tails and patchy coats"
+              }
+            ],
+            "acceptedAnswers": [
+              "curled"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Features such as a shorter snout appear to develop only later"
+              }
+            ],
+            "acceptedAnswers": [
+              "snout"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "a gene that helps them digest starch"
+              }
+            ],
+            "acceptedAnswers": [
+              "starch"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Dogs were the first animals to be domesticated by humans"
+              }
+            ],
+            "statement": "The dog was the earliest animal to be domesticated by people.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "modern dogs are not descended from today's grey wolves"
+              }
+            ],
+            "statement": "Scientists generally agree that dogs descended directly from modern grey wolves.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "domestication began without any human planning"
+              }
+            ],
+            "statement": "According to the self-domestication explanation, early humans deliberately chose the tamest wolves to keep.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "The foxes in the Siberian experiment lived longer than foxes in the wild.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "better than wolves raised by people at following a pointing gesture"
+              }
+            ],
+            "statement": "Dogs tend to understand a pointing gesture more successfully than wolves that have been brought up by humans.",
+            "answer": "TRUE"
+          }
+        ]
+      }
+    ]
+  }
+}

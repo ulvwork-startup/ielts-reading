@@ -1,0 +1,372 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-how-children-acquire-language-competing-theories",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4547,
+        "completionTokens": 9995,
+        "cost": 0.109044
+      },
+      "verifier": {
+        "promptTokens": 1877,
+        "completionTokens": 1564,
+        "cost": 0.00727275
+      },
+      "totalCost": 0.11631675
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph B explains Skinner's behaviourist theory based on imitation and reinforced utterances.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph C focuses on Chomsky's 'poverty of the stimulus' argument that the input available to a child is too meagre.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph E describes how usage-based theorists argue that grammar is assembled gradually from memorised examples and pattern-finding.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "vi",
+        "verifierReason": "Paragraph F questions whether caregiver speech adjustments are necessary, citing cultures where adults rarely address infants directly.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "vii",
+        "verifierReason": "Paragraph G discusses how the debate has become less polarised and highlights that the remaining question is empirical rather than philosophical.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that on Skinner's view 'no special mental equipment is required, merely a sufficiently responsive environment.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C notes Chomsky contended that everyday speech heard by children is 'fragmentary, interrupted and full of errors'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D discusses the emergence of Nicaraguan Sign Language but makes no comparison of their learning speed to that of hearing children.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph F refers to communities where adults rarely address babies directly, yet children acquire language at a broadly similar pace.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "artificial speech",
+        "verifierReason": "Paragraph E states that 'infants of around eight months listened to a continuous stream of artificial speech'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "word boundaries",
+        "verifierReason": "Paragraph E states this skill 'would allow them to locate word boundaries in real speech'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "specific constructions",
+        "verifierReason": "Paragraph E states that children 'begin with specific constructions memorised from what they hear'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "grammatical module",
+        "verifierReason": "Paragraph E notes they rely on general cognitive abilities 'rather than on a dedicated grammatical module'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:04:25.124Z"
+  },
+  "passage": {
+    "slug": "b80-how-children-acquire-language-competing-theories",
+    "title": "Born to Speak, or Taught to Speak? How Children Acquire Language",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Linguistics and child development",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Few human accomplishments are as striking as the ease with which a child acquires language. Within roughly three or four years of birth, most children master the sounds, vocabulary and grammatical conventions of the community around them, without formal instruction and at an age when they are incapable of many far simpler intellectual tasks. Explaining how this happens has divided scholars for the better part of a century, and the disagreement concerns less the observable facts of development than what must be presumed to exist in the child's mind at the outset."
+      },
+      {
+        "label": "B",
+        "text": "The dominant account in the mid-twentieth century was behaviourist. In Verbal Behavior, published in 1957, B. F. Skinner argued that language is learnt in the same way as any other habit: children imitate the speech around them, and utterances that succeed in obtaining a response are reinforced. A child who says 'milk' and is given milk becomes more likely to say it again. On this view no special mental equipment is required, merely a sufficiently responsive environment. The theory possessed the virtue of economy, but it floundered over the inventiveness of children's speech. Young speakers regularly produce forms such as 'goed' or 'mouses' that they cannot have heard from adults, which implies that they are extracting rules rather than reproducing what they have heard."
+      },
+      {
+        "label": "C",
+        "text": "Noam Chomsky's review of Skinner's book, which appeared in 1959, was among the most influential critiques in the history of psychology. Chomsky contended that the evidence available to a child is too meagre to account for what the child ultimately knows. Everyday speech is fragmentary, interrupted and full of errors, yet children arrive at a grammar that enables them to judge the acceptability of sentences they have never encountered. This 'poverty of the stimulus' argument led him to propose that humans are born with an innate linguistic endowment, later called Universal Grammar: a set of abstract principles common to all languages, leaving the child to determine only how those principles apply in the particular language being learnt. The proposal is undeniably elegant. Critics, however, object that claims about what children do and do not hear are difficult to verify, and that the principles themselves have been revised so often that the theory is hard to refute."
+      },
+      {
+        "label": "D",
+        "text": "Nativists have found support in evidence that language learning is tied to a biological timetable. Eric Lenneberg proposed in the 1960s that there is a critical period for language, ending around puberty, and the rare cases of children raised in extreme isolation seem to confirm that those denied language in early life seldom attain full grammatical competence. More striking still is the emergence of Nicaraguan Sign Language, which arose in the late twentieth century when deaf children, previously isolated from one another, were brought together in schools. Lacking a shared language, they built one, and successive cohorts introduced increasingly systematic grammatical structure. Nativists see in this the creative force of an innate predisposition. Yet the interpretation is contested, since the same findings are compatible with powerful general learning abilities operating in a new social setting."
+      },
+      {
+        "label": "E",
+        "text": "Empiricist approaches revived from the 1990s onwards, aided by experimental findings. In one well-known series of studies, infants of around eight months listened to a continuous stream of artificial speech and, after brief exposure, distinguished sequences of syllables that regularly occurred together from those that did not, a skill that would allow them to locate word boundaries in real speech. Usage-based theorists, of whom Michael Tomasello is among the best known, draw on such findings to argue that grammar is assembled gradually. Children, they contend, begin with specific constructions memorised from what they hear and only later generalise across them, relying on general cognitive abilities such as pattern-finding and the capacity to infer other people's intentions, rather than on a dedicated grammatical module."
+      },
+      {
+        "label": "F",
+        "text": "Opponents of nativism have also questioned whether the input is as impoverished as Chomsky assumed. Caregivers in many societies adjust their speech when addressing infants, using exaggerated intonation, short sentences and abundant repetition, and it is plausible that such adjustments assist learning. The argument is weakened, however, by anthropological reports of communities in which adults rarely address babies directly, yet where children acquire their language at a broadly similar pace. If a particular style of caregiver speech were indispensable, such cases would be difficult to explain. Social interaction clearly matters, but what it supplies may be motivation and a shared focus of attention, rather than a carefully graded curriculum."
+      },
+      {
+        "label": "G",
+        "text": "In recent years the debate has become less polarised. Few researchers now deny that children are biologically equipped for language, and few deny that experience shapes what they learn; the dispute is over how specific the inborn contribution is. If it consists of principles dedicated exclusively to grammar, Chomsky's position is vindicated; if it consists of general capacities for perception, memory and social understanding, usage-based theorists prevail. The question is empirical rather than philosophical, and answering it will depend on evidence from a wider range of the world's languages than has so far been studied, since theories built chiefly on English may mistake local peculiarities for universal features."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "A theory that prized reward and repetition"
+          },
+          {
+            "key": "ii",
+            "text": "An argument from inadequate evidence"
+          },
+          {
+            "key": "iii",
+            "text": "Biological timetables and a language created by children"
+          },
+          {
+            "key": "iv",
+            "text": "The gradual construction of grammar from observed patterns"
+          },
+          {
+            "key": "v",
+            "text": "A puzzle about what the mind contains at birth"
+          },
+          {
+            "key": "vi",
+            "text": "Doubts over the role of caregiver speech"
+          },
+          {
+            "key": "vii",
+            "text": "Narrowing differences and a remaining empirical question"
+          },
+          {
+            "key": "viii",
+            "text": "A philosophical question beyond the reach of evidence"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The dominant account in the mid-twentieth century was behaviourist."
+              }
+            ],
+            "paragraph": "B",
+            "answer": "i"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "the evidence available to a child is too meagre to account for what the child ultimately knows"
+              }
+            ],
+            "paragraph": "C",
+            "answer": "ii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "grammar is assembled gradually"
+              }
+            ],
+            "paragraph": "E",
+            "answer": "iv"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "questioned whether the input is as impoverished as Chomsky assumed"
+              }
+            ],
+            "paragraph": "F",
+            "answer": "vi"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "the dispute is over how specific the inborn contribution is"
+              }
+            ],
+            "paragraph": "G",
+            "answer": "vii"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "no special mental equipment is required, merely a sufficiently responsive environment"
+              }
+            ],
+            "statement": "Skinner maintained that children need innate mental structures in order to learn language.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Everyday speech is fragmentary, interrupted and full of errors"
+              }
+            ],
+            "statement": "Chomsky's argument relied partly on the claim that the speech children hear is imperfect.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "The deaf children who developed Nicaraguan Sign Language learnt it more quickly than hearing children learn spoken languages.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "communities in which adults rarely address babies directly, yet where children acquire their language at a broadly similar pace"
+              }
+            ],
+            "statement": "Evidence from some societies suggests that frequent direct speech from adults is not essential for language to develop at a similar pace.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Statistical learning and usage-based theory",
+        "text": "Opponents of nativism have drawn on experiments in which infants of about eight months heard a continuous stream of {{10}}. After brief exposure, the infants could tell which syllables regularly occurred together, a skill that would help them to locate {{11}} in real speech. Usage-based theorists argue that children begin with {{12}} that they have memorised, and generalise only later, without needing a dedicated {{13}}.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "listened to a continuous stream of artificial speech"
+              }
+            ],
+            "acceptedAnswers": [
+              "artificial speech"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a skill that would allow them to locate word boundaries in real speech"
+              }
+            ],
+            "acceptedAnswers": [
+              "word boundaries"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "begin with specific constructions memorised from what they hear"
+              }
+            ],
+            "acceptedAnswers": [
+              "specific constructions"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "rather than on a dedicated grammatical module"
+              }
+            ],
+            "acceptedAnswers": [
+              "grammatical module"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

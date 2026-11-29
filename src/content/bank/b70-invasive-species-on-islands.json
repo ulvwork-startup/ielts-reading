@@ -1,0 +1,384 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-invasive-species-on-islands",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4538,
+        "completionTokens": 8611,
+        "cost": 0.095186
+      },
+      "verifier": {
+        "promptTokens": 1673,
+        "completionTokens": 1869,
+        "cost": 0.0082635
+      },
+      "totalCost": 0.1034495
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_headings",
+        "verifierAnswer": "i",
+        "verifierReason": "Paragraph B explains how island birds evolved without defensive traits and were unprepared when introduced predators arrived.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_headings",
+        "verifierAnswer": "ii",
+        "verifierReason": "Paragraph C details harm caused by introduced herbivores, competitors, and pathogens rather than direct predation alone.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_headings",
+        "verifierAnswer": "iii",
+        "verifierReason": "Paragraph D describes how human movement, trade, and deliberate releases are responsible for species introductions.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_headings",
+        "verifierAnswer": "iv",
+        "verifierReason": "Paragraph E outlines successful eradication campaigns as well as the practical difficulties on larger or inhabited islands.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_headings",
+        "verifierAnswer": "v",
+        "verifierReason": "Paragraph F discusses how eradicating one invasive species can lead to unintended consequences, such as the surge in rabbits on Macquarie Island.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that birds in New Zealand abandoned flight because land mammals were absent, not in response to their introduction.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C states that avian malaria transmitted by introduced mosquitoes has confined several native honeycreepers to high-altitude forests.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D mentions tourists' footwear as one of many pathways, but does not state whether it is the most significant source.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph F notes that outcomes are not always what was intended, citing Macquarie Island where eliminating cats led to rabbits severely damaging vegetation.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "poisoned bait",
+        "verifierReason": "Paragraph E states that conservationists eradicate populations 'commonly by distributing poisoned bait from helicopters'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "breeding",
+        "verifierReason": "Paragraph E explains that eradication requires 'that every breeding animal be removed'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "densely inhabited",
+        "verifierReason": "Paragraph E notes that this requirement makes eradication 'impractical on large or densely inhabited islands'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "rabbits",
+        "verifierReason": "Paragraph F states that the elimination of cats on Macquarie Island 'was followed by an increase in rabbits'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:00:17.440Z"
+  },
+  "passage": {
+    "slug": "b70-invasive-species-on-islands",
+    "title": "Unwelcome Arrivals: Invasive Species on Islands",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "Invasive species on islands",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Islands occupy only a small fraction of the planet's land surface, yet they have suffered a strikingly disproportionate share of recorded extinctions in recent centuries. The explanation lies largely in their isolation. Species that colonise remote islands, or that evolve there from a handful of founding ancestors, develop without many of the pressures that shape life on continents. Over time, they may lose traits that would be costly to maintain in the absence of any threat to justify them, and when that threat finally arrives, the consequences can be severe. Conservation biologists have therefore come to regard islands as both unusually valuable and unusually fragile."
+      },
+      {
+        "label": "B",
+        "text": "Flightlessness is the most celebrated example. In New Zealand, where land mammals other than bats were absent until humans arrived, several groups of birds had abandoned flight, nested on the ground and showed little instinctive fear of predators. The introduction of rats, cats and stoats exposed these animals to hunters against which they had no evolved defence. A comparable pattern occurred on Guam, where the accidental arrival of the brown tree snake in the decades after the Second World War is widely believed to have contributed to the loss of most of the island's native forest birds. Researchers often describe such animals as ecologically naive, but the vulnerability of island species owes less to any inherent weakness than to the sudden removal of the isolation that had protected them."
+      },
+      {
+        "label": "C",
+        "text": "Predation, however, is only one route to ecological damage. Introduced herbivores such as goats and rabbits can strip vegetation so thoroughly that soil erodes and native plants, which evolved without grazing mammals, fail to regenerate. Other invaders compete with indigenous species for food or nesting sites, while some carry pathogens to which island populations have little resistance. In Hawaii, for instance, avian malaria, transmitted by introduced mosquitoes, has confined several native honeycreepers to high-altitude forests, where the insects are less common. Because these effects interact, the decline of a species is rarely attributable to a single cause."
+      },
+      {
+        "label": "D",
+        "text": "Most introductions have been the by-product of human movement. Early mariners released goats and pigs on islands deliberately, intending them to serve as a source of fresh meat on later voyages, whereas rats travelled unnoticed in ships' holds. Today the pathways are more varied, ranging from cargo containers and imported timber to the footwear of tourists, and the sheer volume of global trade makes it difficult for even well-resourced authorities to inspect every consignment. Several island nations have introduced strict border controls, yet experience suggests that no system of biosecurity is entirely reliable."
+      },
+      {
+        "label": "E",
+        "text": "Once an invader has become established, the options narrow considerably. On small, uninhabited islands, conservationists have achieved notable successes by eradicating entire populations, commonly by distributing poisoned bait from helicopters. The removal of feral goats from parts of the Galápagos archipelago is often cited as evidence that large-scale campaigns can succeed, and seabird colonies have rebounded on several islands cleared of rats. Eradication demands, however, that every breeding animal be removed, since a handful of survivors can restore a population within a few years. This requirement makes the method impractical on large or densely inhabited islands, where residents may also object to the methods employed."
+      },
+      {
+        "label": "F",
+        "text": "Even where eradication is feasible, the outcome is not always what was intended. Removing one invasive species may release another from the pressure that kept it in check. On Macquarie Island, for example, researchers reported that the elimination of cats was followed by an increase in rabbits, which then damaged the vegetation more severely than before. Such experiences have encouraged planners to study the entire network of interactions on an island before acting, although critics argue that excessive caution can delay interventions while native species continue to decline. There is also disagreement about methods, since the use of poison inevitably raises concerns about harm to non-target animals and about the welfare of the creatures being killed."
+      },
+      {
+        "label": "G",
+        "text": "These disputes reflect a deeper philosophical divide. Some ecologists maintain that islands should be restored as far as possible to their condition before human arrival, arguing that the extinction of unique species is irreversible. Others contend that a pristine baseline is unattainable, and that managers should instead accept the emergence of altered ecosystems provided that they retain valuable functions. Most practitioners, whatever their position, agree on one point: preventing an invasion is almost always cheaper and more effective than attempting to reverse one after it has happened."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Choose the correct heading for each paragraph from the list of headings below.",
+        "type": "matching_headings",
+        "headings": [
+          {
+            "key": "i",
+            "text": "Animals unprepared for new hunters"
+          },
+          {
+            "key": "ii",
+            "text": "Damage that extends beyond direct killing"
+          },
+          {
+            "key": "iii",
+            "text": "Human activity as the source of arrivals"
+          },
+          {
+            "key": "iv",
+            "text": "Eradication: achievements and practical constraints"
+          },
+          {
+            "key": "v",
+            "text": "Unforeseen consequences of intervention"
+          },
+          {
+            "key": "vi",
+            "text": "A philosophical disagreement about what islands should become"
+          },
+          {
+            "key": "vii",
+            "text": "The financial burden of inspecting cargo"
+          },
+          {
+            "key": "viii",
+            "text": "Why island species recover quickly once predators disappear"
+          },
+          {
+            "key": "ix",
+            "text": "The deliberate release of useful animals for food"
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "exposed these animals to hunters against which they had no evolved defence"
+              }
+            ],
+            "paragraph": "B",
+            "answer": "i"
+          },
+          {
+            "number": 2,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Predation, however, is only one route to ecological damage."
+              }
+            ],
+            "paragraph": "C",
+            "answer": "ii"
+          },
+          {
+            "number": 3,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Most introductions have been the by-product of human movement."
+              }
+            ],
+            "paragraph": "D",
+            "answer": "iii"
+          },
+          {
+            "number": 4,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "conservationists have achieved notable successes by eradicating entire populations"
+              },
+              {
+                "paragraph": "E",
+                "quote": "This requirement makes the method impractical on large or densely inhabited islands"
+              }
+            ],
+            "paragraph": "E",
+            "answer": "iv"
+          },
+          {
+            "number": 5,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Removing one invasive species may release another from the pressure that kept it in check."
+              }
+            ],
+            "paragraph": "F",
+            "answer": "v"
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 6,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "where land mammals other than bats were absent until humans arrived"
+              },
+              {
+                "paragraph": "B",
+                "quote": "several groups of birds had abandoned flight"
+              }
+            ],
+            "statement": "Birds in New Zealand abandoned flight in response to the introduction of mammalian predators.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "avian malaria, transmitted by introduced mosquitoes, has confined several native honeycreepers to high-altitude forests"
+              }
+            ],
+            "statement": "Some native Hawaiian birds now survive mainly in upland forests because of a disease spread by introduced insects.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Tourists are now the most significant source of accidental introductions to islands.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "the elimination of cats was followed by an increase in rabbits, which then damaged the vegetation more severely than before"
+              }
+            ],
+            "statement": "The removal of cats from Macquarie Island produced the result that planners had hoped for.",
+            "answer": "FALSE"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Removing invasive animals from islands",
+        "text": "Conservationists have eradicated invaders on small, uninhabited islands, typically by distributing {{10}} from helicopters. Success depends on removing every {{11}} animal, since a few survivors can rapidly restore a population, which is why the approach is impractical on large or {{12}} islands. Even so, outcomes can be unexpected: after cats were eliminated from Macquarie Island, researchers reported an increase in {{13}}, which damaged the vegetation.",
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "commonly by distributing poisoned bait from helicopters"
+              }
+            ],
+            "acceptedAnswers": [
+              "poisoned bait"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "that every breeding animal be removed"
+              }
+            ],
+            "acceptedAnswers": [
+              "breeding"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "impractical on large or densely inhabited islands"
+              }
+            ],
+            "acceptedAnswers": [
+              "densely inhabited"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "was followed by an increase in rabbits"
+              }
+            ],
+            "acceptedAnswers": [
+              "rabbits"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

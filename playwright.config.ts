@@ -23,7 +23,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run db:setup && npm run build && npx next start -p ${PORT}`,
+    command: `npm run db:migrate && npm run db:seed -- --no-bank && npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     timeout: 300_000,
     reuseExistingServer: false,

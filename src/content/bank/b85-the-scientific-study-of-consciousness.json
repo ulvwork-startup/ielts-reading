@@ -1,0 +1,431 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-the-scientific-study-of-consciousness",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4597,
+        "completionTokens": 9570,
+        "cost": 0.104894
+      },
+      "verifier": {
+        "promptTokens": 2203,
+        "completionTokens": 1800,
+        "cost": 0.00840225
+      },
+      "totalCost": 0.11329625
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph A states that the search for neural correlates is more accurately described as a tactical decision to postpone the question of what consciousness is, rather than a conceptual breakthrough.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph B states that whether or not the hard problem is genuine, Chalmers's distinction has had a lasting influence.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage outlines both theories neutrally without expressing a view on which one is more likely to be correct.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph C notes that brain activity recorded during verbal reports may reflect the act of reporting rather than the experience itself.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "yes_no_not_given",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph F states that uncomfortable findings from adversarial collaborations are better understood as a sign of a mature science rather than evidence of failure.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C explains that the paradigms share a weakness in that they generally rely on participants' verbal reports.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that critics argue the theory explains how information is made accessible for use, but not why accessibility should feel like anything.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph E explains that a modest system might have experience, while an extraordinarily sophisticated digital computer might possess none.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G suggests the hard problem might gradually lose its grip, but notes that this remains a conjecture and calls for humility.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "summary_completion",
+        "verifierAnswer": "stimulus",
+        "verifierReason": "Paragraph C describes contrastive methods that compare conscious and unconscious processing 'while holding the stimulus constant'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "summary_completion",
+        "verifierAnswer": "reporting",
+        "verifierReason": "Paragraph C warns that recorded brain activity 'may reflect the act of reporting rather than the experience itself'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "summary_completion",
+        "verifierAnswer": "broadcast",
+        "verifierReason": "Paragraph D states that global workspace theory proposes information becomes conscious 'when it is broadcast widely across the brain'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "summary_completion",
+        "verifierAnswer": "parietal",
+        "verifierReason": "Paragraph D describes experiments showing a widespread surge of activity 'involving frontal and parietal regions'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:07:29.213Z"
+  },
+  "passage": {
+    "slug": "b85-the-scientific-study-of-consciousness",
+    "title": "The Scientific Study of Consciousness",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Neuroscience and philosophy of mind",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For much of the twentieth century, the study of consciousness was regarded by many scientists as a professional hazard. Behaviourism, which dominated academic psychology for decades, held that only observable conduct could be studied rigorously, and inner experience, being accessible to no one but its owner, was consigned to philosophers. The prohibition was never absolute, but it shaped what young researchers considered a safe career. The subject re-entered respectable science in the late 1980s and 1990s, partly through the advocacy of Francis Crick, better known for his work on DNA, and the neuroscientist Christof Koch, who argued that researchers should look for the neural correlates of consciousness: the minimal brain activity sufficient for a particular experience. It is tempting to describe this as a conceptual breakthrough. It is more accurately described as a tactical decision to postpone the question of what consciousness is while investigating where and when it occurs."
+      },
+      {
+        "label": "B",
+        "text": "The postponement was defensible, but it left a philosophical difficulty unresolved. In 1995 the philosopher David Chalmers distinguished the 'easy' problems of consciousness, such as how the brain discriminates stimuli, focuses attention or reports its own states, from the 'hard' problem of why any of this processing should be accompanied by subjective experience at all. The 'easy' problems are hardly trivial; the label signifies only that they are the kind of problem which the standard methods of cognitive science can, in principle, solve. Some philosophers deny that the hard problem is genuine, arguing that it will dissolve once the easy problems have been answered. Whether or not they are right, the distinction has had a lasting influence, since it forced theorists to state what, precisely, their accounts were claiming to explain."
+      },
+      {
+        "label": "C",
+        "text": "Experimental progress has depended on contrastive methods, which compare conscious with unconscious processing while holding the stimulus constant. In binocular rivalry, a different image is shown to each eye, and perception alternates between the two although nothing in the physical display changes. In blindsight, patients with damage to the primary visual cortex deny seeing anything in part of their visual field, yet can nonetheless guess the location of objects there at better than chance levels. Such paradigms are ingenious, but they share a weakness: they generally rely on participants' verbal reports. If a person must say what she has seen in order for the experiment to work, brain activity recorded at that moment may reflect the act of reporting rather than the experience itself, a confound that researchers have only recently begun to address by designing tasks which dispense with reports altogether."
+      },
+      {
+        "label": "D",
+        "text": "Among the theories that have emerged, global workspace theory has been the most influential in neuroscience. It proposes that information becomes conscious when it is broadcast widely across the brain, so that it is available simultaneously to systems responsible for memory, language and planning. Supporters point to experiments in which a stimulus that is reported as seen triggers a sudden, widespread surge of activity involving frontal and parietal regions, whereas an unreported stimulus produces a more localised and short-lived response. Critics respond that the theory explains how information is made accessible for use, not why accessibility should feel like anything; in their view, it answers an easy problem while declining to confront the hard one. Proponents typically reply that this objection presupposes a distinction which they have no obligation to accept."
+      },
+      {
+        "label": "E",
+        "text": "Integrated information theory, associated with Giulio Tononi, proceeds in the opposite direction. Rather than beginning with brain data, it begins with what it takes to be self-evident properties of experience, and infers the physical properties that a conscious system must possess. Consciousness, on this view, corresponds to a system's capacity to integrate information, a quantity denoted by the Greek letter phi. The theory's implications are disconcerting: a modest system with the right architecture might possess some degree of experience, while a digital computer running an extraordinarily sophisticated program on conventional hardware might possess none. Some critics dismiss the theory as untestable; its defenders contend that it generates unusual predictions precisely because it is not merely a redescription of existing data."
+      },
+      {
+        "label": "F",
+        "text": "Given such divergence, one of the more encouraging developments has been the practice of adversarial collaboration, in which proponents of rival theories agree in advance on an experiment, and on which outcomes would count against each of them. The arrangement is designed to prevent the familiar tendency to reinterpret inconvenient results after the event. The first findings to emerge from such projects have proved uncomfortable for more than one theory, and a cynic might regard this as evidence of failure. It is better understood as a sign that the field is beginning to behave like a mature science, in which theories are exposed to the risk of refutation rather than protected from it."
+      },
+      {
+        "label": "G",
+        "text": "The stakes extend beyond academic curiosity. Some patients who appear unresponsive after severe brain injury have been found to modulate their brain activity when asked to imagine performing particular actions, suggesting a degree of awareness that bedside examination had missed. Questions about animal sentience and about artificial systems are likely to become more pressing, not less, as technology advances and as ethical frameworks struggle to keep pace. It would be rash to predict that the hard problem will be solved. A more plausible outcome, as with the once-fashionable notion of a special vital force in living matter, is that it will gradually lose its grip as the mechanisms of consciousness become better understood; yet that remains a conjecture, and the history of the subject counsels humility."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the views of the writer in the reading passage? Choose YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "type": "yes_no_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "It is more accurately described as a tactical decision to postpone the question of what consciousness is"
+              }
+            ],
+            "statement": "The writer regards the search for neural correlates in the 1990s as a genuine conceptual advance in understanding what consciousness is.",
+            "answer": "NO"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Whether or not they are right, the distinction has had a lasting influence"
+              }
+            ],
+            "statement": "The writer suggests that Chalmers's distinction has been influential regardless of whether the hard problem is a genuine one.",
+            "answer": "YES"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "The writer believes that integrated information theory is more likely to prove correct than global workspace theory.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "may reflect the act of reporting rather than the experience itself"
+              }
+            ],
+            "statement": "The writer accepts that experiments dependent on verbal reports may record brain activity associated with reporting rather than with experience.",
+            "answer": "YES"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "It is better understood as a sign that the field is beginning to behave like a mature science"
+              }
+            ],
+            "statement": "The writer takes the discomfort caused to certain theories by adversarial collaborations as evidence that the method has failed.",
+            "answer": "NO"
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "they generally rely on participants' verbal reports"
+              }
+            ],
+            "question": "According to paragraph C, what weakness do the experimental paradigms described have in common?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They cannot keep the physical stimulus constant while perception changes."
+              },
+              {
+                "key": "B",
+                "text": "They usually depend on what participants say about their experience."
+              },
+              {
+                "key": "C",
+                "text": "They can be carried out only with patients who have suffered brain damage."
+              },
+              {
+                "key": "D",
+                "text": "They fail to produce measurable differences in brain activity."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "explains how information is made accessible for use, not why accessibility should feel like anything"
+              }
+            ],
+            "question": "What objection do critics raise against global workspace theory in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It overlooks the role of memory, language and planning."
+              },
+              {
+                "key": "B",
+                "text": "It explains how information becomes available for use but not why this should be experienced."
+              },
+              {
+                "key": "C",
+                "text": "It relies on evidence of activity that is localised and short-lived."
+              },
+              {
+                "key": "D",
+                "text": "It cannot be tested because it makes no predictions about the brain."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a modest system with the right architecture might possess some degree of experience"
+              }
+            ],
+            "question": "Why does the writer describe the implications of integrated information theory as 'disconcerting'?",
+            "options": [
+              {
+                "key": "A",
+                "text": "They suggest that human brains may not be conscious at all."
+              },
+              {
+                "key": "B",
+                "text": "They contradict the brain data on which the theory was originally based."
+              },
+              {
+                "key": "C",
+                "text": "They allow experience in modest systems while denying it to very sophisticated computers."
+              },
+              {
+                "key": "D",
+                "text": "They require engineers to build computers with a different architecture."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "It would be rash to predict that the hard problem will be solved."
+              },
+              {
+                "paragraph": "G",
+                "quote": "yet that remains a conjecture, and the history of the subject counsels humility"
+              }
+            ],
+            "question": "What is the writer's attitude towards the future of the hard problem in paragraph G?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Confident that research into mechanisms will soon solve it."
+              },
+              {
+                "key": "B",
+                "text": "Willing to consider that it may fade away, while stressing that this is speculation."
+              },
+              {
+                "key": "C",
+                "text": "Certain that it can never be solved by scientific means."
+              },
+              {
+                "key": "D",
+                "text": "Convinced that it has no relevance to medical practice."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "summary_completion",
+        "title": "Studying consciousness experimentally",
+        "text": "Researchers have compared conscious and unconscious processing while keeping the {{10}} unchanged. A weakness of this approach is its reliance on verbal reports, since the activity recorded may reflect the act of {{11}}. According to global workspace theory, information becomes conscious when it is {{12}} across the brain, and supporters cite a sudden surge of activity in the frontal and {{13}} regions when a stimulus is reported as seen.",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "while holding the stimulus constant"
+              }
+            ],
+            "acceptedAnswers": [
+              "stimulus"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "reflect the act of reporting rather than the experience itself"
+              }
+            ],
+            "acceptedAnswers": [
+              "reporting"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "it is broadcast widely across the brain"
+              }
+            ],
+            "acceptedAnswers": [
+              "broadcast"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "frontal and parietal regions"
+              }
+            ],
+            "acceptedAnswers": [
+              "parietal"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

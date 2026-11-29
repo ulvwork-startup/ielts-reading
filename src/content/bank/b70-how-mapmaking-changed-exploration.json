@@ -1,0 +1,382 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b70-how-mapmaking-changed-exploration",
+    "targetBand": 7,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12399,
+        "completionTokens": 12055,
+        "cost": 0.145348
+      },
+      "verifier": {
+        "promptTokens": 1734,
+        "completionTokens": 1124,
+        "cost": 0.0055155
+      },
+      "totalCost": 0.1508635
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph D explains that with Mercator's map, a navigator could plot a course with a ruler and follow it with a compass.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph B notes that Ptolemy's underestimated Earth size may have made sailing west to Asia appear considerably shorter.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph F states that such surveys were funded by governments expecting practical returns in taxation and military control.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph C states that portolan charts assumed the sea was flat, producing growing errors over long distances.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "religious",
+        "verifierReason": "Paragraph B states that mappae mundi arranged continents 'according to religious and historical principles'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "distances",
+        "verifierReason": "Paragraph C explains that portolan charts were drawn from 'compass bearings and estimated distances'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "equator",
+        "verifierReason": "Paragraph D states that in Mercator's projection, 'areas far from the equator were drawn much larger than their true size'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "reference point",
+        "verifierReason": "Paragraph E states that calculating longitude 'required knowledge of the time at a fixed reference point'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that historians increasingly argue maps worked both ways, influencing where expeditions were sent.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that medieval mappae mundi 'were rarely intended for navigation at all'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph C describes portolan charts, but makes no mention of sea monsters or decorations.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph D says that despite criticism of its distortions, 'its practical value to seafarers ensured that it remained in use for centuries'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph G states that local guides' knowledge was often incorporated into European maps 'without acknowledgement'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:01:19.862Z"
+  },
+  "passage": {
+    "slug": "b70-how-mapmaking-changed-exploration",
+    "title": "Drawing the Unknown: How Mapmaking Changed Exploration",
+    "track": "academic",
+    "difficulty": 7,
+    "topic": "History of cartography and exploration",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "It is tempting to imagine that maps merely record what explorers have already discovered, a tidy summary of journeys that have been completed. Historians of cartography, however, have increasingly argued that the relationship worked in both directions. Maps not only preserved geographical knowledge but also shaped expectations about what lay beyond the known world, and those expectations, whether accurate or mistaken, influenced where expeditions were sent and how their leaders interpreted what they found. The history of exploration is therefore inseparable from the history of the techniques used to represent space."
+      },
+      {
+        "label": "B",
+        "text": "The medieval European tradition offers a useful starting point, because its most elaborate maps were rarely intended for navigation at all. The large mappae mundi placed Jerusalem at the centre and arranged the continents according to religious and historical principles rather than measured distances. A decisive change came in the early fifteenth century, when Ptolemy's Geography, a second-century work that located places by latitude and longitude, was translated into Latin and began to circulate among European scholars. Its method of plotting positions on a mathematical grid proved enduringly influential, even though its estimate of the Earth's size was too small. Some historians suggest that this error made a westward voyage to Asia appear considerably shorter than it was, and thus more attractive to those who sought financial backing."
+      },
+      {
+        "label": "C",
+        "text": "Sailors, meanwhile, relied on a different kind of document. From the thirteenth century, Mediterranean pilots used portolan charts, which were drawn from compass bearings and estimated distances and were covered with networks of straight lines radiating from central points. These charts recorded harbours and coastlines with remarkable fidelity, and experienced pilots corrected them continually from their own observations. Their weakness was that they treated the sea as a flat surface, an assumption that produced growing errors as voyages extended over long distances and into higher latitudes. They were adequate for an enclosed sea, but they were far less reliable for crossing oceans."
+      },
+      {
+        "label": "D",
+        "text": "The problem of representing a curved planet on a flat sheet was addressed most famously by Gerardus Mercator, whose world map of 1569 was designed so that a line of constant compass bearing appeared as a straight line. A navigator could therefore plot a course with a ruler and follow it with a compass. The price of this convenience was distortion: areas far from the equator were drawn much larger than their true size, so that Greenland, for example, looks comparable to Africa. Mercator's projection has been criticised for encouraging misleading impressions of the relative importance of different regions, yet its practical value to seafarers ensured that it remained in use for centuries."
+      },
+      {
+        "label": "E",
+        "text": "Even a perfect projection could not tell a navigator where a ship actually was. Latitude could be calculated from the height of the sun or stars above the horizon, but longitude required knowledge of the time at a fixed reference point, and pendulum clocks failed to keep accurate time on a moving vessel. The consequences included shipwrecks and lengthy delays, and in 1714 the British Parliament offered a substantial reward for a practical solution. The prize is usually associated with the clockmaker John Harrison, whose marine timekeepers eventually demonstrated that accurate time could be maintained at sea, although he struggled for years to win recognition from the officials who judged his work."
+      },
+      {
+        "label": "F",
+        "text": "On land, the decisive development was systematic survey. Triangulation, which calculates distances from a carefully measured baseline and a series of angles, allowed surveyors to build up accurate maps of entire countries. The Great Trigonometrical Survey of India, begun in 1802, extended this method across a subcontinent and eventually contributed to the measurement of the Himalayan peaks. Such projects were costly, and they were usually funded by governments that expected practical returns, notably in taxation and military control. Critics therefore argue that cartography became an instrument of power, converting territory that had long been familiar to local inhabitants into property that could be administered from a distance."
+      },
+      {
+        "label": "G",
+        "text": "Explorers themselves seldom worked alone with their instruments. Many expeditions depended heavily on local guides, whose knowledge of rivers, passes and seasonal conditions was often incorporated into European maps without acknowledgement. Today, satellite imagery has removed the last substantial blank spaces from the map, yet the underlying lesson may endure: a map is never a neutral reflection of the world but an argument about it, shaped by the purposes of those who commission it. Whether future exploration, whether of the deep ocean or of other planets, will follow the same pattern remains an open question."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct development in mapmaking, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "Ptolemy's Geography"
+          },
+          {
+            "key": "B",
+            "text": "Portolan charts"
+          },
+          {
+            "key": "C",
+            "text": "Mercator's projection"
+          },
+          {
+            "key": "D",
+            "text": "Harrison's marine timekeepers"
+          },
+          {
+            "key": "E",
+            "text": "The Great Trigonometrical Survey of India"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A navigator could therefore plot a course with a ruler and follow it with a compass."
+              }
+            ],
+            "statement": "It enabled a navigator to follow a steady compass course using only simple equipment.",
+            "answer": "C"
+          },
+          {
+            "number": 2,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "this error made a westward voyage to Asia appear considerably shorter than it was"
+              }
+            ],
+            "statement": "It may have led some people to underestimate the distance involved in sailing westward to reach Asia.",
+            "answer": "A"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "they were usually funded by governments that expected practical returns, notably in taxation and military control"
+              }
+            ],
+            "statement": "It was largely financed by authorities hoping for benefits such as revenue and control of the armed forces.",
+            "answer": "E"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "they treated the sea as a flat surface"
+              }
+            ],
+            "statement": "It became increasingly inaccurate over long distances because it ignored the curvature of the Earth.",
+            "answer": "B"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Features and limitations of early mapmaking",
+        "columns": [
+          "Development",
+          "Key feature or limitation"
+        ],
+        "rows": [
+          [
+            "Medieval mappae mundi",
+            "Continents were arranged according to {{5}} and historical principles rather than measured distances"
+          ],
+          [
+            "Portolan charts",
+            "Drawn from compass bearings and estimated {{6}}"
+          ],
+          [
+            "Mercator's projection",
+            "Areas far from the {{7}} appear much larger than their true size"
+          ],
+          [
+            "Calculating longitude",
+            "Required the time at a fixed {{8}}"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "according to religious and historical principles rather than measured distances"
+              }
+            ],
+            "acceptedAnswers": [
+              "religious"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "drawn from compass bearings and estimated distances"
+              }
+            ],
+            "acceptedAnswers": [
+              "distances"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "areas far from the equator were drawn much larger than their true size"
+              }
+            ],
+            "acceptedAnswers": [
+              "equator"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "longitude required knowledge of the time at a fixed reference point"
+              }
+            ],
+            "acceptedAnswers": [
+              "reference point"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "the relationship worked in both directions"
+              }
+            ],
+            "statement": "Many historians of cartography now believe that maps influenced the direction of expeditions as well as recording their results.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "rarely intended for navigation at all"
+              }
+            ],
+            "statement": "The mappae mundi of medieval Europe were designed chiefly to assist sailors at sea.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Portolan charts were often decorated with illustrations of sea monsters.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "ensured that it remained in use for centuries"
+              }
+            ],
+            "statement": "Mercator's projection was abandoned soon after its distortions were recognised.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 13,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "often incorporated into European maps without acknowledgement"
+              }
+            ],
+            "statement": "Knowledge held by local people was sometimes used in European maps without being credited.",
+            "answer": "TRUE"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b50-how-wind-turbines-produce-electricity",
+    "targetBand": 5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4505,
+        "completionTokens": 5343,
+        "cost": 0.06244
+      },
+      "verifier": {
+        "promptTokens": 1201,
+        "completionTokens": 834,
+        "cost": 0.00402825
+      },
+      "totalCost": 0.06646825
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "hub",
+        "verifierReason": "Paragraph B states that the blades 'are fixed to a central part called the hub'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "nacelle",
+        "verifierReason": "Paragraph B identifies the nacelle as 'a large box at the top of the machine' holding the equipment that makes electricity.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "tower",
+        "verifierReason": "Paragraph B states the third part is the tower, which is tall because wind is stronger high above the ground.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B explicitly states that 'Most turbines have three blades'.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that 'the wind is stronger and steadier high above the ground', contradicting the statement.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage makes no comparison between the cost of building wind farms and coal power stations.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "aircraft wings",
+        "verifierReason": "Paragraph B states that 'The blades are shaped like aircraft wings.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "gearbox",
+        "verifierReason": "Paragraph C explains that 'a gearbox increases the speed of the turning'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "voltage",
+        "verifierReason": "Paragraph D states that 'A transformer then increases the voltage.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:51:30.246Z"
+  },
+  "passage": {
+    "slug": "b50-how-wind-turbines-produce-electricity",
+    "title": "How Wind Turbines Produce Electricity",
+    "track": "academic",
+    "difficulty": 5,
+    "topic": "Energy and technology",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "People have used the wind for hundreds of years. Old windmills ground grain into flour and pumped water from the ground. A modern wind turbine uses the same basic idea, but its job is different. It changes the movement of air into electricity. Wind is a form of renewable energy, which means it will not run out. Many turbines are built together in groups called wind farms. These farms are found on hills, on open farmland and in shallow areas of the sea."
+      },
+      {
+        "label": "B",
+        "text": "A wind turbine has three main parts that can be seen from the ground. The first is the rotor. Most turbines have three blades, and they are fixed to a central part called the hub. The blades are shaped like aircraft wings. When wind flows over them, it creates a force that makes them turn. The second part is the nacelle, a large box at the top of the machine. It holds the equipment that makes the electricity. The third part is the tower. Towers are very tall because the wind is stronger and steadier high above the ground. A taller tower also lifts the blades clear of trees and buildings."
+      },
+      {
+        "label": "C",
+        "text": "The blades turn quite slowly, but a generator needs to spin much faster. A shaft carries the movement from the hub into the nacelle. There, a gearbox increases the speed of the turning. The fast-moving shaft then drives the generator. Inside the generator, there are strong magnets and coils of copper wire. When the magnets move past the wire, an electric current begins to flow. This is how movement is changed into electricity. The amount of power depends on how fast the wind blows. Some newer turbines have no gearbox, but they work on the same principle."
+      },
+      {
+        "label": "D",
+        "text": "A turbine must also be controlled carefully. Sensors on the nacelle measure the speed and direction of the wind. A motor then turns the whole nacelle so that the blades face the wind. The blades can also be tilted. In light winds, they are tilted to catch as much air as possible. In very strong winds, they are turned away, and a brake can stop the rotor completely. This protects the machine from damage. When the electricity leaves the generator, cables carry it down the tower. A transformer then increases the voltage. This allows the power to travel long distances through the grid with less energy lost."
+      },
+      {
+        "label": "E",
+        "text": "Wind power has clear advantages. Wind is free, and a turbine produces no carbon dioxide while it is working. Once a wind farm is built, it needs no fuel. However, there are also problems. The wind does not blow all the time, so other power stations must provide electricity on calm days. Some people dislike the noise of the blades or the way turbines look in the countryside. Wind farms at sea can use stronger winds, but they cost more to build. Engineers are also working on batteries that can store spare power for later. Even so, many countries are building more turbines every year."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "Main parts of a wind turbine",
+        "description": "A diagram of a wind turbine showing the blades, the central part they are fixed to, the box at the top and the supporting structure.",
+        "labels": [
+          "The blades are fixed to the {{1}}",
+          "Box at the top that holds the generator: {{2}}",
+          "Tall structure that lifts the machine into stronger wind: {{3}}"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "they are fixed to a central part called the hub"
+              }
+            ],
+            "acceptedAnswers": [
+              "hub"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the nacelle, a large box at the top of the machine"
+              }
+            ],
+            "acceptedAnswers": [
+              "nacelle"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The third part is the tower."
+              }
+            ],
+            "acceptedAnswers": [
+              "tower"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Most turbines have three blades"
+              }
+            ],
+            "statement": "Most wind turbines have three blades.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the wind is stronger and steadier high above the ground"
+              }
+            ],
+            "statement": "The wind is weaker high above the ground than it is near the ground.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Wind farms are cheaper to build than coal power stations.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The blades are shaped like aircraft wings."
+              }
+            ],
+            "question": "What are the blades of a wind turbine shaped like?",
+            "acceptedAnswers": [
+              "aircraft wings"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "a gearbox increases the speed of the turning"
+              }
+            ],
+            "question": "Which part of the turbine increases the speed of the turning movement?",
+            "acceptedAnswers": [
+              "gearbox"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A transformer then increases the voltage."
+              }
+            ],
+            "question": "What does a transformer increase so that power can travel long distances?",
+            "acceptedAnswers": [
+              "voltage"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

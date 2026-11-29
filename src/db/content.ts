@@ -1,15 +1,25 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { estimateDifficulty, lexicalProfile, type LexicalProfile } from "../lib/content/lexical";
 import { itemMarks, PassageSchema, QuestionGroupSchema, type Passage, type QuestionGroup } from "../lib/content/schema";
 import { countWords } from "../lib/content/text";
 import { validatePassage } from "../lib/content/validate";
+import type { GenerationRecord } from "../lib/generation/types";
 import type { Db } from "./client";
-import { passages, questionGroups, questions } from "./schema";
+import { passages, questionGroups, questions, type PassageStatus } from "./schema";
 
 const ITEM_META_KEYS = new Set(["number", "skill", "evidence", "answer", "acceptedAnswers"]);
 
-/** Validates a passage and stores it, replacing any existing passage with the same slug. */
-export async function upsertPassage(db: Db, input: Passage): Promise<number> {
+/**
+ * Validates a passage and stores it, replacing any existing passage with the same slug.
+ * The vocabulary profile and difficulty estimate are computed here for every passage.
+ */
+export async function upsertPassage(
+  db: Db,
+  input: Passage,
+  opts: { status?: PassageStatus; generation?: GenerationRecord } = {},
+): Promise<number> {
   const passage = PassageSchema.parse(input);
+  const profile = lexicalProfile(passage.paragraphs.map((p) => p.text));
   const problems = validatePassage(passage);
   if (problems.length > 0) {
     throw new Error(`Passage "${passage.slug}" failed validation:\n- ${problems.join("\n- ")}`);
@@ -38,6 +48,10 @@ export async function upsertPassage(db: Db, input: Passage): Promise<number> {
         source: passage.source,
         paragraphs: passage.paragraphs,
         wordCount: countWords(passage.paragraphs.map((p) => p.text).join(" ")),
+        status: opts.status ?? "approved",
+        lexicalProfile: profile,
+        estimatedDifficulty: estimateDifficulty(profile),
+        generation: opts.generation ?? null,
       })
       .returning({ id: passages.id });
 
@@ -79,10 +93,18 @@ export type PassageSummary = {
   wordCount: number;
   questionCount: number;
   questionTypes: QuestionGroup["type"][];
+  status: PassageStatus;
+  source: "original" | "ai_generated";
+  estimatedDifficulty: number | null;
+  lexicalProfile: LexicalProfile | null;
+  generation: GenerationRecord | null;
 };
 
-export async function listPassages(db: Db): Promise<PassageSummary[]> {
+/** Passages for learners (approved only) or, with a status filter, for the review screen. */
+export async function listPassages(db: Db, opts: { status?: PassageStatus | "all" } = {}): Promise<PassageSummary[]> {
+  const status = opts.status ?? "approved";
   const rows = await db.query.passages.findMany({
+    where: status === "all" ? undefined : eq(passages.status, status),
     orderBy: [asc(passages.difficulty), asc(passages.title)],
     with: { questionGroups: { columns: { type: true }, with: { questions: { columns: { marks: true } } } } },
   });
@@ -96,13 +118,68 @@ export async function listPassages(db: Db): Promise<PassageSummary[]> {
     wordCount: p.wordCount,
     questionCount: p.questionGroups.reduce((n, g) => n + g.questions.reduce((m, q) => m + q.marks, 0), 0),
     questionTypes: [...new Set(p.questionGroups.map((g) => g.type))],
+    status: p.status,
+    source: p.source,
+    estimatedDifficulty: p.estimatedDifficulty,
+    lexicalProfile: p.lexicalProfile,
+    generation: p.generation,
   }));
 }
 
-/** Loads a passage with all question groups, rebuilt into the validated content shape. */
-export async function getPassageBySlug(db: Db, slug: string): Promise<(Passage & { id: number; wordCount: number }) | null> {
+export async function setPassageStatus(db: Db, slug: string, status: PassageStatus): Promise<void> {
+  const [row] = await db.select({ generation: passages.generation }).from(passages).where(eq(passages.slug, slug));
+  if (!row) throw new Error(`Unknown passage: ${slug}`);
+  const generation = row.generation ? { ...row.generation, reviewedAt: new Date().toISOString() } : null;
+  await db.update(passages).set({ status, generation }).where(eq(passages.slug, slug));
+}
+
+/**
+ * Recomputes the vocabulary profile and estimate for every passage (after the word lists or formula change).
+ * Generated passages waiting for review only because of the vocabulary check are re-decided;
+ * anything with a blind-solver disagreement stays for a human.
+ */
+export async function reprofilePassages(
+  db: Db,
+  decide: (passage: Passage, generation: GenerationRecord, estimate: number) => { status: PassageStatus; flags: string[] },
+): Promise<{ updated: number; released: string[] }> {
+  const rows = await db.select({ slug: passages.slug, status: passages.status, generation: passages.generation }).from(passages);
+  const released: string[] = [];
+  for (const row of rows) {
+    const passage = await getPassageBySlug(db, row.slug, { includeUnapproved: true });
+    if (!passage) continue;
+    const profile = lexicalProfile(passage.paragraphs.map((p) => p.text));
+    const estimate = estimateDifficulty(profile);
+    const set: Partial<typeof passages.$inferInsert> = { lexicalProfile: profile, estimatedDifficulty: estimate };
+    if (row.generation && row.status === "needs_review" && row.generation.disagreements === 0) {
+      const { status, flags } = decide(passage, row.generation, estimate);
+      set.generation = { ...row.generation, flags };
+      if (status === "approved") {
+        set.status = "approved";
+        released.push(row.slug);
+      }
+    }
+    await db.update(passages).set(set).where(eq(passages.slug, row.slug));
+  }
+  return { updated: rows.length, released };
+}
+
+/** Slugs already stored (any status), so bank generation can resume. */
+export async function existingSlugs(db: Db): Promise<Set<string>> {
+  const rows = await db.select({ slug: passages.slug }).from(passages).orderBy(desc(passages.id));
+  return new Set(rows.map((r) => r.slug));
+}
+
+/**
+ * Loads a passage with all question groups, rebuilt into the validated content shape.
+ * Learners only ever get approved passages; the review screen passes includeUnapproved.
+ */
+export async function getPassageBySlug(
+  db: Db,
+  slug: string,
+  opts: { includeUnapproved?: boolean } = {},
+): Promise<(Passage & { id: number; wordCount: number; status: PassageStatus }) | null> {
   const row = await db.query.passages.findFirst({
-    where: eq(passages.slug, slug),
+    where: opts.includeUnapproved ? eq(passages.slug, slug) : and(eq(passages.slug, slug), eq(passages.status, "approved")),
     with: {
       questionGroups: {
         orderBy: [asc(questionGroups.position)],
@@ -131,6 +208,7 @@ export async function getPassageBySlug(db: Db, slug: string): Promise<(Passage &
     source: row.source,
     paragraphs: row.paragraphs,
     wordCount: row.wordCount,
+    status: row.status,
     questionGroups: groups,
   };
 }

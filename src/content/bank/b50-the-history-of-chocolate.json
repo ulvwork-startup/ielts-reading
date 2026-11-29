@@ -1,0 +1,278 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b50-the-history-of-chocolate",
+    "targetBand": 5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4393,
+        "completionTokens": 5897,
+        "cost": 0.067756
+      },
+      "verifier": {
+        "promptTokens": 1240,
+        "completionTokens": 963,
+        "cost": 0.00454125
+      },
+      "totalCost": 0.07229725
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'The seeds are found inside large pods'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that 'The drink was bitter', contradicting the claim that it was sweet.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph C mentions that Spanish explorers tasted the drink and took cacao back to Spain, but does not say whether they disliked it.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph D states cocoa powder resulted from an 1828 invention, whereas milk chocolate was created later in the 1870s.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B explains that the Aztecs used cacao beans as a kind of money to pay for food and cloth.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C explains chocolate was expensive because cacao and sugar had to travel a long way by ship.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E mentions that farmers often earn very little money, which has become a serious concern.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "sentence_completion",
+        "verifierAnswer": "pots",
+        "verifierReason": "Paragraph A states researchers found traces of cacao in 'very old pots made by early peoples'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "sentence_completion",
+        "verifierAnswer": "hot",
+        "verifierReason": "Paragraph C states that in Spain, cooks added sugar and cinnamon, and 'people drank it hot'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "powder",
+        "verifierReason": "Paragraph D states that after removing the fat, what remained 'could be turned into cocoa powder'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:52:18.493Z"
+  },
+  "passage": {
+    "slug": "b50-the-history-of-chocolate",
+    "title": "The History of Chocolate",
+    "track": "academic",
+    "difficulty": 5,
+    "topic": "Food and history",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Chocolate is made from the seeds of the cacao tree. This tree grows in warm, wet parts of Central and South America. The seeds are found inside large pods, which grow straight from the trunk and branches. A single pod holds many seeds. People in this region began to use cacao thousands of years ago. Researchers have found traces of cacao in very old pots made by early peoples. At first, people may have enjoyed only the sweet white flesh around the seeds. Later, they learned how to dry, roast and grind the seeds themselves."
+      },
+      {
+        "label": "B",
+        "text": "The Maya, and later the Aztecs, made a drink from ground cacao seeds. It was very different from modern hot chocolate. The drink was bitter, and people often mixed it with water, chilli and other spices. The Maya sometimes poured it from one cup to another to make a thick foam on top. It was also linked to religion. Rulers, priests and warriors drank it at important ceremonies. For the Aztecs, cacao was worth even more than a drink. They used the beans as a kind of money, and they could pay for food and cloth with them."
+      },
+      {
+        "label": "C",
+        "text": "Spanish explorers reached the Americas in the early sixteenth century. They tasted the local drink and took cacao back to Spain. There, cooks added sugar and cinnamon, and people drank it hot. For many years, Spain kept most of its chocolate to itself. By the seventeenth century, however, the drink had spread across Europe. Wealthy families loved it, and special chocolate houses opened in cities such as London. Chocolate was expensive because cacao and sugar had to travel a long way by ship. Only rich people could afford it."
+      },
+      {
+        "label": "D",
+        "text": "Big changes came in the nineteenth century. In 1828, a Dutch chemist named Coenraad van Houten invented a press. It removed much of the fat, called cocoa butter, from the seeds. What remained could be turned into cocoa powder, which was cheaper and easier to mix with water. Later, makers used the extra cocoa butter to produce solid chocolate. In 1847, the British company Fry's made one of the first chocolate bars for eating. Then, in the 1870s, a Swiss maker named Daniel Peter added milk and created milk chocolate. Factories with steam-powered machines helped to make chocolate in large amounts, so prices began to fall. Chocolate was no longer only a drink for the rich."
+      },
+      {
+        "label": "E",
+        "text": "Today, people eat chocolate all over the world. Most of the world's cacao is now grown in West Africa, especially in Ivory Coast and Ghana. The trees need warm weather and plenty of rain, so they cannot grow in many places. Many of the farms there are small, and the farmers often earn very little money. This has become a serious concern. Some companies now say they will pay farmers more and check how the cacao is grown. At the same time, many shoppers are choosing dark chocolate, which contains more cacao and less sugar. The history of chocolate shows how a bitter drink from the rainforest became a sweet treat for millions."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "The seeds are found inside large pods"
+              }
+            ],
+            "statement": "Cacao seeds grow inside large pods.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The drink was bitter"
+              }
+            ],
+            "statement": "The drink made by the Maya and Aztecs was sweet.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Spanish explorers disliked the taste of the local drink.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "In 1828, a Dutch chemist named Coenraad van Houten invented a press."
+              },
+              {
+                "paragraph": "D",
+                "quote": "in the 1870s, a Swiss maker named Daniel Peter added milk and created milk chocolate"
+              }
+            ],
+            "statement": "Cocoa powder was developed before milk chocolate.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has five paragraphs, A–E. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 5,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "They used the beans as a kind of money"
+              }
+            ],
+            "statement": "a use for cacao beans other than making a drink",
+            "answer": "B"
+          },
+          {
+            "number": 6,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "cacao and sugar had to travel a long way by ship"
+              }
+            ],
+            "statement": "a reason why chocolate cost a lot in Europe",
+            "answer": "C"
+          },
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "the farmers often earn very little money"
+              }
+            ],
+            "statement": "a concern about the money made by people who grow cacao",
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Researchers have found traces of cacao in very old pots made by early peoples"
+              }
+            ],
+            "sentence": "Researchers have found traces of cacao in very old {{8}} made by early peoples.",
+            "acceptedAnswers": [
+              "pots"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "cooks added sugar and cinnamon, and people drank it hot"
+              }
+            ],
+            "sentence": "In Spain, cooks added sugar and cinnamon, and people drank the chocolate {{9}}.",
+            "acceptedAnswers": [
+              "hot"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "What remained could be turned into cocoa powder"
+              }
+            ],
+            "sentence": "After the fat was removed from the seeds, what remained could be made into cocoa {{10}}.",
+            "acceptedAnswers": [
+              "powder"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

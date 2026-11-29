@@ -1,0 +1,382 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b85-the-tragedy-of-the-commons-revisited",
+    "targetBand": 8.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12415,
+        "completionTokens": 14700,
+        "cost": 0.17182999999999998
+      },
+      "verifier": {
+        "promptTokens": 1820,
+        "completionTokens": 1393,
+        "cost": 0.00658875
+      },
+      "totalCost": 0.17841875
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph C states that Ostrom's central objection was that Hardin had conflated two quite different arrangements.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph E states that Hardin eventually conceded in later writing that his title should have referred to the 'unmanaged' commons.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph E mentions that historians pointed out custom typically limited how many animals each household might graze on English commons.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph A notes that in 1833, William Forster Lloyd explained that a herdsman gained the full benefit while the cost was shared by everyone.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "outsiders",
+        "verifierReason": "Paragraph D states that 'Boundaries were clearly defined, so that outsiders could be excluded'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "local conditions",
+        "verifierReason": "Paragraph D notes that 'rules were adapted to local conditions'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "accountable",
+        "verifierReason": "Paragraph D states that 'monitors were accountable to the users themselves'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "graduated",
+        "verifierReason": "Paragraph D states that 'penalties were graduated, beginning with mild reproach for first offences'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'Lloyd's argument attracted little attention at the time'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that Hardin generalised the logic to problems such as overfishing, pollution, and population growth.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph D discusses Ostrom's fieldwork, but there is no mention of who funded it.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph F contrasts Ostrom's small communities with the atmosphere and open ocean, where boundaries and monitoring are far more difficult.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph G explicitly states that 'It would therefore be a mistake to conclude either that the tragedy of the commons is a myth or that it is a law of nature.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:07:59.825Z"
+  },
+  "passage": {
+    "slug": "b85-the-tragedy-of-the-commons-revisited",
+    "title": "The Tragedy of the Commons Revisited",
+    "track": "academic",
+    "difficulty": 8.5,
+    "topic": "Economics and environmental governance",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "In 1833, the English economist William Forster Lloyd published a pamphlet in which he asked why cattle grazing on common land tended to be smaller and poorer than those kept on enclosed private fields. His primary concern was population, and the pasture served merely as an analogy, but the explanation he offered was elegantly simple: a herdsman who added an animal to a shared pasture received the full benefit of that animal, whereas the cost, in the form of depleted grass, was borne by everyone using the pasture. Lloyd's argument attracted little attention at the time, and it might have remained a footnote in the history of economic thought had it not been revived, more than a century later, by the ecologist Garrett Hardin."
+      },
+      {
+        "label": "B",
+        "text": "Hardin's essay, 'The Tragedy of the Commons', published in the journal Science in 1968, generalised the logic of the pasture to problems as diverse as overfishing, pollution and population growth. Its rhetorical power lay in an apparent inevitability: individuals acting rationally in their own interest would collectively destroy the resource on which all depended. 'Freedom in a commons brings ruin to all,' Hardin declared, and he proposed that the only escapes were private ownership or state regulation. The argument proved immensely influential, and it was frequently invoked to justify policies that replaced communal arrangements with individual titles or central control, sometimes in places where the communities concerned had never been consulted."
+      },
+      {
+        "label": "C",
+        "text": "The most sustained challenge came from Elinor Ostrom, who in 2009 became the first woman to receive the Nobel Memorial Prize in Economic Sciences. Ostrom's central objection was that Hardin had conflated two quite different arrangements: a commons governed by a community according to established rules, and an open-access resource available to anyone who cares to exploit it. Hardin's imaginary pasture, she argued, belonged firmly to the second category, and its ruin therefore revealed little about what happens when users can exclude outsiders and regulate their own conduct. To treat the two as identical was, in her view, to mistake the absence of institutions for the very nature of communal ownership."
+      },
+      {
+        "label": "D",
+        "text": "Ostrom's evidence came not from abstract models but from patient fieldwork among communities that had managed shared resources for generations: high mountain pastures in Switzerland, irrigation networks in Spain and the Philippines, and village forests in Japan. Despite their differences, the successful cases displayed recurrent features. Boundaries were clearly defined, so that outsiders could be excluded; rules were adapted to local conditions; users could participate in modifying those rules; monitors were accountable to the users themselves; and penalties were graduated, beginning with mild reproach for first offences and escalating only for persistent offenders. Ostrom never claimed that such features guaranteed success, and she documented commons that had collapsed despite possessing some of them."
+      },
+      {
+        "label": "E",
+        "text": "Hardin himself eventually conceded part of the point, acknowledging in later writing that his title should have referred to the 'unmanaged' commons. Yet this concession did not close the debate, for historians have raised a separate objection concerning the factual premise of the parable. The English commons that Lloyd and Hardin had in mind were, it appears, seldom open to all comers; custom typically limited how many animals each household might graze, and offenders could be fined by the manorial court. If so, the enclosure of common land cannot be straightforwardly justified as a rational response to ecological collapse, and the parable may owe more to economic theory than to the medieval countryside it purports to describe."
+      },
+      {
+        "label": "F",
+        "text": "A third line of criticism targets the psychology on which the parable rests. Hardin assumed that users are narrowly self-interested and unable to coordinate, but laboratory experiments in which participants draw on a shared resource have repeatedly found that people cooperate more than such an assumption predicts, particularly when they are permitted to communicate and to punish those who take too much. These findings should not be over-interpreted. Experimental groups are small, and so are most of the communities Ostrom studied, in which members know one another, expect to interact for decades and can observe each other's behaviour. The situation is very different for the atmosphere or the open ocean, where the users number in the billions, boundaries cannot be drawn with any confidence and monitoring is correspondingly difficult."
+      },
+      {
+        "label": "G",
+        "text": "It would therefore be a mistake to conclude either that the tragedy of the commons is a myth or that it is a law of nature. The more defensible reading is that overexploitation is a contingent outcome, likely where institutions are absent or have been dismantled, and avoidable where users have both the incentive and the authority to devise their own constraints. Ostrom herself favoured what she called polycentric governance, in which responsibility is distributed across several overlapping levels, from the village to the international treaty, rather than concentrated in a single authority. Such an approach offers no guarantee, and its critics point to its slowness. But it has the merit of replacing a fatalistic question, how can people be prevented from ruining shared resources, with a more productive one: under what conditions do they refrain from doing so?"
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct person or group, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "William Forster Lloyd"
+          },
+          {
+            "key": "B",
+            "text": "Garrett Hardin"
+          },
+          {
+            "key": "C",
+            "text": "Elinor Ostrom"
+          },
+          {
+            "key": "D",
+            "text": "Historians of the English commons"
+          },
+          {
+            "key": "E",
+            "text": "Researchers conducting laboratory experiments"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "Hardin had conflated two quite different arrangements"
+              }
+            ],
+            "statement": "claimed that a famous argument had confused two different kinds of resource arrangement",
+            "answer": "C"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "his title should have referred to the 'unmanaged' commons"
+              }
+            ],
+            "statement": "later accepted that the title of an influential work was misleading",
+            "answer": "B"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "custom typically limited how many animals each household might graze"
+              }
+            ],
+            "statement": "suggested that shared land was typically subject to customary limits on its use",
+            "answer": "D"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "received the full benefit of that animal, whereas the cost, in the form of depleted grass, was borne by everyone using the pasture"
+              }
+            ],
+            "statement": "offered an early nineteenth-century explanation of why a herdsman gains from adding an animal while the cost is shared",
+            "answer": "A"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Features of successful commons identified by Ostrom",
+        "columns": [
+          "Feature",
+          "Description"
+        ],
+        "rows": [
+          [
+            "Boundaries",
+            "Clearly defined, so that {{5}} can be excluded"
+          ],
+          [
+            "Rules",
+            "Adapted to {{6}}"
+          ],
+          [
+            "Monitoring",
+            "Monitors are {{7}} to the users themselves"
+          ],
+          [
+            "Penalties",
+            "Penalties are {{8}}, beginning with mild reproach for first offences"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Boundaries were clearly defined, so that outsiders could be excluded"
+              }
+            ],
+            "acceptedAnswers": [
+              "outsiders"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "rules were adapted to local conditions"
+              }
+            ],
+            "acceptedAnswers": [
+              "local conditions"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "monitors were accountable to the users themselves"
+              }
+            ],
+            "acceptedAnswers": [
+              "accountable"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "penalties were graduated, beginning with mild reproach for first offences"
+              }
+            ],
+            "acceptedAnswers": [
+              "graduated"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT_GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "Lloyd's argument attracted little attention at the time"
+              }
+            ],
+            "statement": "Lloyd's argument was not widely noticed when it first appeared.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "generalised the logic of the pasture to problems as diverse as overfishing, pollution and population growth"
+              }
+            ],
+            "statement": "Hardin restricted his analysis to the management of agricultural land.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Ostrom's fieldwork was funded by international development agencies.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 12,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "The situation is very different for the atmosphere or the open ocean"
+              }
+            ],
+            "statement": "The writer implies that Ostrom's findings about small communities may not transfer easily to global resources such as the atmosphere.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 13,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "It would therefore be a mistake to conclude either that the tragedy of the commons is a myth"
+              }
+            ],
+            "statement": "The writer concludes that Hardin's account of overexploitation has been shown to be a myth.",
+            "answer": "FALSE"
+          }
+        ]
+      }
+    ]
+  }
+}

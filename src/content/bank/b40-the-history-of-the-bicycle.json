@@ -1,0 +1,269 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b40-the-history-of-the-bicycle",
+    "targetBand": 4,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4512,
+        "completionTokens": 3995,
+        "cost": 0.048974
+      },
+      "verifier": {
+        "promptTokens": 1062,
+        "completionTokens": 795,
+        "cost": 0.00377775
+      },
+      "totalCost": 0.05275175
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "front wheel",
+        "verifierReason": "Paragraph C states that 'The pedals were fixed to the front wheel.'",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "narrow seat",
+        "verifierReason": "Paragraph C mentions that 'The rider sat high above the ground on a narrow seat.'",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "solid rubber",
+        "verifierReason": "Paragraph C notes that 'The tyres were made of solid rubber.'",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that Karl von Drais's machine 'was made of wood.'",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B explains that makers added pedals to the front wheel, not the back wheel.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not state whether Karl von Drais rode his machine across Germany.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "short_answer",
+        "verifierAnswer": "1817",
+        "verifierReason": "Paragraph A begins with 'The first bicycle was built in Germany in 1817.'",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "short_answer",
+        "verifierAnswer": "chain",
+        "verifierReason": "Paragraph D states that 'A chain joined the pedals to the back wheel.'",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "John Dunlop",
+        "verifierReason": "Paragraph D states that 'In 1888, John Dunlop made an air-filled tyre.'",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:48:16.926Z"
+  },
+  "passage": {
+    "slug": "b40-the-history-of-the-bicycle",
+    "title": "The History of the Bicycle",
+    "track": "academic",
+    "difficulty": 4,
+    "topic": "History of transport",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "The first bicycle was built in Germany in 1817. Its inventor was Karl von Drais. Before this, most people walked or used horses. His machine was made of wood. It had two wheels but no pedals. The rider sat on it and pushed the ground with his feet. People called it a running machine. It was fun to use, but it was not very fast. Roads were often rough, so riding was hard work."
+      },
+      {
+        "label": "B",
+        "text": "In the 1860s, makers in France added pedals to the front wheel. Now riders could move without touching the ground. These bicycles had wooden wheels with iron rims. The ride was so bumpy that people called them boneshakers. Even so, many people wanted to try them. Bicycles soon became popular in French cities, and new makers started to appear in other countries."
+      },
+      {
+        "label": "C",
+        "text": "The penny-farthing appeared in the 1870s. It had a very large front wheel and a small back wheel. The big wheel made the bicycle faster. The rider sat high above the ground on a narrow seat. The pedals were fixed to the front wheel. The tyres were made of solid rubber. The name came from two British coins, one large and one small. Some riders enjoyed racing on these bicycles. However, they were dangerous. Riders often fell forward over the big wheel, and many people were hurt."
+      },
+      {
+        "label": "D",
+        "text": "In the 1880s, a safer design arrived. It was called the safety bicycle. Both wheels were the same size. A chain joined the pedals to the back wheel. The rider sat low and could put both feet on the ground. This design is very close to the bicycles we ride today. In 1888, John Dunlop made an air-filled tyre. It made the ride much softer. Riders no longer felt every stone on the road."
+      },
+      {
+        "label": "E",
+        "text": "Soon bicycles became cheaper and easier to ride. Many women began to ride them in the 1890s. Cycling gave people more freedom to travel. Workers could take jobs farther from home. Families could visit places that were once too far away. Today, bicycles are used all over the world. Millions of people ride them every day for work, sport and fun. The simple machine from 1817 has changed the way we move."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "The penny-farthing bicycle",
+        "description": "A diagram of a penny-farthing bicycle showing its wheels, seat and tyres.",
+        "labels": [
+          "Pedals are fixed to the {{1}}",
+          "The rider sits high up on a {{2}}",
+          "Tyres are made of {{3}}"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The pedals were fixed to the front wheel."
+              }
+            ],
+            "acceptedAnswers": [
+              "front wheel"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The rider sat high above the ground on a narrow seat."
+              }
+            ],
+            "acceptedAnswers": [
+              "narrow seat"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The tyres were made of solid rubber."
+              }
+            ],
+            "acceptedAnswers": [
+              "solid rubber"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "His machine was made of wood."
+              }
+            ],
+            "statement": "The first bicycle was made of wood.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "makers in France added pedals to the front wheel"
+              }
+            ],
+            "statement": "The boneshakers had pedals on the back wheel.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Karl von Drais rode his machine across Germany.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 7,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "The first bicycle was built in Germany in 1817."
+              }
+            ],
+            "question": "In which year was the first bicycle built?",
+            "acceptedAnswers": [
+              "1817"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "A chain joined the pedals to the back wheel."
+              }
+            ],
+            "question": "What joined the pedals to the back wheel on the safety bicycle?",
+            "acceptedAnswers": [
+              "chain",
+              "a chain"
+            ]
+          },
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "In 1888, John Dunlop made an air-filled tyre."
+              }
+            ],
+            "question": "Who made an air-filled tyre in 1888?",
+            "acceptedAnswers": [
+              "John Dunlop"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

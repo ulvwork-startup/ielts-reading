@@ -1,0 +1,337 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b55-growing-up-with-two-languages",
+    "targetBand": 5.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4397,
+        "completionTokens": 5203,
+        "cost": 0.060824
+      },
+      "verifier": {
+        "promptTokens": 1298,
+        "completionTokens": 1357,
+        "cost": 0.00606225
+      },
+      "totalCost": 0.06688625000000001
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B states that in the past, parents were often told that two languages would confuse a child.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B explains that children hearing two languages usually reach the main stages of language learning at about the same age as other children.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "The passage does not mention bilingual children's results in mathematics.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C notes that researchers do not all agree about how large these thinking skill benefits are.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B explicitly states that code-switching (using words from both languages in one sentence) is a normal part of bilingual speech.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "matching_information",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E outlines the 'one person, one language' approach where each parent speaks a different language to the child.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "matching_information",
+        "verifierAnswer": "F",
+        "verifierReason": "Paragraph F explains that teenagers sometimes refuse to speak the home language because they want to fit in with their friends.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "matching_information",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D explains that bilingual children may know fewer words when each language is counted alone, but learning is distributed across different places.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "matching_information",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph B states that in the past, people feared children would start to speak late.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "sentence_completion",
+        "verifierAnswer": "early",
+        "verifierReason": "Paragraph B states that babies can tell two languages apart from very early in life.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "sentence_completion",
+        "verifierAnswer": "attention",
+        "verifierReason": "Paragraph C states that choosing between two languages may train children to switch their attention from one task to another.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "sentence_completion",
+        "verifierAnswer": "total",
+        "verifierReason": "Paragraph D states that when both languages are counted together, the total number of words is often similar.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "sentence_completion",
+        "verifierAnswer": "screens",
+        "verifierReason": "Paragraph E states that children need to talk with real people, not only watch screens.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:53:53.358Z"
+  },
+  "passage": {
+    "slug": "b55-growing-up-with-two-languages",
+    "title": "Growing Up with Two Languages",
+    "track": "academic",
+    "difficulty": 5.5,
+    "topic": "Language and education",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Many children around the world grow up with two languages. In some countries, such as Switzerland and India, this is completely normal. In others, a child speaks one language at home and another at school. Experts believe that around half of the world's people use more than one language every day. Growing up with two languages is therefore not unusual. It is a way of life for millions of families."
+      },
+      {
+        "label": "B",
+        "text": "In the past, parents were often told that two languages would confuse a child. People feared that children would learn both languages badly or start to speak late. Today, most researchers disagree. Babies can tell two languages apart from very early in life. Children who hear two languages usually reach the main stages of language learning at about the same age as other children. They may use words from both languages in one sentence. This is called code-switching, and it is a normal part of bilingual speech."
+      },
+      {
+        "label": "C",
+        "text": "Some studies suggest that bilingual children develop certain thinking skills earlier. Their brains must keep choosing between two languages, and this may train them to switch their attention from one task to another. However, researchers do not all agree about how large these benefits are. Some later studies have found very little difference between bilingual and one-language children. For this reason, parents should not expect two languages to make a child cleverer. The main value of bilingualism may lie elsewhere."
+      },
+      {
+        "label": "D",
+        "text": "Vocabulary is another area of interest. When each language is counted alone, a bilingual child often knows fewer words than a child who speaks only one language. This does not mean the child is learning slowly. When both languages are counted together, the total number of words is often similar, or even larger. Words are usually learned in the place where they are used. A child may know the names of kitchen objects in the home language, but the words for science lessons in the school language."
+      },
+      {
+        "label": "E",
+        "text": "Families use different methods. In the \"one person, one language\" approach, each parent speaks a different language to the child. Other families use one language at home and the second language outside the house. Experts say that no single method is best. What matters most is how much of each language children hear and use. A language that a child hears only rarely is unlikely to be spoken well. Children also need to talk with real people, not only watch screens."
+      },
+      {
+        "label": "F",
+        "text": "Keeping both languages can become harder as children grow older. Teenagers sometimes refuse to speak the home language because they want to fit in with their friends. Parents may then feel discouraged. Yet families who continue often see lasting rewards. Children can talk with grandparents and other relatives, and they keep a link with their family's culture. Schools can help by showing respect for the languages that pupils speak at home."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT_GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "parents were often told that two languages would confuse a child"
+              }
+            ],
+            "statement": "In the past, some parents were warned that raising a child with two languages could cause confusion.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "usually reach the main stages of language learning at about the same age as other children"
+              }
+            ],
+            "statement": "Bilingual children usually begin to speak much later than other children.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 3,
+            "skill": "scanning",
+            "evidence": [],
+            "statement": "Bilingual children usually achieve better results in mathematics than other children.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "researchers do not all agree about how large these benefits are"
+              }
+            ],
+            "statement": "All researchers agree that bilingual children have better thinking skills.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 5,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it is a normal part of bilingual speech"
+              }
+            ],
+            "statement": "Using words from two languages in one sentence is a normal part of bilingual speech.",
+            "answer": "TRUE"
+          }
+        ]
+      },
+      {
+        "instructions": "The reading passage has six paragraphs, A–F. Which paragraph contains the following information? You may use any letter more than once.",
+        "type": "matching_information",
+        "allowReuse": true,
+        "items": [
+          {
+            "number": 6,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "each parent speaks a different language to the child"
+              }
+            ],
+            "statement": "a description of a method in which each parent uses a different language",
+            "answer": "E"
+          },
+          {
+            "number": 7,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "they want to fit in with their friends"
+              }
+            ],
+            "statement": "a reason why teenagers may stop using the home language",
+            "answer": "F"
+          },
+          {
+            "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "a bilingual child often knows fewer words than a child who speaks only one language"
+              }
+            ],
+            "statement": "an explanation of why a bilingual child may seem to know fewer words",
+            "answer": "D"
+          },
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "People feared that children would learn both languages badly or start to speak late."
+              }
+            ],
+            "statement": "a worry people used to have about late speech",
+            "answer": "B"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+        "type": "sentence_completion",
+        "wordLimit": {
+          "maxWords": 1,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "Babies can tell two languages apart from very early in life."
+              }
+            ],
+            "sentence": "Babies can tell two languages apart from very {{10}} in life.",
+            "acceptedAnswers": [
+              "early"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "switch their attention from one task to another"
+              }
+            ],
+            "sentence": "Using two languages may help children to move their {{11}} from one task to another.",
+            "acceptedAnswers": [
+              "attention"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the total number of words is often similar, or even larger"
+              }
+            ],
+            "sentence": "When both languages are counted together, the {{12}} number of words is often similar to that of a one-language child.",
+            "acceptedAnswers": [
+              "total"
+            ]
+          },
+          {
+            "number": 13,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "Children also need to talk with real people, not only watch screens."
+              }
+            ],
+            "sentence": "Children need to talk with real people, not only watch {{13}}.",
+            "acceptedAnswers": [
+              "screens"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

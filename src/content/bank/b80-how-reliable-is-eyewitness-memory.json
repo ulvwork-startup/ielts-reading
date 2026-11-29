@@ -1,0 +1,469 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-how-reliable-is-eyewitness-memory",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 13497,
+        "completionTokens": 15297,
+        "cost": 0.179964
+      },
+      "verifier": {
+        "promptTokens": 2134,
+        "completionTokens": 2231,
+        "cost": 0.00996675
+      },
+      "totalCost": 0.18993075
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph B states that gaps in encoded experience are filled with inferences drawn from expectation, prior knowledge, and suggestion when a person later recalls it.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "A",
+        "verifierReason": "Paragraph C notes that participants given the verb 'smashed' gave higher speed estimates and later reported seeing broken glass that had not appeared in the film.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph D explains that a visible weapon draws attention away from the perpetrator's face, thereby impairing later identification.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_sentence_endings",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph E explains that if an officer knows the suspect, they may inadvertently signal the choice, so double-blind administration ensures the officer does not know the suspect's position.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "hesitant",
+        "verifierReason": "Paragraph F describes a scenario where 'A witness who makes a hesitant identification may be told by an officer that the right person has been picked'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "feedback",
+        "verifierReason": "Paragraph F states that being told the right person has been picked is 'confirming feedback'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "inflated",
+        "verifierReason": "Paragraph F notes that confirming feedback has been shown to produce 'inflated confidence in the original judgement'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "flow_chart_completion",
+        "verifierAnswer": "repeated questioning",
+        "verifierReason": "Paragraph F mentions that 'rehearsal comes from repeated questioning and preparation for court'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph C states that the effect has been replicated and both camps agree it occurs, but its underlying mechanism 'remains contested'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph D states that estimator variables cannot be altered, whereas system variables 'are open to reform, which is why they have attracted most attention'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "C"
+        ],
+        "verifierReason": "Paragraph F notes that recent work complicated the pessimistic verdict for initial identifications, but confidence in the courtroom remains a poor guide.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "multiple_choice",
+        "verifierAnswer": [
+          "B"
+        ],
+        "verifierReason": "Paragraph G mentions the argument for expert testimony alongside the concern that it may cause jurors to become indiscriminately sceptical.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:06:16.033Z"
+  },
+  "passage": {
+    "slug": "b80-how-reliable-is-eyewitness-memory",
+    "title": "How Reliable Is Eyewitness Memory?",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Psychology and law",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Few forms of evidence exert as much persuasive force in a courtroom as a witness who points at the defendant and declares, with evident conviction, 'That is the man.' Jurors, like most people, tend to assume that a vivid and confident recollection must be an accurate one. Over the past half-century, however, cognitive psychologists have assembled a body of research suggesting that this assumption rests on a misleading picture of how memory works, and that mistaken identifications have contributed to a troubling number of wrongful convictions, many of them later overturned by DNA analysis."
+      },
+      {
+        "label": "B",
+        "text": "The misleading picture is that of memory as a recording, stored intact and replayed on demand. Since the pioneering work of Frederic Bartlett in the 1930s, most psychologists have favoured a reconstructive account instead. On this view, an experience is encoded as fragments, and when the person later tries to recall it, the gaps are filled with inferences drawn from expectation, prior knowledge and suggestion. The process is generally adaptive, since it allows us to extract meaning from incomplete information, but its products are not flagged as reconstructions. An inferred detail feels exactly as authentic as an observed one, which is why a witness may be entirely sincere and yet wrong."
+      },
+      {
+        "label": "C",
+        "text": "Experiments by Elizabeth Loftus and her colleagues illustrated the point dramatically. In one well-known study, participants who had watched film of a traffic accident were asked how fast the cars were going when they 'smashed' into each other; others were asked the same question with the verb 'hit'. The former gave higher estimates, and a week later they were more likely to report having seen broken glass, although none had appeared in the film. This 'misinformation effect' has since been replicated in many forms. What remains contested is its mechanism. Loftus originally suggested that new information could overwrite the original trace, but critics maintain that the original memory may persist and merely become harder to retrieve, and the evidence has not settled the matter. For legal purposes, the dispute matters less than the finding on which both camps agree: post-event information can alter what witnesses report."
+      },
+      {
+        "label": "D",
+        "text": "Conditions at the time of the crime also matter. Psychologists distinguish between estimator variables, such as lighting, distance, stress and the presence of a weapon, and system variables, which are the procedures that police and courts themselves control. Estimator variables can only be assessed after the event; they cannot be altered. Research on 'weapon focus' suggests that a visible weapon draws attention away from the perpetrator's face, impairing later identification, and people are generally less accurate at recognising faces of ethnic groups other than their own. System variables, by contrast, are open to reform, which is why they have attracted most attention from those seeking to improve practice."
+      },
+      {
+        "label": "E",
+        "text": "Identification procedures illustrate how such reform might work. If the officer conducting a line-up knows which person is the suspect, he or she may inadvertently signal the 'right' choice through posture, tone or hesitation. Many jurisdictions have therefore adopted double-blind administration, in which the officer does not know the suspect's position. Witnesses are also commonly warned that the culprit may not be present, since without such a warning many treat the task as a test of picking the person who looks most similar to the culprit. Whether suspects should be shown simultaneously or one at a time has generated more disagreement than consensus, with studies producing results that depend on how accuracy is measured."
+      },
+      {
+        "label": "F",
+        "text": "Confidence is the most contentious variable. For many years, reviews reported only a modest relationship between how sure a witness is and how accurate that witness proves to be, yet jurors weigh confidence heavily. More recent work has complicated this pessimistic verdict: where a witness makes a first identification under fair conditions, such as a properly conducted line-up, high confidence at that moment does appear to be a good indicator of accuracy. The difficulty is that confidence is malleable. A witness who makes a hesitant identification may be told by an officer that the right person has been picked; such confirming feedback has been shown to produce inflated confidence in the original judgement. Further rehearsal comes from repeated questioning and preparation for court, so that by the time the witness testifies, early doubt has often given way to apparently unshakeable certainty. The conviction that jurors observe in the courtroom is therefore a poor guide to the confidence the witness felt originally."
+      },
+      {
+        "label": "G",
+        "text": "None of this justifies dismissing eyewitnesses altogether; many crimes might never be solved without them. Some scholars advocate that psychologists should explain the fallibility of memory to juries as expert witnesses, but others fear that such testimony may make jurors indiscriminately sceptical, leading them to disregard reliable witnesses as readily as unreliable ones. A more defensible position is that memory should be treated like a fingerprint on a surface: fragile, easily contaminated, and valuable in proportion to the care with which it is collected. Recording a witness's description and confidence immediately, under fair conditions, before feedback can intervene, would preserve what is most useful in testimony."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Complete each sentence with the correct ending, A–F, below.",
+        "type": "matching_sentence_endings",
+        "endings": [
+          {
+            "key": "A",
+            "text": "affected both speed estimates and later reports of details that had not been present."
+          },
+          {
+            "key": "B",
+            "text": "the original memory is always permanently erased by new information."
+          },
+          {
+            "key": "C",
+            "text": "gaps in what was encoded are filled by inference, expectation and suggestion at the point of recall."
+          },
+          {
+            "key": "D",
+            "text": "attention paid to a weapon may reduce the memory of the perpetrator's face."
+          },
+          {
+            "key": "E",
+            "text": "an officer who is unaware of the suspect's position cannot unintentionally signal a choice."
+          },
+          {
+            "key": "F",
+            "text": "a witness's confidence at trial is the most dependable indicator of accuracy."
+          }
+        ],
+        "items": [
+          {
+            "number": 1,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the gaps are filled with inferences drawn from expectation, prior knowledge and suggestion"
+              }
+            ],
+            "beginning": "Psychologists describe remembering as reconstructive because",
+            "answer": "C"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "The former gave higher estimates"
+              },
+              {
+                "paragraph": "C",
+                "quote": "more likely to report having seen broken glass, although none had appeared in the film"
+              }
+            ],
+            "beginning": "In the traffic-accident study, the choice of verb in the question",
+            "answer": "A"
+          },
+          {
+            "number": 3,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "a visible weapon draws attention away from the perpetrator's face, impairing later identification"
+              }
+            ],
+            "beginning": "Research on weapon focus suggests that",
+            "answer": "D"
+          },
+          {
+            "number": 4,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "he or she may inadvertently signal the 'right' choice through posture, tone or hesitation"
+              },
+              {
+                "paragraph": "E",
+                "quote": "in which the officer does not know the suspect's position"
+              }
+            ],
+            "beginning": "Double-blind administration of line-ups is widely adopted because",
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the flow chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "flow_chart_completion",
+        "title": "How a tentative identification may become a certain one",
+        "steps": [
+          "A witness makes a {{5}} identification of a suspect",
+          "An officer tells the witness that the right person has been picked, giving confirming {{6}}",
+          "The witness's confidence in the original judgement becomes {{7}}",
+          "The witness undergoes {{8}} and preparation for court",
+          "At trial the witness appears unshakeably certain, and jurors find this persuasive"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "A witness who makes a hesitant identification may be told by an officer"
+              }
+            ],
+            "acceptedAnswers": [
+              "hesitant"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "such confirming feedback has been shown to produce inflated confidence"
+              }
+            ],
+            "acceptedAnswers": [
+              "feedback"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "such confirming feedback has been shown to produce inflated confidence in the original judgement"
+              }
+            ],
+            "acceptedAnswers": [
+              "inflated"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Further rehearsal comes from repeated questioning and preparation for court"
+              }
+            ],
+            "acceptedAnswers": [
+              "repeated questioning"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Choose the correct letter, A, B, C or D.",
+        "type": "multiple_choice",
+        "selectCount": 1,
+        "items": [
+          {
+            "number": 9,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "What remains contested is its mechanism."
+              },
+              {
+                "paragraph": "C",
+                "quote": "This 'misinformation effect' has since been replicated in many forms."
+              }
+            ],
+            "question": "What does the writer say about explanations of the misinformation effect?",
+            "options": [
+              {
+                "key": "A",
+                "text": "The idea that new information overwrites the original memory has been disproved."
+              },
+              {
+                "key": "B",
+                "text": "Researchers accept that the effect occurs but disagree about how it works."
+              },
+              {
+                "key": "C",
+                "text": "Attempts to replicate the effect have produced inconsistent results."
+              },
+              {
+                "key": "D",
+                "text": "The effect has been shown only when questions contain particular verbs."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "System variables, by contrast, are open to reform"
+              },
+              {
+                "paragraph": "D",
+                "quote": "Estimator variables can only be assessed after the event; they cannot be altered."
+              }
+            ],
+            "question": "According to paragraph D, system variables have attracted most attention because",
+            "options": [
+              {
+                "key": "A",
+                "text": "they affect the accuracy of identifications more than estimator variables do."
+              },
+              {
+                "key": "B",
+                "text": "the justice system is able to change them, unlike estimator variables."
+              },
+              {
+                "key": "C",
+                "text": "they are easier to measure after a crime has taken place."
+              },
+              {
+                "key": "D",
+                "text": "estimator variables have been shown to have little influence on memory."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "has complicated this pessimistic verdict"
+              },
+              {
+                "paragraph": "F",
+                "quote": "a poor guide to the confidence the witness felt originally"
+              }
+            ],
+            "question": "What is the writer's view of the more recent research on confidence?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It shows that jurors are right to attach great weight to a witness's confidence."
+              },
+              {
+                "key": "B",
+                "text": "It proves that there is no real link between confidence and accuracy."
+              },
+              {
+                "key": "C",
+                "text": "It qualifies the earlier negative view, but confidence displayed at trial remains unreliable."
+              },
+              {
+                "key": "D",
+                "text": "It suggests that feedback from officers has little effect on a witness's certainty."
+              }
+            ],
+            "answer": [
+              "C"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "such testimony may make jurors indiscriminately sceptical"
+              },
+              {
+                "paragraph": "G",
+                "quote": "disregard reliable witnesses as readily as unreliable ones"
+              }
+            ],
+            "question": "What is the writer's attitude to expert testimony about memory in court?",
+            "options": [
+              {
+                "key": "A",
+                "text": "It is unnecessary because jurors already understand how memory works."
+              },
+              {
+                "key": "B",
+                "text": "It is useful but carries a risk of its own."
+              },
+              {
+                "key": "C",
+                "text": "It should be compulsory whenever an eyewitness gives evidence."
+              },
+              {
+                "key": "D",
+                "text": "It has been shown to reduce the number of wrongful convictions."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

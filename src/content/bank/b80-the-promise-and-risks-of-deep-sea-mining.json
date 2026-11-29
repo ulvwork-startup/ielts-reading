@@ -1,0 +1,386 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b80-the-promise-and-risks-of-deep-sea-mining",
+    "targetBand": 8,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 2,
+    "usage": {
+      "generator": {
+        "promptTokens": 12618,
+        "completionTokens": 12701,
+        "cost": 0.152246
+      },
+      "verifier": {
+        "promptTokens": 1766,
+        "completionTokens": 1393,
+        "cost": 0.00654825
+      },
+      "totalCost": 0.15879425
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "matching_features",
+        "verifierAnswer": "C",
+        "verifierReason": "Paragraph B states that the International Seabed Authority is expected simultaneously to promote mining and protect the marine environment, 'two duties that critics regard as barely compatible'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "matching_features",
+        "verifierAnswer": "D",
+        "verifierReason": "Paragraph C notes that developing island states argue revenue from a share of the proceeds could transform economies with few other resources.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "matching_features",
+        "verifierAnswer": "B",
+        "verifierReason": "Paragraph D states that marine scientists find the claims insufficiently scrutinised because the comparison is made against an incompletely understood baseline.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "matching_features",
+        "verifierAnswer": "E",
+        "verifierReason": "Paragraph F explains that manufacturers have increasingly adopted battery chemistries that contain neither nickel nor cobalt.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "table_completion",
+        "verifierAnswer": "hard surface",
+        "verifierReason": "Paragraph D states that nodules 'provide the only hard surface on which some animals can live'.",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "table_completion",
+        "verifierAnswer": "millimetres",
+        "verifierReason": "Paragraph D explains that nodules 'accumulate at a rate of only a few millimetres over millions of years'.",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "table_completion",
+        "verifierAnswer": "ploughing",
+        "verifierReason": "Paragraph D mentions that 'tracks left by ploughing remained visible... long afterwards'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "table_completion",
+        "verifierAnswer": "models",
+        "verifierReason": "Paragraph E states that 'predictions rest on models that have been tested only at small scales'.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B confirms the Authority was created to regulate the seabed beyond national jurisdiction.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph E states that how far plumes would travel 'remains the subject of disagreement'.",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph F mentions lithium iron phosphate batteries, but nowhere does it compare their production costs to those containing nickel.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph G states that 'Neither the confidence of the industry nor the alarm of its opponents rests on complete evidence'.",
+        "agrees": true
+      },
+      {
+        "number": 13,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph G advocates waiting until regulations and baseline surveys are complete, describing this as 'a delay of several years' rather than a permanent ban.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T19:05:14.568Z"
+  },
+  "passage": {
+    "slug": "b80-the-promise-and-risks-of-deep-sea-mining",
+    "title": "The Promise and Risks of Deep-Sea Mining",
+    "track": "academic",
+    "difficulty": 8,
+    "topic": "Environment and resources",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "For most of the industrial era, the deep seabed was regarded as the least accessible region of the planet, a cold and lightless expanse whose remoteness seemed to guarantee its immunity from commercial exploitation. That assumption is no longer tenable. Scattered across abyssal plains, at depths of four to six kilometres, lie polymetallic nodules: lumps of rock, often roughly the size of a potato, that contain manganese, nickel, copper and cobalt. As governments commit themselves to replacing petrol engines with battery-powered vehicles, these metals have come to seem less like geological curiosities than like strategic assets, and a debate once confined to specialists has acquired genuine urgency."
+      },
+      {
+        "label": "B",
+        "text": "The legal framework governing the area is unusual. Under the United Nations Convention on the Law of the Sea, the seabed beyond national jurisdiction, together with its mineral resources, is designated the common heritage of mankind, and the International Seabed Authority, based in Jamaica, was created to regulate its use. The Authority has issued numerous exploration contracts, which permit surveying and sampling but not commercial extraction. The difficulty is that the regulations needed to govern full-scale exploitation have yet to be agreed, and the Authority is therefore expected simultaneously to promote mining and to protect the marine environment, two duties that critics regard as barely compatible."
+      },
+      {
+        "label": "C",
+        "text": "Industry advocates present their case chiefly in terms of supply. Land-based mines for cobalt and nickel, they point out, are concentrated in a small number of countries, and their operations are frequently associated with deforestation, toxic waste and, in the case of cobalt in particular, hazardous working conditions. Nodules, by contrast, lie loose on the sediment and require no clearing of forests and no displacement of communities; supporters also claim that harvesting them would generate far less waste rock. Some developing island states that sponsor mining ventures add a further argument: that revenue from a share of the proceeds could transform economies with few other resources."
+      },
+      {
+        "label": "D",
+        "text": "Marine scientists find these claims insufficiently scrutinised, not because they are necessarily false but because the comparison is made against an incompletely understood baseline. The abyssal plains, once assumed to be near-deserts, are now known to support a remarkable diversity of organisms, a large proportion of which have never been formally described. Nodules themselves provide the only hard surface on which some animals can live, and they accumulate at a rate of only a few millimetres over millions of years, so that removing them is, on any human timescale, irreversible. Experimental disturbances of the seabed carried out decades ago have shown that tracks left by ploughing remained visible, and the communities within them still differed from their surroundings, long afterwards."
+      },
+      {
+        "label": "E",
+        "text": "A subtler anxiety concerns the sediment plumes that collecting machines would inevitably stir up. Fine particles, lifted from the seafloor and discharged again after the nodules have been separated aboard ship, could drift far beyond the mined area, smothering filter-feeding animals and perhaps affecting midwater species that have scarcely been studied. How far such plumes would travel, and how harmful they would prove, remains the subject of disagreement, since predictions rest on models that have been tested only at small scales. Sceptics argue that this uncertainty is a reason for caution; some proponents answer that uncertainty cuts both ways, and that it would be perverse to prohibit an activity on the strength of harms that have not been demonstrated."
+      },
+      {
+        "label": "F",
+        "text": "The strongest challenge to the economic rationale may come not from ecologists but from technological change. Manufacturers have increasingly adopted battery chemistries, such as lithium iron phosphate, that contain neither nickel nor cobalt, and recycling is expected to supply a growing share of these metals as the first generation of electric vehicles reaches the end of its life. If demand for nodule metals proves lower than forecast, the disturbance inflicted on the seabed would have been undertaken for modest benefit. Mining enthusiasts reply that recycling can only redistribute metal that has already been extracted and cannot, on its own, meet the surge in demand anticipated over the coming decades."
+      },
+      {
+        "label": "G",
+        "text": "It would be convenient to regard the dispute as a simple contest between economic necessity and ecological conscience, but that framing flatters both sides. Neither the confidence of the industry nor the alarm of its opponents rests on complete evidence, and the most defensible position may be a modest one: that no commercial extraction should begin until the regulatory framework is settled and baseline surveys are comprehensive enough to allow damage to be detected, measured and, where possible, attributed. Such a stance will satisfy few partisans. Yet the seabed, unlike a conventional mine, offers no realistic prospect of restoring what has been removed, and a delay of several years costs less than an error that may endure for millennia."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Match each statement with the correct group or body, A–E. You may use each letter only once.",
+        "type": "matching_features",
+        "features": [
+          {
+            "key": "A",
+            "text": "Industry advocates"
+          },
+          {
+            "key": "B",
+            "text": "Marine scientists"
+          },
+          {
+            "key": "C",
+            "text": "The International Seabed Authority"
+          },
+          {
+            "key": "D",
+            "text": "Developing island states that sponsor mining ventures"
+          },
+          {
+            "key": "E",
+            "text": "Battery manufacturers"
+          }
+        ],
+        "allowReuse": false,
+        "items": [
+          {
+            "number": 1,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the Authority is therefore expected simultaneously to promote mining and to protect the marine environment"
+              }
+            ],
+            "statement": "is required to carry out two roles that critics find hard to reconcile",
+            "answer": "C"
+          },
+          {
+            "number": 2,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "revenue from a share of the proceeds could transform economies with few other resources"
+              }
+            ],
+            "statement": "expect that a portion of mining income could change the fortunes of economies with limited alternatives",
+            "answer": "D"
+          },
+          {
+            "number": 3,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the comparison is made against an incompletely understood baseline"
+              }
+            ],
+            "statement": "consider that comparisons between land-based and seabed mining rest on inadequate knowledge",
+            "answer": "B"
+          },
+          {
+            "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "Manufacturers have increasingly adopted battery chemistries, such as lithium iron phosphate, that contain neither nickel nor cobalt"
+              }
+            ],
+            "statement": "have begun to use products that do not depend on certain metals",
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "table_completion",
+        "title": "Scientific evidence on the environmental impact of seabed mining",
+        "columns": [
+          "Issue",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Role of nodules as habitat",
+            "They provide the only {{5}} on which some animals can live"
+          ],
+          [
+            "Rate of nodule formation",
+            "They accumulate at a rate of only a few {{6}} over millions of years"
+          ],
+          [
+            "Earlier experiments",
+            "Tracks left by {{7}} were still visible long afterwards"
+          ],
+          [
+            "Sediment plumes",
+            "Predictions about their spread rely on {{8}} tested only at small scales"
+          ]
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the only hard surface on which some animals can live"
+              }
+            ],
+            "acceptedAnswers": [
+              "hard surface"
+            ]
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "they accumulate at a rate of only a few millimetres over millions of years"
+              }
+            ],
+            "acceptedAnswers": [
+              "millimetres"
+            ]
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "tracks left by ploughing remained visible"
+              }
+            ],
+            "acceptedAnswers": [
+              "ploughing"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "predictions rest on models that have been tested only at small scales"
+              }
+            ],
+            "acceptedAnswers": [
+              "models"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the reading passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT_GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 9,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the seabed beyond national jurisdiction"
+              },
+              {
+                "paragraph": "B",
+                "quote": "the International Seabed Authority, based in Jamaica, was created to regulate its use"
+              }
+            ],
+            "statement": "The International Seabed Authority's remit covers parts of the seabed that lie outside the control of any single country.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 10,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "remains the subject of disagreement"
+              }
+            ],
+            "statement": "Scientists broadly agree about how far sediment plumes from mining would spread.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 11,
+            "skill": "inference",
+            "evidence": [],
+            "statement": "Batteries based on lithium iron phosphate are cheaper to produce than batteries containing nickel.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 12,
+            "skill": "main_idea",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "Neither the confidence of the industry nor the alarm of its opponents rests on complete evidence"
+              }
+            ],
+            "statement": "The writer suggests that both supporters and opponents of seabed mining hold their positions on the basis of incomplete evidence.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 13,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "G",
+                "quote": "no commercial extraction should begin until the regulatory framework is settled"
+              }
+            ],
+            "statement": "The writer recommends a permanent ban on commercial seabed mining.",
+            "answer": "FALSE"
+          }
+        ]
+      }
+    ]
+  }
+}

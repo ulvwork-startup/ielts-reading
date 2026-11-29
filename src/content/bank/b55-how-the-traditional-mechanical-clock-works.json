@@ -1,0 +1,334 @@
+{
+  "status": "approved",
+  "generation": {
+    "specId": "b55-how-the-traditional-mechanical-clock-works",
+    "targetBand": 5.5,
+    "generatorModel": "anthropic/claude-sonnet-5.5",
+    "verifierModel": "google/gemini-3.8-flash",
+    "generatorCalls": 1,
+    "usage": {
+      "generator": {
+        "promptTokens": 4510,
+        "completionTokens": 7137,
+        "cost": 0.08039
+      },
+      "verifier": {
+        "promptTokens": 1375,
+        "completionTokens": 1177,
+        "cost": 0.005445
+      },
+      "totalCost": 0.08583500000000001
+    },
+    "verification": [
+      {
+        "number": 1,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "weight",
+        "verifierReason": "Paragraph B states that 'In the earliest clocks this was a heavy weight. The weight hung from a rope'.",
+        "agrees": true
+      },
+      {
+        "number": 2,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "drum",
+        "verifierReason": "Paragraph B explains that 'the rope was wound around a drum'.",
+        "agrees": true
+      },
+      {
+        "number": 3,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "escapement",
+        "verifierReason": "Paragraph D states that the escapement 'lets the wheel move forward by one tooth and then stops it again'.",
+        "agrees": true
+      },
+      {
+        "number": 4,
+        "type": "diagram_label_completion",
+        "verifierAnswer": "pendulum",
+        "verifierReason": "Paragraph E mentions that 'A pendulum is a weight on the end of a rod, and it swings with a very regular beat' to set the rhythm.",
+        "agrees": true
+      },
+      {
+        "number": 5,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A states that 'The first mechanical clocks were large and were often built into church towers.'",
+        "agrees": true
+      },
+      {
+        "number": 6,
+        "type": "true_false_not_given",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C states that 'When a small wheel turns a large wheel, the large one turns more slowly.'",
+        "agrees": true
+      },
+      {
+        "number": 7,
+        "type": "true_false_not_given",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph D notes that without control, 'the weight would simply drop to the floor'.",
+        "agrees": true
+      },
+      {
+        "number": 8,
+        "type": "true_false_not_given",
+        "verifierAnswer": "NOT_GIVEN",
+        "verifierReason": "Paragraph E mentions that Christiaan Huygens built the first pendulum clock in 1656, but does not state it was made for a church.",
+        "agrees": true
+      },
+      {
+        "number": 9,
+        "type": "short_answer",
+        "verifierAnswer": "coiled spring",
+        "verifierReason": "Paragraph B states that 'makers began to use a coiled spring instead of a weight'.",
+        "agrees": true
+      },
+      {
+        "number": 10,
+        "type": "short_answer",
+        "verifierAnswer": "Christiaan Huygens",
+        "verifierReason": "Paragraph E states that 'The Dutch scientist Christiaan Huygens built the first pendulum clock in 1656.'",
+        "agrees": true
+      },
+      {
+        "number": 11,
+        "type": "short_answer",
+        "verifierAnswer": "1656",
+        "verifierReason": "Paragraph E states that Christiaan Huygens built the first pendulum clock 'in 1656'.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "changes in temperature",
+        "verifierReason": "Paragraph F explains that 'changes in temperature can make the metal rod longer or shorter'.",
+        "agrees": true
+      }
+    ],
+    "disagreements": 0,
+    "flags": [],
+    "generatedAt": "2026-11-29T18:53:23.592Z"
+  },
+  "passage": {
+    "slug": "b55-how-the-traditional-mechanical-clock-works",
+    "title": "How the Traditional Mechanical Clock Works",
+    "track": "academic",
+    "difficulty": 5.5,
+    "topic": "Technology and everyday objects",
+    "source": "ai_generated",
+    "paragraphs": [
+      {
+        "label": "A",
+        "text": "Today most people check the time on a phone. Yet for hundreds of years, the mechanical clock was the most important timekeeping machine in the world. It first appeared in Europe more than 600 years ago. The first mechanical clocks were large and were often built into church towers. Their job was to tell people when to pray, work and meet. These early clocks were not very accurate, and they might be wrong by several minutes each day. However, the basic ideas behind them are still used in many clocks today."
+      },
+      {
+        "label": "B",
+        "text": "Every mechanical clock needs a source of power. In the earliest clocks this was a heavy weight. The weight hung from a rope, and the rope was wound around a drum. Gravity pulled the weight downwards, and this made the drum turn. A tall clock could run for many hours before someone had to wind the weight up again. Later, makers began to use a coiled spring instead of a weight. A spring can sit inside the case, so clocks could become much smaller. This led to the first portable clocks and, in time, to watches."
+      },
+      {
+        "label": "C",
+        "text": "The turning drum is connected to a set of toothed wheels called a gear train. Each wheel has a different number of teeth. When a large wheel turns a small wheel, the small wheel spins faster. When a small wheel turns a large wheel, the large one turns more slowly. By choosing the number of teeth carefully, a clockmaker can make one wheel turn once every hour and another once every twelve hours. These wheels are joined to the hands on the clock face."
+      },
+      {
+        "label": "D",
+        "text": "Something must control the gears. If not, the weight would simply drop to the floor and the hands would spin wildly. The part that does this job is called the escapement. It is a small piece of metal that catches on the teeth of the last gear wheel. With each swing, it lets the wheel move forward by one tooth and then stops it again. This stop-and-go movement produces the 'tick-tock' sound that we connect with old clocks."
+      },
+      {
+        "label": "E",
+        "text": "The escapement needs something to set its rhythm. In early clocks this was a bar that swung back and forth, and it was not very reliable. The big improvement came with the pendulum. A pendulum is a weight on the end of a rod, and it swings with a very regular beat. The Dutch scientist Christiaan Huygens built the first pendulum clock in 1656. Clocks of this type were far more accurate than earlier ones, with mistakes of less than a minute a day. The time of each swing depends on the length of the rod. A pendulum about one metre long takes about one second to swing from one side to the other. Tall floor clocks have long cases to make room for such a pendulum."
+      },
+      {
+        "label": "F",
+        "text": "Even a good pendulum clock needs care. A clock can be affected by the weather, because changes in temperature can make the metal rod longer or shorter. This changes the speed of the clock. In the eighteenth century, makers solved the problem by combining different metals in the rod. The clock must also be wound regularly, or the weight will reach the bottom and the clock will stop. In the twentieth century, electric and quartz clocks replaced most mechanical ones. Even so, many people still enjoy the skill of a well-made mechanical clock."
+      }
+    ],
+    "questionGroups": [
+      {
+        "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "type": "diagram_label_completion",
+        "title": "Parts of a weight-driven pendulum clock",
+        "description": "A diagram of a tall pendulum clock showing the weight, the drum, the escapement and the pendulum.",
+        "labels": [
+          "{{1}}: hangs from a rope and provides the power",
+          "{{2}}: the rope is wound around it",
+          "{{3}}: lets the last gear wheel move one tooth at a time",
+          "{{4}}: swings with a regular beat to set the rhythm"
+        ],
+        "wordLimit": {
+          "maxWords": 2,
+          "allowNumber": false
+        },
+        "items": [
+          {
+            "number": 1,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "In the earliest clocks this was a heavy weight."
+              }
+            ],
+            "acceptedAnswers": [
+              "weight"
+            ]
+          },
+          {
+            "number": 2,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "the rope was wound around a drum"
+              }
+            ],
+            "acceptedAnswers": [
+              "drum"
+            ]
+          },
+          {
+            "number": 3,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "The part that does this job is called the escapement."
+              }
+            ],
+            "acceptedAnswers": [
+              "escapement"
+            ]
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "A pendulum is a weight on the end of a rod, and it swings with a very regular beat."
+              }
+            ],
+            "acceptedAnswers": [
+              "pendulum"
+            ]
+          }
+        ]
+      },
+      {
+        "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+        "type": "true_false_not_given",
+        "items": [
+          {
+            "number": 5,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "A",
+                "quote": "The first mechanical clocks were large and were often built into church towers."
+              }
+            ],
+            "statement": "The earliest mechanical clocks were often found in church towers.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "When a small wheel turns a large wheel, the large one turns more slowly."
+              }
+            ],
+            "statement": "A large gear wheel turns faster than the small wheel that is driving it.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 7,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "the weight would simply drop to the floor and the hands would spin wildly"
+              }
+            ],
+            "statement": "The weight would fall very quickly if the gears were not controlled.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 8,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Huygens made his first pendulum clock for a church.",
+            "answer": "NOT_GIVEN"
+          }
+        ]
+      },
+      {
+        "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+        "type": "short_answer",
+        "wordLimit": {
+          "maxWords": 3,
+          "allowNumber": true
+        },
+        "items": [
+          {
+            "number": 9,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "makers began to use a coiled spring instead of a weight"
+              }
+            ],
+            "question": "What did makers use instead of a weight to make smaller clocks?",
+            "acceptedAnswers": [
+              "coiled spring",
+              "a coiled spring"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "The Dutch scientist Christiaan Huygens built the first pendulum clock in 1656."
+              }
+            ],
+            "question": "Who built the first pendulum clock?",
+            "acceptedAnswers": [
+              "Christiaan Huygens"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "built the first pendulum clock in 1656"
+              }
+            ],
+            "question": "In which year was the first pendulum clock built?",
+            "acceptedAnswers": [
+              "1656"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "changes in temperature can make the metal rod longer or shorter"
+              }
+            ],
+            "question": "What can make the metal rod of a pendulum longer or shorter?",
+            "acceptedAnswers": [
+              "changes in temperature"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,11 @@
 import { relations } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { LexicalProfile } from "../lib/content/lexical";
 import type { Evidence, Paragraph, QuestionType, Skill } from "../lib/content/schema";
+import type { GenerationRecord } from "../lib/generation/types";
+
+export const PASSAGE_STATUSES = ["approved", "needs_review", "rejected"] as const;
+export type PassageStatus = (typeof PASSAGE_STATUSES)[number];
 import { ERROR_TYPES } from "../lib/practice/errors";
 
 const createdAt = () =>
@@ -32,6 +37,13 @@ export const passages = sqliteTable("passages", {
   source: text("source", { enum: ["original", "ai_generated"] }).notNull(),
   paragraphs: text("paragraphs", { mode: "json" }).$type<Paragraph[]>().notNull(),
   wordCount: integer("word_count").notNull(),
+  /** Only "approved" passages are shown to learners. Generated content may wait for review. */
+  status: text("status", { enum: PASSAGE_STATUSES }).notNull().default("approved"),
+  /** Vocabulary profile against NGSL/NAWL (feature 4). */
+  lexicalProfile: text("lexical_profile", { mode: "json" }).$type<LexicalProfile>(),
+  estimatedDifficulty: real("estimated_difficulty"),
+  /** For AI-generated passages: models, cost, blind-verification results, review flags. */
+  generation: text("generation", { mode: "json" }).$type<GenerationRecord>(),
   createdAt: createdAt(),
 });
 
