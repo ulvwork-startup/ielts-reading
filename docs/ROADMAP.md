@@ -77,7 +77,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 5: Seviye testi ve ilerleme 🔄 (kullanıcı onayı bekliyor)
+## Aşama 5: Seviye testi ve ilerleme ✅ (onaylandı 2026-11-30)
 **Sonuç (2026-11-30):**
 - Seviye testi (`/placement`): Rasch (1PL) modeli, soru grubu bazlı uyarlanabilir test. 4–6 set, yaklaşık 15 dakika; test, tahminin hassasiyeti yeterli olunca (SE ≤ 0.45), 6 sette ya da süre dolunca biter. Sonuç: tahmini band, CEFR, olası aralık ve yolun başladığı seviye; veritabanına (`placement_tests`) kaydedilir, yarıda kalan test kaldığı yerden sürer.
 - Soru zorlukları bankadan tahmin edilir (pasaj bandı + soru tipi + alt beceri). `npm run irt:calibrate` gerçek cevaplardan zorlukları yeniden hesaplar (önsel dağılıma doğru büzülen ortak MAP kestirimi). Simülasyonda öğrenciler gerçek bantlarından ortalama 0.6 bandın altında sapmayla yerleştirildi.
