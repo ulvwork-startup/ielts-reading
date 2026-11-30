@@ -69,7 +69,7 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Rebuild word lists from the official CSVs: `npx tsx scripts/build-wordlists.ts <folder>`
 - Lint / types: `npm run lint`, `npm run typecheck`
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
-- E2E tests: `npm run test:e2e` (builds, serves on :3100 with its own `data/e2e.db`, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
+- E2E tests: `npm run test:e2e` (recreates `data/e2e.db` with seed + bank each run, builds, serves on :3100, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
@@ -86,6 +86,10 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - `/review` (approve/reject) has no auth yet: gate it behind an admin role when auth lands.
 - OpenRouter is called with plain `fetch` (`src/lib/generation/openrouter.ts`); `usage.cost` comes back on every response.
 - Lexical profile (`src/lib/content/lexical.ts`) is computed in `upsertPassage`. `estimateDifficulty` is a vocabulary-only sanity check (frequency lists miss concrete everyday words); the passage's `difficulty` is the target band.
+- Lessons (`/lessons`, `src/lib/lessons/`, `src/db/lessons.ts`): one per question type; stages example → guided → independent → passed (`advance`, forward only; pass = ≥80% in independent). Material comes from bank groups via `pickLessonGroups` (easiest = worked example, others rotate by attempts). Guided checks one item at a time (`checkItemAction`, appends to one attempt) with 2-level hints; independent/mixed submit one group (`recordAttempt` with `numbers`). All lesson answers update mastery and the error log like normal practice.
+- NOT GIVEN trainer: in lessons, a NOT_GIVEN answer on T/F/NG or Y/N/NG needs a ≥10-char justification (checked client- and server-side), stored as the answer's self-explanation; `judgementFeedback` explains the specific confusion.
+- Mixed practice (`/practice/mixed`) unlocks when the 6 `CORE_LESSONS` are passed; `planMixedRounds` never repeats a type in consecutive rounds and favours low-mastery types.
+- Lesson server actions must not call `revalidatePath`: it re-renders the open lesson and swaps its questions mid-session.
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 

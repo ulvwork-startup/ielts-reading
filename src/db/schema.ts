@@ -191,6 +191,25 @@ export const vocabCards = sqliteTable(
   (t) => [uniqueIndex("vocab_cards_user_word_idx").on(t.userId, t.word), index("vocab_cards_due_idx").on(t.userId, t.due)],
 );
 
+/** Progress through the question-type lessons (features 8–10). */
+export const lessonProgress = sqliteTable(
+  "lesson_progress",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    questionType: text("question_type").$type<QuestionType>().notNull(),
+    stage: text("stage", { enum: ["example", "guided", "independent", "passed"] }).notNull().default("example"),
+    bestScore: real("best_score"),
+    attempts: integer("attempts").notNull().default(0),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+    passedAt: integer("passed_at", { mode: "timestamp" }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.questionType] })],
+);
+
 /** Personal study plan from target band + exam date (feature 22). */
 export const studyPlans = sqliteTable("study_plans", {
   id: integer("id").primaryKey({ autoIncrement: true }),

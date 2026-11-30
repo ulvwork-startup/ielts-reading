@@ -1,50 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { SEED_PASSAGES } from "../src/content/seed";
-import type { Passage, QuestionGroup, QuestionItem } from "../src/lib/content/schema";
-
-/** Enters the correct answer for one item through the real UI. */
-async function answerItem(page: Page, group: QuestionGroup, item: QuestionItem) {
-  const n = item.number;
-  const field = (role: "textbox" | "combobox") => page.getByRole(role, { name: `Question ${n}`, exact: true });
-
-  switch (group.type) {
-    case "true_false_not_given":
-    case "yes_no_not_given": {
-      const answer = (item as { answer: string }).answer.replace("_", " ");
-      await page.locator(`li[data-question="${n}"]`).getByRole("radio", { name: answer, exact: true }).click();
-      return;
-    }
-    case "multiple_choice": {
-      const mc = item as Extract<QuestionGroup, { type: "multiple_choice" }>["items"][number];
-      for (const key of mc.answer) {
-        const text = mc.options.find((o) => o.key === key)!.text;
-        await page.locator(`li[data-question="${n}"]`).getByRole(mc.answer.length > 1 ? "checkbox" : "radio", { name: text }).click();
-      }
-      return;
-    }
-    case "matching_information":
-    case "matching_headings":
-    case "matching_features":
-    case "matching_sentence_endings":
-      await field("combobox").selectOption((item as { answer: string }).answer);
-      return;
-    case "summary_completion":
-      if (group.wordBank) {
-        await field("combobox").selectOption((item as { acceptedAnswers: string[] }).acceptedAnswers[0]);
-        return;
-      }
-      await field("textbox").fill((item as { acceptedAnswers: string[] }).acceptedAnswers[0]);
-      return;
-    default:
-      await field("textbox").fill((item as { acceptedAnswers: string[] }).acceptedAnswers[0]);
-  }
-}
-
-const maxScore = (p: Passage) =>
-  p.questionGroups.reduce(
-    (n, g) => n + g.items.reduce((m, i) => m + ("options" in i ? i.answer.length : 1), 0),
-    0,
-  );
+import { answerItem, maxScore } from "./helpers";
 
 for (const passage of SEED_PASSAGES) {
   test(`solves "${passage.title}" end to end with full marks`, async ({ page, request }) => {

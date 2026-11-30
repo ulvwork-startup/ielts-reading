@@ -18,6 +18,8 @@ export type GroupProps = {
   onAnswer: (number: number, value: ItemResponse) => void;
   onConfidence: (number: number, value: Confidence) => void;
   onToggleEvidence: (number: number) => void;
+  /** Extra controls under an item (hints, per-item check, NOT GIVEN justification in lessons). */
+  itemExtras?: (number: number) => ReactNode;
 };
 
 const marksOf = (item: PublicQuestionItem, group: PublicQuestionGroup) =>
@@ -54,7 +56,8 @@ export function QuestionGroupPractice(props: GroupProps) {
 function GroupBody(props: GroupProps) {
   const { group, responses, onAnswer } = props;
   const str = (n: number) => (typeof responses[n] === "string" ? (responses[n] as string) : "");
-  const locked = props.results !== null;
+  // An item locks once it has a result (whole group after submit, or one item in guided practice).
+  const isLocked = (n: number) => props.results?.has(n) ?? false;
 
   switch (group.type) {
     case "true_false_not_given":
@@ -81,7 +84,7 @@ function GroupBody(props: GroupProps) {
                   <PillButton
                     key={value}
                     selected={str(item.number) === value}
-                    disabled={locked}
+                    disabled={isLocked(item.number)}
                     onClick={() => onAnswer(item.number, value)}
                     role="radio"
                   >
@@ -122,7 +125,7 @@ function GroupBody(props: GroupProps) {
                           type="button"
                           role={group.selectCount === 1 ? "radio" : "checkbox"}
                           aria-checked={selected}
-                          disabled={locked}
+                          disabled={isLocked(item.number)}
                           onClick={() => toggle(o.key)}
                           className={`flex w-full gap-2 rounded-md border px-2 py-1.5 text-left transition ${
                             selected ? "border-accent bg-accent-soft" : "border-transparent hover:border-line"
@@ -156,7 +159,7 @@ function GroupBody(props: GroupProps) {
               <SelectInput
                 n={item.number}
                 value={str(item.number)}
-                disabled={locked}
+                disabled={isLocked(item.number)}
                 onChange={(v) => onAnswer(item.number, v)}
                 placeholder="Paragraph"
                 options={props.paragraphLabels.map((l) => ({ value: l, label: `Paragraph ${l}` }))}
@@ -177,7 +180,7 @@ function GroupBody(props: GroupProps) {
                 <SelectInput
                   n={item.number}
                   value={str(item.number)}
-                  disabled={locked}
+                  disabled={isLocked(item.number)}
                   onChange={(v) => onAnswer(item.number, v)}
                   placeholder="Choose a heading"
                   options={group.headings.map((h) => ({ value: h.key, label: `${h.key}. ${h.text}` }))}
@@ -200,7 +203,7 @@ function GroupBody(props: GroupProps) {
                 <SelectInput
                   n={item.number}
                   value={str(item.number)}
-                  disabled={locked}
+                  disabled={isLocked(item.number)}
                   onChange={(v) => onAnswer(item.number, v)}
                   placeholder="Letter"
                   options={group.features.map((f) => ({ value: f.key, label: `${f.key}. ${f.text}` }))}
@@ -223,7 +226,7 @@ function GroupBody(props: GroupProps) {
                 <SelectInput
                   n={item.number}
                   value={str(item.number)}
-                  disabled={locked}
+                  disabled={isLocked(item.number)}
                   onChange={(v) => onAnswer(item.number, v)}
                   placeholder="Ending"
                   options={group.endings.map((e) => ({ value: e.key, label: `${e.key}. ${e.text}` }))}
@@ -380,6 +383,7 @@ function ItemShell({
   results,
   activeEvidence,
   onToggleEvidence,
+  itemExtras,
 }: GroupProps & { n: number; span?: number; children: ReactNode }) {
   const result = results?.get(n);
   return (
@@ -393,7 +397,8 @@ function ItemShell({
       </span>
       <div className="min-w-0 flex-1">
         {children}
-        {!results && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
+        {!result && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
+        {itemExtras?.(n)}
         {result && (
           <ItemFeedback result={result} evidenceActive={activeEvidence === n} onToggleEvidence={() => onToggleEvidence(n)} />
         )}
@@ -404,19 +409,20 @@ function ItemShell({
 
 /** For gap-fill groups the inputs sit inside the text; confidence and feedback are listed underneath. */
 function GapItemsFooter(props: GroupProps) {
-  const { group, confidence, onConfidence, results, activeEvidence, onToggleEvidence } = props;
+  const { group, confidence, onConfidence, results, activeEvidence, onToggleEvidence, itemExtras } = props;
   return (
     <ol className="mt-4 space-y-2">
       {group.items.map((item) => {
         const result = results?.get(item.number);
         return (
           <li key={item.number} className="text-sm" data-question={item.number}>
-            {!results && (
+            {!result && (
               <div className="flex items-center gap-2">
                 <span className="w-6 text-xs font-semibold text-muted">{item.number}</span>
                 <ConfidencePicker n={item.number} value={confidence[item.number]} onChange={onConfidence} compact />
               </div>
             )}
+            {itemExtras && <div className="pl-8">{itemExtras(item.number)}</div>}
             {result && (
               <div className="flex gap-2">
                 <span
@@ -500,7 +506,7 @@ function GapInput({ n, inline = false, ...props }: GroupProps & { n: number; inl
         <select
           aria-label={`Question ${n}`}
           value={value}
-          disabled={results !== null}
+          disabled={!!results?.has(n)}
           onChange={(e) => onAnswer(n, e.target.value)}
           className={`rounded border-b-2 bg-surface px-1 py-0.5 text-sm ${state}`}
         >
@@ -522,7 +528,7 @@ function GapInput({ n, inline = false, ...props }: GroupProps & { n: number; inl
         type="text"
         aria-label={`Question ${n}`}
         value={value}
-        disabled={results !== null}
+        disabled={!!results?.has(n)}
         onChange={(e) => onAnswer(n, e.target.value)}
         autoComplete="off"
         spellCheck={false}

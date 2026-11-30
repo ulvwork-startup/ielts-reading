@@ -31,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               IELTS Reading Trainer
             </Link>
             <div className="flex items-center gap-1 text-sm">
+              <Link href="/lessons" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Lessons
+              </Link>
               <Link href="/passages" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Passages
               </Link>

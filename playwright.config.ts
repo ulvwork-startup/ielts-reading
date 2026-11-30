@@ -23,7 +23,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run db:migrate && npm run db:seed -- --no-bank && npm run build && npx next start -p ${PORT}`,
+    // Fresh database every run (lessons store progress), seeded with the hand-written passages + the bank.
+    command: `node -e "require('fs').rmSync('data/e2e.db',{force:true})" && npm run db:migrate && npm run db:seed && npm run build && npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     timeout: 300_000,
     reuseExistingServer: false,

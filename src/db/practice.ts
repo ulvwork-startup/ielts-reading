@@ -46,7 +46,17 @@ async function ensureUser(db: Db, userId: string) {
  * Grades a submission on the server, stores the attempt, answers, error log and skill mastery,
  * and returns feedback (now safe to reveal answers and evidence).
  */
-export async function recordAttempt(db: Db, userId: string, sub: Submission): Promise<AttemptResult> {
+export type RecordOptions = {
+  mode?: "practice" | "lesson" | "placement" | "mock";
+  /** Grade only these items (first question numbers), e.g. one question group in a lesson. */
+  numbers?: number[];
+  /** Add the answers to an existing attempt of this user on this passage (item-by-item checking). */
+  attemptId?: number;
+  /** Learner's reasoning per item (e.g. why NOT GIVEN), stored as the answer's self-explanation. */
+  justifications?: Record<number, string>;
+};
+
+export async function recordAttempt(db: Db, userId: string, sub: Submission, opts: RecordOptions = {}): Promise<AttemptResult> {
   const passage = await getPassageBySlug(db, sub.slug);
   if (!passage) throw new Error(`Unknown passage: ${sub.slug}`);
 
@@ -57,7 +67,14 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission): Pr
     .where(eq(questionGroups.passageId, passage.id));
   const questionIdByNumber = new Map(idRows.map((r) => [r.number, r.id]));
 
-  const graded = gradePassage(passage, sub.responses);
+  const all = gradePassage(passage, sub.responses);
+  const selected = opts.numbers ? all.results.filter((r) => opts.numbers!.includes(r.number)) : all.results;
+  if (opts.numbers && selected.length !== new Set(opts.numbers).size) throw new Error("Unknown question number");
+  const graded = {
+    results: selected,
+    score: selected.reduce((n, r) => n + r.marksAwarded, 0),
+    maxScore: selected.reduce((n, r) => n + r.maxMarks, 0),
+  };
   const now = new Date();
   // Never trust the client clock blindly: clamp to the last 6 hours.
   const startedAt = new Date(Math.min(now.getTime(), Math.max(sub.startedAt, now.getTime() - 6 * 60 * 60 * 1000)));
@@ -65,18 +82,28 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission): Pr
   await ensureUser(db, userId);
 
   return db.transaction(async (tx) => {
-    const [{ id: attemptId }] = await tx
-      .insert(attempts)
-      .values({
-        userId,
-        passageId: passage.id,
-        mode: "practice",
-        startedAt,
-        finishedAt: now,
-        score: graded.score,
-        maxScore: graded.maxScore,
-      })
-      .returning({ id: attempts.id });
+    let attemptId: number;
+    if (opts.attemptId !== undefined) {
+      const [own] = await tx
+        .select({ id: attempts.id })
+        .from(attempts)
+        .where(and(eq(attempts.id, opts.attemptId), eq(attempts.userId, userId), eq(attempts.passageId, passage.id)));
+      if (!own) throw new Error("Attempt not found");
+      attemptId = own.id;
+    } else {
+      [{ id: attemptId }] = await tx
+        .insert(attempts)
+        .values({
+          userId,
+          passageId: passage.id,
+          mode: opts.mode ?? "practice",
+          startedAt,
+          finishedAt: now,
+          score: graded.score,
+          maxScore: graded.maxScore,
+        })
+        .returning({ id: attempts.id });
+    }
 
     const items: GradedItem[] = [];
     for (const r of graded.results) {
@@ -95,6 +122,7 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission): Pr
           marksAwarded: r.marksAwarded,
           confidence,
           timeMs: Number.isFinite(timeMs) ? Math.round(timeMs) : null,
+          selfExplanation: opts.justifications?.[r.number]?.trim().slice(0, 2000) || null,
         })
         .returning({ id: answers.id });
 
@@ -150,6 +178,23 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission): Pr
           target: [skillScores.userId, skillScores.skill],
           set: { mastery: s.mastery, attemptsCount: s.count, updatedAt: now },
         });
+    }
+
+    if (opts.attemptId !== undefined) {
+      // Item-by-item attempt: keep the attempt's totals in step with all of its answers.
+      const totals = await tx
+        .select({ awarded: answers.marksAwarded, marks: questions.marks })
+        .from(answers)
+        .innerJoin(questions, eq(answers.questionId, questions.id))
+        .where(eq(answers.attemptId, attemptId));
+      await tx
+        .update(attempts)
+        .set({
+          score: totals.reduce((n, t) => n + t.awarded, 0),
+          maxScore: totals.reduce((n, t) => n + t.marks, 0),
+          finishedAt: now,
+        })
+        .where(eq(attempts.id, attemptId));
     }
 
     return {

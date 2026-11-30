@@ -15,6 +15,13 @@
       "when": 1795977676022,
       "tag": "0001_passage_status",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796060914565,
+      "tag": "0002_lesson_progress",
+      "breakpoints": true
     }
   ]
 }

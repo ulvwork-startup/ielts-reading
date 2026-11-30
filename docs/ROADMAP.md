@@ -65,7 +65,8 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 4: Soru tipi dersleri ⬜ (~1–2 oturum)
+## Aşama 4: Soru tipi dersleri 🔄 kod bitti, kullanıcı onayı bekleniyor (~1–2 oturum)
+**Sonuç (2026-11-30):** 14 ders (strateji + çözülmüş örnek → ipuçlu pratik → bağımsız pratik, %80 ile geçme), Not Given eğitmeni (gerekçe zorunlu + karışıklığa özel geri bildirim), 6 temel ders geçilince açılan karışık pratik. 6 temel ders tarayıcı testinde baştan sona tamamlandı.
 **Özellikler:** 8, 9, 10
 
 - Her soru tipi için ders akışı: çözülmüş örnek → ipuçlu pratik → bağımsız pratik.
