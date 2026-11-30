@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { CORE_LESSONS, LESSONS, typeSlug } from "../src/lib/lessons/content";
+import { CORE_LESSONS, LESSON_ORDER, LESSONS, typeSlug } from "../src/lib/lessons/content";
 import type { QuestionType } from "../src/lib/content/schema";
 import { answerItem, currentGroup } from "./helpers";
 
@@ -64,11 +64,17 @@ test("NOT GIVEN needs a justification and gets targeted feedback", async ({ page
   await expect(page.locator(`li[data-question="${n}"]`).getByTestId("judgement-feedback")).toContainText(expected);
 });
 
-for (const type of CORE_LESSONS) {
+// Every one of the 14 lessons is completed end to end (core lessons first, as in LESSON_ORDER).
+for (const type of LESSON_ORDER) {
   test(`completes the "${LESSONS[type].title}" lesson end to end`, async ({ page }) => {
     await completeLesson(page, type);
   });
 }
+
+test("all 14 lessons show as passed", async ({ page }) => {
+  await page.goto("/lessons");
+  for (const type of LESSON_ORDER) await expect(page.getByTestId(`lesson-${type}`)).toContainText("Passed");
+});
 
 test("mixed practice unlocks after the core lessons and mixes types", async ({ page }) => {
   await page.goto("/lessons");
@@ -76,7 +82,7 @@ test("mixed practice unlocks after the core lessons and mixes types", async ({ p
   await page.getByRole("link", { name: "Start mixed practice" }).click();
 
   const types: string[] = [];
-  for (let round = 1; round <= 2; round++) {
+  for (let round = 1; round <= 4; round++) {
     await expect(page.getByText(`Round ${round} of 4`)).toBeVisible();
     const g = await currentGroup(page);
     types.push(g.type);
@@ -85,6 +91,9 @@ test("mixed practice unlocks after the core lessons and mixes types", async ({ p
     await expect(page.getByTestId("round-score")).toBeVisible();
     await page.getByRole("button", { name: "Next round" }).click();
   }
-  expect(types[0]).not.toBe(types[1]);
-  expect(CORE_LESSONS).toContain(types[0]);
+  for (let i = 1; i < types.length; i++) expect(types[i]).not.toBe(types[i - 1]);
+  await expect(page.getByTestId("mixed-summary")).toContainText("Session complete");
+  expect(types.length).toBe(4);
+  expect(new Set(types).size).toBeGreaterThanOrEqual(2);
+  expect(CORE_LESSONS.length).toBe(6);
 });
