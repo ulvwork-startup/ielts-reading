@@ -217,6 +217,16 @@ function ResultsSummary({ result, totalMarks }: { result: AttemptResult; totalMa
         </div>
       </div>
 
+      {result.levelChange && (
+        <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-strong" data-testid="level-up">
+          Level up! You mastered Band {result.levelChange.from.toFixed(1)}
+          {result.levelChange.to >= 9 ? " and completed the path to Band 9." : ` and unlocked Band ${result.levelChange.to.toFixed(1)}.`}{" "}
+          <Link href="/path" className="font-medium underline">
+            See my path
+          </Link>
+        </p>
+      )}
+
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">By question type</h3>

@@ -22,6 +22,10 @@ export const users = sqliteTable("users", {
   track: text("track", { enum: ["academic", "general"] }).notNull().default("academic"),
   targetBand: real("target_band"),
   examDate: text("exam_date"), // ISO date (YYYY-MM-DD)
+  /** Current band on the mastery-based level path (feature 3); null until placed or started. */
+  level: real("level"),
+  /** Last answer id when the current level started: only later answers count towards mastering it. */
+  levelStartAnswerId: integer("level_start_answer_id").notNull().default(0),
   createdAt: createdAt(),
 });
 
@@ -208,6 +212,50 @@ export const lessonProgress = sqliteTable(
     passedAt: integer("passed_at", { mode: "timestamp" }),
   },
   (t) => [primaryKey({ columns: [t.userId, t.questionType] })],
+);
+
+/** Adaptive placement tests (feature 1). The server keeps the state; the browser only sees the current group. */
+export type PlacementStep = {
+  slug: string;
+  groupIndex: number;
+  type: QuestionType;
+  /** Band of the passage the group came from. */
+  band: number;
+  attemptId: number;
+  score: number;
+  maxScore: number;
+  /** Ability estimate (theta) and its standard error after this step. */
+  theta: number;
+  se: number;
+  /** Each answered item with the difficulty used, so the estimate can be recomputed exactly. */
+  observations: { b: number; marks: number; awarded: number }[];
+};
+
+export type PlacementCurrent = { slug: string; groupIndex: number; servedAt: number };
+
+export const placementTests = sqliteTable(
+  "placement_tests",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["in_progress", "completed", "abandoned"] }).notNull().default("in_progress"),
+    seed: integer("seed").notNull(),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    finishedAt: integer("finished_at", { mode: "timestamp" }),
+    /** The group being answered now; null once finished. */
+    current: text("current", { mode: "json" }).$type<PlacementCurrent | null>(),
+    steps: text("steps", { mode: "json" }).$type<PlacementStep[]>().notNull(),
+    theta: real("theta"),
+    se: real("se"),
+    band: real("band"),
+    bandLow: real("band_low"),
+    bandHigh: real("band_high"),
+    cefr: text("cefr"),
+    stopReason: text("stop_reason"),
+  },
+  (t) => [index("placement_tests_user_idx").on(t.userId)],
 );
 
 /** Personal study plan from target band + exam date (feature 22). */

@@ -22,6 +22,13 @@
       "when": 1796060914565,
       "tag": "0002_lesson_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796063681448,
+      "tag": "0003_placement_levels",
+      "breakpoints": true
     }
   ]
 }

@@ -7,6 +7,7 @@ import { skillKeys, updateMastery } from "../lib/practice/mastery";
 import type { Confidence, ItemResult, Responses } from "../lib/practice/types";
 import type { Db } from "./client";
 import { getPassageBySlug } from "./content";
+import { refreshLevel, type LevelChange } from "./progress";
 import { answers, attempts, errorLogs, passages, questionGroups, questions, skillScores, users } from "./schema";
 
 export const LOCAL_USER_ID = "local";
@@ -36,6 +37,8 @@ export type AttemptResult = {
   maxScore: number;
   durationMs: number;
   items: GradedItem[];
+  /** Set when these answers completed the current level and unlocked the next one. */
+  levelChange?: LevelChange | null;
 };
 
 async function ensureUser(db: Db, userId: string) {
@@ -81,7 +84,7 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission, opt
 
   await ensureUser(db, userId);
 
-  return db.transaction(async (tx) => {
+  const result = await db.transaction(async (tx) => {
     let attemptId: number;
     if (opts.attemptId !== undefined) {
       const [own] = await tx
@@ -205,6 +208,9 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission, opt
       items,
     };
   });
+  // Mastery-based level path (feature 3): new answers may unlock the next level.
+  const levelChange = await refreshLevel(db, userId);
+  return { ...result, levelChange };
 }
 
 /** Saves the learner's own explanation and chosen reason for a wrong answer (features 13, 14). */

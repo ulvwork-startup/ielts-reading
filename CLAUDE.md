@@ -71,6 +71,7 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
 - E2E tests: `npm run test:e2e` (recreates `data/e2e.db` with seed + bank each run, builds, serves on :3100, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
+- Recalibrate IRT item difficulties from stored answers: `npm run irt:calibrate` (`-- --min N` answers per item, default 3)
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
 ## Conventions
@@ -90,6 +91,9 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - NOT GIVEN trainer: in lessons, a NOT_GIVEN answer on T/F/NG or Y/N/NG needs a ≥10-char justification (checked client- and server-side), stored as the answer's self-explanation; `judgementFeedback` explains the specific confusion.
 - Mixed practice (`/practice/mixed`) unlocks when the 6 `CORE_LESSONS` are passed; `planMixedRounds` never repeats a type in consecutive rounds and favours low-mastery types.
 - Lesson server actions must not call `revalidatePath`: it re-renders the open lesson and swaps its questions mid-session.
+- Placement (`/placement`, `src/lib/placement/`, `src/db/placement.ts`): Rasch model on a band-anchored scale (theta = band − 6). Item b = `questions.difficulty` if calibrated, else `priorDifficulty(passage band, type, skill)`. One step = one question group; the server keeps state in `placement_tests` (current group + steps with their observations) and only ever sends the current public group. Answers are stored as attempts with mode `placement` (they feed mastery and the error log). Finishing sets `users.level` via `startingLevel`.
+- Level path (`src/lib/progress/levels.ts`, `src/db/progress.ts`): `recordAttempt` calls `refreshLevel` after every attempt and returns `levelChange`. Only answers after `users.levelStartAnswerId` (set by `setLevel`) count, and a level advances one step at a time, so every level is mastered on the path. Levels only move up automatically; a placement retake re-places the learner.
+- Preview against a copy of the DB when another `next dev` already runs here: `npm run build`, then the `web-build-preview-db` launch config (`next start -p 3200`, `DATABASE_URL=file:data/preview.db`).
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 

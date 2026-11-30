@@ -17,7 +17,8 @@
     "content:generate": "tsx --env-file=.env.local scripts/generate-bank.ts",
     "content:report": "tsx scripts/generate-bank.ts --report",
     "content:reprofile": "tsx scripts/reprofile.ts",
-    "content:export": "tsx scripts/export-bank.ts"
+    "content:export": "tsx scripts/export-bank.ts",
+    "irt:calibrate": "tsx scripts/calibrate.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
