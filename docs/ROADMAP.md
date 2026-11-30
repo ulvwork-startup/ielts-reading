@@ -101,7 +101,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 - FSRS ile aralıklı tekrar (5). Kelimeler her zaman cümle içinde gösterilir.
 - Paraphrase avcısı alıştırmaları (7).
 
-**Karar gerekiyor:** Sözlük kaynağı. Seçenekler: yapay zekâyla üretip önbelleğe almak veya açık lisanslı bir sözlük kullanmak.
+**Karar (2026-11-30):** Sözlük kaynağı Open English WordNet (CC BY 4.0, yalnızca atıf; Princeton WordNet telif notu da korunur). Pasajlardaki, NGSL ve NAWL kelimelerine göre süzülüp uygulamaya küçük bir JSON olarak eklenir. Ana örnek, kelimenin geçtiği pasaj cümlesidir; WordNet örnekleri ek olarak gösterilir. Wiktionary (CC BY-SA, çok büyük ve dağınık) ve yapay zekâyla tanım üretimi şimdilik kullanılmaz.
 
 ---
 
