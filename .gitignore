@@ -41,3 +41,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local screenshots kept between e2e runs
+data/keep/
