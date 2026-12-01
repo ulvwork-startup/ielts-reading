@@ -111,7 +111,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 7: Hız, zaman ve deneme sınavı 🔄 (kullanıcı onayı bekliyor)
+## Aşama 7: Hız, zaman ve deneme sınavı ✅ (onaylandı 2026-12-01)
 **Sonuç (2026-12-01):**
 - Hız (`/practice/speed`): zamanlı okuma ve tekrarlı okuma (aynı metin en fazla 3 kez). Okuma bitince metin gizleniyor ve pasajın kendi soru bankasından 4 hatırlama sorusu (T/F/NG, Y/N/NG, tek cevaplı çoktan seçmeli) soruluyor. %70 altı anlama ile okunan ya da 800 WPM'den hızlı (okuma değil göz gezdirme) olan hız "sayılmadı" olarak kaydediliyor ve ortalamaya girmiyor. Her okuma `speed_records` tablosunda.
 - Skimming: bir paragraf yaklaşık 400 WPM hızına göre birkaç saniye gösterilip gizleniyor, ana fikri 4 başlıktan seçiliyor (bankadaki matching headings maddeleri). Scanning: bir bilginin hangi paragrafta olduğunu bulma, 30 saniye hedefli, süre ölçülüyor. Doğru cevaplar sunucuda; sonuçlar beceri haritasındaki skimming ve scanning becerilerine işleniyor.
