@@ -102,7 +102,7 @@ async function ProgressContent() {
       </section>
 
       <p className="text-xs text-muted" data-testid="tutor-usage">
-        AI tutor today: {tutor.today}/{tutor.limit} messages.
+        AI tutor today: {tutor.today}/{tutor.limit} messages · {tutor.replies} replies so far, total cost ${tutor.totalCost.toFixed(4)} (OpenRouter).
       </p>
     </div>
   );
