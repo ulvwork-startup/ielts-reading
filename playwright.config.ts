@@ -28,6 +28,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 300_000,
     reuseExistingServer: false,
-    env: { DATABASE_URL: E2E_DB },
+    // TUTOR_MOCK: the AI tutor answers with a free, deterministic stand-in (no OpenRouter calls in tests).
+    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1" },
   },
 });

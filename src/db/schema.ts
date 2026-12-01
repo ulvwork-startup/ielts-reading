@@ -351,6 +351,34 @@ export const studyPlans = sqliteTable("study_plans", {
   createdAt: createdAt(),
 });
 
+/**
+ * AI tutor conversation turns (feature 20). Every model call stores its cost (OpenRouter usage.cost)
+ * so spending can be reported and limited.
+ */
+export const tutorMessages = sqliteTable(
+  "tutor_messages",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    passageId: integer("passage_id").references(() => passages.id, { onDelete: "set null" }),
+    questionNumber: integer("question_number").notNull(),
+    role: text("role", { enum: ["user", "assistant"] }).notNull(),
+    content: text("content").notNull(),
+    /** Whether the learner had already answered this question when asking (the tutor may then explain fully). */
+    afterAnswer: integer("after_answer", { mode: "boolean" }).notNull().default(false),
+    /** The model's reply gave the answer away and was replaced by a safe hint. */
+    blocked: integer("blocked", { mode: "boolean" }).notNull().default(false),
+    model: text("model"),
+    cost: real("cost").notNull().default(0),
+    promptTokens: integer("prompt_tokens"),
+    completionTokens: integer("completion_tokens"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("tutor_messages_user_idx").on(t.userId, t.createdAt)],
+);
+
 // ---------- Relations (for db.query) ----------
 
 export const passagesRelations = relations(passages, ({ many }) => ({

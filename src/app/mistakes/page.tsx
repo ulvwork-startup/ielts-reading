@@ -39,11 +39,39 @@ async function MistakeList() {
     );
   }
 
+  // Spaced retry (feature 13): mistakes come back after a day; answering them again is retrieval practice.
+  const now = new Date();
+  const due = new Map<string, { title: string; numbers: number[] }>();
+  for (const m of mistakes)
+    if (m.nextReviewAt && m.nextReviewAt <= now) {
+      const e = due.get(m.passageSlug) ?? { title: m.passageTitle, numbers: [] };
+      if (!e.numbers.includes(m.number)) e.numbers.push(m.number);
+      due.set(m.passageSlug, e);
+    }
+
   const counts = new Map<ErrorType, number>();
   for (const m of mistakes) counts.set(m.errorType, (counts.get(m.errorType) ?? 0) + 1);
 
   return (
     <>
+      {due.size > 0 && (
+        <section className="mt-6 rounded-xl border border-accent/40 bg-surface p-5" data-testid="mistakes-due">
+          <h2 className="font-semibold text-ink">Ready to retry</h2>
+          <p className="mt-1 text-sm text-muted">Answer these again before you look at the solutions below. A question leaves this list once you get it right.</p>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {[...due.entries()].map(([slug, e]) => (
+              <li key={slug} className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-ink">
+                  {e.title} <span className="text-muted">· question {e.numbers.sort((a, b) => a - b).join(", ")}</span>
+                </span>
+                <Link href={`/passages/${slug}`} className="rounded-lg border border-line px-3 py-1 text-sm text-ink hover:border-accent">
+                  Retry
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="mt-6 rounded-xl border border-line bg-surface p-5" aria-label="Mistakes by reason">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">By reason</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">

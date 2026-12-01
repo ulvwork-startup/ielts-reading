@@ -7,6 +7,7 @@ import { describeWordLimit } from "@/lib/content/text";
 import type { PublicQuestionGroup, PublicQuestionItem } from "@/lib/practice/public";
 import { CONFIDENCE_LABELS, type Confidence, type ItemResponse } from "@/lib/practice/types";
 import { ItemFeedback } from "./item-feedback";
+import { TutorPanel } from "@/components/tutor/tutor-panel";
 
 export type GroupProps = {
   group: PublicQuestionGroup;
@@ -21,13 +22,27 @@ export type GroupProps = {
   onToggleEvidence: (number: number) => void;
   /** Extra controls under an item (hints, per-item check, NOT GIVEN justification in lessons). */
   itemExtras?: (number: number) => ReactNode;
+  /** Passage slug: shows "Ask the tutor" under each question (practice and lessons only). */
+  tutorSlug?: string;
 };
 
 const marksOf = (item: PublicQuestionItem, group: PublicQuestionGroup) =>
   group.type === "multiple_choice" ? group.selectCount : 1;
 
 /** One question group with inputs for its type, and feedback once results exist (Phase 2). */
-export function QuestionGroupPractice(props: GroupProps) {
+export function QuestionGroupPractice(rawProps: GroupProps) {
+  const { tutorSlug } = rawProps;
+  const props: GroupProps = tutorSlug
+    ? {
+        ...rawProps,
+        itemExtras: (n) => (
+          <>
+            {rawProps.itemExtras?.(n)}
+            <TutorPanel slug={tutorSlug} number={n} />
+          </>
+        ),
+      }
+    : rawProps;
   const { group } = props;
   const first = group.items[0].number;
   const lastItem = group.items[group.items.length - 1];

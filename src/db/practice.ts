@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull } from "drizzle-orm";
 import type { Evidence, QuestionType } from "../lib/content/schema";
 import { describeResponseFor, itemPrompt } from "../lib/practice/display";
 import { classifyError, TYPE_TIPS, type ErrorType } from "../lib/practice/errors";
@@ -130,7 +130,13 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission, opt
         .returning({ id: answers.id });
 
       let errorType: ErrorType | null = null;
-      if (!r.correct) {
+      if (r.correct) {
+        // Answered right now: earlier mistakes on this question stop coming back (feature 13).
+        await tx
+          .update(errorLogs)
+          .set({ nextReviewAt: null })
+          .where(and(eq(errorLogs.userId, userId), eq(errorLogs.questionId, questionId), isNotNull(errorLogs.nextReviewAt)));
+      } else {
         errorType = classifyError(r.group, r.item, r.response);
         await tx.insert(errorLogs).values({
           userId,

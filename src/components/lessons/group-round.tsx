@@ -103,6 +103,7 @@ export function GroupRound({
         {children}
         <QuestionGroupPractice
           group={group}
+          tutorSlug={passage.slug}
           paragraphLabels={passage.paragraphs.map((p) => p.label)}
           responses={responses}
           confidence={confidence}

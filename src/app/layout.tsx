@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { DueBadge } from "@/components/vocab/due-badge";
+import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
 import { LOCAL_USER_ID } from "@/db/practice";
 import { dueCount } from "@/db/vocab";
@@ -16,7 +17,11 @@ const readingSerif = Source_Serif_4({ variable: "--font-reading-serif", subsets:
 export const metadata: Metadata = {
   title: { default: "IELTS Reading Trainer", template: "%s · IELTS Reading Trainer" },
   description: "Step-by-step, research-based practice for the IELTS Reading test.",
+  icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "IELTS Reading", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#1f4e79" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -40,6 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/path" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 My path
               </Link>
+              <Link href="/plan" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Plan
+              </Link>
+              <Link href="/progress" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Progress
+              </Link>
               <Link href="/skills" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Skills
               </Link>
@@ -61,19 +72,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/passages" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Passages
               </Link>
+              <Link href="/library" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Library
+              </Link>
               <Link href="/mistakes" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 My mistakes
-              </Link>
-              <Link href="/review" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Review
               </Link>
             </div>
           </nav>
         </header>
+        <OfflineBanner />
         <main className="flex-1">{children}</main>
+        {/* Reads the URL (usePathname): must be inside Suspense with Cache Components. */}
+        <Suspense fallback={null}>
+          <ServiceWorker />
+        </Suspense>
         <footer className="border-t border-line py-6 text-center text-xs text-muted">
           All passages are original and written for practice. IELTS is a registered trademark of its owners; this app
-          is not affiliated with them.
+          is not affiliated with them. ·{" "}
+          <Link href="/review" className="hover:text-ink">
+            Content review
+          </Link>
         </footer>
       </body>
     </html>

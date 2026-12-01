@@ -95,6 +95,7 @@ export function GuidedPractice({ material, onDone }: { material: GroupMaterial; 
         </p>
         <QuestionGroupPractice
           group={group}
+          tutorSlug={passage.slug}
           paragraphLabels={passage.paragraphs.map((p) => p.label)}
           responses={responses}
           confidence={confidence}

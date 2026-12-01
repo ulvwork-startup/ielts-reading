@@ -126,7 +126,15 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 8: AI öğretmen ve motivasyon ⬜ (~1–2 oturum)
+## Aşama 8: AI öğretmen ve motivasyon 🔄 (kullanıcı onayı bekliyor)
+**Sonuç (2026-12-01):**
+- AI öğretmen: pratik, ipuçlu ve bağımsız ders, karışık pratikte her sorunun altında "Ask the tutor". Model `OPENROUTER_MODEL_TUTOR`. Öğrenci cevaplamadan önce modele cevap verilmiyor; Sokratik ipucu istenir ve her yanıt sunucuda denetlenir. Cevabı, cevap etiketini ("It's NOT GIVEN", "B") ya da kanıt cümlesinden 6+ kelimeyi içeren yanıt güvenli bir ipucuyla değiştiriliyor (unit + e2e testli). Cevapladıktan sonra "neden"i açıklıyor. Günlük 20 mesaj limiti var. Her çağrının modeli, token sayısı ve maliyeti `tutor_messages` tablosunda. E2E sahte öğretmenle (`TUTOR_MOCK=1`) çalışıyor. Geliştirmedeki gerçek harcama yaklaşık $0.0015 (4 yanıt).
+- Çalışma planı (`/plan`): hedef band, sınav tarihi ve günlük 20/30/45 dakika. Seviye, en zayıf soru tipi, günü gelen kelimeler ve son deneme sınavına göre 7 günlük kısa ve karışık oturumlar üretiliyor; tempo uyarısı (yetişir / iddialı / çok sıkı) ve son haftada iki deneme sınavı var. `study_plans` tablosuna kaydediliyor.
+- İlerleme panosu (`/progress`): seviye testi ve deneme sınavlarından tahmini band trendi (hedef çizgisiyle), alt beceri radarı, son 14 günün çalışma ritmi, ölçülü birkaç rozet ve günlük öğretmen kullanımı.
+- Okuma kütüphanesi (`/library`): mevcut onaylı pasajlar konu ve seviyeye göre filtreleniyor (varsayılan: seviyenin bir band altına kadar "kolay"). Soru yok, kelimeye dokunma açık. Yeni içerik üretilmedi.
+- PWA: `app/manifest.ts` ve ikonlar (`scripts/make-icons.mjs`) ile kurulabiliyor. Elle yazılmış `public/sw.js` açılan pasaj ve kütüphane sayfalarını ve statik dosyaları önbelleğe alıyor; çevrimdışıyken kayıtlı pasajlar okunabiliyor, diğer sayfalarda kayıtlı pasajları listeleyen `/offline` sayfası çıkıyor ve çevrimdışı bandı görünüyor. Serwist'in Next eklentisi yerine bu yol seçildi (bağımlılıksız ve Turbopack derlemesiyle uyumlu).
+- İlke kontrolü: `docs/PRINCIPLES.md`. Bulunan açık düzeltildi: hatalar artık 1 gün sonra "Ready to retry" olarak geri geliyor ve doğru cevaplanınca listeden çıkıyor; plan "hatalara bak" yerine "günü gelen hataları yeniden çöz" diyor.
+
 **Özellikler:** 19, 20, 22, 23, 24
 
 - AI öğretmen (20): `OPENROUTER_MODEL_TUTOR` ile Sokratik ipuçları verir, cevabı doğrudan söylemez. Kullanım limiti olur.

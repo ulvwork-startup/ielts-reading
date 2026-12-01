@@ -123,3 +123,16 @@ describe("reflection and mistakes", () => {
     expect(others).toHaveLength(0);
   });
 });
+
+describe("spaced retry of mistakes (feature 13)", () => {
+  it("brings a mistake back after a day and clears it once answered right", async () => {
+    const user = "retry-user";
+    const wrong = { ...answerKey(beesInTheCity), 1: "NOT_GIVEN" };
+    await recordAttempt(db, user, { ...base, responses: wrong });
+    const [log] = await db.select().from(errorLogs).where(and(eq(errorLogs.userId, user)));
+    expect(log.nextReviewAt!.getTime() - log.createdAt.getTime()).toBeGreaterThanOrEqual(23 * 3600 * 1000);
+    await recordAttempt(db, user, { ...base, responses: answerKey(beesInTheCity) });
+    const after = await db.select().from(errorLogs).where(eq(errorLogs.userId, user));
+    expect(after.every((l) => l.nextReviewAt === null)).toBe(true);
+  });
+});

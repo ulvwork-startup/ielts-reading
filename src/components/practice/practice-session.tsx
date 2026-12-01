@@ -186,6 +186,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
             <QuestionGroupPractice
               key={g.items[0].number}
               group={g}
+              tutorSlug={passage.slug}
               paragraphLabels={passage.paragraphs.map((p) => p.label)}
               responses={responses}
               confidence={confidence}

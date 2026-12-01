@@ -43,6 +43,13 @@
       "when": 1796097737064,
       "tag": "0005_speed_mock",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796101867928,
+      "tag": "0006_tutor",
+      "breakpoints": true
     }
   ]
 }
