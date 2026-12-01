@@ -94,7 +94,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 6: Kelime sistemi 🔄 (kullanıcı onayı bekliyor)
+## Aşama 6: Kelime sistemi ✅ (onaylandı 2026-12-01)
 **Sonuç (2026-11-30):**
 - Sözlük: Open English WordNet 2025 (CC BY 4.0) indirildi ve süzüldü. Bankadaki tüm pasajların, NGSL ve NAWL'ın kelimeleri için 7.655 lemma, tür başına en sık 3 anlam ve kısa örnek. 2,3 MB, yalnızca sunucuda. Çekimli ve düzensiz biçimler köke bağlandı (studied → study, went → go, mice → mouse). WordNet'te olmayan 425 biçim (özel adlar, nadir terimler) için "sözlükte yok" mesajı çıkıyor. Lisans ve Princeton notu `src/content/dictionary/` altında.
 - Kelimeye dokunma: okuma ekranında bir kelimeye tıklanınca kök hâli, türü, telaffuzu, tanımları ve geçtiği pasaj cümlesi çıkıyor; tek tıkla desteye ekleniyor. Birden çok kelime seçmek vurgulama aracını açmaya devam ediyor. Seviye testinde kapalı.
