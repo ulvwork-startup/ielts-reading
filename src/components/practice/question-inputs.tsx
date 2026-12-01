@@ -16,7 +16,8 @@ export type GroupProps = {
   results: Map<number, GradedItem> | null;
   activeEvidence: number | null;
   onAnswer: (number: number, value: ItemResponse) => void;
-  onConfidence: (number: number, value: Confidence) => void;
+  /** Omit to hide the confidence rating (mock test, comprehension checks). */
+  onConfidence?: (number: number, value: Confidence) => void;
   onToggleEvidence: (number: number) => void;
   /** Extra controls under an item (hints, per-item check, NOT GIVEN justification in lessons). */
   itemExtras?: (number: number) => ReactNode;
@@ -397,7 +398,7 @@ function ItemShell({
       </span>
       <div className="min-w-0 flex-1">
         {children}
-        {!result && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
+        {!result && onConfidence && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
         {itemExtras?.(n)}
         {result && (
           <ItemFeedback result={result} evidenceActive={activeEvidence === n} onToggleEvidence={() => onToggleEvidence(n)} />
@@ -419,7 +420,7 @@ function GapItemsFooter(props: GroupProps) {
             {!result && (
               <div className="flex items-center gap-2">
                 <span className="w-6 text-xs font-semibold text-muted">{item.number}</span>
-                <ConfidencePicker n={item.number} value={confidence[item.number]} onChange={onConfidence} compact />
+                {onConfidence && <ConfidencePicker n={item.number} value={confidence[item.number]} onChange={onConfidence} compact />}
               </div>
             )}
             {itemExtras && <div className="pl-8">{itemExtras(item.number)}</div>}

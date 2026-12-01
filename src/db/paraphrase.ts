@@ -1,33 +1,15 @@
 import { and, eq } from "drizzle-orm";
 import { mulberry32 } from "../lib/lessons/progress";
-import { updateMastery } from "../lib/practice/mastery";
 import { buildDrill, PARAPHRASE_TYPES, toPublicDrill, type PublicDrill } from "../lib/vocab/paraphrase";
 import type { Db } from "./client";
-import { getPassageBySlug } from "./content";
+import { bumpSkill, itemFor } from "./items";
 import { getLevel } from "./progress";
-import { passages, questionGroups, questions, skillScores, users } from "./schema";
+import { passages, questionGroups, questions } from "./schema";
 
 /** Paraphrase hunter rounds (feature 7). Drills are rebuilt on the server to check answers. */
 
 export type DrillRef = { questionId: number; seed: number };
 export type RoundDrill = DrillRef & { title: string; band: number; drill: PublicDrill };
-
-async function itemFor(db: Db, questionId: number) {
-  const [row] = await db
-    .select({ slug: passages.slug, number: questions.number, status: passages.status })
-    .from(questions)
-    .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
-    .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(eq(questions.id, questionId));
-  if (!row || row.status !== "approved") return null;
-  const passage = await getPassageBySlug(db, row.slug);
-  if (!passage) return null;
-  for (const group of passage.questionGroups) {
-    const item = group.items.find((i) => i.number === row.number);
-    if (item) return { passage, group, item };
-  }
-  return null;
-}
 
 /**
  * A round of drills near the learner's level (any level before placement), at most one per passage,
@@ -81,16 +63,7 @@ export async function checkDrill(db: Db, userId: string, input: DrillRef & { cho
   const correct = input.choice === drill.correct;
 
   // The drill trains the paraphrase sub-skill on the skill map.
-  await db.insert(users).values({ id: userId, displayName: "Learner" }).onConflictDoNothing();
-  const key = "skill:paraphrase";
-  const [s] = await db.select().from(skillScores).where(and(eq(skillScores.userId, userId), eq(skillScores.skill, key)));
-  const mastery = updateMastery(s?.mastery ?? 0, s?.attemptsCount ?? 0, correct ? 1 : 0);
-  const attemptsCount = (s?.attemptsCount ?? 0) + 1;
-  const now = new Date();
-  await db
-    .insert(skillScores)
-    .values({ userId, skill: key, mastery, attemptsCount, updatedAt: now })
-    .onConflictDoUpdate({ target: [skillScores.userId, skillScores.skill], set: { mastery, attemptsCount, updatedAt: now } });
+  await bumpSkill(db, userId, "skill:paraphrase", correct ? 1 : 0);
 
   return { correct, correctIndex: drill.correct, shared: drill.shared, paragraph: found.item.evidence[0].paragraph };
 }

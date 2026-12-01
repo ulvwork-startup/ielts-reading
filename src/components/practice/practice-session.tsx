@@ -8,6 +8,8 @@ import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { isAnswered } from "@/lib/practice/grading";
 import type { PublicPassage } from "@/lib/practice/public";
 import { formatDuration, summarize } from "@/lib/practice/summary";
+import { PASSAGE_TARGET_MS, timeReport } from "@/lib/practice/timing";
+import { TimeCoach } from "./time-coach";
 import { CONFIDENCE_LABELS, type Confidence, type ItemResponse } from "@/lib/practice/types";
 import { PassageReader } from "./passage-reader";
 import { QuestionGroupPractice } from "./question-inputs";
@@ -19,6 +21,8 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
   const [responses, setResponses] = useState<Record<number, ItemResponse>>({});
   const [confidence, setConfidence] = useState<Record<number, Confidence>>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
+  /** Per-question time at submission, for the time coach. */
+  const [timeSnapshot, setTimeSnapshot] = useState<Record<number, number>>({});
   const [activeEvidence, setActiveEvidence] = useState<number | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,6 +90,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
           timeMs: timeMs.current,
           startedAt: startedAt.current ?? Date.now(),
         });
+        setTimeSnapshot({ ...timeMs.current });
         setResult(res);
         setConfirming(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -122,6 +127,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
           </Link>
           <span className="font-mono text-sm tabular-nums text-ink" aria-label="Time elapsed">
             ⏱ {formatDuration(result ? result.durationMs : elapsed)}
+            <span className={!result && elapsed > PASSAGE_TARGET_MS ? "text-danger" : "text-muted"}> / {formatDuration(PASSAGE_TARGET_MS)}</span>
           </span>
           <span className="text-sm text-muted">
             {answeredCount}/{items.length} answered
@@ -169,7 +175,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
         />
 
         <div className="space-y-5">
-          {result && <ResultsSummary result={result} totalMarks={totalMarks} />}
+          {result && <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />}
           {!result && (
             <p className="rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
               Answer the questions, then press <strong className="text-ink">Check answers</strong>. Tip: select words in
@@ -196,7 +202,11 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
   );
 }
 
-function ResultsSummary({ result, totalMarks }: { result: AttemptResult; totalMarks: number }) {
+function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult; totalMarks: number; timeMs: Record<number, number> }) {
+  const report = timeReport(
+    result.items.map((i) => ({ number: i.number, type: i.type, marks: i.maxMarks, correct: i.correct, timeMs: timeMs[i.number] ?? null })),
+    result.durationMs,
+  );
   const s = summarize(result.items);
   const pct = Math.round((result.score / Math.max(1, totalMarks)) * 100);
   const wrong = result.items.filter((i: GradedItem) => !i.correct).length;
@@ -283,6 +293,9 @@ function ResultsSummary({ result, totalMarks }: { result: AttemptResult; totalMa
           .
         </p>
       )}
+      <div className="mt-4">
+        <TimeCoach report={report} />
+      </div>
     </section>
   );
 }

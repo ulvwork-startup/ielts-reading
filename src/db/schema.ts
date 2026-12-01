@@ -280,6 +280,64 @@ export const placementTests = sqliteTable(
   (t) => [index("placement_tests_user_idx").on(t.userId)],
 );
 
+/**
+ * Reading speed and fluency drills (feature 15): timed reading (WPM), timed repeated reading,
+ * skimming and scanning. A WPM reading counts only with enough comprehension.
+ */
+export const SPEED_KINDS = ["wpm", "repeated", "skim", "scan"] as const;
+export type SpeedKind = (typeof SPEED_KINDS)[number];
+
+export const speedRecords = sqliteTable(
+  "speed_records",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    passageId: integer("passage_id").references(() => passages.id, { onDelete: "set null" }),
+    kind: text("kind", { enum: SPEED_KINDS }).notNull(),
+    /** Round within a repeated-reading session (1 = first read). */
+    round: integer("round").notNull().default(1),
+    words: integer("words").notNull().default(0),
+    ms: integer("ms").notNull(),
+    wpm: integer("wpm"),
+    correct: integer("correct").notNull().default(0),
+    total: integer("total").notNull().default(0),
+    /** WPM readings count only when comprehension reached the threshold. */
+    counted: integer("counted", { mode: "boolean" }).notNull().default(true),
+    createdAt: createdAt(),
+  },
+  (t) => [index("speed_records_user_idx").on(t.userId, t.kind)],
+);
+
+/** Full mock tests (feature 17): the server owns the clock and the saved answers. */
+export type MockPassageRef = { slug: string; offset: number; marks: number };
+export type MockTiming = { perQuestionMs: Record<number, number>; perPassageMs: Record<string, number> };
+
+export const mockTests = sqliteTable(
+  "mock_tests",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["in_progress", "submitted", "abandoned"] }).notNull().default("in_progress"),
+    passages: text("passages", { mode: "json" }).$type<MockPassageRef[]>().notNull(),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    deadlineAt: integer("deadline_at", { mode: "timestamp" }).notNull(),
+    /** Answers saved as the learner works, keyed by global question number (1–40). */
+    responses: text("responses", { mode: "json" }).$type<Record<string, string | string[]>>().notNull(),
+    timing: text("timing", { mode: "json" }).$type<MockTiming>(),
+    submittedAt: integer("submitted_at", { mode: "timestamp" }),
+    autoSubmitted: integer("auto_submitted", { mode: "boolean" }).notNull().default(false),
+    attemptIds: text("attempt_ids", { mode: "json" }).$type<number[]>(),
+    score: integer("score"),
+    maxScore: integer("max_score"),
+    band: real("band"),
+  },
+  (t) => [index("mock_tests_user_idx").on(t.userId)],
+);
+
 /** Personal study plan from target band + exam date (feature 22). */
 export const studyPlans = sqliteTable("study_plans", {
   id: integer("id").primaryKey({ autoIncrement: true }),

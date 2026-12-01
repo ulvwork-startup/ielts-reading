@@ -36,6 +36,13 @@
       "when": 1796064991505,
       "tag": "0004_vocabulary",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796097737064,
+      "tag": "0005_speed_mock",
+      "breakpoints": true
     }
   ]
 }

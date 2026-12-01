@@ -52,6 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/lessons" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Lessons
               </Link>
+              <Link href="/practice/speed" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Speed
+              </Link>
+              <Link href="/mock" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Mock test
+              </Link>
               <Link href="/passages" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Passages
               </Link>
