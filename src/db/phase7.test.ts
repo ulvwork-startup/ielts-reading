@@ -120,9 +120,12 @@ describe("speed", () => {
     const bad = await recordReading(db, "s1", { slug: m.slug, seed: m.seed, kind: "repeated", roundsMs: [90_000, 70_000], responses: {} });
     expect(bad.counted).toBe(false);
     expect(bad.rounds).toHaveLength(2);
+    // Understood but impossibly fast: stored, not counted.
+    const rushed = await recordReading(db, "s1", { slug: m.slug, seed: m.seed, kind: "wpm", roundsMs: [2000], responses: Object.fromEntries(nums.map((n) => [n, key[n]])) });
+    expect(rushed).toMatchObject({ understood: true, counted: false, tooFast: true });
     const h = await speedHistory(db, "s1");
     expect(h.currentWpm).toBe(good.rounds[0].wpm); // the uncounted reads are left out
-    expect((await db.select().from(speedRecords).where(eq(speedRecords.userId, "s1"))).length).toBe(3);
+    expect((await db.select().from(speedRecords).where(eq(speedRecords.userId, "s1"))).length).toBe(4);
   });
 
   it("checks skimming and scanning on the server and updates the skill map", async () => {

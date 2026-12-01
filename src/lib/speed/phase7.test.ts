@@ -17,10 +17,11 @@ describe("reading speed", () => {
     expect(wpmOf(500, 0)).toBe(0);
   });
 
-  it("counts a reading only with at least 70% comprehension on 3+ questions", () => {
-    expect(countsAsReading(3, 4)).toBe(true);
-    expect(countsAsReading(2, 4)).toBe(false);
-    expect(countsAsReading(2, 2)).toBe(false);
+  it("counts a reading only with at least 70% comprehension on 3+ questions, at a plausible speed", () => {
+    expect(countsAsReading(3, 4, 250)).toBe(true);
+    expect(countsAsReading(2, 4, 250)).toBe(false);
+    expect(countsAsReading(2, 2, 250)).toBe(false);
+    expect(countsAsReading(4, 4, 5000)).toBe(false); // clicked Done without reading
   });
 
   it("picks recall questions (no gap-fill) and is reproducible from the seed", () => {

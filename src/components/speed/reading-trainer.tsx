@@ -7,7 +7,7 @@ import type { ReadingMaterial, ReadingResult } from "@/db/speed";
 import { isAnswered } from "@/lib/practice/grading";
 import { formatDuration } from "@/lib/practice/summary";
 import type { ItemResponse } from "@/lib/practice/types";
-import { COMPREHENSION_THRESHOLD, MAX_ROUNDS, speedLabel, TARGET_WPM, wpmOf } from "@/lib/speed/speed";
+import { COMPREHENSION_THRESHOLD, MAX_READING_WPM, MAX_ROUNDS, speedLabel, TARGET_WPM, wpmOf } from "@/lib/speed/speed";
 
 type Phase = "ready" | "reading" | "between" | "questions" | "done";
 
@@ -206,7 +206,9 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
           <p className={`mt-3 text-sm font-medium ${result.counted ? "text-success" : "text-danger"}`} data-testid="reading-counted">
             {result.counted
               ? `Counted. ${speedLabel(result.rounds[0].wpm)}`
-              : "Not counted: too few answers were right, so the reading was probably too fast to follow. Slow down a little."}
+              : result.tooFast
+                ? `Not counted: over ${MAX_READING_WPM} WPM is skimming, not reading. Read the whole text at your exam pace.`
+                : "Not counted: too few answers were right, so the reading was probably too fast to follow. Slow down a little."}
           </p>
           <ul className="mt-3 space-y-1 text-sm">
             {result.feedback.map((f) => (

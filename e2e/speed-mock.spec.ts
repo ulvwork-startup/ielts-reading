@@ -21,19 +21,38 @@ async function answerVisible(page: Page, passage: Passage, offset = 0, scope = p
 
 test("time coach after a passage: 20-minute target and time per question type", async ({ page }) => {
   const passage = SEED_PASSAGES[0];
+  await page.clock.install();
   await page.goto(`/passages/${passage.slug}`);
   await expect(page.getByLabel("Time elapsed")).toContainText("/ 20:00");
-  await answerVisible(page, passage);
+  // Answer every question, but spend 3 minutes on each matching-headings question.
+  for (const g of passage.questionGroups)
+    for (const item of g.items) {
+      if (g.type === "matching_headings") await page.clock.fastForward("03:00");
+      await answerItem(page, g, item);
+    }
   await page.getByRole("button", { name: "Check answers" }).click();
   const coach = page.getByTestId("time-coach");
   await expect(coach).toBeVisible();
   await expect(page.getByTestId("time-vs-target")).toContainText("of 20:00");
-  await expect(coach.locator('[data-testid^="time-type-"]').first()).toBeVisible();
+  // The coach names the type that cost the most time and marks it over budget.
+  await expect(page.getByTestId("time-slowest")).toContainText("Most time lost on: Matching headings");
+  await expect(page.getByTestId("time-type-matching_headings")).toContainText("▲");
+  await expect(page.getByTestId("time-type-matching_headings")).toContainText("180 s");
+  await expect(page.getByTestId("time-type-true_false_not_given")).not.toContainText("▲");
   await coach.scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${SHOTS}/14-time-coach.png` });
 });
 
-test("timed reading and repeated reading count only with comprehension", async ({ page }) => {
+test("timed reading and repeated reading count only with comprehension", async ({ page, request }) => {
+  // No answers in the speed page before the learner checks.
+  const html = await (await request.get("/practice/speed")).text();
+  expect(html).not.toMatch(/acceptedAnswers|\\?"evidence\\?"\s*:|\\?"answer\\?"\s*:|\\?"correct\\?"\s*:/);
+  for (const tab of ["skim", "scan"]) {
+    const t = await (await request.get(`/practice/speed?tab=${tab}`)).text();
+    expect(t).not.toMatch(/\\?"(correct|correctIndex|correctParagraph|answer|evidence)\\?"\s*:/);
+  }
+  // Reading takes real minutes: the browser clock is moved forward instead of waiting.
+  await page.clock.install();
   await page.goto("/practice/speed");
   const trainer = page.getByTestId("reading-trainer");
   const slug = (await trainer.getAttribute("data-slug"))!;
@@ -43,13 +62,16 @@ test("timed reading and repeated reading count only with comprehension", async (
   await page.getByRole("button", { name: "Start reading" }).click();
   await expect(page.getByTestId("reading-text")).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/15-speed-reading.png` });
-  await page.waitForTimeout(1200);
+  await page.clock.fastForward("01:30");
   await page.getByRole("button", { name: "Done reading" }).click();
   await expect(page.getByTestId("reading-text")).toHaveCount(0); // text hidden for the questions
   await answerVisible(page, passage, 0, page.getByTestId("reading-questions"));
   await page.getByRole("button", { name: "Check comprehension" }).click();
   await expect(page.getByTestId("reading-counted")).toContainText("Counted");
-  await expect(page.getByTestId("wpm-1")).toContainText("WPM");
+  const wpm = Number((await page.getByTestId("wpm-1").textContent())!.replace(/\D/g, ""));
+  // ~350–850 words in 90 s: a plausible exam reading speed, counted.
+  expect(wpm).toBeGreaterThan(150);
+  expect(wpm).toBeLessThanOrEqual(800);
   await page.screenshot({ path: `${SHOTS}/16-speed-result.png` });
 
   // Repeated reading on a new passage: two reads, then the questions.
@@ -58,16 +80,19 @@ test("timed reading and repeated reading count only with comprehension", async (
   const slug2 = (await page.getByTestId("reading-trainer").getAttribute("data-slug"))!;
   await page.getByRole("radio", { name: "Repeated reading" }).click();
   await page.getByRole("button", { name: "Start reading" }).click();
-  await page.waitForTimeout(1200);
+  await page.clock.fastForward("01:40");
   await page.getByRole("button", { name: "Done reading" }).click();
   await expect(page.getByTestId("reading-between")).toContainText("WPM");
   await page.getByRole("button", { name: /Read again/ }).click();
-  await page.waitForTimeout(1100);
+  await page.clock.fastForward("01:20");
   await page.getByRole("button", { name: "Done reading" }).click();
   await page.getByRole("button", { name: "Go to the questions" }).click();
   await answerVisible(page, passageOf(slug2), 0, page.getByTestId("reading-questions"));
   await page.getByRole("button", { name: "Check comprehension" }).click();
-  await expect(page.getByTestId("wpm-2")).toBeVisible();
+  // Second read of the same text is faster (repeated reading builds fluency).
+  const w1 = Number((await page.getByTestId("wpm-1").textContent())!.replace(/\D/g, ""));
+  const w2 = Number((await page.getByTestId("wpm-2").textContent())!.replace(/\D/g, ""));
+  expect(w2).toBeGreaterThan(w1);
   await expect(page.getByTestId("reading-counted")).toContainText("Counted");
 
   await page.reload();

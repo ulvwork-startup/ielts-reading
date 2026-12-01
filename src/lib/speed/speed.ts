@@ -18,7 +18,13 @@ export const TARGET_WPM = 250;
 
 export const wpmOf = (words: number, ms: number) => (ms > 0 ? Math.round(words / (ms / 60000)) : 0);
 
-export const countsAsReading = (correct: number, total: number) => total >= 3 && correct / total >= COMPREHENSION_THRESHOLD;
+/** Faster than this is skimming, not reading (even fast readers rarely read with understanding above ~700 WPM). */
+export const MAX_READING_WPM = 800;
+
+export const comprehensionOk = (correct: number, total: number) => total >= 3 && correct / total >= COMPREHENSION_THRESHOLD;
+
+/** A reading counts when it was understood and is a plausible reading speed. */
+export const countsAsReading = (correct: number, total: number, wpm: number) => comprehensionOk(correct, total) && wpm <= MAX_READING_WPM;
 
 /** Types that can be answered from memory right after reading (no gaps to copy from the text). */
 const RECALL_TYPES: QuestionType[] = ["true_false_not_given", "yes_no_not_given", "multiple_choice"];

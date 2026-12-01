@@ -6,6 +6,7 @@ import {
   buildScanDrill,
   buildSkimDrill,
   comprehensionNumbers,
+  comprehensionOk,
   countsAsReading,
   COMPREHENSION_ITEMS,
   MAX_ROUNDS,
@@ -61,10 +62,14 @@ export async function readingMaterial(db: Db, userId: string, seed = Math.floor(
 }
 
 export type ReadingResult = {
-  rounds: { round: number; ms: number; wpm: number }[];
+  rounds: { round: number; ms: number; wpm: number; counted: boolean }[];
   correct: number;
   total: number;
+  /** Comprehension reached the threshold. */
+  understood: boolean;
+  /** The first read counts towards the learner's speed. */
   counted: boolean;
+  tooFast: boolean;
   feedback: { number: number; correct: boolean; correctAnswer: string }[];
 };
 
@@ -84,17 +89,22 @@ export async function recordReading(
   const graded = gradePassage(p, input.responses).results.filter((r) => numbers.includes(r.number));
   const correct = graded.filter((r) => r.correct).length;
   const total = Math.min(graded.length, COMPREHENSION_ITEMS);
-  const counted = countsAsReading(correct, total);
   const words = passageWords(p);
   await ensureUser(db, userId);
-  const rounds = input.roundsMs.map((ms, i) => ({ round: i + 1, ms: Math.round(ms), wpm: wpmOf(words, ms) }));
+  const rounds = input.roundsMs.map((ms, i) => {
+    const wpm = wpmOf(words, ms);
+    return { round: i + 1, ms: Math.round(ms), wpm, counted: countsAsReading(correct, total, wpm) };
+  });
   for (const r of rounds)
-    await db.insert(speedRecords).values({ userId, passageId: p.id, kind: input.kind, round: r.round, words, ms: r.ms, wpm: r.wpm, correct, total, counted });
+    await db.insert(speedRecords).values({ userId, passageId: p.id, kind: input.kind, round: r.round, words, ms: r.ms, wpm: r.wpm, correct, total, counted: r.counted });
+  const understood = comprehensionOk(correct, total);
   return {
     rounds,
     correct,
     total,
-    counted,
+    understood,
+    counted: rounds[0].counted,
+    tooFast: understood && !rounds[0].counted,
     feedback: graded.map((r) => ({ number: r.number, correct: r.correct, correctAnswer: describeCorrectAnswer(r.group, r.item) })),
   };
 }
