@@ -126,7 +126,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 8: AI öğretmen ve motivasyon 🔄 (kullanıcı onayı bekliyor)
+## Aşama 8: AI öğretmen ve motivasyon ✅ (onaylandı 2026-12-01)
 **Sonuç (2026-12-01):**
 - AI öğretmen: pratik, ipuçlu ve bağımsız ders, karışık pratikte her sorunun altında "Ask the tutor". Model `OPENROUTER_MODEL_TUTOR`. Öğrenci cevaplamadan önce modele cevap verilmiyor; Sokratik ipucu istenir ve her yanıt sunucuda denetlenir. Cevabı, cevap etiketini ("It's NOT GIVEN", "B") ya da kanıt cümlesinden 6+ kelimeyi içeren yanıt güvenli bir ipucuyla değiştiriliyor (unit + e2e testli). Cevapladıktan sonra "neden"i açıklıyor. Günlük 20 mesaj limiti var. Her çağrının modeli, token sayısı ve maliyeti `tutor_messages` tablosunda. E2E sahte öğretmenle (`TUTOR_MOCK=1`) çalışıyor. Geliştirmedeki gerçek harcama yaklaşık $0.0024 (7 yanıt; panoda da raporlanıyor).
 - Çalışma planı (`/plan`): hedef band, sınav tarihi ve günlük 20/30/45 dakika. Seviye, en zayıf soru tipi, günü gelen kelimeler ve son deneme sınavına göre 7 günlük kısa ve karışık oturumlar üretiliyor; tempo uyarısı (yetişir / iddialı / çok sıkı) ve son haftada iki deneme sınavı var. `study_plans` tablosuna kaydediliyor.
