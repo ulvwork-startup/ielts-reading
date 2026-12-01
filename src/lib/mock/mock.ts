@@ -27,6 +27,9 @@ export const ACADEMIC_BAND_TABLE: [minScore: number, band: number][] = [
   [8, 3.5],
   [6, 3],
   [4, 2.5],
+  [2, 2],
+  // Band 0 means "did not attempt": anyone who answered something correctly gets at least band 1.
+  [1, 1],
   [0, 0],
 ];
 

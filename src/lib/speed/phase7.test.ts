@@ -89,6 +89,8 @@ describe("mock test", () => {
     expect(estimatedBand(29)).toBe(6.5);
     expect(estimatedBand(23)).toBe(6);
     expect(estimatedBand(15)).toBe(5);
+    expect(estimatedBand(2)).toBe(2);
+    expect(estimatedBand(1)).toBe(1);
     expect(estimatedBand(0)).toBe(0);
   });
 
