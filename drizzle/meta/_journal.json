@@ -29,6 +29,13 @@
       "when": 1796063681448,
       "tag": "0003_placement_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796064991505,
+      "tag": "0004_vocabulary",
+      "breakpoints": true
     }
   ]
 }

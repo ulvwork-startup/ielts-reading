@@ -69,12 +69,12 @@ test("highlight and note tools", async ({ page }) => {
   // Select two words inside paragraph A.
   await page.evaluate(() => {
     const p = document.querySelector('[data-paragraph-text="A"]')!;
-    const node = [...p.childNodes].map((c) => c.firstChild ?? c).find((n) => n.textContent?.includes("Low-cost airlines"))!;
-    const textNode = node.nodeType === Node.TEXT_NODE ? node : node.firstChild!;
-    const i = textNode.textContent!.indexOf("Low-cost airlines");
+    // Each word is its own span (tap-a-word): select from "Low-cost" to "airlines".
+    const words = [...p.querySelectorAll("[data-w]")];
+    const first = words.findIndex((w, i) => w.textContent === "Low-cost" && words[i + 1]?.textContent === "airlines");
     const range = document.createRange();
-    range.setStart(textNode, i);
-    range.setEnd(textNode, i + "Low-cost airlines".length);
+    range.setStart(words[first].firstChild!, 0);
+    range.setEnd(words[first + 1].firstChild!, "airlines".length);
     const sel = getSelection()!;
     sel.removeAllRanges();
     sel.addRange(range);

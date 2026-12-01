@@ -147,6 +147,11 @@ export function WeakestArea({
             ))}
             .
           </p>
+          {(s.key === "paraphrase" || s.key === "vocabulary") && (
+            <Link href="/practice/paraphrase" className="mt-2 inline-flex rounded-lg border border-line px-3 py-1.5 text-sm text-ink hover:border-accent">
+              Train it with the Paraphrase hunter
+            </Link>
+          )}
         </div>
       )}
     </div>

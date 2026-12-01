@@ -182,7 +182,12 @@ export const vocabCards = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    /** Dictionary lemma (the card's identity per learner). */
     word: text("word").notNull(),
+    /** The form the learner tapped, e.g. "studies" for the lemma "study". */
+    surface: text("surface"),
+    /** WordNet part of speech of the stored definition: n, v, a, r. */
+    pos: text("pos"),
     definition: text("definition"),
     /** Sentence the word was met in, so it is always reviewed in context. */
     context: text("context"),
@@ -193,6 +198,23 @@ export const vocabCards = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("vocab_cards_user_word_idx").on(t.userId, t.word), index("vocab_cards_due_idx").on(t.userId, t.due)],
+);
+
+/** Every review of a vocabulary card (FSRS review log), kept for later parameter optimisation. */
+export const vocabReviews = sqliteTable(
+  "vocab_reviews",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    cardId: integer("card_id")
+      .notNull()
+      .references(() => vocabCards.id, { onDelete: "cascade" }),
+    /** 1 = Again, 2 = Hard, 3 = Good, 4 = Easy */
+    rating: integer("rating").notNull(),
+    reviewedAt: integer("reviewed_at", { mode: "timestamp" }).notNull(),
+    /** ts-fsrs review log (state before the review, scheduled days...). */
+    revlog: text("revlog", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  },
+  (t) => [index("vocab_reviews_card_idx").on(t.cardId)],
 );
 
 /** Progress through the question-type lessons (features 8–10). */

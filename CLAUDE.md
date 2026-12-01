@@ -71,6 +71,7 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
 - E2E tests: `npm run test:e2e` (recreates `data/e2e.db` with seed + bank each run, builds, serves on :3100, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium)
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
+- Rebuild the dictionary from the Open English WordNet JSON release: `npx tsx scripts/build-dictionary.ts <unzipped folder>` (after the bank changes, so new passage words are covered)
 - Recalibrate IRT item difficulties from stored answers: `npm run irt:calibrate` (`-- --min N` answers per item, default 3)
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
@@ -94,6 +95,8 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 - Placement (`/placement`, `src/lib/placement/`, `src/db/placement.ts`): Rasch model on a band-anchored scale (theta = band − 6). Item b = `questions.difficulty` if calibrated, else `priorDifficulty(passage band, type, skill)`. One step = one question group; the server keeps state in `placement_tests` (current group + steps with their observations) and only ever sends the current public group. Answers are stored as attempts with mode `placement` (they feed mastery and the error log). Finishing sets `users.level` via `startingLevel`.
 - Level path (`src/lib/progress/levels.ts`, `src/db/progress.ts`): `recordAttempt` calls `refreshLevel` after every attempt and returns `levelChange`. Only answers after `users.levelStartAnswerId` (set by `setLevel`) count, and a level advances one step at a time, so every level is mastered on the path. Levels only move up automatically; a placement retake re-places the learner.
 - Preview against a copy of the DB when another `next dev` already runs here: `npm run build`, then the `web-build-preview-db` launch config (`next start -p 3200`, `DATABASE_URL=file:data/preview.db`).
+- Vocabulary (`src/lib/vocab/`, `src/db/vocab.ts`, `/words`): `lookupWord` (`dictionary.ts`) imports the 2 MB `oewn.json`, so only server code may import it; client components use `grades.ts`, `words.ts` and `dictionary-types.ts`. Tap-a-word sends slug + paragraph + offset; the server cuts the word and sentence from the stored passage. Cards are unique per lemma and keep the first sentence. The review prompt never contains the definition: it comes from `revealCardAction`. FSRS state is the ts-fsrs card JSON (`srs.ts` revives dates).
+- Paraphrase hunter (`src/lib/vocab/paraphrase.ts`, `src/db/paraphrase.ts`): drills are rebuilt from question id + seed on every check, so nothing is stored and the right index never reaches the browser. Items without evidence or whose wording overlaps the evidence by more than `MAX_SHARED` are skipped. Each check updates `skill:paraphrase` mastery.
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 

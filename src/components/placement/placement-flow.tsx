@@ -146,6 +146,7 @@ function PlacementStep({ running, onNext }: { running: Running; onNext: (o: Awai
           title={passage.title}
           paragraphs={passage.paragraphs}
           activeEvidence={null}
+          wordLookup={false}
           meta={<span className="text-muted">{passage.topic}</span>}
         />
         <div className="space-y-4" data-slug={passage.slug}>

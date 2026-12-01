@@ -94,7 +94,13 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 6: Kelime sistemi ⬜ (~1 oturum)
+## Aşama 6: Kelime sistemi 🔄 (kullanıcı onayı bekliyor)
+**Sonuç (2026-11-30):**
+- Sözlük: Open English WordNet 2025 (CC BY 4.0) indirildi ve süzüldü. Bankadaki tüm pasajların, NGSL ve NAWL'ın kelimeleri için 7.655 lemma, tür başına en sık 3 anlam ve kısa örnek. 2,3 MB, yalnızca sunucuda. Çekimli ve düzensiz biçimler köke bağlandı (studied → study, went → go, mice → mouse). WordNet'te olmayan 425 biçim (özel adlar, nadir terimler) için "sözlükte yok" mesajı çıkıyor. Lisans ve Princeton notu `src/content/dictionary/` altında.
+- Kelimeye dokunma: okuma ekranında bir kelimeye tıklanınca kök hâli, türü, telaffuzu, tanımları ve geçtiği pasaj cümlesi çıkıyor; tek tıkla desteye ekleniyor. Birden çok kelime seçmek vurgulama aracını açmaya devam ediyor. Seviye testinde kapalı.
+- Tekrar (`/words`): FSRS-7 (ts-fsrs). Kelime kendi pasaj cümlesi içinde gösteriliyor; önce hatırlanıyor, tanım ancak "Show answer" ile sunucudan geliyor; Again/Hard/Good/Easy düğmeleri bir sonraki tekrar süresini gösteriyor. Menüde günü gelen kart sayısı görünüyor. Her tekrar `vocab_reviews` tablosuna kaydediliyor.
+- Paraphrase avcısı (`/practice/paraphrase`): bankadaki soru ifadesi ve pasajdan 4 cümle; doğru cümle kanıt cümlesi. Metni kelimesi kelimesine kopyalayan sorular ayıklanıyor. Doğru seçenek sunucuda yeniden hesaplanıyor, tarayıcıya gönderilmiyor. Sonuçlar beceri haritasındaki paraphrase becerisine işleniyor. Yeni OpenRouter maliyeti yok.
+
 **Özellikler:** 5, 6, 7
 
 - Okurken kelimeye tıklayınca anlamı ve örneği gösterilir, kelime desteye eklenir (6).

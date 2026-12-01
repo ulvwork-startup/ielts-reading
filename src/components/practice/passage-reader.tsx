@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Evidence, Paragraph } from "@/lib/content/schema";
 import { findQuote, segmentText, trimRange, type MarkRange, type UserHighlight } from "@/lib/practice/highlights";
+import { wordSpans } from "@/lib/vocab/words";
+import { WordPopover, type WordTarget } from "@/components/vocab/word-popover";
 
 type Toolbar =
   | { kind: "selection"; paragraph: string; start: number; end: number; x: number; y: number; noting: boolean }
@@ -41,6 +43,7 @@ export function PassageReader({
   meta,
   paragraphs,
   activeEvidence,
+  wordLookup = true,
 }: {
   slug: string;
   title: string;
@@ -48,11 +51,47 @@ export function PassageReader({
   paragraphs: Paragraph[];
   /** Evidence to highlight after submitting (for the question the learner is looking at). */
   activeEvidence: { number: number; evidence: Evidence[] } | null;
+  /** Tap a word for its meaning (feature 6). Off in the placement test. */
+  wordLookup?: boolean;
 }) {
   const [highlights, setHighlights] = useState<UserHighlight[]>([]);
   const [toolbar, setToolbar] = useState<Toolbar | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
   const [showNotes, setShowNotes] = useState(false);
+  const [wordTarget, setWordTarget] = useState<WordTarget | null>(null);
+  const closeWord = useCallback(() => setWordTarget(null), []);
+
+  // A click on a word (not the end of a drag-selection) opens the dictionary.
+  const handleWordClick = (e: React.MouseEvent) => {
+    if (!wordLookup) return;
+    const el = (e.target as Element).closest("[data-w]");
+    if (!el || el.closest("mark[data-hl-id]")) return;
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    const paragraph = el.closest("[data-paragraph-text]")?.getAttribute("data-paragraph-text");
+    if (!paragraph) return;
+    const r = el.getBoundingClientRect();
+    setToolbar(null);
+    setWordTarget({ slug, paragraph, offset: Number(el.getAttribute("data-w")), x: r.left + r.width / 2, top: r.top, bottom: r.bottom });
+  };
+
+  /** Plain text split into word spans that carry their offset in the paragraph. */
+  const withWords = (text: string, base: number): React.ReactNode => {
+    if (!wordLookup) return text;
+    const out: React.ReactNode[] = [];
+    let last = 0;
+    for (const w of wordSpans(text)) {
+      if (w.start > last) out.push(text.slice(last, w.start));
+      out.push(
+        <span key={w.start} data-w={base + w.start} className="cursor-pointer rounded-sm hover:bg-accent-soft">
+          {w.word}
+        </span>,
+      );
+      last = w.end;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  };
   const articleRef = useRef<HTMLElement>(null);
   const loaded = useRef(false);
 
@@ -154,6 +193,7 @@ export function PassageReader({
       ref={articleRef}
       className="rounded-xl border border-line bg-surface p-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
       onMouseUp={handleMouseUp}
+      onClick={handleWordClick}
       onTouchEnd={handleMouseUp}
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -171,7 +211,7 @@ export function PassageReader({
       {showNotes && (
         <div className="mb-5 rounded-lg bg-surface-2 p-3 text-sm">
           {highlights.length === 0 ? (
-            <p className="text-muted">Select any words in the passage to highlight them or add a note.</p>
+            <p className="text-muted">Tap a word to see its meaning. Select several words to highlight them or add a note.</p>
           ) : (
             <ul className="space-y-2">
               {highlights.map((h) => (
@@ -212,7 +252,7 @@ export function PassageReader({
               <span className="mt-1 select-none font-sans text-sm font-bold text-accent">{p.label}</span>
               <p data-paragraph-text={p.label}>
                 {segmentText(p.text, ranges).map((s) => {
-                  let node: React.ReactNode = s.text;
+                  let node: React.ReactNode = withWords(s.text, s.start);
                   if (s.evidence)
                     node = (
                       <mark data-evidence="true" className="rounded-sm bg-success/20 text-ink underline decoration-success decoration-2 underline-offset-4">
@@ -244,6 +284,8 @@ export function PassageReader({
           );
         })}
       </div>
+
+      {wordTarget && <WordPopover key={`${wordTarget.paragraph}-${wordTarget.offset}`} target={wordTarget} onClose={closeWord} />}
 
       {toolbar && (
         <div

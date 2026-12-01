@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { DueBadge } from "@/components/vocab/due-badge";
+import { getDb } from "@/db/client";
+import { LOCAL_USER_ID } from "@/db/practice";
+import { dueCount } from "@/db/vocab";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -37,6 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/skills" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Skills
               </Link>
+              <Link href="/words" className="flex items-center rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Words
+                <Suspense fallback={null}>
+                  <NavDue />
+                </Suspense>
+              </Link>
               <Link href="/lessons" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Lessons
               </Link>
@@ -60,4 +72,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </body>
     </html>
   );
+}
+
+/** Cards due now, read at request time (wrapped in Suspense in the nav). */
+async function NavDue() {
+  await connection();
+  return <DueBadge initial={await dueCount(getDb(), LOCAL_USER_ID)} />;
 }
