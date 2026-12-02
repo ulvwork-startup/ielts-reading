@@ -13,7 +13,7 @@
 Phased plan with status and done criteria: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
 
 ## Approved features
-All 24 approved 2026-11-29. Research basis in parentheses.
+1–24 approved 2026-11-29; 25 approved 2026-12-01. Research basis in parentheses.
 
 **A. Placement & personalization**
 1. Adaptive placement test (IRT/CAT), ~15 min → CEFR level + estimated band.
@@ -56,6 +56,9 @@ All 24 approved 2026-11-29. Research basis in parentheses.
 22. Personal study plan from target band + exam date; short daily distributed sessions (Dunlosky et al. 2013).
 23. Progress dashboard: band trend, skill radar, moderate streaks/badges.
 24. Design principle: no low-utility methods (passive rereading, highlighting alone); prefer retrieval practice and spacing (Dunlosky et al. 2013).
+
+**J. Coaching**
+25. Daily coached session ("Start today's session", one button on the home page): diagnose one target from the skill map + error log → short worked example built from the learner's own mistake → targeted practice just above level (aim for 70–85% success; deliberate practice, Ericsson 1993; desirable difficulties, Bjork 1994) with self-explanation before tutor help → transfer to a timed full passage → honest summary of measured change in the target skill. Weekly timed checkpoint; the plan changes if there is no gain. Reward measured improvement, not attendance. Navigation simplified to Today / Practice / Progress / Words, with the rest under "More" (nothing removed).
 
 ## Open questions
 - Hosting, database and auth providers: decide later (local SQLite during development).

@@ -148,6 +148,26 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
+## Aşama 9: Koç ve günlük oturum 🔄 (başladı 2026-12-01, hackathon teslimi 2026-12-10)
+**Neden:** 24 özellik ayrı ayrı çalışıyor ama onları her gün bir araya getiren bir akış yok. Menüde 10'dan fazla bölüm var ve "bugün ne yapmalıyım?" sorusunu öğrenci kendisi cevaplamak zorunda. Amaç vakit geçirtmek değil, gerçekten öğretmek: seri ve rozet yerine **ölçülen gelişme** ödüllendirilir.
+**Özellik:** 25
+
+- **Ana sayfada tek buton: "Start today's session".** Oturumu uygulama kurar. Akış: teşhis → öğret → zorla → aktar → ölç.
+  1. **Teşhis:** beceri haritası ve hata günlüğünden günün tek hedefi seçilir ve gerekçesiyle gösterilir ("Son 10 NOT GIVEN sorusunun 6'sını FALSE ile karıştırdın").
+  2. **Kısa öğretim (2–3 dk):** öğrencinin kendi yanlışı üzerinden çözülmüş örnek.
+  3. **Hedefe yönelik pratik:** yalnızca hedef tip, seviyenin biraz üstünde (hedef başarı %70–85), adım adım geri bildirim, yanlışta önce kendine açıklama, sonra öğretmen.
+  4. **Aktarım:** süreli tam pasaj; öğrenilen beceri gerçek sınav metninde denenir.
+  5. **Dürüst özet:** hedef becerideki değişim (önce/sonra), yarının hedefi. Kelime ve hata tekrarı yalnızca öğrencinin okuduğu metinlerden gelir.
+- **Haftalık kontrol:** süreli bir sınav bölümü; gelişme yoksa plan değişir.
+- **Menünün sadeleştirilmesi:** öne çıkanlar Bugün, Pratik, İlerleme, Kelimeler. Diğer bölümler (hız, deneme sınavı, kütüphane, beceri haritası) "More" altında. Hiçbir özellik silinmez.
+- **Hackathon sunumu:** hazır demo verisi ve kısa sunum akışı (aç → bugünkü oturum → ölçülen gelişme).
+
+**Takvim:** 1–5 Aralık koç mantığı, oturum ekranı ve menü · 6–7 Aralık uçtan uca test ve düzeltme · 8–9 Aralık demo verisi ve sunum · 10 Aralık teslim.
+**Bitti sayılır:** Yeni bir kullanıcı tek butonla teşhisten özete kadar bir oturumu tamamlıyor; ikinci oturumda hedef ve zorluk ilk oturumun sonucuna göre değişiyor; testler geçiyor.
+**Senin kontrolün:** Birkaç gün boyunca her gün bir oturum yapıp gerçekten bir şey öğrenip öğrenmediğini değerlendirmek.
+
+---
+
 ## Sonra (yayından önce veya sonra)
 - General Training yolu (18)
 - Giriş sistemi, barındırma (Vercel) ve PostgreSQL'e geçiş
