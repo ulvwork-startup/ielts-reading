@@ -148,7 +148,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 9: Koç ve günlük oturum 🔄 onay bekliyor (başladı 2026-12-01, hackathon teslimi 2026-12-10)
+## Aşama 9: Koç ve günlük oturum ✅ (onaylandı 2026-12-02, hackathon teslimi 2026-12-10)
 **Sonuç (2026-12-02):**
 - **Tek buton:** Ana sayfada yalnızca "Start today's session" var. Seviye testi yapılmamış kullanıcı önce `/placement` sayfasına gidiyor. Yarım kalmış oturum kaldığı yerden sürüyor (18 saat sonra bırakılmış sayılıyor).
 - **Koç mantığı** (`src/lib/coach/`, saf fonksiyonlar, 16 unit test + 9 veritabanı testi): hedef, son 10 cevapta yakın tarihli olanları daha ağır tartan hata oranıyla seçiliyor (en az 3 cevap gerekiyor). T/F/NG ve Y/N/NG'de karışıklığın adı veriliyor ("You confused NOT GIVEN with FALSE in 6 of your last 10 …"). %85 üstüyle geçilen hedef bir oturum dinleniyor.
