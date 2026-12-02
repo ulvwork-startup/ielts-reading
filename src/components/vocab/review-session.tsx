@@ -19,7 +19,7 @@ const GRADE_HELP: Record<Grade, string> = {
  * The learner first tries to recall the meaning (retrieval practice), then reveals it and rates
  * how well they knew it; FSRS schedules the next review from that rating.
  */
-export function ReviewSession({ cards, dueTotal }: { cards: ReviewPrompt[]; dueTotal: number }) {
+export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt[]; dueTotal: number; onDone?: () => void }) {
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<ReviewAnswer | null>(null);
   const [remaining, setRemaining] = useState(dueTotal);
@@ -37,6 +37,11 @@ export function ReviewSession({ cards, dueTotal }: { cards: ReviewPrompt[]; dueT
         <p className="mt-1 text-muted">
           You remembered {known} of {log.length} words. {remaining > 0 ? `${remaining} more are due now.` : "Nothing else is due now."}
         </p>
+        {onDone ? (
+          <button type="button" onClick={onDone} className="mt-4 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong">
+            Continue
+          </button>
+        ) : (
         <div className="mt-4 flex gap-3">
           {remaining > 0 && (
             <Link href="/words" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong" prefetch={false}>
@@ -47,6 +52,7 @@ export function ReviewSession({ cards, dueTotal }: { cards: ReviewPrompt[]; dueT
             Read a passage
           </Link>
         </div>
+        )}
       </section>
     );
   }

@@ -5,11 +5,12 @@ import { PassageList, PassageListSkeleton } from "@/components/passage-list";
 import { getDb } from "@/db/client";
 import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel } from "@/db/progress";
+import { startTodayAction } from "./today/actions";
 
 const STEPS = [
   { title: "Find your level", text: "A short adaptive test places you on the path that fits you.", href: "/placement" },
-  { title: "Practise with feedback", text: "Every answer shows the sentence in the text that proves it.", href: "/lessons" },
-  { title: "Move up when ready", text: "You unlock the next level once you have truly mastered this one.", href: "/path" },
+  { title: "One focus a day", text: "The coach picks your weakest point and teaches it from your own mistakes.", href: "/today" },
+  { title: "Measured progress", text: "A weekly timed checkpoint shows whether your practice is working.", href: "/progress" },
 ];
 
 export default function Home() {
@@ -54,22 +55,19 @@ export default function Home() {
 async function HomeActions() {
   await connection();
   const level = await getLevel(getDb(), LOCAL_USER_ID);
-  const primary = "inline-flex rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-surface hover:bg-accent-strong";
-  const secondary = "inline-flex rounded-lg border border-line px-5 py-2.5 text-sm font-medium text-ink hover:border-accent";
   return (
-    <div className="mt-6 flex flex-wrap gap-3">
-      {level === null ? (
-        <Link href="/placement" className={primary}>
-          Find your level (15 min)
-        </Link>
-      ) : (
-        <Link href="/path" className={primary}>
-          Continue at Band {level.toFixed(1)}
-        </Link>
-      )}
-      <Link href="/passages" className={secondary}>
-        Browse passages
-      </Link>
-    </div>
+    <form action={startTodayAction} className="mt-6" data-testid="home-start">
+      <button
+        type="submit"
+        className="inline-flex rounded-lg bg-accent px-6 py-3 text-base font-medium text-surface hover:bg-accent-strong"
+      >
+        Start today&apos;s session
+      </button>
+      <p className="mt-2 text-sm text-muted">
+        {level === null
+          ? "First, a 15-minute placement test finds your level."
+          : `Band ${level.toFixed(1)} · about 20–25 minutes, one focus, a measured result.`}
+      </p>
+    </form>
   );
 }

@@ -50,6 +50,13 @@
       "when": 1796101867928,
       "tag": "0006_tutor",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796215432342,
+      "tag": "0007_coach",
+      "breakpoints": true
     }
   ]
 }

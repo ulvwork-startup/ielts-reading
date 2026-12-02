@@ -4,15 +4,53 @@
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
     },
     {
       "name": "web-build-preview-db",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "start", "-p", "3200"],
-      "env": { "DATABASE_URL": "file:data/preview.db" },
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3200"
+      ],
+      "env": {
+        "DATABASE_URL": "file:data/preview.db"
+      },
       "port": 3200
+    },
+    {
+      "name": "web-dev-preview-db",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3000"
+      ],
+      "env": {
+        "DATABASE_URL": "file:data/preview.db"
+      },
+      "port": 3000
+    },
+    {
+      "name": "web-demo",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3300"
+      ],
+      "env": {
+        "DATABASE_URL": "file:data/demo.db"
+      },
+      "port": 3300
     }
   ]
 }

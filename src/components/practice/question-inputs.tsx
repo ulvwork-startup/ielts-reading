@@ -24,6 +24,10 @@ export type GroupProps = {
   itemExtras?: (number: number) => ReactNode;
   /** Passage slug: shows "Ask the tutor" under each question (practice and lessons only). */
   tutorSlug?: string;
+  /** With tutorSlug: show the tutor only for these items (coach: after the learner explained a wrong answer). */
+  tutorFor?: (number: number) => boolean;
+  /** Coach: the explanation after a wrong answer is required, and this is called once it is saved. */
+  onReflected?: (number: number) => void;
 };
 
 const marksOf = (item: PublicQuestionItem, group: PublicQuestionGroup) =>
@@ -38,7 +42,7 @@ export function QuestionGroupPractice(rawProps: GroupProps) {
         itemExtras: (n) => (
           <>
             {rawProps.itemExtras?.(n)}
-            <TutorPanel slug={tutorSlug} number={n} />
+            {(rawProps.tutorFor?.(n) ?? true) && <TutorPanel slug={tutorSlug} number={n} />}
           </>
         ),
       }
@@ -400,6 +404,7 @@ function ItemShell({
   activeEvidence,
   onToggleEvidence,
   itemExtras,
+  onReflected,
 }: GroupProps & { n: number; span?: number; children: ReactNode }) {
   const result = results?.get(n);
   return (
@@ -416,7 +421,7 @@ function ItemShell({
         {!result && onConfidence && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
         {itemExtras?.(n)}
         {result && (
-          <ItemFeedback result={result} evidenceActive={activeEvidence === n} onToggleEvidence={() => onToggleEvidence(n)} />
+          <ItemFeedback result={result} evidenceActive={activeEvidence === n} onToggleEvidence={() => onToggleEvidence(n)} onReflected={onReflected} />
         )}
       </div>
     </li>
@@ -425,7 +430,7 @@ function ItemShell({
 
 /** For gap-fill groups the inputs sit inside the text; confidence and feedback are listed underneath. */
 function GapItemsFooter(props: GroupProps) {
-  const { group, confidence, onConfidence, results, activeEvidence, onToggleEvidence, itemExtras } = props;
+  const { group, confidence, onConfidence, results, activeEvidence, onToggleEvidence, itemExtras, onReflected } = props;
   return (
     <ol className="mt-4 space-y-2">
       {group.items.map((item) => {
@@ -453,6 +458,7 @@ function GapItemsFooter(props: GroupProps) {
                     result={result}
                     evidenceActive={activeEvidence === item.number}
                     onToggleEvidence={() => onToggleEvidence(item.number)}
+                    onReflected={onReflected}
                   />
                 </div>
               </div>

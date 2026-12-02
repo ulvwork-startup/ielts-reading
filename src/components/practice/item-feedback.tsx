@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { saveReflectionAction } from "@/app/passages/[slug]/actions";
 import type { GradedItem } from "@/db/practice";
 import { describeResponse } from "@/lib/practice/display";
+import { MIN_JUSTIFICATION_LENGTH } from "@/lib/lessons/not-given";
 import { ERROR_TYPE_LABELS, ERROR_TYPES, type ErrorType } from "@/lib/practice/errors";
 
 /** Feedback for one item after submitting: verdict, evidence, tip and reflection (features 11, 13, 14). */
@@ -11,10 +12,13 @@ export function ItemFeedback({
   result,
   evidenceActive,
   onToggleEvidence,
+  onReflected,
 }: {
   result: GradedItem;
   evidenceActive: boolean;
   onToggleEvidence: () => void;
+  /** Coach: explanation required; called with the item number once it is saved. */
+  onReflected?: (number: number) => void;
 }) {
   const label = result.number === result.lastNumber ? `${result.number}` : `${result.number}–${result.lastNumber}`;
   const hasEvidence = result.evidence.length > 0;
@@ -79,22 +83,26 @@ export function ItemFeedback({
       )}
 
       {!result.correct && result.tip && <p className="mt-2 text-muted">💡 {result.tip}</p>}
-      {!result.correct && <Reflection result={result} />}
+      {!result.correct && <Reflection result={result} onReflected={onReflected} />}
     </div>
   );
 }
 
-function Reflection({ result }: { result: GradedItem }) {
+function Reflection({ result, onReflected }: { result: GradedItem; onReflected?: (number: number) => void }) {
   const [errorType, setErrorType] = useState<ErrorType>(result.errorType ?? "unknown");
   const [explanation, setExplanation] = useState("");
-  const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "saved" | "error" | "short">("idle");
   const [pending, startTransition] = useTransition();
 
+  const required = onReflected !== undefined;
+  const tooShort = required && explanation.trim().length < MIN_JUSTIFICATION_LENGTH;
   const save = () =>
     startTransition(async () => {
+      if (tooShort) return setStatus("short");
       try {
         await saveReflectionAction({ answerId: result.answerId, errorType, explanation });
         setStatus("saved");
+        onReflected?.(result.number);
       } catch {
         setStatus("error");
       }
@@ -103,6 +111,7 @@ function Reflection({ result }: { result: GradedItem }) {
   return (
     <div className="mt-3 border-t border-line pt-3">
       <p className="text-xs font-semibold text-ink">Why did you get this wrong?</p>
+      {required && <p className="text-[11px] text-muted">Explain it yourself first: then the tutor can help.</p>}
       <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Reason">
         {ERROR_TYPES.filter((t) => t !== "unknown").map((t) => (
           <button
@@ -127,6 +136,7 @@ function Reflection({ result }: { result: GradedItem }) {
       </label>
       <textarea
         id={`explain-${result.answerId}`}
+        aria-label={`Explain question ${result.number}`}
         value={explanation}
         onChange={(e) => {
           setExplanation(e.target.value);
@@ -143,10 +153,11 @@ function Reflection({ result }: { result: GradedItem }) {
           disabled={pending}
           className="rounded-md bg-accent px-3 py-1 text-xs font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
         >
-          {pending ? "Saving…" : "Save to my mistakes"}
+          {pending ? "Saving…" : required ? "Save my explanation" : "Save to my mistakes"}
         </button>
         {status === "saved" && <span className="text-xs text-success">Saved</span>}
         {status === "error" && <span className="text-xs text-danger">Could not save. Try again.</span>}
+        {status === "short" && <span className="text-xs text-danger">Write at least {MIN_JUSTIFICATION_LENGTH} characters.</span>}
       </div>
     </div>
   );

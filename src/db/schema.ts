@@ -379,6 +379,29 @@ export const tutorMessages = sqliteTable(
   (t) => [index("tutor_messages_user_idx").on(t.userId, t.createdAt)],
 );
 
+/**
+ * Coached daily sessions and weekly checkpoints (feature 25). The server keeps the whole state
+ * (target, materials, results) so a session survives a reload; the browser only sees public views.
+ */
+export const coachSessions = sqliteTable(
+  "coach_sessions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["daily", "checkpoint"] }).notNull(),
+    status: text("status", { enum: ["in_progress", "completed", "abandoned"] }).notNull().default("in_progress"),
+    stage: text("stage").notNull(),
+    seed: integer("seed").notNull(),
+    /** CoachState (src/db/coach.ts). */
+    state: text("state", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    finishedAt: integer("finished_at", { mode: "timestamp" }),
+  },
+  (t) => [index("coach_sessions_user_idx").on(t.userId, t.startedAt)],
+);
+
 // ---------- Relations (for db.query) ----------
 
 export const passagesRelations = relations(passages, ({ many }) => ({

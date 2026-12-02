@@ -76,6 +76,7 @@ Phased plan with status and done criteria: `docs/ROADMAP.md`. Work one phase at 
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
 - Rebuild the dictionary from the Open English WordNet JSON release: `npx tsx scripts/build-dictionary.ts <unzipped folder>` (after the bank changes, so new passage words are covered)
 - Recalibrate IRT item difficulties from stored answers: `npm run irt:calibrate` (`-- --min N` answers per item, default 3)
+- Hackathon demo learner: `npm run demo:seed` (recreates `data/demo.db`: two weeks of history, backdated), then `npm run build` and the `web-demo` launch config (port 3300). Flow: `docs/DEMO.md`. Browser checks without touching `local.db`: copy a DB to `data/preview.db` and use `web-dev-preview-db` (next dev on :3000; stop any other `next dev` first).
 <!-- Exact commands for: install, dev server, build, test (including a single test file), lint -->
 
 ## Conventions
@@ -110,6 +111,11 @@ Phased plan with status and done criteria: `docs/ROADMAP.md`. Work one phase at 
 - PWA: `src/app/manifest.ts`, icons from `node scripts/make-icons.mjs`, hand-written `public/sw.js` (no Serwist plugin) registered by `ServiceWorker` in production only. Bump `VERSION` in `sw.js` when its caching rules change. Only GET pages under `/passages/` and `/library/` are saved; Server Actions are never cached.
 - Principles check for low-utility methods: `docs/PRINCIPLES.md` (re-read before adding a study activity).
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
+- Coach (feature 25; `src/lib/coach/coach.ts` pure + tested, `src/db/coach.ts`, `/today`, `CoachSession`): `coach_sessions` keeps the whole state (target, rounds with checked results, timed passage, review list, stored summary); actions in `src/app/today/actions.ts` return a fresh `SessionView` and never call `revalidatePath`. `startTodayAction` (home button, `/today`) redirects to `/placement` when there is no level and resumes an open session (abandoned after 18 h). Stages: daily diagnose → teach → practice → transfer → review → summary; checkpoint diagnose → checkpoint → summary.
+- Coach rules: target = highest recency-weighted error rate among types with ≥3 recent answers (≥3 bank groups), else the least-practised type; a target cleared at ≥85% rests one session. Teach = the learner's latest wrong answer on the type (else the lesson's easiest group as worked example); never reuse its passage in practice. Practice = `PRACTICE_ROUNDS` groups, first at level + 0.5 (or where the last session on the same target left off), then `nextBand` (>85% up, <70% down); groups are chosen by band distance first. Transfer/checkpoint passages: nearest to the level, a re-read counts as 0.75 band further. After a wrong practice answer the explanation (`onReflected`, ≥10 chars) comes before the tutor and before the next set.
+- Weekly checkpoint: due after `FIRST_CHECKPOINT_AFTER` (2) daily sessions, then every 7 days; one full passage at level, 20 min, auto-submitted by `PracticeSession` (`coach.timeLimitMs`), tutor only after submitting. No gain vs the previous checkpoint (`checkpointTrend`) changes the next daily session once: avoid the last two targets, prefer the type that lost most marks in the checkpoint, start one step easier, and say so.
+- Coach summaries use stored answers only (`summarizeSession`): never invent reasons for a drop. Progress badges are earned by measured improvement only (no attendance badges or "days in a row").
+- Navigation: Today / Practice (hub at `/practice`) / Progress / Words, the rest under `NavMore`. Pages are never removed, only moved.
 <!-- Code style, naming, and file organization rules that cannot be inferred from the code -->
 
 ## Decisions

@@ -148,7 +148,24 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 9: Koç ve günlük oturum 🔄 (başladı 2026-12-01, hackathon teslimi 2026-12-10)
+## Aşama 9: Koç ve günlük oturum 🔄 onay bekliyor (başladı 2026-12-01, hackathon teslimi 2026-12-10)
+**Sonuç (2026-12-02):**
+- **Tek buton:** Ana sayfada yalnızca "Start today's session" var. Seviye testi yapılmamış kullanıcı önce `/placement` sayfasına gidiyor. Yarım kalmış oturum kaldığı yerden sürüyor (18 saat sonra bırakılmış sayılıyor).
+- **Koç mantığı** (`src/lib/coach/`, saf fonksiyonlar, 16 unit test + 9 veritabanı testi): hedef, son 10 cevapta yakın tarihli olanları daha ağır tartan hata oranıyla seçiliyor (en az 3 cevap gerekiyor). T/F/NG ve Y/N/NG'de karışıklığın adı veriliyor ("You confused NOT GIVEN with FALSE in 6 of your last 10 …"). %85 üstüyle geçilen hedef bir oturum dinleniyor.
+- **Oturum** (`coach_sessions` tablosu, sunucu tarafında, yenileme sonrası devam ediyor):
+  1. Teşhis ve gerekçe.
+  2. Öğrencinin son yanlışından çözülmüş örnek: eski cevabı, doğru cevap, pasajda vurgulu kanıt, strateji. Yanlış yoksa dersin çözülmüş örneği.
+  3. İki set hedefli pratik: seviye +0.5 bandından başlıyor; %85 üstünde zorlaşıyor, %70 altında kolaylaşıyor. Yanlıştan sonra kendi açıklaman kaydedilmeden öğretmen açılmıyor ve sonraki sete geçilemiyor.
+  4. Hedef tipi içeren, seviyede, 20 dakikalık süreli pasaj. Öğretmen teslimden sonra açılıyor, süre dolunca otomatik teslim.
+  5. Tekrar: okunan pasajlardan günü gelen kelimeler ve en fazla 3 günü gelen hata.
+  6. Özet: hedef tipte önce/sonra değerleri ve beceri haritası ustalığı (yalnızca kayıtlı cevaplardan), sonraki oturumun hedefi.
+- **Uyarlama:** İkinci oturumun hedefi ve zorluğu ilk oturumun sonucuna göre değişiyor; bu veritabanı testiyle doğrulanıyor. Geçilen hedef dinleniyor; başarısız hedef bir adım kolay devam ediyor.
+- **Haftalık kontrol:** İlk kontrol 2 günlük oturumdan sonra geliyor (başlangıç değeri), sonra 7 günde bir: seviyede tam pasaj, 20 dakika. Öncekiyle karşılaştırılıyor; daha zor pasajda aynı başarı da gelişme sayılıyor. İki kontrol arasında gelişme yoksa bir sonraki oturumda koç planı değiştiriyor ve bunu söylüyor: yeni odak (kontrolde en çok kaybedilen tip), son iki hedeften kaçınma, bir adım kolay başlangıç.
+- **Menü:** Today / Practice / Progress / Words. Diğer sayfalar "More" menüsünde ve `/practice` merkez sayfasında; hiçbir sayfa silinmedi.
+- **Ödüller:** Rozetler yalnızca ölçülen gelişmeyle kazanılıyor (odak beceride artış, %85+ set, önceki kontrolü geçme, seviye atlama). Katılım rozetleri ve "X gün üst üste" gösterimi kaldırıldı. İlerleme sayfasına "Measured progress" bölümü eklendi (kontroller ve son oturumlar). İlke kontrolü: `docs/PRINCIPLES.md`.
+- **Demo:** `npm run demo:seed` gerçek uygulama fonksiyonlarıyla iki haftalık geçmişi olan bir demo öğrenci oluşturuyor (`data/demo.db`; kontroller %50 → %71). Sunum akışı `docs/DEMO.md`'de.
+- **Maliyet:** Yeni içerik üretilmedi. Bu aşamada gerçek OpenRouter harcaması $0: koç model çağırmıyor ve testler sahte öğretmenle çalışıyor. Toplam geliştirme harcaması Aşama 8'deki $0.0024 olarak kalıyor.
+
 **Neden:** 24 özellik ayrı ayrı çalışıyor ama onları her gün bir araya getiren bir akış yok. Menüde 10'dan fazla bölüm var ve "bugün ne yapmalıyım?" sorusunu öğrenci kendisi cevaplamak zorunda. Amaç vakit geçirtmek değil, gerçekten öğretmek: seri ve rozet yerine **ölçülen gelişme** ödüllendirilir.
 **Özellik:** 25
 

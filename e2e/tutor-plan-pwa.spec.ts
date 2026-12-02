@@ -76,8 +76,12 @@ test("progress dashboard: band trend, skill radar, practice rhythm", async ({ pa
   expect(await page.getByTestId("band-trend").locator(".trend-dot").count()).toBeGreaterThanOrEqual(3); // 2 placements + 2 mocks earlier
   await expect(page.getByTestId("skill-radar").locator("svg").first()).toBeVisible();
   await expect(page.getByTestId("streak-week")).toContainText(/[1-7] of the last 7 days/);
-  await expect(page.getByTestId("badges")).toContainText("✓ Found your level");
-  await expect(page.getByTestId("badges")).toContainText("✓ First full mock test");
+  // Milestones come from measured improvement only, never from attendance.
+  await expect(page.getByTestId("badges")).toContainText("Raised a focus skill (measured)");
+  await expect(page.getByTestId("badges")).toContainText("Beat your last checkpoint");
+  await expect(page.getByTestId("badges")).not.toContainText("days");
+  await expect(page.getByTestId("coach-progress")).toBeVisible();
+  await expect(page.getByTestId("session-list")).toBeVisible(); // today.spec completed a coached session
   await expect(page.getByTestId("tutor-usage")).toContainText(/AI tutor today: [1-9]\d*\/20/);
   await page.screenshot({ path: `${SHOTS}/24-progress.png`, fullPage: true });
 });

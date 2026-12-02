@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { NavMore } from "@/components/nav-more";
 import { DueBadge } from "@/components/vocab/due-badge";
 import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
@@ -41,18 +42,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
               IELTS Reading Trainer
             </Link>
-            <div className="flex flex-wrap items-center gap-1 text-sm">
-              <Link href="/path" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                My path
+            <div className="flex flex-wrap items-center gap-1 text-sm" aria-label="Main">
+              <Link href="/today" className="rounded-md px-3 py-1.5 font-medium text-ink hover:bg-surface-2">
+                Today
               </Link>
-              <Link href="/plan" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Plan
+              <Link href="/practice" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                Practice
               </Link>
               <Link href="/progress" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Progress
-              </Link>
-              <Link href="/skills" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Skills
               </Link>
               <Link href="/words" className="flex items-center rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
                 Words
@@ -60,24 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <NavDue />
                 </Suspense>
               </Link>
-              <Link href="/lessons" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Lessons
-              </Link>
-              <Link href="/practice/speed" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Speed
-              </Link>
-              <Link href="/mock" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Mock test
-              </Link>
-              <Link href="/passages" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Passages
-              </Link>
-              <Link href="/library" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Library
-              </Link>
-              <Link href="/mistakes" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                My mistakes
-              </Link>
+              <NavMore />
             </div>
           </nav>
         </header>

@@ -17,7 +17,21 @@ import { QuestionGroupPractice } from "./question-inputs";
 /** Longest gap between two interactions that still counts as time spent on a question. */
 const MAX_INTERACTION_GAP_MS = 5 * 60 * 1000;
 
-export function PracticeSession({ passage }: { passage: PublicPassage }) {
+/** Used by the coach (transfer passage, weekly checkpoint): its own submit, a server-side start time and a time limit. */
+export type CoachedPassage = {
+  submit: (payload: { responses: Record<number, ItemResponse>; confidence: Record<number, Confidence>; timeMs: Record<number, number> }) => Promise<AttemptResult>;
+  /** When the stage started (server clock), so a reload keeps the same timer. */
+  startedAt: number;
+  /** Submit automatically when this much time has passed. */
+  timeLimitMs?: number;
+  /** "after": the tutor appears only once the passage is submitted (the passage is a test of transfer). */
+  tutor: "always" | "after";
+  label: string;
+  continueLabel: string;
+  onContinue: () => void;
+};
+
+export function PracticeSession({ passage, coach }: { passage: PublicPassage; coach?: CoachedPassage }) {
   const [responses, setResponses] = useState<Record<number, ItemResponse>>({});
   const [confidence, setConfidence] = useState<Record<number, Confidence>>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -33,15 +47,20 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
   const lastInteraction = useRef<number | null>(null);
   const timeMs = useRef<Record<number, number>>({});
 
-  // Timer starts once the page is on screen.
+  // Timer starts once the page is on screen (or when the coach stage began).
   useEffect(() => {
-    startedAt.current = Date.now();
+    startedAt.current = coach?.startedAt ?? Date.now();
     lastInteraction.current = startedAt.current;
-    const id = setInterval(() => {
+    const tick = () => {
       if (startedAt.current) setElapsed(Date.now() - startedAt.current);
-    }, 1000);
-    return () => clearInterval(id);
-  }, []);
+    };
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, [coach?.startedAt]);
 
   const items = useMemo(
     () =>
@@ -75,21 +94,23 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
     setConfidence((c) => ({ ...c, [n]: value }));
   }, []);
 
-  const submit = () => {
-    if (unanswered > 0 && !confirming) {
+  const submit = (force = false) => {
+    if (unanswered > 0 && !confirming && !force) {
       setConfirming(true);
       return;
     }
     setError(null);
     startTransition(async () => {
       try {
-        const res = await submitAttemptAction({
-          slug: passage.slug,
-          responses,
-          confidence,
-          timeMs: timeMs.current,
-          startedAt: startedAt.current ?? Date.now(),
-        });
+        const res = coach
+          ? await coach.submit({ responses, confidence, timeMs: timeMs.current })
+          : await submitAttemptAction({
+              slug: passage.slug,
+              responses,
+              confidence,
+              timeMs: timeMs.current,
+              startedAt: startedAt.current ?? Date.now(),
+            });
         setTimeSnapshot({ ...timeMs.current });
         setResult(res);
         setConfirming(false);
@@ -99,6 +120,17 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
       }
     });
   };
+
+  // Timed coach passages submit themselves when the time is up (answers so far are kept).
+  const limit = coach?.timeLimitMs;
+  const timeUp = limit !== undefined && elapsed >= limit;
+  const autoSubmitted = useRef(false);
+  useEffect(() => {
+    if (timeUp && !result && !pending && !autoSubmitted.current) {
+      autoSubmitted.current = true;
+      submit(true);
+    }
+  });
 
   const reset = () => {
     setResponses({});
@@ -122,19 +154,31 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
       {/* Session bar */}
       <div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link href="/passages" className="text-sm text-muted hover:text-accent">
-            ← Passages
-          </Link>
+          {coach ? (
+            <span className="text-sm font-medium text-accent-strong">{coach.label}</span>
+          ) : (
+            <Link href="/passages" className="text-sm text-muted hover:text-accent">
+              ← Passages
+            </Link>
+          )}
           <span className="font-mono text-sm tabular-nums text-ink" aria-label="Time elapsed">
             ⏱ {formatDuration(result ? result.durationMs : elapsed)}
-            <span className={!result && elapsed > PASSAGE_TARGET_MS ? "text-danger" : "text-muted"}> / {formatDuration(PASSAGE_TARGET_MS)}</span>
+            <span className={!result && elapsed > (limit ?? PASSAGE_TARGET_MS) ? "text-danger" : "text-muted"}> / {formatDuration(limit ?? PASSAGE_TARGET_MS)}</span>
           </span>
           <span className="text-sm text-muted">
             {answeredCount}/{items.length} answered
           </span>
           <div className="ml-auto flex items-center gap-2">
             {error && <span className="text-sm text-danger">{error}</span>}
-            {result ? (
+            {result && coach ? (
+              <button
+                type="button"
+                onClick={coach.onContinue}
+                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong"
+              >
+                {coach.continueLabel}
+              </button>
+            ) : result ? (
               <button
                 type="button"
                 onClick={reset}
@@ -145,7 +189,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
             ) : (
               <button
                 type="button"
-                onClick={submit}
+                onClick={() => submit()}
                 disabled={pending}
                 className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
               >
@@ -187,6 +231,7 @@ export function PracticeSession({ passage }: { passage: PublicPassage }) {
               key={g.items[0].number}
               group={g}
               tutorSlug={passage.slug}
+              tutorFor={coach?.tutor === "after" ? () => result !== null : undefined}
               paragraphLabels={passage.paragraphs.map((p) => p.label)}
               responses={responses}
               confidence={confidence}

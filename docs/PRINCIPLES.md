@@ -24,6 +24,7 @@ Kural: Uygulamadaki her etkinlik yüksek ya da orta etkili bir tekniğe dayanmal
 | Keyif için okuma kütüphanesi | Kapsamlı okuma (Jeon & Day 2016): bol, kolay metin | ✅ Amacı ezber değil okuma miktarı ve akıcılık |
 | AI öğretmen | Sokratik sorgulama ve "neden" açıklaması (ayrıntılı sorgulama) | ✅ Cevabı teslimden önce söylemiyor, bu sunucuda denetleniyor |
 | Çalışma planı | Aralıklı, kısa günlük oturumlar ve karışık odak | ✅ |
+| Günlük koçlu oturum (Aşama 9) | Zayıf noktaya yönelik pratik (Ericsson 1993), istenen zorluk (%70–85 başarı; Bjork 1994), kendi hatasından çözülmüş örnek, yanlıştan sonra kendine açıklama, aktarım pasajı, geri çağırma ile tekrar | ✅ Aşağıdaki kontrole bak |
 | Vurgulama ve not aracı | Düşük etkili teknik | ⚠️ Yalnızca araç: gerçek sınavın bilgisayar arayüzünde de var. Hiçbir ekran "vurgula ve çalış" demiyor; vurgudan sonra her zaman soru geliyor. |
 
 ## Bu kontrolde bulunan ve düzeltilen sorunlar
@@ -42,3 +43,16 @@ Kural: Uygulamadaki her etkinlik yüksek ya da orta etkili bir tekniğe dayanmal
 ## Sürdürmek için
 
 Yeni bir özellik eklemeden önce şu soruyu sor: "Bu etkinlikte öğrenci bir şeyi hafızasından çıkarıyor mu, aralıklı tekrar ediyor mu, ya da nedenini açıklıyor mu?" Cevap hayırsa ve etkinlik yalnızca okumak, vurgulamak ya da özetlemekse eklenmemeli ya da bir geri çağırma adımıyla birleştirilmeli.
+
+## Aşama 9 kontrolü: günlük koçlu oturum (2026-12-02)
+
+Soru: "Bu oturum öğrenciye gerçekten bir şey katıyor mu, yoksa yalnızca 20 dakika mı geçirtiyor?"
+
+- **Tek hedef, veriden:** Hedef, kayıtlı cevaplardan seçiliyor; son cevaplar daha ağır basıyor ve en az 3 cevap gerekiyor. Gerekçe sade bir cümleyle gösteriliyor. Rastgele karışık içerik yok.
+- **Öğretim, öğrencinin kendi hatasından:** Oturum genel bir anlatımla değil, öğrencinin eski yanlış cevabı, kanıt cümlesi ve stratejiyle başlıyor (çözülmüş örnek). Bu adım pasif okuma değil, hemen ardından pratik geliyor.
+- **İstenen zorluk:** Pratik seviyenin bir adım üstünde başlıyor. Set başarısı %85'in üstündeyse bir sonraki set zorlaşıyor, %70'in altındaysa kolaylaşıyor. Amaç %95 başarıyla "iyi hissettirmek" değil.
+- **Önce kendine açıklama, sonra yardım:** Yanlış cevaptan sonra öğrenci kendi açıklamasını yazmadan öğretmen açılmıyor ve bir sonraki sete geçilemiyor. Hedefli pratikte cevaptan önce öğretmen yok; aktarım pasajında ve haftalık kontrolde öğretmen yalnızca teslimden sonra açılıyor.
+- **Aktarım:** Her oturum, hedef tipi içeren 20 dakikalık tam bir pasajla bitiyor. Öğrenilen şey sınav koşulunda deneniyor.
+- **Geri çağırma:** Tekrar bloğunda kelimeler (öğrencinin okuduğu pasajlardan, önce hatırla sonra bak) ve günü gelen hatalar (yeniden cevapla) var. Cevabı yeniden okumak yok.
+- **Dürüst ölçüm:** Özet yalnızca kayıtlı cevaplardan hesaplanıyor (önce/sonra). "Değişmedi", "düştü" ve "karar vermek için çok az cevap" durumları da açıkça söyleniyor; sebep uydurulmuyor. Haftalık zamanlı kontrol eğilimi gösteriyor; iki kontrol arasında gelişme yoksa koç planı değiştiriyor (yeni odak, bir adım kolay) ve bunu söylüyor.
+- **Ödül ölçülen gelişmeye bağlı:** İlerleme sayfasındaki rozetler artık yalnızca ölçülen gelişmeyle kazanılıyor: bir odak beceride ölçülen artış, %85 üstü set, önceki kontrolü geçme, seviye atlama. Katılım rozetleri ("5 gün çalıştın", "100 soru") ve "X gün üst üste" gösterimi kaldırıldı. Çalışma ritmi takvimi bilgi olarak duruyor; ceza veya ödül yok.

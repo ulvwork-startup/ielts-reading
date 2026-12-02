@@ -72,12 +72,66 @@ async function ProgressContent() {
         </section>
       </div>
 
+      <section className="rounded-xl border border-line bg-surface p-5" data-testid="coach-progress">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-semibold text-ink">Measured progress</h2>
+          <Link href="/today" className="text-sm text-accent hover:underline">
+            Today&apos;s session
+          </Link>
+        </div>
+        <div className="mt-3 grid gap-6 lg:grid-cols-2">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Weekly checkpoints</h3>
+            {d.coach.checkpoints.length ? (
+              <ol className="mt-2 space-y-1.5 text-sm" data-testid="checkpoint-list">
+                {d.coach.checkpoints.map((c, i) => {
+                  const prev = d.coach.checkpoints[i - 1];
+                  const acc = Math.round((c.correct / Math.max(1, c.total)) * 100);
+                  const delta = prev ? acc - Math.round((prev.correct / Math.max(1, prev.total)) * 100) : null;
+                  return (
+                    <li key={c.date} className="flex items-center gap-3">
+                      <span className="w-24 text-muted">{c.date.slice(0, 10)}</span>
+                      <span className="w-20 text-muted">Band {c.band.toFixed(1)}</span>
+                      <span className="flex-1">
+                        <span className="block h-2 rounded bg-surface-2">
+                          <span className="block h-2 rounded bg-accent" style={{ width: `${acc}%` }} />
+                        </span>
+                      </span>
+                      <span className="w-24 text-right tabular-nums text-ink">
+                        {c.correct}/{c.total}
+                        {delta !== null && <span className={delta > 0 ? "text-success" : "text-muted"}> {delta > 0 ? `+${delta}` : delta}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <p className="mt-2 text-sm text-muted">The first timed checkpoint comes after two daily sessions.</p>
+            )}
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Recent sessions</h3>
+            {d.coach.sessions.length ? (
+              <ul className="mt-2 space-y-2 text-sm" data-testid="session-list">
+                {d.coach.sessions.map((x) => (
+                  <li key={x.date}>
+                    <span className="text-muted">{x.date.slice(0, 10)} · </span>
+                    <span className="text-ink">{x.line}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-muted">No coached sessions yet.</p>
+            )}
+          </div>
+        </div>
+      </section>
+
       <section className="rounded-xl border border-line bg-surface p-5" data-testid="streak">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-semibold text-ink">Practice rhythm</h2>
           <p className="text-sm text-ink">
             <span data-testid="streak-week">{d.streak.thisWeek} of the last 7 days</span>
-            {d.streak.current > 1 && <span className="text-muted"> · {d.streak.current} days in a row</span>}
           </p>
         </div>
         <ol className="mt-3 flex gap-1.5" aria-label="Last 14 days">
@@ -91,6 +145,7 @@ async function ProgressContent() {
           ))}
         </ol>
         <p className="mt-2 text-xs text-muted">A little most days beats a lot once a week. Missing a day is fine: just pick up again tomorrow.</p>
+        <p className="mt-4 text-xs text-muted">Milestones are earned by measured improvement, not by how many days you log in.</p>
         <ul className="mt-4 flex flex-wrap gap-2" data-testid="badges">
           {d.badges.map((b) => (
             <li key={b.key} className={`rounded-full border px-3 py-1 text-xs ${b.earned ? "border-accent bg-accent-soft text-accent-strong" : "border-line text-muted"}`}>

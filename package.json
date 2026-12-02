@@ -18,7 +18,8 @@
     "content:report": "tsx scripts/generate-bank.ts --report",
     "content:reprofile": "tsx scripts/reprofile.ts",
     "content:export": "tsx scripts/export-bank.ts",
-    "irt:calibrate": "tsx scripts/calibrate.ts"
+    "irt:calibrate": "tsx scripts/calibrate.ts",
+    "demo:seed": "tsx scripts/seed-demo.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

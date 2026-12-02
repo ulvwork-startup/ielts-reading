@@ -31,7 +31,10 @@ async function runPlacement(page: Page, mode: "correct" | "blank") {
 
 test("before placement the path asks for the test", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Find your level (15 min)" })).toBeVisible();
+  await expect(page.getByTestId("home-start")).toContainText("First, a 15-minute placement test");
+  // A new learner pressing the one home button goes to the placement test first.
+  await page.getByRole("button", { name: "Start today's session" }).click();
+  await expect(page).toHaveURL(/\/placement$/);
   await page.goto("/path");
   await expect(page.getByTestId("path-unplaced")).toBeVisible();
 });

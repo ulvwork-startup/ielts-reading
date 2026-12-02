@@ -2,7 +2,9 @@ import { and, desc, eq, gte } from "drizzle-orm";
 import { buildPlan, DAILY_MINUTES, dayKey, streakOf, type DailyMinutes, type StudyPlan } from "../lib/plan/plan";
 import type { Skill } from "../lib/content/schema";
 import type { Db } from "./client";
+import { checkpointsOf, sessionHistory } from "./coach";
 import { getLevel, getSkillMap } from "./progress";
+import { startingLevel } from "../lib/progress/levels";
 import { answers, attempts, mockTests, placementTests, speedRecords, studyPlans, users, vocabCards, vocabReviews } from "./schema";
 import { dueCount } from "./vocab";
 
@@ -66,6 +68,11 @@ export type Dashboard = {
   activity: { date: string; active: boolean }[];
   totals: { questions: number; mocks: number; words: number };
   badges: { key: string; label: string; earned: boolean }[];
+  /** Coached sessions and weekly checkpoints (feature 25). */
+  coach: {
+    sessions: { date: string; target: string | null; verdict: string | null; line: string | null }[];
+    checkpoints: { date: string; correct: number; total: number; band: number }[];
+  };
 };
 
 export async function dashboard(db: Db, userId: string, now = new Date()): Promise<Dashboard> {
@@ -107,6 +114,11 @@ export async function dashboard(db: Db, userId: string, now = new Date()): Promi
   ]);
   const totals = { questions: answered.length, mocks: mocks.length, words: words.length };
 
+  const [sessions, checkpoints] = await Promise.all([sessionHistory(db, userId, 30), checkpointsOf(db, userId)]);
+  const daily = sessions.filter((s) => s.kind === "daily" && s.summary?.session);
+  const firstPlacement = placements.filter((p) => p.at && p.band !== null).sort((a, b) => a.at!.getTime() - b.at!.getTime())[0];
+  const accOf = (c: { correct: number; total: number }) => c.correct / Math.max(1, c.total);
+
   return {
     level,
     targetBand: user[0]?.target ?? null,
@@ -115,12 +127,33 @@ export async function dashboard(db: Db, userId: string, now = new Date()): Promi
     streak,
     activity,
     totals,
-    // A few milestones, no pressure: nothing is lost by missing a day.
+    // Earned only by measured improvement, never by attendance (feature 25; docs/PRINCIPLES.md).
     badges: [
-      { key: "placed", label: "Found your level", earned: placements.length > 0 },
-      { key: "q100", label: "100 questions answered", earned: totals.questions >= 100 },
-      { key: "mock", label: "First full mock test", earned: totals.mocks > 0 },
-      { key: "week", label: "Studied on 5 days in a week", earned: streak.thisWeek >= 5 },
+      { key: "focus-up", label: "Raised a focus skill (measured)", earned: daily.some((s) => s.summary!.session!.verdict === "improved") },
+      {
+        key: "focus-cleared",
+        label: "Cleared a focus at 85%+",
+        earned: daily.some((s) => {
+          const p = s.summary!.practice;
+          const t = p.reduce((n, r) => n + r.total, 0);
+          return t > 0 && p.reduce((n, r) => n + r.correct, 0) / t >= 0.85;
+        }),
+      },
+      {
+        key: "checkpoint-up",
+        label: "Beat your last checkpoint",
+        earned: checkpoints.some((c, i) => i > 0 && (accOf(c) > accOf(checkpoints[i - 1]) || c.band > checkpoints[i - 1].band)),
+      },
+      { key: "level-up", label: "Moved up a level", earned: !!firstPlacement && level !== null && level > startingLevel(firstPlacement.band!) },
     ],
+    coach: {
+      sessions: daily.slice(0, 7).map((s) => ({
+        date: (s.finishedAt ?? new Date()).toISOString(),
+        target: s.target,
+        verdict: s.summary!.session!.verdict,
+        line: s.summary!.session!.lines[0] ?? null,
+      })),
+      checkpoints: checkpoints.map((c) => ({ date: new Date(c.at).toISOString(), correct: c.correct, total: c.total, band: c.band })),
+    },
   };
 }

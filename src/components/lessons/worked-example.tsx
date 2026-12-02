@@ -19,10 +19,12 @@ export function WorkedExample({
   passage,
   group,
   onDone,
+  doneLabel = "I've studied the example: start guided practice",
 }: {
   passage: ExamplePassage;
   group: QuestionGroup;
   onDone: () => void;
+  doneLabel?: string;
 }) {
   const [open, setOpen] = useState<number>(group.items[0].number);
   const [pending, startTransition] = useTransition();
@@ -102,7 +104,7 @@ export function WorkedExample({
           }
           className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
         >
-          I&apos;ve studied the example: start guided practice
+          {doneLabel}
         </button>
       </div>
     </div>
