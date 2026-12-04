@@ -19,7 +19,8 @@
     "content:reprofile": "tsx scripts/reprofile.ts",
     "content:export": "tsx scripts/export-bank.ts",
     "irt:calibrate": "tsx scripts/calibrate.ts",
-    "demo:seed": "tsx scripts/seed-demo.ts"
+    "demo:seed": "tsx scripts/seed-demo.ts",
+    "auth:set-password": "tsx scripts/set-password.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

@@ -4,11 +4,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
-import { classAnalytics, DEFAULT_ASSIGNMENT_MINUTES, listTeacherClasses } from "@/db/classes";
-import { listPassages } from "@/db/content";
+import { classAnalytics, listTeacherClasses } from "@/db/classes";
 import { requireTeacher } from "@/lib/auth/session";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES, type QuestionType } from "@/lib/content/schema";
-import { startAssignmentAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Class" };
 
@@ -34,7 +32,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
   // classAnalytics returns null unless this teacher owns the class.
   const data = Number.isInteger(id) ? await classAnalytics(db, teacher.id, id) : null;
   if (!data) notFound();
-  const [passages, summaries] = await Promise.all([listPassages(db), listTeacherClasses(db, teacher.id)]);
+  const summaries = await listTeacherClasses(db, teacher.id);
   const open = summaries.find((c) => c.id === id)?.openAssignmentId ?? null;
   const nameOf = new Map(data.students.map((s) => [s.userId, s.name]));
   const typesSeen = QUESTION_TYPES.filter((t) => data.students.some((s) => s.mastery[t] !== undefined));
@@ -57,45 +55,28 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
         </div>
       </div>
 
-      <section className="mt-8 rounded-xl border border-line bg-surface p-5" aria-label="Start a reading">
-        <h2 className="font-semibold text-ink">Start a reading in class</h2>
-        {open ? (
-          <p className="mt-2 text-sm">
-            A reading is running.{" "}
-            <Link href={`/teach/live/${open}`} className="font-medium text-accent hover:underline">
+      <section className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5" aria-label="Class reading">
+        <div>
+          <h2 className="font-semibold text-ink">{open ? "A reading is running" : "Reading in class"}</h2>
+          <p className="mt-1 text-sm text-muted">
+            {open
+              ? "Watch who is on which question and who leaves the app."
+              : "Choose a passage and the time. It opens at once for every student; answers stay on the server until they submit."}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {open && (
+            <Link href={`/teach/live/${open}`} className="rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong">
               Open the live view
             </Link>
-          </p>
-        ) : (
-          <p className="mt-1 text-sm text-muted">Students see it at once under My classes. Answers stay on the server until they submit.</p>
-        )}
-        <form action={startAssignmentAction} className="mt-3 flex flex-wrap items-end gap-2">
-          <input type="hidden" name="classId" value={data.id} />
-          <label className="text-sm font-medium text-ink">
-            Passage
-            <select name="slug" required className="mt-1 block max-w-md rounded-lg border border-line bg-surface px-3 py-2 text-ink">
-              {passages.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  Band {p.difficulty.toFixed(1)} · {p.title} ({p.questionCount} q)
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm font-medium text-ink">
-            Minutes
-            <input
-              name="minutes"
-              type="number"
-              min={5}
-              max={90}
-              defaultValue={DEFAULT_ASSIGNMENT_MINUTES}
-              className="mt-1 block w-24 rounded-lg border border-line bg-surface px-3 py-2 text-ink"
-            />
-          </label>
-          <button type="submit" className="rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong">
-            {open ? "Start a new reading" : "Start reading"}
-          </button>
-        </form>
+          )}
+          <Link
+            href={`/teach/classes/${data.id}/start`}
+            className={open ? "rounded-lg border border-line px-4 py-2 font-medium text-ink hover:border-accent" : "rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong"}
+          >
+            {open ? "Start a new reading" : "Start a reading"}
+          </Link>
+        </div>
       </section>
 
       <section className="mt-8" aria-label="Skills by student">

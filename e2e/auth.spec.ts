@@ -6,22 +6,40 @@ test.use({ storageState: { cookies: [], origins: [] } });
 test("sign up, sign out, sign in again (wrong password refused)", async ({ page }) => {
   await signUp(page, { name: "Deniz", email: "deniz@e2e.test", role: "student" });
 
+  // Already signed in: sign-up and sign-in say so instead of silently switching accounts.
+  await page.goto("/signup");
+  await expect(page.getByTestId("signed-in-notice")).toContainText("Deniz");
+  await expect(page.getByTestId("signed-in-notice")).toContainText("student account");
+
   // Sign out from the account menu: back to the sign-in page, and protected pages redirect there.
   await page.getByTestId("user-menu").locator("summary").click();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await expect(page).toHaveURL(/\/login/);
   await expect(page.getByTestId("user-menu")).toHaveCount(0);
   await page.goto("/progress");
   await expect(page).toHaveURL(/\/login\?next=%2Fprogress/);
 
-  // A wrong password is refused with a message.
+  // Signing up again with the same email points to sign-in.
+  await page.goto("/signup");
+  await page.getByLabel("Name").fill("Deniz");
   await page.getByLabel("Email").fill("deniz@e2e.test");
-  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "already exists" })).toBeVisible();
+  await page.getByRole("link", { name: "Go to sign in" }).click();
+  await expect(page).toHaveURL(/\/login/);
+  await page.goto("/progress");
+
+  // A wrong password is refused with a message, and Show password reveals what was typed.
+  await page.getByLabel("Email").fill("deniz@e2e.test");
+  await page.getByLabel("Password", { exact: true }).fill("not-the-password");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: /invalid/i })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Email or password is wrong" })).toBeVisible();
+  await page.getByLabel("Show password").check();
+  await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "text");
 
   // The right one signs in and returns to the page the learner was heading to.
-  await page.getByLabel("Password").fill(E2E_PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/progress$/);
   await expect(page.getByTestId("user-menu")).toContainText("Deniz");

@@ -387,8 +387,10 @@ export type LiveView = {
   assignmentId: number;
   classId: number;
   className: string;
+  code: string;
   title: string;
   slug: string;
+  band: number;
   status: "open" | "closed";
   startedAt: number;
   timeLimitMs: number;
@@ -403,7 +405,10 @@ export async function liveView(db: Db, teacherId: string, assignmentId: number, 
   const row = await ownedAssignment(db, teacherId, assignmentId);
   if (!row) return null;
   const { a, c } = row;
-  const [passage] = await db.select({ slug: passages.slug, title: passages.title }).from(passages).where(eq(passages.id, a.passageId));
+  const [passage] = await db
+    .select({ slug: passages.slug, title: passages.title, band: passages.difficulty })
+    .from(passages)
+    .where(eq(passages.id, a.passageId));
   const qs = await db
     .select({ id: questions.id })
     .from(questions)
@@ -432,8 +437,10 @@ export async function liveView(db: Db, teacherId: string, assignmentId: number, 
     assignmentId: a.id,
     classId: c.id,
     className: c.name,
+    code: c.code,
     title: passage.title,
     slug: passage.slug,
+    band: passage.band,
     status: a.status,
     startedAt: a.startedAt.getTime(),
     timeLimitMs: a.timeLimitMs,

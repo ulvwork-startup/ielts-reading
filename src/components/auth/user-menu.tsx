@@ -22,7 +22,9 @@ export function UserMenu({ name, role }: { name: string; role: "student" | "teac
           {name.slice(0, 1).toUpperCase()}
         </span>
         <span className="max-w-28 truncate">{name}</span>
-        {role === "teacher" && <span className="rounded bg-surface-2 px-1.5 py-0.5 text-xs">Teacher</span>}
+        <span className={`rounded px-1.5 py-0.5 text-xs ${role === "teacher" ? "bg-accent-soft text-accent-strong" : "bg-surface-2"}`} data-testid="role-badge">
+          {role === "teacher" ? "Teacher" : "Student"}
+        </span>
       </summary>
       <ul className="absolute right-0 z-40 mt-1 w-52 rounded-lg border border-line bg-surface p-1 shadow-lg" aria-label="Account">
         {links.map((l) => (

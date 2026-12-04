@@ -79,7 +79,7 @@ export async function signUp(page: Page, u: { name: string; email: string; role:
   if (u.role === "teacher") await page.getByText("Teacher", { exact: true }).click();
   await page.getByLabel("Name").fill(u.name);
   await page.getByLabel("Email").fill(u.email);
-  await page.getByLabel("Password").fill(E2E_PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByTestId("user-menu")).toContainText(u.name);
 }

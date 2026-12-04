@@ -57,6 +57,21 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
         <span className={`ml-auto text-xs ${error ? "text-danger" : "text-muted"}`}>{error ? "Connection lost, retrying…" : "Updates every few seconds"}</span>
       </div>
 
+      {view.status === "open" && view.students.length === 0 && (
+        <div className="mt-4 rounded-xl border border-accent bg-accent-soft p-6 text-center" data-testid="live-empty">
+          <p className="font-semibold text-ink">No students in this class yet</p>
+          <p className="mt-1 text-sm text-muted">Students join under My classes with this code. The reading appears for them at once.</p>
+          <p className="mt-3 font-mono text-4xl font-semibold tracking-[0.3em] text-ink">{view.code}</p>
+        </div>
+      )}
+      {view.status === "open" && view.students.length > 0 && (counts.not_started ?? 0) === view.students.length && (
+        <p className="mt-4 rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted" data-testid="live-waiting">
+          Waiting for students to open the reading: it is on their home page and under My classes. Class code{" "}
+          <strong className="font-mono tracking-widest text-ink">{view.code}</strong>.
+        </p>
+      )}
+
+      {view.students.length > 0 && (
       <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-sm" data-testid="live-table">
           <thead>
@@ -107,6 +122,7 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
           </tbody>
         </table>
       </div>
+      )}
       <p className="mt-2 text-xs text-muted">
         “Left the app” is reliable: the reading page was hidden (another tab or app, home screen, screen off). *“Focus
         lost” is only a hint: the page stayed visible but lost focus, which an assistant overlay causes, but so can a

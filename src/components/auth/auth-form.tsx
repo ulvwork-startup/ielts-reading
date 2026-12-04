@@ -10,7 +10,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [role, setRole] = useState<"student" | "teacher">("student");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ text: string; signIn?: boolean } | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const [pending, start] = useTransition();
 
   const onSubmit = (form: FormData) => {
@@ -23,7 +24,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           ? await authClient.signUp.email({ name: String(form.get("name") ?? "").trim(), email, password, role })
           : await authClient.signIn.email({ email, password });
       if (res.error) {
-        setError(res.error.message ?? "Something went wrong. Try again.");
+        const code = res.error.code ?? "";
+        if (code.startsWith("USER_ALREADY_EXISTS"))
+          setError({ text: "An account with this email already exists. Sign in instead.", signIn: true });
+        else if (code === "INVALID_EMAIL_OR_PASSWORD")
+          setError({ text: "Email or password is wrong. Check the password (tap Show to see it)." });
+        else setError({ text: res.error.message ?? "Something went wrong. Try again." });
         return;
       }
       // Full page load, not router.replace: the client router may hold a cached redirect to /login.
@@ -71,16 +77,25 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         Password
         <input
           name="password"
-          type="password"
+          type={showPassword ? "text" : "password"}
           required
           minLength={8}
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           className={field}
         />
       </label>
+      <label className="flex items-center gap-2 text-sm text-muted">
+        <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} />
+        Show password
+      </label>
       {error && (
         <p className="text-sm text-danger" role="alert">
-          {error}
+          {error.text}{" "}
+          {error.signIn && (
+            <Link href={`/login${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium underline">
+              Go to sign in
+            </Link>
+          )}
         </p>
       )}
       <button
@@ -116,7 +131,7 @@ function safeNext(value: string | null): string {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
 }
 
-export function SignOutButton() {
+export function SignOutButton({ className, label = "Sign out" }: { className?: string; label?: string }) {
   const [pending, start] = useTransition();
   return (
     <button
@@ -129,9 +144,9 @@ export function SignOutButton() {
           window.location.replace("/login");
         })
       }
-      className="block w-full rounded-md px-3 py-1.5 text-left text-muted hover:bg-surface-2 hover:text-ink"
+      className={className ?? "block w-full rounded-md px-3 py-1.5 text-left text-muted hover:bg-surface-2 hover:text-ink"}
     >
-      Sign out
+      {label}
     </button>
   );
 }

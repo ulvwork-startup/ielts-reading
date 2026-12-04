@@ -37,6 +37,10 @@ async function Live({ params }: { params: PageProps<"/teach/live/[id]">["params"
         <div>
           <p className="text-sm font-medium text-accent">{view.status === "open" ? "Live class reading" : "Class reading (closed)"}</p>
           <h1 className="font-reading text-3xl font-semibold text-ink">{view.title}</h1>
+          <p className="mt-1 text-sm text-muted">
+            Band {view.band.toFixed(1)} · {view.totalQuestions} questions · {Math.round(view.timeLimitMs / 60_000)} minutes · class code{" "}
+            <span className="font-mono tracking-widest text-ink">{view.code}</span>
+          </p>
         </div>
         {view.status === "open" && (
           <form action={closeAssignmentAction}>

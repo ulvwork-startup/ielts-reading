@@ -63,6 +63,8 @@ test("teacher runs a live class reading and sees each student's results", async 
   await expect(teacher.page.getByRole("heading", { name: "Monday B2" })).toBeVisible();
   const code = (await teacher.page.getByTestId("class-code").textContent())!.trim();
   const classUrl = teacher.page.url();
+  await teacher.page.getByRole("link", { name: "Start a reading" }).click();
+  await expect(teacher.page.getByTestId("no-students-warning")).toContainText(code);
 
   // 2. Two students join with the code (typed in lower case with a space).
   const ali = await make({ name: "Ali", email: "ali@e2e.test", role: "student" });
@@ -76,8 +78,13 @@ test("teacher runs a live class reading and sees each student's results", async 
 
   // 3. Teacher starts the reading; the live view opens.
   await teacher.page.goto(classUrl);
-  await teacher.page.getByLabel("Passage").selectOption(passage.slug);
-  await teacher.page.getByRole("button", { name: "Start reading" }).click();
+  await teacher.page.getByRole("link", { name: "Start a reading" }).click();
+  await expect(teacher.page.getByRole("heading", { name: "Start a reading" })).toBeVisible();
+  await expect(teacher.page.getByRole("button", { name: "Start reading for the class" })).toBeDisabled();
+  await teacher.page.getByRole("combobox", { name: "Band" }).selectOption(String(passage.difficulty));
+  await teacher.page.getByRole("radiogroup", { name: "Passage" }).getByText(passage.title).click();
+  await expect(teacher.page.getByTestId("chosen-passage")).toContainText(passage.title);
+  await teacher.page.getByRole("button", { name: "Start reading for the class" }).click();
   await expect(teacher.page).toHaveURL(/\/teach\/live\/\d+$/);
   const assignmentId = Number(teacher.page.url().split("/").pop());
   const row = (name: string) => teacher.page.getByTestId(`live-row-${name}`);
@@ -134,6 +141,11 @@ test("teacher runs a live class reading and sees each student's results", async 
   await expect(bea.page).toHaveURL(/\/$/);
   await bea.page.goto(studentUrl);
   await expect(bea.page).toHaveURL(/\/$/);
+  await bea.page.goto(`${classUrl}/start`);
+  await expect(bea.page).toHaveURL(/\/$/);
+  await bea.page.goto("/teach");
+  await expect(bea.page).toHaveURL(/\/$/);
+  await expect(bea.page.getByTestId("role-badge")).toHaveText("Student");
   expect((await bea.context.request.get(`/api/teach/live/${assignmentId}`)).status()).toBe(404);
   // Another teacher can't see this class, its students or its live view.
   const other = await make({ name: "Mr Demir", email: "demir@e2e.test", role: "teacher" });
@@ -141,6 +153,7 @@ test("teacher runs a live class reading and sees each student's results", async 
   await expectHidden(other.page, classUrl, secrets);
   await expectHidden(other.page, studentUrl, secrets);
   await expectHidden(other.page, `/teach/live/${assignmentId}`, secrets);
+  await expectHidden(other.page, `${classUrl}/start`, ["Monday B2", code]);
   expect((await other.context.request.get(`/api/teach/live/${assignmentId}`)).status()).toBe(404);
   // A student outside the class can't open the reading or send signals for it.
   const cem = await make({ name: "Cem", email: "cem@e2e.test", role: "student" });

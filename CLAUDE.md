@@ -32,6 +32,7 @@
 - E2E tests: `npm run test:e2e` (recreates `data/e2e.db` with seed + bank each run, builds, serves on :3100, uses the Windows Edge browser; `PW_CHANNEL=chromium` to use Playwright's Chromium). `e2e/auth.setup.ts` signs up one learner first; specs run signed in as that learner unless they open their own contexts (`e2e/classroom.spec.ts`).
 - Check OpenRouter key + models: `node --env-file=.env.local scripts/check-openrouter.mjs`
 - Rebuild the dictionary from the Open English WordNet JSON release: `npx tsx scripts/build-dictionary.ts <unzipped folder>` (after the bank changes, so new passage words are covered)
+- Forgotten password (no email reset yet): `npm run auth:set-password -- <email> <new password>` (uses `DATABASE_URL`, default `data/local.db`; signs the account out everywhere).
 - Recalibrate IRT item difficulties from stored answers: `npm run irt:calibrate` (`-- --min N` answers per item, default 3)
 - Hackathon demo: `npm run demo:seed` (recreates `data/demo.db`: learner with two weeks of history, backdated, plus a teacher with a class and one finished class reading; local demo accounts in `docs/DEMO.md`), then `npm run build` and the `web-demo` launch config (port 3300). Flow: `docs/DEMO.md`.
 - Browser checks without touching `local.db`: copy a DB to `data/preview.db`, then either `web-dev-preview-db` (next dev on :3000; stop any other `next dev` first) or, when another `next dev` already runs here, `npm run build` + `web-build-preview-db` (`next start -p 3200`, `DATABASE_URL=file:data/preview.db`).

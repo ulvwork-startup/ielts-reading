@@ -4,6 +4,7 @@ import path from "node:path";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { beesInTheCity } from "@/content/seed/bees-in-the-city";
+import { setPassword } from "@/lib/auth/admin";
 import { createAuth, type Auth } from "@/lib/auth/auth";
 import { LEGACY_USER_ID } from "./accounts";
 import {
@@ -71,6 +72,20 @@ describe("accounts", () => {
     expect(me).toMatchObject({ level: 5.5, targetBand: 7, role: "student", displayName: "Ada" });
     expect((await db.select().from(attempts).where(eq(attempts.userId, student))).length).toBe(1);
     expect((await db.select().from(attempts).where(eq(attempts.userId, teacher))).length).toBe(0);
+  });
+
+  it("signs in with the right password only; set-password replaces it", async () => {
+    await signUp("Pia", "student");
+    const signIn = (password: string) => auth.api.signInEmail({ body: { email: "pia@example.test", password } });
+    await expect(signIn("test-password-1")).resolves.toMatchObject({ user: { name: "Pia" } });
+    await expect(signIn("wrong-password-1")).rejects.toThrow();
+    // Email is matched case-insensitively.
+    await expect(auth.api.signInEmail({ body: { email: "PIA@example.test", password: "test-password-1" } })).resolves.toBeTruthy();
+    await expect(setPassword(auth, db, "pia@example.test", "short")).rejects.toThrow();
+    await expect(setPassword(auth, db, "nobody@example.test", "long-enough-1")).rejects.toThrow();
+    await setPassword(auth, db, " Pia@example.test ", "brand-new-pass-1");
+    await expect(signIn("test-password-1")).rejects.toThrow();
+    await expect(signIn("brand-new-pass-1")).resolves.toMatchObject({ user: { name: "Pia" } });
   });
 
   it("rejects an unknown role", async () => {
