@@ -1,0 +1,5 @@
+# Vocabulary and paraphrase hunter (features 5, 6, 7)
+
+- Vocabulary (this folder, `src/db/vocab.ts`, `/words`): `lookupWord` (`dictionary.ts`) imports the 2 MB `oewn.json`, so only server code may import it; client components use `grades.ts`, `words.ts` and `dictionary-types.ts`. Tap-a-word sends slug + paragraph + offset; the server cuts the word and sentence from the stored passage. Cards are unique per lemma and keep the first sentence. The review prompt never contains the definition: it comes from `revealCardAction`. FSRS state is the ts-fsrs card JSON (`srs.ts` revives dates).
+- Paraphrase hunter (`paraphrase.ts`, `src/db/paraphrase.ts`): drills are rebuilt from question id + seed on every check, so nothing is stored and the right index never reaches the browser. Items without evidence or whose wording overlaps the evidence by more than `MAX_SHARED` are skipped. Each check updates `skill:paraphrase` mastery.
+- Dictionary rebuild: `npx tsx scripts/build-dictionary.ts <unzipped folder>` (after the bank changes). Source and license: Decisions in the root `CLAUDE.md`.

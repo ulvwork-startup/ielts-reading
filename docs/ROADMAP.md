@@ -3,7 +3,7 @@
 Kurallar:
 - Her aşamanın sonunda uygulama **çalışır durumda** olur; testler geçer ve commit atılır.
 - Her aşama, kullanıcı deneyip onay verdikten sonra kapanır. Onay olmadan bir sonraki aşamaya geçilmez.
-- Özellik numaraları CLAUDE.md'deki "Approved features" listesine göre verilmiştir.
+- Özellik numaraları `docs/FEATURES.md`'deki onaylı özellik listesine göre verilmiştir.
 - Süreler kabaca tahmindir ("oturum" = Claude ile birkaç saatlik çalışma).
 
 Durum: ✅ bitti · 🔄 devam ediyor · ⬜ bekliyor
@@ -148,7 +148,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 9: Koç ve günlük oturum ✅ (onaylandı 2026-12-02, hackathon teslimi 2026-12-10)
+## Aşama 9: Koç ve günlük oturum ✅ (onaylandı 2026-12-02, hackathon teslimi 2026-12-26, 02:00 GMT+4)
 **Sonuç (2026-12-02):**
 - **Tek buton:** Ana sayfada yalnızca "Start today's session" var. Seviye testi yapılmamış kullanıcı önce `/placement` sayfasına gidiyor. Yarım kalmış oturum kaldığı yerden sürüyor (18 saat sonra bırakılmış sayılıyor).
 - **Koç mantığı** (`src/lib/coach/`, saf fonksiyonlar, 16 unit test + 9 veritabanı testi): hedef, son 10 cevapta yakın tarihli olanları daha ağır tartan hata oranıyla seçiliyor (en az 3 cevap gerekiyor). T/F/NG ve Y/N/NG'de karışıklığın adı veriliyor ("You confused NOT GIVEN with FALSE in 6 of your last 10 …"). %85 üstüyle geçilen hedef bir oturum dinleniyor.
@@ -179,14 +179,30 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 - **Menünün sadeleştirilmesi:** öne çıkanlar Bugün, Pratik, İlerleme, Kelimeler. Diğer bölümler (hız, deneme sınavı, kütüphane, beceri haritası) "More" altında. Hiçbir özellik silinmez.
 - **Hackathon sunumu:** hazır demo verisi ve kısa sunum akışı (aç → bugünkü oturum → ölçülen gelişme).
 
-**Takvim:** 1–5 Aralık koç mantığı, oturum ekranı ve menü · 6–7 Aralık uçtan uca test ve düzeltme · 8–9 Aralık demo verisi ve sunum · 10 Aralık teslim.
+**Takvim:** 1–5 Aralık koç mantığı, oturum ekranı ve menü · 6–7 Aralık uçtan uca test ve düzeltme · 8–9 Aralık demo verisi ve sunum · 26 Aralık 02:00 (GMT+4) teslim.
 **Bitti sayılır:** Yeni bir kullanıcı tek butonla teşhisten özete kadar bir oturumu tamamlıyor; ikinci oturumda hedef ve zorluk ilk oturumun sonucuna göre değişiyor; testler geçiyor.
 **Senin kontrolün:** Birkaç gün boyunca her gün bir oturum yapıp gerçekten bir şey öğrenip öğrenmediğini değerlendirmek.
 
 ---
 
+## Aşama 10: Öğretmen ve sınıf modu ⬜
+**Neden (2026-12-04):** Öğretmen sınıfta bir reading verdiğinde öğrenciler hemen yapay zekâyı ya da cevap anahtarını açıyor. Ayrıca öğrenciler hatalarını saklıyor ve öğretmen her öğrencinin gerçek zayıflıklarını göremiyor; itiraf etseler bile her öğrenci için ayrıntılı bir tablo çıkarmak zor.
+**Özellikler:** 26, 27, 28, 29
+
+- Öğretmen hesabı ve sınıf (26): öğretmen sınıf oluşturur, öğrenciler katılır, öğretmen sınıf içinde bir reading atar.
+- Öğretmen analizi (27): her öğrenci ve tüm sınıf için uygulamanın zaten hesapladığı istatistikler (takıldığı sorular, soru tipi ustalığı, güçlü ve zayıf beceriler, hata günlüğü).
+- Canlı izleme (28): atanan reading sırasında her öğrencinin uygulama içindeki durumu (hangi soruda, ilerleme, o soruda geçen süre). Yalnızca uygulama içi hareketler, ekran yayını yok.
+- Uygulamadan çıkma tespiti (29): sekme değiştirme, başka uygulamaya geçme ve ekran kapatma güvenilir şekilde yakalanır. Güç tuşuyla açılan asistan paneli gibi odak kayıpları ise kısmen yakalanır; öğretmene kanıt olarak değil, işaret olarak gösterilir.
+
+**Karar:** Öğrenciler kendi telefonlarını kullanıyor. Web uygulaması cihazı kilitleyemez, bu yüzden ana çözüm tespit + canlı izleme. Cevap anahtarı zaten güvende (cevaplar teslimden önce tarayıcıya hiç gitmiyor).
+**Ön koşul:** Giriş sistemi, çok kullanıcılı veritabanı ve barındırma artık gerekli.
+**Açık:** Hackathon sunumunun merkezi bu mu olacak, öğrencilerin yaş aralığı ne: kullanıcı sonra karar verecek. Gemini panelinin tespiti gerçek telefonda test edilecek.
+
+---
+
 ## Sonra (yayından önce veya sonra)
 - General Training yolu (18)
-- Giriş sistemi, barındırma (Vercel) ve PostgreSQL'e geçiş
+- Gerçek cihaz kilidi için yerel uygulama (Android lock task, iOS Assessment Mode; Apple izni gerekiyor)
+- Giriş sistemi, barındırma (Vercel) ve PostgreSQL'e geçiş (Aşama 10 bunu öne çekiyor)
 - Ücretlendirme
 - Gerçek kullanıcı verisiyle IRT kalibrasyonu ve yöntemlerin etkinliğinin ölçülmesi
