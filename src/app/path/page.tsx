@@ -8,9 +8,9 @@ import { RecommendationList, WeakestArea } from "@/components/progress/progress-
 import { getDb } from "@/db/client";
 import { getLessonProgress } from "@/db/lessons";
 import { latestPlacement } from "@/db/placement";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getPath, getSkillMap, recommendPassages } from "@/db/progress";
 import { LEVELS, MASTERY_WINDOW, MIN_MARKS, TOP_LEVEL } from "@/lib/progress/levels";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My path" };
 
@@ -35,7 +35,7 @@ async function startAtFirstLevel() {
 async function PathContent() {
   await connection();
   const db = getDb();
-  const path = await getPath(db, LOCAL_USER_ID);
+  const path = await getPath(db, (await requireUserId()));
 
   if (path.level === null) {
     return (
@@ -57,11 +57,11 @@ async function PathContent() {
   }
 
   const [map, lessons, placement] = await Promise.all([
-    getSkillMap(db, LOCAL_USER_ID),
-    getLessonProgress(db, LOCAL_USER_ID),
-    latestPlacement(db, LOCAL_USER_ID),
+    getSkillMap(db, (await requireUserId())),
+    getLessonProgress(db, (await requireUserId())),
+    latestPlacement(db, (await requireUserId())),
   ]);
-  const recs = await recommendPassages(db, LOCAL_USER_ID, { level: path.level, focusType: map.weakestType?.key ?? null, limit: 3 });
+  const recs = await recommendPassages(db, (await requireUserId()), { level: path.level, focusType: map.weakestType?.key ?? null, limit: 3 });
   const focus = recs.find((r) => map.weakestType && r.questionTypes.includes(map.weakestType.key)) ?? null;
   const s = path.status;
 

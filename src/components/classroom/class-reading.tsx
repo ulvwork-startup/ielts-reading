@@ -1,0 +1,114 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { submitAssignmentAction } from "@/app/classes/actions";
+import { PracticeSession, type CoachedPassage } from "@/components/practice/practice-session";
+import { HEARTBEAT_MS, type Presence } from "@/lib/classroom/classroom";
+import type { PublicPassage } from "@/lib/practice/public";
+
+type Props = {
+  assignmentId: number;
+  className: string;
+  startedAt: number;
+  timeLimitMs: number;
+  passage: PublicPassage;
+};
+
+/** Presence now: hidden page = away (reliable); visible but not focused = unfocused (weak signal). */
+function presenceNow(): Presence {
+  if (document.visibilityState === "hidden") return "away";
+  return document.hasFocus() ? "active" : "unfocused";
+}
+
+/**
+ * A reading the teacher started (features 26, 28, 29). Same practice screen, plus live signals to the
+ * teacher: current question, answered count, and leaving the app / losing focus. Only activity inside
+ * this page is reported; nothing about other apps.
+ */
+export function ClassReading({ assignmentId, className, startedAt, timeLimitMs, passage }: Props) {
+  const router = useRouter();
+  const answered = useRef(0);
+  const question = useRef<number | null>(null);
+  const done = useRef(false);
+  const [presence, setPresence] = useState<Presence>("active");
+
+  const send = useCallback(
+    (p: Presence, beacon = false) => {
+      if (done.current) return;
+      const body = JSON.stringify({ assignmentId, currentQuestion: question.current, answered: answered.current, presence: p });
+      // sendBeacon still delivers while the page is being hidden or closed.
+      if (beacon && navigator.sendBeacon?.("/api/class/heartbeat", new Blob([body], { type: "application/json" }))) return;
+      void fetch("/api/class/heartbeat", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+    },
+    [assignmentId],
+  );
+
+  useEffect(() => {
+    const onChange = () => {
+      const p = presenceNow();
+      setPresence(p);
+      send(p, p === "away");
+    };
+    // Which question the student is on: the last question block they touched or focused.
+    const onTouch = (e: Event) => {
+      const el = (e.target as Element | null)?.closest?.("[data-question]");
+      const n = el ? Number(el.getAttribute("data-question")) : NaN;
+      if (Number.isInteger(n) && n > 0 && n !== question.current) {
+        question.current = n;
+        send(presenceNow());
+      }
+    };
+    document.addEventListener("visibilitychange", onChange);
+    window.addEventListener("blur", onChange);
+    window.addEventListener("focus", onChange);
+    window.addEventListener("pagehide", onChange);
+    document.addEventListener("focusin", onTouch);
+    document.addEventListener("pointerdown", onTouch);
+    send(presenceNow());
+    const id = setInterval(() => send(presenceNow()), HEARTBEAT_MS);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onChange);
+      window.removeEventListener("blur", onChange);
+      window.removeEventListener("focus", onChange);
+      window.removeEventListener("pagehide", onChange);
+      document.removeEventListener("focusin", onTouch);
+      document.removeEventListener("pointerdown", onTouch);
+    };
+  }, [send]);
+
+  const onAnsweredChange = useCallback((n: number) => {
+    answered.current = n;
+  }, []);
+
+  const coach: CoachedPassage = useMemo(
+    () => ({
+      submit: (payload) => submitAssignmentAction({ assignmentId, ...payload }),
+      startedAt,
+      timeLimitMs,
+      tutor: "after",
+      label: `Class reading · ${className}`,
+      continueLabel: "Back to my classes",
+      onContinue: () => router.push("/classes"),
+      onAnsweredChange,
+      onSubmitted: () => {
+        done.current = true;
+      },
+    }),
+    [assignmentId, className, onAnsweredChange, router, startedAt, timeLimitMs],
+  );
+
+  return (
+    <>
+      <p
+        className="mx-auto mt-3 max-w-6xl px-4 text-xs text-muted"
+        data-testid="class-monitor-note"
+        data-presence={presence}
+      >
+        Your teacher sees your progress in this reading and when you leave this page. The AI tutor opens after you submit.
+      </p>
+      <PracticeSession passage={passage} coach={coach} />
+    </>
+  );
+}

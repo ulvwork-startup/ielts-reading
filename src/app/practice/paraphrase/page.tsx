@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ParaphraseHunter } from "@/components/vocab/paraphrase-hunter";
 import { getDb } from "@/db/client";
 import { paraphraseRound } from "@/db/paraphrase";
-import { LOCAL_USER_ID } from "@/db/practice";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Paraphrase hunter" };
 
@@ -26,5 +26,5 @@ export default function ParaphrasePage() {
 
 async function Round() {
   await connection();
-  return <ParaphraseHunter initial={await paraphraseRound(getDb(), LOCAL_USER_ID)} />;
+  return <ParaphraseHunter initial={await paraphraseRound(getDb(), (await requireUserId()))} />;
 }

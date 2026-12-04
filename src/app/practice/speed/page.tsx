@@ -5,9 +5,9 @@ import { Suspense } from "react";
 import { ReadingTrainer } from "@/components/speed/reading-trainer";
 import { ScanDrill, SkimDrill } from "@/components/speed/skim-scan";
 import { getDb } from "@/db/client";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { readingMaterial, scanRound, skimRound, speedHistory } from "@/db/speed";
 import { TARGET_WPM } from "@/lib/speed/speed";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Speed" };
 
@@ -34,7 +34,7 @@ async function SpeedContent({ searchParams }: { searchParams: PageProps<"/practi
   const sp = await searchParams;
   const tab = TABS.find((t) => t.key === sp.tab)?.key ?? "reading";
   const db = getDb();
-  const history = await speedHistory(db, LOCAL_USER_ID);
+  const history = await speedHistory(db, (await requireUserId()));
 
   return (
     <div className="mt-6 space-y-6">
@@ -75,9 +75,9 @@ async function SpeedContent({ searchParams }: { searchParams: PageProps<"/practi
         ))}
       </nav>
 
-      {tab === "reading" && <ReadingTrainer initial={await readingMaterial(db, LOCAL_USER_ID)} />}
-      {tab === "skim" && <SkimDrill initial={await skimRound(db, LOCAL_USER_ID)} />}
-      {tab === "scan" && <ScanDrill initial={await scanRound(db, LOCAL_USER_ID)} />}
+      {tab === "reading" && <ReadingTrainer initial={await readingMaterial(db, (await requireUserId()))} />}
+      {tab === "skim" && <SkimDrill initial={await skimRound(db, (await requireUserId()))} />}
+      {tab === "scan" && <ScanDrill initial={await scanRound(db, (await requireUserId()))} />}
 
       {tab === "reading" && history.readings.length > 0 && (
         <section>

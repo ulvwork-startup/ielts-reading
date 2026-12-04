@@ -5,9 +5,9 @@ import { Suspense } from "react";
 import { CoachSession } from "@/components/coach/coach-session";
 import { getDb } from "@/db/client";
 import { currentSession, sessionView } from "@/db/coach";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel } from "@/db/progress";
 import { startTodayAction } from "./actions";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Today" };
 
@@ -24,9 +24,9 @@ export default function TodayPage() {
 async function Today() {
   await connection();
   const db = getDb();
-  if ((await getLevel(db, LOCAL_USER_ID)) === null) redirect("/placement");
-  const row = await currentSession(db, LOCAL_USER_ID);
-  if (row) return <CoachSession key={row.id} initial={await sessionView(db, LOCAL_USER_ID, row)} />;
+  if ((await getLevel(db, (await requireUserId()))) === null) redirect("/placement");
+  const row = await currentSession(db, (await requireUserId()));
+  if (row) return <CoachSession key={row.id} initial={await sessionView(db, (await requireUserId()), row)} />;
   return (
     <section className="mx-auto max-w-3xl px-4" data-testid="today-start">
       <div className="rounded-xl border border-line bg-surface p-6">

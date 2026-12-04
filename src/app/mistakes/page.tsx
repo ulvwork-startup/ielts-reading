@@ -3,9 +3,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
-import { listMistakes, LOCAL_USER_ID, type MistakeEntry } from "@/db/practice";
+import { listMistakes, type MistakeEntry } from "@/db/practice";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { ERROR_TYPE_LABELS, ERROR_TYPES, type ErrorType } from "@/lib/practice/errors";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My mistakes" };
 
@@ -25,7 +26,7 @@ export default function MistakesPage() {
 
 async function MistakeList() {
   await connection();
-  const mistakes = await listMistakes(getDb(), LOCAL_USER_ID);
+  const mistakes = await listMistakes(getDb(), (await requireUserId()));
 
   if (mistakes.length === 0) {
     return (

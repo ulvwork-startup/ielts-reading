@@ -1,7 +1,11 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+// Server actions read the signed-in user from the session; here a fixed test learner stands in for it.
+const USER = "tutor-test-learner";
+vi.mock("@/lib/auth/session", () => ({ requireUserId: async () => USER }));
 
 // The server action runs against a temporary database with the free mock tutor (no OpenRouter calls).
 const dir = mkdtempSync(path.join(tmpdir(), "ielts-tutor-action-"));
@@ -18,6 +22,8 @@ beforeAll(async () => {
   const db = getDb();
   await runMigrations(db);
   await seed(db);
+  const { users } = await import("@/db/schema");
+  await db.insert(users).values({ id: USER, displayName: "Tester" });
   close = () => db.$client.close();
   actions = await import("./actions");
 });

@@ -2,8 +2,10 @@
 
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import { LOCAL_USER_ID, recordAttempt, saveReflection, type AttemptResult } from "@/db/practice";
+import { pendingAssignments } from "@/db/classes";
+import { recordAttempt, saveReflection, type AttemptResult } from "@/db/practice";
 import { ERROR_TYPES } from "@/lib/practice/errors";
+import { requireUserId } from "@/lib/auth/session";
 
 // Server Functions are reachable by direct POST, so every input is validated here.
 const NumberKey = z.coerce.number().int().min(1).max(200);
@@ -24,8 +26,11 @@ const keyed = <T>(record: Record<string, T>) =>
 
 export async function submitAttemptAction(input: unknown): Promise<AttemptResult> {
   const parsed = SubmissionSchema.parse(input);
-  // Single local learner until authentication arrives.
-  return recordAttempt(getDb(), LOCAL_USER_ID, {
+  const userId = await requireUserId();
+  // A passage in an open class reading is graded only there (otherwise its answers would leak to the class).
+  if ((await pendingAssignments(getDb(), userId)).some((a) => a.slug === parsed.slug))
+    throw new Error("This passage is in your class reading: submit it there.");
+  return recordAttempt(getDb(), userId, {
     slug: parsed.slug,
     responses: keyed(parsed.responses),
     confidence: keyed(parsed.confidence),
@@ -42,6 +47,6 @@ const ReflectionSchema = z.object({
 
 export async function saveReflectionAction(input: unknown): Promise<{ ok: true }> {
   const parsed = ReflectionSchema.parse(input);
-  await saveReflection(getDb(), LOCAL_USER_ID, parsed);
+  await saveReflection(getDb(), (await requireUserId()), parsed);
   return { ok: true };
 }

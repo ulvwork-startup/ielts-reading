@@ -4,9 +4,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
 import { getLessonProgress, typeMastery } from "@/db/lessons";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { CORE_LESSONS, LESSONS, typeSlug } from "@/lib/lessons/content";
 import { mixedUnlocked, type LessonProgress } from "@/lib/lessons/progress";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Lessons" };
 
@@ -35,8 +35,8 @@ const STAGE_LABEL: Record<LessonProgress["stage"], string> = {
 async function LessonGrid() {
   await connection();
   const db = getDb();
-  const progress = await getLessonProgress(db, LOCAL_USER_ID);
-  const mastery = await typeMastery(db, LOCAL_USER_ID);
+  const progress = await getLessonProgress(db, (await requireUserId()));
+  const mastery = await typeMastery(db, (await requireUserId()));
   const unlocked = mixedUnlocked(progress);
   const corePassed = CORE_LESSONS.filter((t) => progress.find((p) => p.type === t)?.stage === "passed").length;
 

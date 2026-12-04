@@ -3,6 +3,9 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3100;
 // E2E runs against its own database so the learner's local data is never touched.
 const E2E_DB = "file:data/e2e.db";
+// Uses the Microsoft Edge that ships with Windows: no browser download needed (slow connection here).
+// Set PW_CHANNEL=chromium to use Playwright's own Chromium instead.
+const browser = { ...devices["Desktop Edge"], channel: process.env.PW_CHANNEL ?? "msedge" };
 
 export default defineConfig({
   testDir: "./e2e",
@@ -15,20 +18,22 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
+    // Signs up the e2e learner once; the other specs start signed in as that learner.
+    { name: "setup", testMatch: /auth\.setup\.ts/, use: browser },
     {
       name: "edge",
-      // Uses the Microsoft Edge that ships with Windows: no browser download needed (slow connection here).
-      // Set PW_CHANNEL=chromium to use Playwright's own Chromium instead.
-      use: { ...devices["Desktop Edge"], channel: process.env.PW_CHANNEL ?? "msedge" },
+      dependencies: ["setup"],
+      use: { ...browser, storageState: "e2e/.auth/learner.json" },
     },
   ],
   webServer: {
     // Fresh database every run (lessons store progress), seeded with the hand-written passages + the bank.
     command: `node -e "require('fs').rmSync('data/e2e.db',{force:true})" && npm run db:migrate && npm run db:seed && npm run build && npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
+    url: `http://localhost:${PORT}/login`,
     timeout: 300_000,
     reuseExistingServer: false,
     // TUTOR_MOCK: the AI tutor answers with a free, deterministic stand-in (no OpenRouter calls in tests).
-    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1" },
+    // BETTER_AUTH_SECRET: a test-only value for the throwaway e2e database.
+    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1", BETTER_AUTH_SECRET: "e2e-only-secret-not-for-real-use-0123456789abcdef" },
   },
 });

@@ -2,11 +2,9 @@ import { loadBank } from "../content/bank";
 import { SEED_PASSAGES } from "../content/seed";
 import { createDb, DEFAULT_DATABASE_URL, type Db } from "./client";
 import { upsertPassage } from "./content";
-import { LOCAL_USER_ID } from "./practice";
-import { users } from "./schema";
 
 export async function seed(db: Db, opts: { includeBank?: boolean } = {}) {
-  await db.insert(users).values({ id: LOCAL_USER_ID, displayName: "Learner" }).onConflictDoNothing();
+  // No users here: people sign up (Phase 10). Old databases keep their "local" learner until the first student account claims it.
   for (const passage of SEED_PASSAGES) await upsertPassage(db, passage);
   if (opts.includeBank) {
     for (const entry of loadBank())

@@ -185,7 +185,19 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 10: Öğretmen ve sınıf modu ⬜
+## Aşama 10: Öğretmen ve sınıf modu 🔄 (onay bekliyor)
+**Sonuç (2026-12-04):**
+- **Hesaplar:** Better Auth ile e-posta + şifre; kayıt olurken "Student" ya da "Teacher" seçiliyor (rol sunucuda denetleniyor). Giriş yapmamış ziyaretçi `/login` sayfasına gidiyor. Sabit `local` kullanıcı 28 sayfa ve sunucu işleminde giriş yapmış kullanıcıyla değişti (`src/lib/auth/session.ts`). Yerel veriler kaybolmadı: ilk kayıt olan öğrenci hesabı eski `local` öğrencinin tüm verisini (denemeler, ustalık, kelimeler, planlar, oturumlar, seviye) devralıyor. Bu, `data/preview.db` üzerinde denendi; senin `data/local.db` dosyan yalnızca migrate edildi, verin ilk öğrenci kaydını bekliyor (yedek: `data/local.before-accounts.db`).
+- **Sınıf ve katılma (26):** Öğretmen `/teach` sayfasında sınıf kuruyor; 6 haneli kod, karışan karakterler olmadan (0/O, 1/I/L yok). Öğrenci `/classes` sayfasında kodu küçük harf ya da boşlukla yazsa da katılıyor.
+- **Okuma atama (26):** Öğretmen pasajı ve süreyi seçip okumayı başlatıyor; öğrencinin ana sayfasında ve `/classes` sayfasında "Start reading" çıkıyor. Bitiş saati herkes için aynı (öğretmenin başlattığı an + süre); süre dolunca otomatik teslim. Öğretmen okumayı istediği an bitirebiliyor.
+- **Canlı izleme (28):** Öğrencinin sayfası 2,5 saniyede bir sinyal gönderiyor, öğretmen sayfası aynı sıklıkta yokluyor (WebSocket yok). Öğretmen her öğrenci için durumu (Reading / Left the app / Focus lost / No signal / Submitted), hangi soruda olduğunu ve o soruda ne kadar kaldığını (3 dakikayı geçince kırmızı), cevaplanan soru sayısını ve teslimden sonra puanı görüyor.
+- **Uygulamadan çıkma (29):** Sayfa gizlendiğinde (sekme, başka uygulama, ana ekran, ekran kilidi) sinyal anında gidiyor (`sendBeacon`); çıkış sayısı ve toplam süre sayılıyor, olay akışında "Ali left the app at Q3 (0:40)" gibi görünüyor. Sayfa görünür kalıp odağı kaybederse "Focus lost" olarak ayrı sayılıyor ve ekranda bunun kanıt değil işaret olduğu açıkça yazıyor. Herkese açık `/signal-test` sayfası, telefonda hangi hareketin hangi sinyali verdiğini gösteriyor; Gemini paneli testi senin telefonunda yapılacak.
+- **Kopya koruması:** Cevaplar teslimden önce tarayıcıya gitmiyor (e2e ile denetlendi). Açık bir sınıf okuması sırasında yapay zekâ öğretmen ve aynı pasajın normal pratik sayfası o pasaj için cevap vermiyor; böylece cevap başka sekmeden alınamıyor. Öğretmen paneli teslimden sonra açılıyor.
+- **Öğretmen analizi (27):** Sınıf sayfasında öğrenciler × soru tipleri ısı haritası (%60 altı kırmızı, %80 ve üstü yeşil), en zayıf tipe göre "Who needs what" grupları, her okuma için ortalama ve en zor sorular (kimin yanlış yaptığıyla). Öğrenci raporunda soru tipi ve alt beceri ustalığı, sınıf okuma sonuçları (çıkış sayılarıyla) ve hata günlüğü (öğrencinin kendi açıklamalarıyla).
+- **Erişim:** Öğretmen yalnızca kendi sınıflarını, öğrenci yalnızca katıldığı sınıfları görüyor. Başkası sayfalarda yalnızca "bulunamadı" ekranını görüyor (sınıf adı, kod ya da öğrenci verisi yok); API 404 ya da 401 dönüyor. Bu kurallar `src/db/classes.ts` içinde; unit testlerle (16 test) ve iki öğretmen, üç öğrenci ve giriş yapmamış bir ziyaretçiyle çalışan bir e2e testiyle denetleniyor. Giriş deneme sınırı, bir sınıfın aynı okul IP adresinden birlikte kayıt olabileceği şekilde dakikada 60 isteğe çıkarıldı.
+- **Demo:** `npm run demo:seed` artık demo öğrenci hesabının yanında bir öğretmen, bir sınıf, üç sınıf arkadaşı ve bitmiş bir sınıf okuması oluşturuyor (hesaplar `docs/DEMO.md` içinde).
+- **Maliyet:** Yeni model çağrısı yok ($0).
+
 **Neden (2026-12-04):** Öğretmen sınıfta bir reading verdiğinde öğrenciler hemen yapay zekâyı ya da cevap anahtarını açıyor. Ayrıca öğrenciler hatalarını saklıyor ve öğretmen her öğrencinin gerçek zayıflıklarını göremiyor; itiraf etseler bile her öğrenci için ayrıntılı bir tablo çıkarmak zor.
 **Özellikler:** 26, 27, 28, 29
 
@@ -195,7 +207,15 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 - Uygulamadan çıkma tespiti (29): sekme değiştirme, başka uygulamaya geçme ve ekran kapatma güvenilir şekilde yakalanır. Güç tuşuyla açılan asistan paneli gibi odak kayıpları ise kısmen yakalanır; öğretmene kanıt olarak değil, işaret olarak gösterilir.
 
 **Karar:** Öğrenciler kendi telefonlarını kullanıyor. Web uygulaması cihazı kilitleyemez, bu yüzden ana çözüm tespit + canlı izleme. Cevap anahtarı zaten güvende (cevaplar teslimden önce tarayıcıya hiç gitmiyor).
-**Ön koşul:** Giriş sistemi, çok kullanıcılı veritabanı ve barındırma artık gerekli.
+**Karar (2026-12-04):** Giriş sistemi Better Auth (Drizzle, e-posta + şifre, Google isteğe bağlı), öğrenci / öğretmen rolleri. Geliştirme yerel SQLite ile sürüyor; Turso ve Vercel'e yalnızca uygulama tamamlanınca geçilecek, bu aşamada yayın yok. Canlı izleme 2–3 saniyede bir yoklama (polling) ile çalışacak.
+
+**Sıra:**
+1. Hesaplar ve roller: giriş, kayıt, çıkış; sabit `local` kullanıcı yerine giriş yapmış kullanıcı; mevcut yerel veri ilk hesaba taşınır.
+2. Sınıf oluşturma ve kodla katılma (26).
+3. Reading atama, canlı izleme ve uygulamadan çıkma tespiti (26, 28, 29). Gemini paneli için önce telefonda denenecek küçük bir sinyal test sayfası.
+4. Öğretmen analiz paneli (27).
+
+**Bitti sayılır:** Bir öğretmen hesap açıp sınıf kuruyor; iki öğrenci kodla katılıyor; öğretmen bir reading atıyor ve öğrencilerin hangi soruda olduğunu ve uygulamadan çıkışlarını canlı görüyor; teslimden sonra öğrenci ve sınıf analizini görüyor; bir öğrenci başka bir öğrencinin ya da başka bir sınıfın verisini göremiyor; testler geçiyor.
 **Açık:** Hackathon sunumunun merkezi bu mu olacak, öğrencilerin yaş aralığı ne: kullanıcı sonra karar verecek. Gemini panelinin tespiti gerçek telefonda test edilecek.
 
 ---
@@ -203,6 +223,6 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 ## Sonra (yayından önce veya sonra)
 - General Training yolu (18)
 - Gerçek cihaz kilidi için yerel uygulama (Android lock task, iOS Assessment Mode; Apple izni gerekiyor)
-- Giriş sistemi, barındırma (Vercel) ve PostgreSQL'e geçiş (Aşama 10 bunu öne çekiyor)
+- Yayın: Turso + Vercel (uygulama tamamlanınca; giriş sistemi Aşama 10'da geliyor)
 - Ücretlendirme
 - Gerçek kullanıcı verisiyle IRT kalibrasyonu ve yöntemlerin etkinliğinin ölçülmesi

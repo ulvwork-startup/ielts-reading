@@ -1,0 +1,37 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import type { Role } from "@/db/schema";
+import { getAuth } from "./auth";
+
+/**
+ * Data access layer for the signed-in user (Next.js "Authentication" guide). Every page and Server Action
+ * gets the user from here, never from the browser. Read once per request (React cache).
+ */
+
+export type CurrentUser = { id: string; name: string; email: string; role: Role };
+
+export const currentUser = cache(async (): Promise<CurrentUser | null> => {
+  const s = await getAuth().api.getSession({ headers: await headers() });
+  if (!s) return null;
+  const role = (s.user as { role?: string }).role === "teacher" ? "teacher" : "student";
+  return { id: s.user.id, name: s.user.name, email: s.user.email, role };
+});
+
+/** The signed-in user; sends anyone else to the sign-in page. */
+export async function requireUser(): Promise<CurrentUser> {
+  const u = await currentUser();
+  if (!u) redirect("/login");
+  return u;
+}
+
+export async function requireUserId(): Promise<string> {
+  return (await requireUser()).id;
+}
+
+/** Teacher pages and actions: students are sent home. */
+export async function requireTeacher(): Promise<CurrentUser> {
+  const u = await requireUser();
+  if (u.role !== "teacher") redirect("/");
+  return u;
+}

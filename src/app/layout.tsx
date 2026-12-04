@@ -7,8 +7,9 @@ import { NavMore } from "@/components/nav-more";
 import { DueBadge } from "@/components/vocab/due-badge";
 import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { dueCount } from "@/db/vocab";
+import { currentUser } from "@/lib/auth/session";
+import { UserMenu } from "@/components/auth/user-menu";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -59,6 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Suspense>
               </Link>
               <NavMore />
+              <Suspense fallback={null}>
+                <NavUser />
+              </Suspense>
             </div>
           </nav>
         </header>
@@ -83,5 +87,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 /** Cards due now, read at request time (wrapped in Suspense in the nav). */
 async function NavDue() {
   await connection();
-  return <DueBadge initial={await dueCount(getDb(), LOCAL_USER_ID)} />;
+  const user = await currentUser();
+  if (!user) return null;
+  return <DueBadge initial={await dueCount(getDb(), user.id)} />;
+}
+
+/** Signed-in user's menu (classes, teaching, sign out), or a sign-in link. */
+async function NavUser() {
+  await connection();
+  const user = await currentUser();
+  if (!user)
+    return (
+      <Link href="/login" className="rounded-md px-3 py-1.5 font-medium text-accent hover:bg-surface-2">
+        Sign in
+      </Link>
+    );
+  return <UserMenu name={user.name} role={user.role} />;
 }

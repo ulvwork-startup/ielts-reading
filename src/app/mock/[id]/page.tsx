@@ -8,13 +8,13 @@ import { MockReview } from "@/components/mock/mock-review";
 import { TimeCoach } from "@/components/practice/time-coach";
 import { getDb } from "@/db/client";
 import { getMock, mockMaterial, mockReview } from "@/db/mock";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel } from "@/db/progress";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { MOCK_DURATION_MS } from "@/lib/mock/mock";
 import { formatDuration, summarize } from "@/lib/practice/summary";
 import { PASSAGE_TARGET_MS, timeReport } from "@/lib/practice/timing";
 import type { ItemResponse } from "@/lib/practice/types";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Mock test" };
 
@@ -36,7 +36,7 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
   const db = getDb();
   let row;
   try {
-    row = await getMock(db, LOCAL_USER_ID, id);
+    row = await getMock(db, (await requireUserId()), id);
   } catch {
     notFound();
   }
@@ -56,7 +56,7 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
     );
   }
 
-  const { passages } = await mockReview(db, LOCAL_USER_ID, id);
+  const { passages } = await mockReview(db, (await requireUserId()), id);
   const items = passages.flatMap((p) => p.items);
   const byType = summarize(items).byType.sort((a, b) => a.marks / a.max - b.marks / b.max);
   const usedMs = Math.min(MOCK_DURATION_MS, (row.submittedAt ?? row.deadlineAt).getTime() - row.startedAt.getTime());
@@ -65,7 +65,7 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
     usedMs,
     MOCK_DURATION_MS,
   );
-  const level = await getLevel(db, LOCAL_USER_ID);
+  const level = await getLevel(db, (await requireUserId()));
 
   return (
     <div className="mx-auto max-w-[90rem] space-y-6 px-4 py-8">

@@ -29,6 +29,10 @@ export type CoachedPassage = {
   label: string;
   continueLabel: string;
   onContinue: () => void;
+  /** Called whenever the number of answered questions changes (class readings report it to the teacher). */
+  onAnsweredChange?: (answered: number) => void;
+  /** Called once the answers are graded. */
+  onSubmitted?: () => void;
 };
 
 export function PracticeSession({ passage, coach }: { passage: PublicPassage; coach?: CoachedPassage }) {
@@ -72,6 +76,10 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
   const totalMarks = items.reduce((n, i) => n + i.marks, 0);
   const answeredCount = items.filter((i) => isAnswered(responses[i.number])).length;
   const unanswered = items.length - answeredCount;
+  const onAnsweredChange = coach?.onAnsweredChange;
+  useEffect(() => {
+    onAnsweredChange?.(answeredCount);
+  }, [answeredCount, onAnsweredChange]);
 
   /** Time between interactions is credited to the question being answered (feature 16 data). */
   const track = useCallback((n: number) => {
@@ -113,6 +121,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
             });
         setTimeSnapshot({ ...timeMs.current });
         setResult(res);
+        coach?.onSubmitted?.();
         setConfirming(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {

@@ -4,10 +4,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ReviewSession } from "@/components/vocab/review-session";
 import { getDb } from "@/db/client";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { dueCards, dueCount, listDeck } from "@/db/vocab";
 import { POS_LABELS } from "@/lib/vocab/dictionary-types";
 import type { WordPos } from "@/lib/vocab/words";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Words" };
 
@@ -31,7 +31,7 @@ async function WordsContent() {
   await connection();
   const db = getDb();
   const now = new Date();
-  const [due, cards, deck] = await Promise.all([dueCount(db, LOCAL_USER_ID, now), dueCards(db, LOCAL_USER_ID, now, SESSION_SIZE), listDeck(db, LOCAL_USER_ID)]);
+  const [due, cards, deck] = await Promise.all([dueCount(db, (await requireUserId()), now), dueCards(db, (await requireUserId()), now, SESSION_SIZE), listDeck(db, (await requireUserId()))]);
   const next = deck.find((d) => d.due > now);
 
   return (

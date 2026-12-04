@@ -6,8 +6,8 @@ import { BandTrend, SkillRadar } from "@/components/progress/charts";
 import { SKILL_LABELS } from "@/components/progress/progress-parts";
 import { getDb } from "@/db/client";
 import { dashboard } from "@/db/dashboard";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { tutorUsage } from "@/db/tutor";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Progress" };
 
@@ -26,7 +26,7 @@ export default function ProgressPage() {
 async function ProgressContent() {
   await connection();
   const db = getDb();
-  const [d, tutor] = await Promise.all([dashboard(db, LOCAL_USER_ID), tutorUsage(db, LOCAL_USER_ID)]);
+  const [d, tutor] = await Promise.all([dashboard(db, (await requireUserId())), tutorUsage(db, (await requireUserId()))]);
   const radar = d.radar.map((r) => ({ label: SKILL_LABELS[r.skill], value: r.mastery === null ? 0 : Math.round(r.mastery * 100), attempts: r.attempts }));
 
   return (

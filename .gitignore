@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local screenshots kept between e2e runs
 data/keep/
+
+# Playwright sessions of the throwaway e2e accounts
+e2e/.auth/

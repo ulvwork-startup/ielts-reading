@@ -1,0 +1,174 @@
+import { expect, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
+import { SEED_PASSAGES } from "../src/content/seed";
+import { signUp } from "./helpers";
+
+/**
+ * Phase 10 (features 26–29): a teacher creates a class, students join with the code, the teacher starts a
+ * reading and watches it live (question, progress, leaving the app, focus loss), then sees the analysis.
+ * Also checks who may see what, and that answers never reach the browser before submitting.
+ */
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+const passage = SEED_PASSAGES[0]; // Bees in the City; Q3 is NOT GIVEN
+const LIVE = { timeout: 15_000 }; // heartbeat every 2.5 s + live poll every 2.5 s
+
+async function person(browser: Browser, baseURL: string, u: { name: string; email: string; role: "student" | "teacher" }) {
+  const context = await browser.newContext({ baseURL });
+  const page = await context.newPage();
+  await signUp(page, u);
+  return { context, page };
+}
+
+/** Makes the browser report that the page was hidden / shown again (what a tab or app switch does). */
+/**
+ * A page that must not exist for this user: the not-found screen, and none of the class's data.
+ * (The HTTP status is 200 when notFound() runs inside a streamed Suspense boundary, so check the content.)
+ */
+async function expectHidden(page: Page, url: string, secrets: string[]) {
+  await page.goto(url);
+  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  const body = await page.locator("body").innerText();
+  for (const s of secrets) expect(body).not.toContain(s);
+}
+
+const setHidden = (page: Page, hidden: boolean) =>
+  page.evaluate((h) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+
+/** Makes the page lose / regain focus while staying visible (what an assistant overlay does). */
+const setUnfocused = (page: Page, unfocused: boolean) =>
+  page.evaluate((u) => {
+    document.hasFocus = () => !u;
+    window.dispatchEvent(new Event(u ? "blur" : "focus"));
+  }, unfocused);
+
+test("teacher runs a live class reading and sees each student's results", async ({ browser }, testInfo) => {
+  test.setTimeout(180_000);
+  const baseURL = testInfo.project.use.baseURL!;
+  const contexts: BrowserContext[] = [];
+  const make = async (u: Parameters<typeof person>[2]) => {
+    const p = await person(browser, baseURL, u);
+    contexts.push(p.context);
+    return p;
+  };
+
+  // 1. Teacher creates a class.
+  const teacher = await make({ name: "Ms Kaya", email: "kaya@e2e.test", role: "teacher" });
+  await expect(teacher.page).toHaveURL(/\/teach$/);
+  await teacher.page.getByLabel("New class name").fill("Monday B2");
+  await teacher.page.getByRole("button", { name: "Create class" }).click();
+  await expect(teacher.page.getByRole("heading", { name: "Monday B2" })).toBeVisible();
+  const code = (await teacher.page.getByTestId("class-code").textContent())!.trim();
+  const classUrl = teacher.page.url();
+
+  // 2. Two students join with the code (typed in lower case with a space).
+  const ali = await make({ name: "Ali", email: "ali@e2e.test", role: "student" });
+  const bea = await make({ name: "Bea", email: "bea@e2e.test", role: "student" });
+  for (const s of [ali, bea]) {
+    await s.page.goto("/classes");
+    await s.page.getByLabel("Class code").fill(`${code.slice(0, 3).toLowerCase()} ${code.slice(3)}`);
+    await s.page.getByRole("button", { name: "Join" }).click();
+    await expect(s.page.getByRole("status")).toContainText("You joined Monday B2");
+  }
+
+  // 3. Teacher starts the reading; the live view opens.
+  await teacher.page.goto(classUrl);
+  await teacher.page.getByLabel("Passage").selectOption(passage.slug);
+  await teacher.page.getByRole("button", { name: "Start reading" }).click();
+  await expect(teacher.page).toHaveURL(/\/teach\/live\/\d+$/);
+  const assignmentId = Number(teacher.page.url().split("/").pop());
+  const row = (name: string) => teacher.page.getByTestId(`live-row-${name}`);
+  await expect(row("Ali").getByTestId("live-status")).toHaveText("Not started");
+
+  // 4. Ali sees it on the home page and opens it. No answers or evidence in the page before submitting.
+  await ali.page.goto("/");
+  await ali.page.getByTestId("class-reading-banner").getByRole("link", { name: "Start reading" }).click();
+  await expect(ali.page).toHaveURL(new RegExp(`/classes/reading/${assignmentId}$`));
+  const html = await (await ali.context.request.get(`/classes/reading/${assignmentId}`)).text();
+  expect(html).toContain(passage.paragraphs[0].text.slice(0, 40));
+  expect(html).not.toMatch(/acceptedAnswers/);
+  expect(html).not.toMatch(/\\?"answer\\?"\s*:/);
+  expect(html).not.toMatch(/\\?"evidence\\?"\s*:/);
+
+  // 5. Live: current question and answered count.
+  await ali.page.locator('li[data-question="3"]').getByRole("radio", { name: "FALSE", exact: true }).click();
+  await expect(row("Ali").getByTestId("live-status")).toHaveText("Reading", LIVE);
+  await expect(row("Ali").getByTestId("live-question")).toContainText("Q3", LIVE);
+  await expect(row("Ali").getByTestId("live-answered")).toHaveText(/^1\//, LIVE);
+
+  // 6. Leaving the app is reported at once and counted; so is a focus loss (as a flag).
+  await setHidden(ali.page, true);
+  await expect(row("Ali").getByTestId("live-status")).toHaveText("Left the app", LIVE);
+  await setHidden(ali.page, false);
+  await expect(row("Ali").getByTestId("live-left")).toContainText("1×", LIVE);
+  await setUnfocused(ali.page, true);
+  await expect(row("Ali").getByTestId("live-status")).toHaveText("Focus lost", LIVE);
+  await setUnfocused(ali.page, false);
+  await expect(row("Ali").getByTestId("live-focus")).toContainText("1×", LIVE);
+  await expect(teacher.page.getByTestId("live-events")).toContainText("Ali left the app at Q3");
+
+  // 7. The tutor stays closed until Ali submits; then Ali sees feedback and the teacher sees the score.
+  await expect(ali.page.getByRole("button", { name: /Ask the tutor/ })).toHaveCount(0);
+  await ali.page.getByRole("button", { name: "Check answers" }).click();
+  await ali.page.getByRole("button", { name: /Submit with \d+ unanswered/ }).click();
+  await expect(ali.page.getByTestId("score")).toHaveText("0/16");
+  await expect(row("Ali").getByTestId("live-status")).toHaveText("Submitted", LIVE);
+
+  // 8. Class analysis: heatmap, hardest question with who got it wrong, student report with the error log.
+  await teacher.page.goto(classUrl);
+  await expect(teacher.page.getByTestId("class-heatmap")).toContainText("Ali");
+  await expect(teacher.page.getByTestId("hardest-questions")).toContainText("Q3");
+  await expect(teacher.page.getByTestId("hardest-questions")).toContainText("wrong: Ali");
+  await teacher.page.getByRole("link", { name: "Ali" }).click();
+  await expect(teacher.page.getByTestId("student-name")).toHaveText("Ali");
+  await expect(teacher.page.getByTestId("student-mistakes")).toContainText("Answered: FALSE");
+  await expect(teacher.page.getByText("left the app 1×")).toBeVisible();
+
+  // 9. Who may see what.
+  const studentUrl = teacher.page.url();
+  // A student can't open teacher pages or the live data, even for their own class.
+  await bea.page.goto(classUrl);
+  await expect(bea.page).toHaveURL(/\/$/);
+  await bea.page.goto(studentUrl);
+  await expect(bea.page).toHaveURL(/\/$/);
+  expect((await bea.context.request.get(`/api/teach/live/${assignmentId}`)).status()).toBe(404);
+  // Another teacher can't see this class, its students or its live view.
+  const other = await make({ name: "Mr Demir", email: "demir@e2e.test", role: "teacher" });
+  const secrets = ["Monday B2", code, "Ali", passage.title];
+  await expectHidden(other.page, classUrl, secrets);
+  await expectHidden(other.page, studentUrl, secrets);
+  await expectHidden(other.page, `/teach/live/${assignmentId}`, secrets);
+  expect((await other.context.request.get(`/api/teach/live/${assignmentId}`)).status()).toBe(404);
+  // A student outside the class can't open the reading or send signals for it.
+  const cem = await make({ name: "Cem", email: "cem@e2e.test", role: "student" });
+  await expectHidden(cem.page, `/classes/reading/${assignmentId}`, [passage.title, passage.paragraphs[0].text.slice(0, 40)]);
+  const beat = await cem.context.request.post("/api/class/heartbeat", {
+    data: { assignmentId, currentQuestion: 1, answered: 0, presence: "active" },
+  });
+  expect(beat.status()).toBe(409);
+  // Signed-out requests get nothing.
+  const anon = await browser.newContext({ baseURL });
+  contexts.push(anon);
+  expect((await anon.request.get(`/api/teach/live/${assignmentId}`)).status()).toBe(401);
+  await (await anon.newPage()).goto(classUrl).then(async (r) => expect(r?.url()).toMatch(/\/login/));
+
+  // 10. Ending the reading.
+  await teacher.page.goto(`/teach/live/${assignmentId}`);
+  await teacher.page.getByRole("button", { name: "End reading" }).click();
+  await expect(teacher.page.getByText("Class reading (closed)")).toBeVisible();
+  await bea.page.goto(`/classes/reading/${assignmentId}`);
+  await expect(bea.page.getByRole("heading", { name: "This reading is closed" })).toBeVisible();
+
+  for (const c of contexts) await c.close();
+});
+
+test("signal test page works without signing in", async ({ page }) => {
+  await page.goto("/signal-test");
+  await expect(page.getByRole("heading", { name: "Signal test" })).toBeVisible();
+  await expect(page.getByTestId("signal-log")).toContainText("loaded");
+  await setHidden(page, true);
+  await expect(page.getByTestId("signal-log")).toContainText("left the app");
+});

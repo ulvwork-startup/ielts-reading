@@ -26,6 +26,20 @@ $env:DATABASE_URL = "file:data/demo.db"; npx next start -p 3300
 
 Geçmişin tamamı gerçek uygulama fonksiyonlarıyla üretilir, yalnızca saat geriye alınır. Bugün için oturum yoktur, bu yüzden demo "Start today's session" butonuyla başlar. Sunumdan hemen önce yeniden çalıştır: her çalıştırma, o günün tarihine göre taze bir geçmiş oluşturur. Senin `data/local.db` dosyana dokunmaz.
 
+**Demo hesapları** (yalnızca yerel `data/demo.db` için; şifre hepsinde `demo-password-1`):
+- Öğrenci: `learner@demo.test` (iki haftalık geçmiş)
+- Öğretmen: `teacher@demo.test`. "IELTS Prep – Demo class" sınıfında demo öğrenci ve üç sınıf arkadaşı (Deniz, Elif, Mert) var. Bitmiş bir sınıf okumasında Elif uygulamadan iki kez çıkmış, Mert'te bir odak kaybı işareti var.
+
+Canlı izlemeyi göstermek için iki ayrı tarayıcı penceresi kullan (biri gizli pencere): öğretmen olarak yeni bir okuma başlat, öğrenci olarak katıl.
+
+## Öğretmen akışı (Aşama 10, yaklaşık 1 dakika)
+
+| Ekran | Ne söylenir |
+|---|---|
+| `/teach` → sınıf | "Öğretmen bir sınıf kuruyor, öğrenciler 6 haneli kodla katılıyor." Isı haritasında her öğrencinin soru tiplerindeki ustalığı ve "Who needs what" grupları. |
+| Start reading → canlı görünüm | Öğrenci tarafında okumayı aç. Öğretmen ekranında öğrencinin hangi soruda olduğu, o soruda ne kadar kaldığı ve kaç soru cevapladığı birkaç saniyede güncellenir. Öğrenci sekme değiştirince "Left the app" görünür. "Cevaplar teslimden önce tarayıcıya hiç gitmiyor; yapay zekâ öğretmen de teslimden sonra açılıyor." |
+| Öğrenci raporu | Beceri haritası, hata günlüğü ve öğrencinin kendi açıklamaları. "Öğrenci hatasını saklasa da veri gösteriyor." |
+
 ## Akış
 
 | Süre | Ekran | Ne söylenir |

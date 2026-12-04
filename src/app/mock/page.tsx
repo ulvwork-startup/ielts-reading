@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { StartMockButton } from "@/components/mock/start-mock-button";
 import { getDb } from "@/db/client";
 import { activeMock, listMocks } from "@/db/mock";
-import { LOCAL_USER_ID } from "@/db/practice";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Mock test" };
 
@@ -24,7 +24,7 @@ export default function MockPage() {
 async function MockHome() {
   await connection();
   const db = getDb();
-  const [active, history] = await Promise.all([activeMock(db, LOCAL_USER_ID), listMocks(db, LOCAL_USER_ID)]);
+  const [active, history] = await Promise.all([activeMock(db, (await requireUserId())), listMocks(db, (await requireUserId()))]);
   return (
     <div className="mt-8 space-y-6">
       {active ? (

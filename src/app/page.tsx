@@ -3,9 +3,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PassageList, PassageListSkeleton } from "@/components/passage-list";
 import { getDb } from "@/db/client";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel } from "@/db/progress";
 import { startTodayAction } from "./today/actions";
+import { pendingAssignments } from "@/db/classes";
+import { requireUser } from "@/lib/auth/session";
 
 const STEPS = [
   { title: "Find your level", text: "A short adaptive test places you on the path that fits you.", href: "/placement" },
@@ -54,8 +55,33 @@ export default function Home() {
 
 async function HomeActions() {
   await connection();
-  const level = await getLevel(getDb(), LOCAL_USER_ID);
+  const user = await requireUser();
+  if (user.role === "teacher")
+    return (
+      <div className="mt-6">
+        <Link
+          href="/teach"
+          className="inline-flex rounded-lg bg-accent px-6 py-3 text-base font-medium text-surface hover:bg-accent-strong"
+        >
+          Go to my classes
+        </Link>
+        <p className="mt-2 text-sm text-muted">Start a reading in class, watch it live and see each student&apos;s weak points.</p>
+      </div>
+    );
+  const db = getDb();
+  const [level, pending] = await Promise.all([getLevel(db, user.id), pendingAssignments(db, user.id)]);
   return (
+    <>
+      {pending[0] && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent bg-accent-soft p-4" data-testid="class-reading-banner">
+          <p className="text-sm text-ink">
+            <strong>{pending[0].className}</strong>: your teacher started “{pending[0].title}”.
+          </p>
+          <Link href={`/classes/reading/${pending[0].id}`} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong">
+            Start reading
+          </Link>
+        </div>
+      )}
     <form action={startTodayAction} className="mt-6" data-testid="home-start">
       <button
         type="submit"
@@ -69,5 +95,6 @@ async function HomeActions() {
           : `Band ${level.toFixed(1)} · about 20–25 minutes, one focus, a measured result.`}
       </p>
     </form>
+    </>
   );
 }

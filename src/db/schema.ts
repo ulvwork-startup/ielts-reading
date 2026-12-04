@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { LexicalProfile } from "../lib/content/lexical";
 import type { Evidence, Paragraph, QuestionType, Skill } from "../lib/content/schema";
@@ -15,10 +15,24 @@ const createdAt = () =>
 
 // ---------- Learners ----------
 
-/** Single local profile for now ("local"); real auth comes later. */
+export const ROLES = ["student", "teacher"] as const;
+export type Role = (typeof ROLES)[number];
+
+/**
+ * Learner profile and Better Auth user in one table (src/lib/auth/auth.ts maps `name` to `displayName`).
+ * The legacy "local" row (no email) is claimed by the first account that signs up (src/db/accounts.ts).
+ */
 export const users = sqliteTable("users", {
   id: text("id").primaryKey(),
   displayName: text("display_name").notNull(),
+  email: text("email").unique(),
+  emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
+  image: text("image"),
+  role: text("role", { enum: ROLES }).notNull().default("student"),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`0`)
+    .$onUpdateFn(() => new Date()),
   track: text("track", { enum: ["academic", "general"] }).notNull().default("academic"),
   targetBand: real("target_band"),
   examDate: text("exam_date"), // ISO date (YYYY-MM-DD)
@@ -101,7 +115,7 @@ export const attempts = sqliteTable(
     passageId: integer("passage_id")
       .notNull()
       .references(() => passages.id, { onDelete: "cascade" }),
-    mode: text("mode", { enum: ["practice", "lesson", "placement", "mock"] }).notNull(),
+    mode: text("mode", { enum: ["practice", "lesson", "placement", "mock", "class"] }).notNull(),
     startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
     finishedAt: integer("finished_at", { mode: "timestamp" }),
     score: integer("score"),
@@ -400,6 +414,161 @@ export const coachSessions = sqliteTable(
     finishedAt: integer("finished_at", { mode: "timestamp" }),
   },
   (t) => [index("coach_sessions_user_idx").on(t.userId, t.startedAt)],
+);
+
+// ---------- Accounts (Better Auth; field names follow its core schema) ----------
+
+const authTimestamps = {
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdateFn(() => new Date()),
+};
+
+export const session = sqliteTable(
+  "session",
+  {
+    id: text("id").primaryKey(),
+    expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+    token: text("token").notNull().unique(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    ...authTimestamps,
+  },
+  (t) => [index("session_user_idx").on(t.userId)],
+);
+
+export const account = sqliteTable(
+  "account",
+  {
+    id: text("id").primaryKey(),
+    accountId: text("account_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp" }),
+    refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp" }),
+    scope: text("scope"),
+    password: text("password"),
+    ...authTimestamps,
+  },
+  (t) => [index("account_user_idx").on(t.userId)],
+);
+
+export const verification = sqliteTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  ...authTimestamps,
+});
+
+// ---------- Classes (features 26–29) ----------
+
+export const classes = sqliteTable(
+  "classes",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    teacherId: text("teacher_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Join code students type in (unique, upper-case, no look-alike characters). */
+    code: text("code").notNull().unique(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("classes_teacher_idx").on(t.teacherId)],
+);
+
+export const classMembers = sqliteTable(
+  "class_members",
+  {
+    classId: integer("class_id")
+      .notNull()
+      .references(() => classes.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    joinedAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.classId, t.userId] }), index("class_members_user_idx").on(t.userId)],
+);
+
+/** A reading the teacher starts for the whole class (one passage, timed). */
+export const classAssignments = sqliteTable(
+  "class_assignments",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    classId: integer("class_id")
+      .notNull()
+      .references(() => classes.id, { onDelete: "cascade" }),
+    passageId: integer("passage_id")
+      .notNull()
+      .references(() => passages.id, { onDelete: "cascade" }),
+    timeLimitMs: integer("time_limit_ms").notNull(),
+    status: text("status", { enum: ["open", "closed"] }).notNull().default("open"),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    closedAt: integer("closed_at", { mode: "timestamp" }),
+  },
+  (t) => [index("class_assignments_class_idx").on(t.classId, t.startedAt)],
+);
+
+/** One student's live state in an assignment; updated by heartbeats every few seconds. */
+export const assignmentProgress = sqliteTable(
+  "assignment_progress",
+  {
+    assignmentId: integer("assignment_id")
+      .notNull()
+      .references(() => classAssignments.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    currentQuestion: integer("current_question"),
+    answered: integer("answered").notNull().default(0),
+    /** When the student reached the current question (time spent on it). */
+    questionSince: integer("question_since", { mode: "timestamp" }),
+    /** "away" = page hidden, "unfocused" = visible but lost focus (e.g. an assistant overlay). */
+    presence: text("presence", { enum: ["active", "away", "unfocused"] }).notNull().default("active"),
+    presenceSince: integer("presence_since", { mode: "timestamp" }),
+    leftCount: integer("left_count").notNull().default(0),
+    leftMs: integer("left_ms").notNull().default(0),
+    focusLossCount: integer("focus_loss_count").notNull().default(0),
+    focusLossMs: integer("focus_loss_ms").notNull().default(0),
+    lastSeenAt: integer("last_seen_at", { mode: "timestamp" }).notNull(),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    submittedAt: integer("submitted_at", { mode: "timestamp" }),
+    attemptId: integer("attempt_id").references(() => attempts.id, { onDelete: "set null" }),
+    score: integer("score"),
+    maxScore: integer("max_score"),
+  },
+  (t) => [primaryKey({ columns: [t.assignmentId, t.userId] })],
+);
+
+/** Each time a student left the app or lost focus during an assignment (shown to the teacher as flags). */
+export const assignmentEvents = sqliteTable(
+  "assignment_events",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    assignmentId: integer("assignment_id")
+      .notNull()
+      .references(() => classAssignments.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["left", "focus_lost"] }).notNull(),
+    question: integer("question"),
+    startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
+    durationMs: integer("duration_ms"),
+  },
+  (t) => [index("assignment_events_idx").on(t.assignmentId, t.userId)],
 );
 
 // ---------- Relations (for db.query) ----------

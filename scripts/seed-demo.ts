@@ -9,6 +9,9 @@
  * sessions that slowly improve, and two weekly checkpoints with a measured gain. Everything goes
  * through the real app functions (recordAttempt, placement, coach), only the clock is moved back.
  * Today has no session yet, so the demo starts with "Start today's session".
+ *
+ * Accounts (Phase 10, local demo only; see docs/DEMO.md): the learner, and a teacher whose class holds the
+ * learner and three classmates with one finished class reading (including leaving the app).
  */
 import { rmSync } from "node:fs";
 import { sql } from "drizzle-orm";
@@ -17,7 +20,9 @@ import { checkPracticeItem, continueSession, getSession, sessionView, startSessi
 import { getPassageBySlug } from "../src/db/content";
 import { runMigrations } from "../src/db/migrate";
 import { activePlacement, startPlacement, submitPlacementStep } from "../src/db/placement";
-import { LOCAL_USER_ID, recordAttempt } from "../src/db/practice";
+import { closeAssignment, createClass, joinClass, recordHeartbeat, startAssignment, submitAssignment } from "../src/db/classes";
+import { recordAttempt } from "../src/db/practice";
+import { createAuth } from "../src/lib/auth/auth";
 import { coachSessions, users } from "../src/db/schema";
 import { seed } from "../src/db/seed";
 import { addToDeck } from "../src/db/vocab";
@@ -27,7 +32,9 @@ import type { ItemResponse, Responses } from "../src/lib/practice/types";
 
 const url = process.argv.includes("--db") ? process.argv[process.argv.indexOf("--db") + 1] : "file:data/demo.db";
 const DAY = 24 * 60 * 60 * 1000;
-const USER = LOCAL_USER_ID;
+/** Local demo accounts only (data/demo.db is recreated by this script). */
+export const DEMO_PASSWORD = "demo-password-1";
+let USER = "";
 const rand = mulberry32(2026);
 
 /** A wrong answer in the style of a real learner: NOT GIVEN statements answered FALSE. */
@@ -91,12 +98,12 @@ async function placement(db: Db) {
   throw new Error("Placement did not finish");
 }
 
-async function practisePassage(db: Db, slug: string, day: number) {
+async function practisePassage(db: Db, slug: string, day: number, userId = USER) {
   const p = (await getPassageBySlug(db, slug))!;
   const key = answerKey(p);
   const responses: Responses = {};
   for (const n of Object.keys(key).map(Number)) responses[n] = answerWith(key[n], day);
-  await recordAttempt(db, USER, { slug, responses, confidence: {}, timeMs: {}, startedAt: Date.now() - 18 * 60_000 });
+  await recordAttempt(db, userId, { slug, responses, confidence: {}, timeMs: {}, startedAt: Date.now() - 18 * 60_000 });
 }
 
 /** Runs one coached session the way a learner would, `day` days into the two weeks. */
@@ -130,7 +137,11 @@ async function main() {
   const db = createDb(url);
   await runMigrations(db);
   await seed(db, { includeBank: true });
-  await db.update(users).set({ displayName: "Demo learner", targetBand: 7 }).where(sql`id = ${USER}`);
+  const auth = createAuth(db);
+  const account = (name: string, email: string, role: "student" | "teacher") =>
+    auth.api.signUpEmail({ body: { name, email, password: DEMO_PASSWORD, role } }).then((r) => r.user.id);
+  USER = await account("Demo learner", "learner@demo.test", "student");
+  await db.update(users).set({ targetBand: 7 }).where(sql`id = ${USER}`);
 
   const today = new Date();
   today.setHours(9, 0, 0, 0);
@@ -173,10 +184,54 @@ async function main() {
     console.log(`${daysAgo} days ago · ${row.kind} · ${v.target?.label ?? "all types"} · ${line ?? row.status}`);
   }
 
+  await demoClass(db, account, atLevel);
+
   const done = await db.select().from(coachSessions);
   console.log(`\nDemo learner ready in ${url}: placed at Band ${result.band} (path level ${level}), ${done.length} sessions.`);
   console.log(`Run it: npm run build, then DATABASE_URL=${url} npx next start -p 3300 (or the web-demo launch config).`);
   db.$client.close();
+}
+
+/** Teacher view for the demo: one class, four students, one finished class reading with live signals. */
+async function demoClass(db: Db, account: (name: string, email: string, role: "student" | "teacher") => Promise<string>, slugs: string[]) {
+  const teacher = await account("Ms Demo", "teacher@demo.test", "teacher");
+  const c = await createClass(db, teacher, "IELTS Prep – Demo class");
+  const mates = [
+    { id: await account("Deniz", "deniz@demo.test", "student"), skill: 3 },
+    { id: await account("Elif", "elif@demo.test", "student"), skill: 10 },
+    { id: await account("Mert", "mert@demo.test", "student"), skill: 6 },
+  ];
+  for (const s of [{ id: USER }, ...mates]) await joinClass(db, s.id, c.code);
+  // Classmates' own practice gives the teacher a skill picture for each of them.
+  for (const m of mates) for (const slug of slugs.slice(0, 2)) await practisePassage(db, slug, m.skill, m.id);
+
+  const slug = slugs[slugs.length - 1] ?? slugs[0];
+  const { id } = await startAssignment(db, teacher, { classId: c.id, slug, minutes: 20 });
+  const p = (await getPassageBySlug(db, slug))!;
+  const key = answerKey(p);
+  const numbers = Object.keys(key).map(Number);
+  const start = Date.now();
+  const at = (s: number) => new Date(start + s * 1000);
+  for (const [i, s] of [{ id: USER, skill: 8 }, ...mates].entries()) {
+    const away = i === 2; // Elif leaves the app twice; Mert loses focus once (shown as a flag only).
+    for (let q = 0; q < numbers.length; q += 3)
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[q], answered: q, presence: "active" }, at(q * 40));
+    if (away) {
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[4], answered: 4, presence: "away" }, at(200));
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[4], answered: 4, presence: "active" }, at(245));
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[8], answered: 8, presence: "away" }, at(420));
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[8], answered: 8, presence: "active" }, at(480));
+    }
+    if (i === 3) {
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[5], answered: 5, presence: "unfocused" }, at(300));
+      await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[5], answered: 5, presence: "active" }, at(306));
+    }
+    const responses: Responses = {};
+    for (const n of numbers) responses[n] = answerWith(key[n], s.skill);
+    await submitAssignment(db, s.id, id, { responses, confidence: {}, timeMs: {} });
+  }
+  await closeAssignment(db, teacher, id);
+  console.log(`Teacher demo: class "${c.name}" (code ${c.code}), 4 students, 1 class reading.`);
 }
 
 main().catch((e) => {

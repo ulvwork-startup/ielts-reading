@@ -5,10 +5,10 @@ import { Suspense } from "react";
 import { MasteryBar, RecommendationList, SKILL_HELP, SKILL_LABELS, WeakestArea } from "@/components/progress/progress-parts";
 import { getDb } from "@/db/client";
 import { getLessonProgress } from "@/db/lessons";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel, getSkillMap, recommendPassages } from "@/db/progress";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { LEVELS, MIN_SKILL_ATTEMPTS } from "@/lib/progress/levels";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Skill map" };
 
@@ -30,9 +30,9 @@ export default function SkillsPage() {
 async function SkillsContent() {
   await connection();
   const db = getDb();
-  const [map, lessons, level] = await Promise.all([getSkillMap(db, LOCAL_USER_ID), getLessonProgress(db, LOCAL_USER_ID), getLevel(db, LOCAL_USER_ID)]);
+  const [map, lessons, level] = await Promise.all([getSkillMap(db, (await requireUserId())), getLessonProgress(db, (await requireUserId())), getLevel(db, (await requireUserId()))]);
   const focus = map.weakestType
-    ? (await recommendPassages(db, LOCAL_USER_ID, { level: level ?? LEVELS[0], focusType: map.weakestType.key, limit: 1 }))[0] ?? null
+    ? (await recommendPassages(db, (await requireUserId()), { level: level ?? LEVELS[0], focusType: map.weakestType.key, limit: 1 }))[0] ?? null
     : null;
   const noData = map.types.every((t) => t.mastery === null);
 

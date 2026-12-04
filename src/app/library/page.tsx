@@ -4,8 +4,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
 import { listPassages } from "@/db/content";
-import { LOCAL_USER_ID } from "@/db/practice";
 import { getLevel } from "@/db/progress";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Library" };
 
@@ -31,7 +31,7 @@ async function LibraryContent({ searchParams }: { searchParams: PageProps<"/libr
   await connection();
   const sp = await searchParams;
   const db = getDb();
-  const [all, level] = await Promise.all([listPassages(db), getLevel(db, LOCAL_USER_ID)]);
+  const [all, level] = await Promise.all([listPassages(db), getLevel(db, (await requireUserId()))]);
   const passages = all.filter((p) => p.track === "academic");
   const topics = [...new Set(passages.map((p) => p.topic))].sort((a, b) => a.localeCompare(b));
   const topic = typeof sp.topic === "string" && topics.includes(sp.topic) ? sp.topic : "";

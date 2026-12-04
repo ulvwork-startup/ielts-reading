@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { PlanForm } from "@/components/plan/plan-form";
 import { getDb } from "@/db/client";
 import { currentPlan } from "@/db/dashboard";
-import { LOCAL_USER_ID } from "@/db/practice";
+import { requireUserId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Study plan" };
 
@@ -25,7 +25,7 @@ export default function PlanPage() {
 
 async function PlanContent() {
   await connection();
-  const current = await currentPlan(getDb(), LOCAL_USER_ID);
+  const current = await currentPlan(getDb(), (await requireUserId()));
   return (
     <div className="mt-8 space-y-6">
       <PlanForm initial={current?.settings ?? null} />

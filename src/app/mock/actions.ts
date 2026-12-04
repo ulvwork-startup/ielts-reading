@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { saveMock, startMock, submitMock } from "@/db/mock";
-import { LOCAL_USER_ID } from "@/db/practice";
+import { requireUserId } from "@/lib/auth/session";
 
 // Server Functions are reachable by direct POST: validate everything.
 // No revalidatePath: the exam page keeps its own state; the result page loads fresh after submitting.
@@ -15,17 +15,17 @@ const Timing = z.object({
 });
 
 export async function startMockAction(): Promise<{ id: number }> {
-  const row = await startMock(getDb(), LOCAL_USER_ID);
+  const row = await startMock(getDb(), (await requireUserId()));
   return { id: row.id };
 }
 
 export async function saveMockAction(input: unknown): Promise<{ savedAt: number }> {
   const p = z.object({ id: Id, responses: Responses, timing: Timing.optional() }).parse(input);
-  return saveMock(getDb(), LOCAL_USER_ID, p);
+  return saveMock(getDb(), (await requireUserId()), p);
 }
 
 export async function submitMockAction(input: unknown): Promise<{ id: number }> {
   const p = z.object({ id: Id, responses: Responses, timing: Timing, auto: z.boolean() }).parse(input);
-  const row = await submitMock(getDb(), LOCAL_USER_ID, p);
+  const row = await submitMock(getDb(), (await requireUserId()), p);
   return { id: row.id };
 }

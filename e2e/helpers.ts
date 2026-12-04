@@ -68,5 +68,21 @@ export async function currentGroup(page: Page): Promise<QuestionGroup & { slug: 
   return { ...findGroup(slug, [...new Set(numbers)]), slug };
 }
 
+/** Saved session of the e2e learner (written by auth.setup.ts). */
+export const LEARNER_STATE = "e2e/.auth/learner.json";
+/** Test-only password for every e2e account (the e2e database is recreated each run). */
+export const E2E_PASSWORD = "e2e-password-1";
+
+/** Creates an account through the real sign-up form and waits until the app shows the signed-in user. */
+export async function signUp(page: Page, u: { name: string; email: string; role: "student" | "teacher" }) {
+  await page.goto("/signup");
+  if (u.role === "teacher") await page.getByText("Teacher", { exact: true }).click();
+  await page.getByLabel("Name").fill(u.name);
+  await page.getByLabel("Email").fill(u.email);
+  await page.getByLabel("Password").fill(E2E_PASSWORD);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByTestId("user-menu")).toContainText(u.name);
+}
+
 export const maxScore = (p: Passage) =>
   p.questionGroups.reduce((n, g) => n + g.items.reduce((m, i) => m + ("options" in i ? i.answer.length : 1), 0), 0);

@@ -50,7 +50,7 @@ async function ensureUser(db: Db, userId: string) {
  * and returns feedback (now safe to reveal answers and evidence).
  */
 export type RecordOptions = {
-  mode?: "practice" | "lesson" | "placement" | "mock";
+  mode?: "practice" | "lesson" | "placement" | "mock" | "class";
   /** Grade only these items (first question numbers), e.g. one question group in a lesson. */
   numbers?: number[];
   /** Add the answers to an existing attempt of this user on this passage (item-by-item checking). */
