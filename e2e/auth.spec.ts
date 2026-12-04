@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+import { E2E_PASSWORD, signUp } from "./helpers";
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test("sign up, sign out, sign in again (wrong password refused)", async ({ page }) => {
+  await signUp(page, { name: "Deniz", email: "deniz@e2e.test", role: "student" });
+
+  // Sign out from the account menu: back to the sign-in page, and protected pages redirect there.
+  await page.getByTestId("user-menu").locator("summary").click();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByTestId("user-menu")).toHaveCount(0);
+  await page.goto("/progress");
+  await expect(page).toHaveURL(/\/login\?next=%2Fprogress/);
+
+  // A wrong password is refused with a message.
+  await page.getByLabel("Email").fill("deniz@e2e.test");
+  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: /invalid/i })).toBeVisible();
+
+  // The right one signs in and returns to the page the learner was heading to.
+  await page.getByLabel("Password").fill(E2E_PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/progress$/);
+  await expect(page.getByTestId("user-menu")).toContainText("Deniz");
+});

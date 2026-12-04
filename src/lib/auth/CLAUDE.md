@@ -6,5 +6,6 @@
 - Layout parts that read the session (`NavDue`, `NavUser`) must use `currentUser()`, never `require*`: they also render on `/login`, where a redirect would loop.
 - Legacy data: the first student account to sign up takes over the old `local` learner (`claimLegacyData` in `src/db/accounts.ts`). Add new learner tables to `LEARNER_TABLES` there.
 - Base URL is dynamic: localhost on any port plus `AUTH_ALLOWED_HOSTS` (comma-separated, e.g. a LAN address for phones in class). `BETTER_AUTH_SECRET` must be set outside development; a dev fallback is used otherwise. E2E sets its own test secret in `playwright.config.ts`.
+- After sign-in, sign-up and sign-out, `AuthForm` / `SignOutButton` do a full page load (`window.location.replace`), not `router.replace`: the client router can hold a cached redirect to `/login`, and a full load also clears cached pages on a shared classroom device. The form uses `onSubmit` (a form `action` resets the fields, wiping the email after a wrong password). Covered by `e2e/auth.spec.ts`.
 - Rate limit for `/sign-up/email` and `/sign-in/email` is raised to 60 per minute per IP: a whole class signs up from one school IP (the default 3 per 10 s broke that).
 - Scripts can call `createAuth(db).api.signUpEmail(...)` directly (demo seed, DB tests).

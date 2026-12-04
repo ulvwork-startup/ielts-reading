@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { authClient } from "@/lib/auth/client";
 
 /** Sign in or create an account. After success the user goes where they were heading (or home). */
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
-  const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [role, setRole] = useState<"student" | "teacher">("student");
@@ -27,14 +26,21 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         setError(res.error.message ?? "Something went wrong. Try again.");
         return;
       }
-      router.replace(mode === "signup" && role === "teacher" ? "/teach" : next);
-      router.refresh();
+      // Full page load, not router.replace: the client router may hold a cached redirect to /login.
+      window.location.replace(mode === "signup" && role === "teacher" ? "/teach" : next);
     });
   };
 
   const field = "mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-accent focus:outline-none";
   return (
-    <form action={onSubmit} className="space-y-4" aria-label={mode === "signup" ? "Create account" : "Sign in"}>
+    // onSubmit, not a form action: React resets a form after its action runs, which would wipe the email
+    // after a wrong password.
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(new FormData(e.currentTarget));
+      }}
+      className="space-y-4" aria-label={mode === "signup" ? "Create account" : "Sign in"}>
       {mode === "signup" && (
         <>
           <fieldset>
@@ -111,7 +117,6 @@ function safeNext(value: string | null): string {
 }
 
 export function SignOutButton() {
-  const router = useRouter();
   const [pending, start] = useTransition();
   return (
     <button
@@ -120,8 +125,8 @@ export function SignOutButton() {
       onClick={() =>
         start(async () => {
           await authClient.signOut();
-          router.replace("/login");
-          router.refresh();
+          // Full page load drops the client router cache, so the next person on a shared device sees nothing cached.
+          window.location.replace("/login");
         })
       }
       className="block w-full rounded-md px-3 py-1.5 text-left text-muted hover:bg-surface-2 hover:text-ink"
