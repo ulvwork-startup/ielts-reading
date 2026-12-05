@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Passages" };
 export default function PassagesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Passages</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Passages</h1>
       <p className="mt-1 text-muted">Ordered from easiest to hardest. Each band shows the level a passage suits.</p>
       <div className="mt-8">
         <Suspense fallback={<PassageListSkeleton />}>

@@ -33,7 +33,7 @@ export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt
     const known = log.filter((l) => l.grade >= 3).length;
     return (
       <section className="rounded-xl border border-accent/40 bg-surface p-6" data-testid="review-done">
-        <h2 className="font-reading text-2xl font-semibold text-ink">Review done</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">Review done</h2>
         <p className="mt-1 text-muted">
           You remembered {known} of {log.length} words. {remaining > 0 ? `${remaining} more are due now.` : "Nothing else is due now."}
         </p>
@@ -85,7 +85,7 @@ export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt
     });
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-6" data-testid="review-card">
+    <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="review-card">
       <div className="mb-4 flex items-center justify-between text-sm text-muted">
         <span>
           Card {index + 1} of {cards.length}

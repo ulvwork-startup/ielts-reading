@@ -81,7 +81,7 @@ export function SkimDrill({ initial }: { initial: SkimPublic[] }) {
     });
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-6" data-testid="skim-drill">
+    <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="skim-drill">
       <div className="mb-3 flex items-center justify-between text-sm text-muted">
         <span>
           {i + 1} / {round.length} · paragraph {d.paragraph} of “{d.title}”
@@ -210,7 +210,7 @@ export function ScanDrill({ initial }: { initial: ScanPublic[] }) {
   };
 
   return (
-    <section ref={topRef} className="rounded-xl border border-line bg-surface p-6" data-testid="scan-drill">
+    <section ref={topRef} className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="scan-drill">
       <div className="mb-3 flex items-center justify-between text-sm text-muted">
         <span>
           {i + 1} / {round.length} · “{d.title}”
@@ -221,7 +221,7 @@ export function ScanDrill({ initial }: { initial: ScanPublic[] }) {
           </span>
         )}
       </div>
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">Find the paragraph with this information</p>
+      <p className="text-sm font-medium text-muted">Find the paragraph with this information</p>
       <p className="mt-1 rounded-lg bg-surface-2 p-3 font-reading text-lg text-ink" data-testid="scan-prompt">
         {d.prompt}
       </p>
@@ -246,7 +246,7 @@ export function ScanDrill({ initial }: { initial: ScanPublic[] }) {
                       state === "right" ? "border-success bg-success/10" : state === "wrong" ? "border-danger bg-danger/10" : "border-line hover:border-accent"
                     }`}
                   >
-                    <span className="font-sans text-sm font-bold text-accent">{p.label}</span>
+                    <span className="font-sans text-sm font-semibold text-accent">{p.label}</span>
                     <span>{p.text}</span>
                   </button>
                 </li>

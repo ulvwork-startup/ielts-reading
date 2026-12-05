@@ -34,18 +34,18 @@ const SECTIONS: { title: string; items: { href: string; label: string; text: str
 export default function PracticeHub() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Practice</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Practice</h1>
       <p className="mt-1 text-muted">
         The daily session in <Link href="/today" className="text-accent hover:underline">Today</Link> picks what to work on for you. Use
         these when you want to choose yourself.
       </p>
       {SECTIONS.map((s) => (
         <section key={s.title} className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{s.title}</h2>
+          <h2 className="text-sm font-semibold text-muted">{s.title}</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {s.items.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className="block h-full rounded-xl border border-line bg-surface p-4 transition hover:border-accent">
+                <Link href={i.href} className="block h-full rounded-2xl border border-line bg-surface p-4 sm:p-5 transition hover:border-accent">
                   <span className="font-semibold text-ink">{i.label}</span>
                   <span className="mt-1 block text-sm text-muted">{i.text}</span>
                 </Link>

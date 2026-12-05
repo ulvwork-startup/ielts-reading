@@ -31,7 +31,7 @@ async function Reading({ params }: { params: PageProps<"/classes/reading/[id]">[
   if (a.submitted || a.status === "closed")
     return (
       <div className="mx-auto max-w-xl px-4 py-12 text-center">
-        <h1 className="font-reading text-2xl font-semibold text-ink">{a.submitted ? "Submitted" : "This reading is closed"}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">{a.submitted ? "Submitted" : "This reading is closed"}</h1>
         <p className="mt-2 text-muted">
           {a.submitted
             ? "Your answers are with your teacher. Wrong answers are in My mistakes, ready to retry."

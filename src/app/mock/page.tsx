@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Mock test" };
 export default function MockPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Full mock test</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Full mock test</h1>
       <p className="mt-1 text-muted">The real Academic Reading format: 60 minutes, 3 passages, 40 questions.</p>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-surface-2" />}>
         <MockHome />
@@ -36,7 +36,7 @@ async function MockHome() {
           </Link>
         </section>
       ) : (
-        <section className="rounded-xl border border-line bg-surface p-6" data-testid="mock-intro">
+        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="mock-intro">
           <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
             <li>60 minutes for everything. There is no extra time to transfer answers.</li>
             <li>3 passages getting harder, 40 questions numbered 1–40. Aim for about 20 minutes per passage.</li>

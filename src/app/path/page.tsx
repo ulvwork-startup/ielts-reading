@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "My path" };
 export default function PathPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">My path</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">My path</h1>
       <p className="mt-1 text-muted">One level at a time, from Band {LEVELS[0].toFixed(1)} to Band 9. Show mastery at your level to unlock the next.</p>
       <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <PathContent />
@@ -39,7 +39,7 @@ async function PathContent() {
 
   if (path.level === null) {
     return (
-      <div className="mt-8 rounded-xl border border-line bg-surface p-6" data-testid="path-unplaced">
+      <div className="mt-8 rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="path-unplaced">
         <p className="font-semibold text-ink">Find your starting level first</p>
         <p className="mt-1 text-sm text-muted">The 15-minute placement test puts you on the level that fits you, so you neither waste time nor get lost.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -82,7 +82,7 @@ async function PathContent() {
             }`}
           >
             <span className="font-semibold tabular-nums">{l.band.toFixed(1)}</span>
-            <span className="text-[11px]">{l.state === "done" ? "✓ done" : l.state === "current" ? "you are here" : "🔒"}</span>
+            <span className="text-xs">{l.state === "done" ? "✓ done" : l.state === "current" ? "you are here" : "🔒"}</span>
           </li>
         ))}
       </ol>
@@ -94,9 +94,9 @@ async function PathContent() {
         </section>
       ) : (
         s && (
-          <section className="rounded-xl border border-line bg-surface p-6" data-testid="level-status">
+          <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="level-status">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-reading text-2xl font-semibold text-ink" data-testid="current-level">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink" data-testid="current-level">
                 Level: Band {s.level.toFixed(1)}
               </h2>
               <span className="text-sm text-muted">

@@ -57,13 +57,13 @@ export function WorkedExample({
         paragraphs={passage.paragraphs}
         activeEvidence={item.evidence.length ? { number: item.number, evidence: item.evidence } : null}
         meta={
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-strong">
+          <span className="text-sm font-medium text-accent-strong">
             Worked example · Band {passage.difficulty.toFixed(1)}
           </span>
         }
       />
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-surface p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <p className="text-sm text-muted">{group.instructions}</p>
           <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Example questions">
             {group.items.map((i) => (
@@ -86,7 +86,7 @@ export function WorkedExample({
                   {i + 1}
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted">{s.label}</p>
+                  <p className="text-sm font-medium text-muted">{s.label}</p>
                   <p className={s.label === "Compare" ? "font-reading text-ink" : "text-ink"}>{s.text}</p>
                 </div>
               </li>

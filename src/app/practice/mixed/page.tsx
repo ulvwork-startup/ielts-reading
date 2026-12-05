@@ -22,7 +22,7 @@ export default function MixedPracticePage() {
       <Link href="/lessons" className="text-sm text-muted hover:text-accent">
         ← Lessons
       </Link>
-      <h1 className="mt-3 font-reading text-3xl font-semibold text-ink">Mixed practice</h1>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">Mixed practice</h1>
       <p className="mt-1 mb-6 text-muted">Different question types in a row, as in the real test.</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <MixedContent />
@@ -38,7 +38,7 @@ async function MixedContent() {
   if (!mixedUnlocked(progress)) {
     const missing = CORE_LESSONS.filter((t) => progress.find((p) => p.type === t)?.stage !== "passed");
     return (
-      <div className="rounded-xl border border-line bg-surface p-6" data-testid="mixed-locked">
+      <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="mixed-locked">
         <p className="font-semibold text-ink">🔒 Mixed practice is locked</p>
         <p className="mt-1 text-sm text-muted">Pass these core lessons first:</p>
         <ul className="mt-2 list-disc pl-5 text-sm text-ink">

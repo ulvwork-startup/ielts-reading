@@ -61,14 +61,14 @@ export function ItemFeedback({
       {evidenceActive && hasEvidence && (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <div className="rounded-md bg-surface p-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">The question says</p>
+            <p className="text-xs font-semibold text-muted">The question says</p>
             <p className="mt-1">{result.prompt}</p>
           </div>
           <div className="rounded-md bg-surface p-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">The text says</p>
+            <p className="text-xs font-semibold text-muted">The text says</p>
             {result.evidence.map((e, i) => (
               <p key={i} className="mt-1 font-reading">
-                <span className="mr-1 font-sans text-xs font-bold text-accent">{e.paragraph}</span>“{e.quote}”
+                <span className="mr-1 font-sans text-xs font-semibold text-accent">{e.paragraph}</span>“{e.quote}”
               </p>
             ))}
           </div>
@@ -111,7 +111,7 @@ function Reflection({ result, onReflected }: { result: GradedItem; onReflected?:
   return (
     <div className="mt-3 border-t border-line pt-3">
       <p className="text-xs font-semibold text-ink">Why did you get this wrong?</p>
-      {required && <p className="text-[11px] text-muted">Explain it yourself first: then the tutor can help.</p>}
+      {required && <p className="text-xs text-muted">Explain it yourself first: then the tutor can help.</p>}
       <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Reason">
         {ERROR_TYPES.filter((t) => t !== "unknown").map((t) => (
           <button

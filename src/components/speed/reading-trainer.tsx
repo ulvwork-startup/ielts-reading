@@ -77,9 +77,9 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
 
   return (
     <div ref={topRef} className="space-y-4" data-testid="reading-trainer" data-slug={material.slug}>
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-4 text-sm">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5 text-sm">
         <span className="font-semibold text-ink">{material.title}</span>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-strong">Band {material.band.toFixed(1)}</span>
+        <span className="text-sm font-medium text-accent-strong">Band {material.band.toFixed(1)}</span>
         <span className="text-muted">{material.words} words</span>
         {phase === "reading" && (
           <span className="ml-auto font-mono tabular-nums text-ink" aria-label="Reading time">
@@ -89,7 +89,7 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
       </div>
 
       {phase === "ready" && (
-        <section className="rounded-xl border border-line bg-surface p-6" data-testid="reading-ready">
+        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="reading-ready">
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
             {(["wpm", "repeated"] as const).map((m) => (
               <button
@@ -119,11 +119,11 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
       )}
 
       {phase === "reading" && (
-        <article className="rounded-xl border border-line bg-surface p-6" data-testid="reading-text">
+        <article className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="reading-text">
           <div className="prose-reading space-y-4 font-reading text-[17px] leading-relaxed text-ink">
             {material.paragraphs.map((p) => (
               <p key={p.label}>
-                <span className="mr-2 font-sans text-sm font-bold text-accent">{p.label}</span>
+                <span className="mr-2 font-sans text-sm font-semibold text-accent">{p.label}</span>
                 {p.text}
               </p>
             ))}
@@ -135,7 +135,7 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
       )}
 
       {phase === "between" && lastWpm !== null && (
-        <section className="rounded-xl border border-line bg-surface p-6" data-testid="reading-between">
+        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="reading-between">
           <p className="text-sm text-muted">Read {rounds.length}</p>
           <p className="font-reading text-3xl font-semibold text-ink">{lastWpm} WPM</p>
           <p className="mt-2 text-sm text-ink">Read it again and try to be faster while still following the ideas.</p>
@@ -190,14 +190,14 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
           <div className="flex flex-wrap items-end gap-x-10 gap-y-3">
             {result.rounds.map((r) => (
               <div key={r.round}>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted">{result.rounds.length > 1 ? `Read ${r.round}` : "Speed"}</p>
+                <p className="text-sm font-medium text-muted">{result.rounds.length > 1 ? `Read ${r.round}` : "Speed"}</p>
                 <p className="font-reading text-4xl font-semibold text-ink" data-testid={`wpm-${r.round}`}>
                   {r.wpm} <span className="text-base font-normal text-muted">WPM</span>
                 </p>
               </div>
             ))}
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-muted">Comprehension</p>
+              <p className="text-sm font-medium text-muted">Comprehension</p>
               <p className="font-reading text-4xl font-semibold text-ink" data-testid="comprehension">
                 {result.correct}/{result.total}
               </p>

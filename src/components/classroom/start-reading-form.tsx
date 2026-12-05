@@ -44,7 +44,7 @@ export function StartReadingForm({
     <form action={startAssignmentAction} className="space-y-6" aria-label="Start a reading">
       <input type="hidden" name="classId" value={classId} />
       {students === 0 && (
-        <p className="rounded-lg border border-line bg-highlight px-4 py-3 text-sm text-ink" data-testid="no-students-warning">
+        <p className="rounded-xl border border-warn bg-warn px-4 py-3 text-sm text-warn-ink" data-testid="no-students-warning">
           No students have joined this class yet. Give them the code <strong className="font-mono tracking-widest">{code}</strong>{" "}
           (they type it under <em>My classes</em>). You can start now: students who join later still see the reading.
         </p>
@@ -86,7 +86,7 @@ export function StartReadingForm({
               <input type="radio" name="slug" value={p.slug} required checked={slug === p.slug} onChange={() => setSlug(p.slug)} className="sr-only" />
               <span className="flex items-baseline justify-between gap-2">
                 <span className="font-semibold text-ink">{p.title}</span>
-                <span className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-ink">Band {p.band.toFixed(1)}</span>
+                <span className="shrink-0 text-sm font-medium text-ink">Band {p.band.toFixed(1)}</span>
               </span>
               <span className="mt-1 block text-xs text-muted">
                 {p.topic} · {p.words} words · {p.questions} questions
@@ -98,7 +98,7 @@ export function StartReadingForm({
         ))}
       </ul>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-end gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <div className="sticky bottom-16 -mx-4 flex flex-wrap items-end gap-3 border-t border-line bg-bg px-4 py-3 md:bottom-0">
         <label className="text-sm font-medium text-ink">
           Minutes
           <input

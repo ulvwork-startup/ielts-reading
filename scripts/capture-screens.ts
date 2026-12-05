@@ -48,8 +48,9 @@ async function signIn(browser: Browser, email: string, viewport: { width: number
 async function shoot(page: Page, path: string, name: string) {
   await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
   await page.waitForTimeout(600);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
-  console.log(`${name}  ${path}`);
+  console.log(`${name}  ${path}${overflow > 0 ? `  OVERFLOW ${overflow}px` : ""}`);
 }
 
 async function main() {

@@ -22,7 +22,7 @@ export function NotGivenJustification({
       <label htmlFor={`why-ng-${n}`} className="text-xs font-semibold text-accent-strong">
         Why NOT GIVEN? {required ? "(required)" : "(optional)"}
       </label>
-      <p className="text-[11px] text-muted">
+      <p className="text-xs text-muted">
         Say which part of the text deals with this topic and why it neither confirms nor contradicts the claim.
       </p>
       <textarea
@@ -36,7 +36,7 @@ export function NotGivenJustification({
         className="mt-1 w-full rounded border border-line bg-surface px-2 py-1 text-sm text-ink outline-none focus:border-accent disabled:opacity-70"
       />
       {required && short && !disabled && (
-        <p className="text-[11px] text-danger">Write at least {MIN_JUSTIFICATION_LENGTH} characters.</p>
+        <p className="text-xs text-danger">Write at least {MIN_JUSTIFICATION_LENGTH} characters.</p>
       )}
     </div>
   );

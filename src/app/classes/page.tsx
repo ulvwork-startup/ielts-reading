@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "My classes" };
 export default function ClassesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">My classes</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">My classes</h1>
       <p className="mt-2 text-muted">Join your teacher&apos;s class with the code they give you. Readings they start appear here.</p>
       <Suspense fallback={<div className="mt-8 h-40 animate-pulse rounded-xl bg-surface-2" />}>
         <Classes />
@@ -43,7 +43,7 @@ async function Classes() {
           {pending.map((a) => (
             <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent bg-accent-soft p-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong">{a.className} · reading now</p>
+                <p className="text-sm font-medium text-accent-strong">{a.className} · reading now</p>
                 <p className="mt-1 font-semibold text-ink">{a.title}</p>
               </div>
               <Link
@@ -56,7 +56,7 @@ async function Classes() {
           ))}
         </section>
       )}
-      <section className="mt-8 rounded-xl border border-line bg-surface p-5">
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6">
         <JoinClassForm />
       </section>
       <section className="mt-8">

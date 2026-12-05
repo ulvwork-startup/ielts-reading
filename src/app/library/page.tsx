@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Library" };
 export default function LibraryPage(props: PageProps<"/library">) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Library</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Library</h1>
       <p className="mt-1 max-w-2xl text-muted">
         Read for pleasure: choose topics you like, at a level that feels easy. Lots of easy reading builds speed and vocabulary. No questions here.
       </p>
@@ -45,9 +45,9 @@ async function LibraryContent({ searchParams }: { searchParams: PageProps<"/libr
 
   return (
     <div className="mt-8 space-y-6">
-      <form className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4" data-testid="library-filters">
+      <form className="flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5" data-testid="library-filters">
         <label className="text-sm text-ink">
-          <span className="block text-xs font-medium uppercase tracking-wide text-muted">Topic</span>
+          <span className="block text-sm font-medium text-muted">Topic</span>
           <select name="topic" defaultValue={topic} className="mt-1 rounded-lg border border-line bg-surface px-3 py-2" aria-label="Topic">
             <option value="">All topics</option>
             {topics.map((t) => (
@@ -58,7 +58,7 @@ async function LibraryContent({ searchParams }: { searchParams: PageProps<"/libr
           </select>
         </label>
         <label className="text-sm text-ink">
-          <span className="block text-xs font-medium uppercase tracking-wide text-muted">Level</span>
+          <span className="block text-sm font-medium text-muted">Level</span>
           <select name="level" defaultValue={levelFilter} className="mt-1 rounded-lg border border-line bg-surface px-3 py-2" aria-label="Level">
             {level !== null && <option value="easy">Easy for me (Band {Math.max(4, Math.min(level, 8.5) - 1).toFixed(1)}–{Math.min(level, 8.5).toFixed(1)})</option>}
             <option value="all">All levels</option>
@@ -83,7 +83,7 @@ async function LibraryContent({ searchParams }: { searchParams: PageProps<"/libr
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="library-list">
           {shown.map((p) => (
             <li key={p.slug}>
-              <Link href={`/library/${p.slug}`} className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition hover:border-accent" data-testid="library-item">
+              <Link href={`/library/${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent" data-testid="library-item">
                 <div className="mb-2 flex items-center justify-between text-xs">
                   <span className="rounded-full bg-accent-soft px-2 py-0.5 font-medium text-accent-strong">Band {p.difficulty.toFixed(1)}</span>
                   <span className="text-muted" data-testid="library-topic">

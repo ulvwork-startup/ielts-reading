@@ -47,7 +47,7 @@ export function LessonFlow({
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-reading text-3xl font-semibold text-ink">{content.title}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-ink">{content.title}</h1>
           <p className="mt-1 text-muted">{content.tests}</p>
         </div>
         {stage === "passed" && (
@@ -57,7 +57,7 @@ export function LessonFlow({
         )}
       </div>
 
-      <details className="mt-5 rounded-xl border border-line bg-surface p-5" open={view === "example"}>
+      <details className="mt-5 rounded-2xl border border-line bg-surface p-5 sm:p-6" open={view === "example"}>
         <summary className="cursor-pointer font-semibold text-ink">Strategy</summary>
         <div className="mt-3 grid gap-5 md:grid-cols-2">
           <ol className="list-decimal space-y-1.5 pl-5 text-sm text-ink">

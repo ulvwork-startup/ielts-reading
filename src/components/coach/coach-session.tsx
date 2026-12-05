@@ -34,7 +34,7 @@ const STAGE_LABELS: Record<Stage, string> = {
   checkpoint: "Checkpoint",
 };
 
-const primary = "rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60";
+const primary = "inline-flex h-11 items-center justify-center rounded-xl bg-accent px-5 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60";
 
 /**
  * Today's coached session (feature 25): diagnose → learn from your own mistake → targeted practice
@@ -82,24 +82,27 @@ export function CoachSession({ initial }: { initial: SessionView }) {
 function StageBar({ view }: { view: SessionView }) {
   const current = view.stages.indexOf(view.stage);
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4">
-      <p className="text-sm font-medium text-accent">{view.kind === "checkpoint" ? "Weekly checkpoint" : "Today's coached session"}</p>
+    <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
+      <p className="text-sm text-muted">{view.kind === "checkpoint" ? "Weekly checkpoint" : "Today's coached session"}</p>
       {view.target && (
-        <h1 className="mt-1 font-reading text-2xl font-semibold text-ink" data-testid="coach-target" data-type={view.target.type}>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="coach-target" data-type={view.target.type}>
           Focus: {view.target.label}
         </h1>
       )}
-      <ol className="mt-3 flex flex-wrap gap-1.5 text-xs" aria-label="Session steps">
+      <ol className="mt-5 flex gap-1.5" aria-label="Session steps">
         {view.stages.map((s, i) => (
-          <li
-            key={s}
-            aria-current={i === current ? "step" : undefined}
-            className={`rounded-full px-2.5 py-1 ${
-              i === current ? "bg-accent text-surface" : i < current ? "bg-accent-soft text-accent-strong" : "bg-surface-2 text-muted"
-            }`}
-          >
-            {i < current ? "✓ " : `${i + 1}. `}
-            {STAGE_LABELS[s]}
+          <li key={s} aria-current={i === current ? "step" : undefined} className="min-w-0 flex-1">
+            <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
+              {i <= current && <div className={`h-full rounded-full bg-accent ${i === current ? "fill-in" : ""}`} />}
+            </div>
+            <p
+              className={`mt-2 truncate text-xs ${i === current ? "font-medium text-ink" : i < current ? "text-muted" : "text-muted/70"} ${
+                i === current ? "" : "max-sm:sr-only"
+              }`}
+            >
+              {i < current && <span className="sr-only">Done: </span>}
+              {STAGE_LABELS[s]}
+            </p>
           </li>
         ))}
       </ol>
@@ -112,8 +115,8 @@ function StageBar({ view }: { view: SessionView }) {
 function Diagnose({ view, pending, onStart }: { view: SessionView; pending: boolean; onStart: () => void }) {
   if (view.kind === "checkpoint")
     return (
-      <section className="mx-auto max-w-3xl px-4" data-testid="diagnose">
-        <div className="rounded-xl border border-line bg-surface p-6">
+      <section className="mx-auto max-w-3xl px-4 sm:px-6" data-testid="diagnose">
+        <div className="rise rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <h2 className="font-semibold text-ink">One timed passage, 20 minutes</h2>
           <p className="mt-2 text-ink">
             Once a week the coach checks whether your practice carries over to a full exam-style passage at your level: all question types,
@@ -129,44 +132,57 @@ function Diagnose({ view, pending, onStart }: { view: SessionView; pending: bool
 
   const t = view.target!;
   const before = view.before.total ? `${view.before.correct}/${view.before.total} (${pct(view.before.correct / view.before.total)})` : "no answers yet";
+  const steps = [
+    ["Learn from your mistake", "One of your own wrong answers on this type, solved step by step (2–3 min)."],
+    ["Targeted practice", `Only ${t.label}, a little above your level, feedback after every answer.`],
+    ["Timed passage", "A full passage under exam timing, to see if it carries over."],
+    ["Review and result", "Words and mistakes that are due, then your measured result."],
+  ];
   return (
-    <section className="mx-auto max-w-3xl px-4" data-testid="diagnose">
-      <div className="rounded-xl border border-line bg-surface p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Why this focus</p>
-        <p className="mt-1 text-lg text-ink" data-testid="coach-reason">
+    <section className="mx-auto grid max-w-6xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr]" data-testid="diagnose">
+      <div className="rise rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <p className="text-sm font-medium text-muted">Why this focus</p>
+        <p className="mt-2 text-xl font-medium leading-snug tracking-tight text-ink sm:text-2xl" data-testid="coach-reason">
           {t.message}
         </p>
         {t.planChange && (
-          <p className="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-strong" data-testid="plan-change">
+          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-strong" data-testid="plan-change">
             {view.checkpointNote ? `${view.checkpointNote} ` : ""}
             {t.planChange}
           </p>
         )}
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <div className="rounded-lg bg-surface-2 p-3">
-            <dt className="text-muted">Your last answers on this type</dt>
-            <dd className="mt-0.5 font-semibold text-ink" data-testid="coach-before">
+        <dl className="mt-6 grid grid-cols-2 divide-x divide-line border-t border-line pt-5">
+          <div className="pr-4">
+            <dt className="text-sm text-muted">Your last answers on this type</dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-ink" data-testid="coach-before">
               {before}
             </dd>
           </div>
-          <div className="rounded-lg bg-surface-2 p-3">
-            <dt className="text-muted">Mastery on your skill map</dt>
-            <dd className="mt-0.5 font-semibold text-ink">{view.masteryBefore === null ? "not measured yet" : pct(view.masteryBefore)}</dd>
+          <div className="pl-4">
+            <dt className="text-sm text-muted">Mastery on your skill map</dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-ink">{view.masteryBefore === null ? "not measured yet" : pct(view.masteryBefore)}</dd>
           </div>
         </dl>
-        <h2 className="mt-5 text-sm font-semibold text-ink">Today, about 20–25 minutes</h2>
-        <ol className="mt-2 space-y-1.5 text-sm text-ink">
-          <li>1. Learn from one of your own mistakes on this type (2–3 min).</li>
-          <li>2. Targeted practice: only {t.label}, a little above your level, feedback after every answer.</li>
-          <li>3. A timed full passage to see if it carries over to exam conditions.</li>
-          <li>4. A short review of words and mistakes that are due, then your measured result.</li>
+      </div>
+      <div className="rise flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8" style={{ ["--i" as string]: 1 }}>
+        <h2 className="font-semibold text-ink">Today, about 20–25 minutes</h2>
+        <ol className="mt-4 flex-1 space-y-4">
+          {steps.map(([title, text], i) => (
+            <li key={title} className="flex gap-3">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-semibold tabular-nums text-ink">{i + 1}</span>
+              <div>
+                <p className="text-sm font-medium text-ink">{title}</p>
+                <p className="mt-0.5 text-sm text-muted">{text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
         {!view.lessonPassed && (
-          <p className="mt-3 text-xs text-muted">
-            New to this type? The step-by-step lesson is in <Link href="/lessons" className="text-accent hover:underline">Lessons</Link>.
+          <p className="mt-4 text-sm text-muted">
+            New to this type? The step-by-step lesson is in <Link href="/lessons" className="font-medium text-accent hover:underline">Lessons</Link>.
           </p>
         )}
-        <button type="button" onClick={onStart} disabled={pending} className={`mt-5 ${primary}`}>
+        <button type="button" onClick={onStart} disabled={pending} className={`mt-6 w-full sm:w-auto sm:self-start ${primary}`}>
           Start
         </button>
       </div>
@@ -195,11 +211,11 @@ function Teach({ view, pending, onDone }: { view: SessionView; pending: boolean;
         title={t.passage.title}
         paragraphs={t.passage.paragraphs}
         activeEvidence={t.evidence.length ? { number: 0, evidence: t.evidence } : null}
-        meta={<span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-strong">Your mistake · Band {t.passage.difficulty.toFixed(1)}</span>}
+        meta={<span className="text-sm font-medium text-accent-strong">Your mistake · Band {t.passage.difficulty.toFixed(1)}</span>}
       />
       <div className="space-y-4">
-        <section className="rounded-xl border border-line bg-surface p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">A question you got wrong</p>
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+          <p className="text-sm font-medium text-muted">A question you got wrong</p>
           <p className="mt-1 text-sm text-muted">{t.instructions}</p>
           <p className="mt-2 text-ink">{t.prompt}</p>
           <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
@@ -212,11 +228,11 @@ function Teach({ view, pending, onDone }: { view: SessionView; pending: boolean;
           </div>
           <ol className="mt-4 space-y-3">
             <li>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">What the text says</p>
+              <p className="text-sm font-medium text-muted">What the text says</p>
               {t.evidence.length ? (
                 t.evidence.map((e, i) => (
                   <p key={i} className="mt-1 font-reading text-ink">
-                    <span className="mr-1 font-sans text-xs font-bold text-accent">{e.paragraph}</span>“{e.quote}”
+                    <span className="mr-1 font-sans text-xs font-semibold text-accent">{e.paragraph}</span>“{e.quote}”
                   </p>
                 ))
               ) : (
@@ -225,12 +241,12 @@ function Teach({ view, pending, onDone }: { view: SessionView; pending: boolean;
             </li>
             {t.judgement && (
               <li>
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted">Why your answer was wrong</p>
+                <p className="text-sm font-medium text-muted">Why your answer was wrong</p>
                 <p className="mt-1 text-ink">{t.judgement}</p>
               </li>
             )}
             <li>
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">The strategy to use today</p>
+              <p className="text-sm font-medium text-muted">The strategy to use today</p>
               <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-ink">
                 {t.steps.map((s) => (
                   <li key={s}>{s}</li>
@@ -298,7 +314,7 @@ function Practice({ view, onNext }: { view: SessionView; onNext: (v: SessionView
         paragraphs={passage.paragraphs}
         activeEvidence={evidence ? { number: evidence.number, evidence: evidence.evidence } : null}
         meta={
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-strong" data-testid="practice-band">
+          <span className="text-sm font-medium text-accent-strong" data-testid="practice-band">
             Set {p.round} of {p.rounds} · Band {p.band.toFixed(1)}
           </span>
         }
@@ -487,7 +503,7 @@ function MistakeRetry({ id, item, onNext }: { id: number; item: { material: Grou
         title={passage.title}
         paragraphs={passage.paragraphs}
         activeEvidence={result && evidenceOn ? { number: n, evidence: result.evidence } : null}
-        meta={<span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-strong">Band {passage.difficulty.toFixed(1)}</span>}
+        meta={<span className="text-sm font-medium text-accent-strong">Band {passage.difficulty.toFixed(1)}</span>}
       />
       <div className="space-y-3" data-slug={passage.slug}>
         <QuestionGroupPractice
@@ -541,8 +557,8 @@ function Summary({ view }: { view: SessionView }) {
       <div className="rounded-xl border border-accent/40 bg-surface p-6">
         {s.kind === "daily" && s.session ? (
           <>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Today&apos;s result</p>
-            <h2 className="mt-1 font-reading text-2xl font-semibold text-ink" data-testid="summary-verdict" data-verdict={s.session.verdict}>
+            <p className="text-sm font-medium text-muted">Today&apos;s result</p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink" data-testid="summary-verdict" data-verdict={s.session.verdict}>
               {VERDICT_TITLES[s.session.verdict]}
             </h2>
             <ul className="mt-3 space-y-1.5 text-ink" data-testid="summary-lines">
@@ -573,8 +589,8 @@ function Summary({ view }: { view: SessionView }) {
           </>
         ) : s.checkpoint ? (
           <>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Weekly checkpoint · Band {s.checkpoint.band.toFixed(1)}</p>
-            <h2 className="mt-1 font-reading text-3xl font-semibold text-ink" data-testid="checkpoint-score">
+            <p className="text-sm font-medium text-muted">Weekly checkpoint · Band {s.checkpoint.band.toFixed(1)}</p>
+            <h2 className="mt-1 text-3xl font-semibold tracking-tight text-ink" data-testid="checkpoint-score">
               {s.checkpoint.correct}/{s.checkpoint.total}
             </h2>
             <p className="mt-2 text-ink" data-testid="checkpoint-trend" data-plateau={s.checkpoint.plateau}>

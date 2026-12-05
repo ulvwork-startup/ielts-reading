@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Skill map" };
 export default function SkillsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Skill map</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Skill map</h1>
       <p className="mt-1 text-muted">
         Mastery for every question type and reading sub-skill, from all your answers (recent answers count more). The line marks
         80%.
@@ -39,7 +39,7 @@ async function SkillsContent() {
   return (
     <div className="mt-8 space-y-8">
       {noData && (
-        <div className="rounded-xl border border-line bg-surface p-5 text-sm" data-testid="skills-empty">
+        <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 text-sm" data-testid="skills-empty">
           <p className="text-ink">No answers yet.</p>
           <Link href="/placement" className="mt-2 inline-flex rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong">
             Take the placement test
@@ -49,7 +49,7 @@ async function SkillsContent() {
       <WeakestArea map={map} lessons={lessons} focusPassage={focus?.questionTypes.includes(map.weakestType!.key) ? focus : null} />
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-surface p-5" aria-labelledby="types-h">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-labelledby="types-h">
           <h2 id="types-h" className="font-semibold text-ink">
             Question types
           </h2>
@@ -65,7 +65,7 @@ async function SkillsContent() {
             ))}
           </ul>
         </section>
-        <section className="rounded-xl border border-line bg-surface p-5" aria-labelledby="skills-h">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-labelledby="skills-h">
           <h2 id="skills-h" className="font-semibold text-ink">
             Sub-skills
           </h2>

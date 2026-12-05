@@ -31,7 +31,7 @@ function PassageCard({ passage }: { passage: PassageSummary }) {
   return (
     <Link
       href={`/passages/${passage.slug}`}
-      className="group flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition hover:border-accent hover:shadow-sm"
+      className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent hover:shadow-sm"
     >
       <div className="mb-3 flex items-center justify-between text-xs">
         <span className="rounded-full bg-accent-soft px-2.5 py-1 font-medium text-accent-strong">
@@ -39,7 +39,7 @@ function PassageCard({ passage }: { passage: PassageSummary }) {
         </span>
         <span className="text-muted">{passage.topic}</span>
       </div>
-      <h3 className="font-reading text-xl font-semibold leading-snug text-ink group-hover:text-accent">
+      <h3 className="text-xl font-semibold tracking-tight leading-snug text-ink group-hover:text-accent">
         {passage.title}
       </h3>
       <p className="mt-2 text-sm text-muted">
@@ -47,7 +47,7 @@ function PassageCard({ passage }: { passage: PassageSummary }) {
       </p>
       <ul className="mt-4 flex flex-wrap gap-1.5">
         {passage.questionTypes.map((t) => (
-          <li key={t} className="rounded border border-line px-1.5 py-0.5 text-[11px] text-muted">
+          <li key={t} className="rounded border border-line px-1.5 py-0.5 text-xs text-muted">
             {QUESTION_TYPE_LABELS[t]}
           </li>
         ))}

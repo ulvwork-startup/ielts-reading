@@ -10,9 +10,9 @@ export function TimeCoach({ report, title = "Time coach" }: { report: TimeReport
   const pct = Math.min(100, (report.totalMs / report.targetMs) * 100);
   const maxAvg = Math.max(report.perQuestionTargetMs, ...report.byType.map((t) => t.avgMs));
   return (
-    <section className="rounded-xl border border-line bg-surface p-5" data-testid="time-coach" aria-label={title}>
+    <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid="time-coach" aria-label={title}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</h3>
+        <h3 className="text-sm font-medium text-muted">{title}</h3>
         <p className={`text-sm font-medium ${over ? "text-danger" : "text-success"}`} data-testid="time-vs-target">
           {formatDuration(report.totalMs)} of {formatDuration(report.targetMs)} {over ? `· ${formatDuration(report.overMs)} over` : "· within target"}
         </p>

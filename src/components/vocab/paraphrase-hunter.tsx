@@ -27,7 +27,7 @@ export function ParaphraseHunter({ initial }: { initial: RoundDrill[] }) {
   if (index >= round.length) {
     return (
       <section className="rounded-xl border border-accent/40 bg-surface p-6" data-testid="paraphrase-done">
-        <h2 className="font-reading text-2xl font-semibold text-ink">Round complete</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">Round complete</h2>
         <p className="mt-1 text-ink">
           <span data-testid="paraphrase-hits">
             {hits}/{round.length}
@@ -86,7 +86,7 @@ export function ParaphraseHunter({ initial }: { initial: RoundDrill[] }) {
   };
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-6" data-testid="paraphrase-drill" data-question-id={d.questionId}>
+    <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="paraphrase-drill" data-question-id={d.questionId}>
       <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
         <span className="font-medium text-ink">
           {index + 1} / {round.length}
@@ -101,7 +101,7 @@ export function ParaphraseHunter({ initial }: { initial: RoundDrill[] }) {
         </span>
       </div>
 
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">The question says</p>
+      <p className="text-sm font-medium text-muted">The question says</p>
       <p className="mt-1 rounded-lg bg-surface-2 p-3 font-reading text-lg text-ink" data-testid="paraphrase-prompt">
         {check ? <Marked text={d.drill.prompt} shared={check.shared} /> : d.drill.prompt}
       </p>

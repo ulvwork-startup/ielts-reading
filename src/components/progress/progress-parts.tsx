@@ -64,7 +64,7 @@ export function MasteryBar({
       </span>
       <span className="text-right tabular-nums text-muted">
         {value === null ? "—" : `${pct(value)}%`}
-        <span className="ml-1 text-[11px]">{value === null ? "" : `(${entry.attempts})`}</span>
+        <span className="ml-1 text-xs">{value === null ? "" : `(${entry.attempts})`}</span>
       </span>
     </li>
   );
@@ -93,7 +93,7 @@ export function WeakestArea({
 
   return (
     <div className="rounded-xl border border-accent/40 bg-surface p-5" data-testid="weakest-area">
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent">Focus next</p>
+      <p className="text-sm font-medium text-accent">Focus next</p>
       {t && (
         <div className="mt-2">
           <p className="text-ink">
@@ -166,7 +166,7 @@ export function RecommendationList({ items }: { items: Recommendation[] }) {
         <li key={r.slug}>
           <Link
             href={`/passages/${r.slug}`}
-            className="group flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition hover:border-accent"
+            className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-4 sm:p-5 transition hover:border-accent"
             data-testid="recommended-passage"
             data-slug-link={r.slug}
           >

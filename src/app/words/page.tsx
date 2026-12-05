@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Words" };
 export default function WordsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Words</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Words</h1>
       <p className="mt-1 text-muted">
         Words you saved while reading, brought back just before you would forget them. Always in the sentence you met them in.
       </p>
@@ -36,9 +36,9 @@ async function WordsContent() {
 
   return (
     <div className="mt-8 space-y-8">
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-line bg-surface p-5" data-testid="words-summary">
+      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid="words-summary">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Due now</p>
+          <p className="text-sm font-medium text-muted">Due now</p>
           <p className="font-reading text-4xl font-semibold text-ink" data-testid="due-count">
             {due}
           </p>
@@ -62,7 +62,7 @@ async function WordsContent() {
 
       <Link
         href="/practice/paraphrase"
-        className="block rounded-xl border border-line bg-surface p-5 transition hover:border-accent"
+        className="block rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent"
         data-testid="paraphrase-link"
       >
         <p className="font-semibold text-ink">Paraphrase hunter →</p>

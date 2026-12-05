@@ -53,7 +53,7 @@ export function QuestionGroupPractice(rawProps: GroupProps) {
   const last = lastItem.number + marksOf(lastItem, group) - 1;
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-5" aria-labelledby={`q-${first}`}>
+    <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-labelledby={`q-${first}`}>
       <header className="mb-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 id={`q-${first}`} className="font-semibold text-ink">
@@ -63,7 +63,7 @@ export function QuestionGroupPractice(rawProps: GroupProps) {
         </div>
         <p className="mt-1 text-sm text-muted">{group.instructions}</p>
         {"wordLimit" in group && group.wordLimit && (
-          <p className="mt-2 inline-block rounded bg-accent-soft px-2 py-0.5 text-[11px] font-semibold tracking-wide text-accent-strong">
+          <p className="mt-2 inline-block rounded-md bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-strong">
             {describeWordLimit(group.wordLimit)}
           </p>
         )}
@@ -411,15 +411,19 @@ function ItemShell({
     <li className="flex gap-3" data-question={n}>
       <span
         className={`mt-0.5 grid h-6 min-w-6 shrink-0 place-items-center rounded-full px-1.5 text-xs font-semibold ${
-          result ? (result.correct ? "bg-success text-surface" : "bg-danger text-surface") : "bg-accent-soft text-accent-strong"
+          result ? (result.correct ? "bg-success text-surface" : "bg-danger text-surface") : "bg-surface-2 text-ink"
         }`}
       >
         {span > 1 ? `${n}–${n + span - 1}` : n}
       </span>
       <div className="min-w-0 flex-1">
         {children}
-        {!result && onConfidence && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} />}
-        {itemExtras?.(n)}
+        {((!result && onConfidence) || itemExtras) && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {!result && onConfidence && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} compact />}
+            {itemExtras?.(n)}
+          </div>
+        )}
         {result && (
           <ItemFeedback result={result} evidenceActive={activeEvidence === n} onToggleEvidence={() => onToggleEvidence(n)} onReflected={onReflected} />
         )}
@@ -482,8 +486,9 @@ function ConfidencePicker({
   compact?: boolean;
 }) {
   return (
-    <div className={`flex items-center gap-1.5 ${compact ? "" : "mt-2"}`} role="radiogroup" aria-label={`How sure are you about question ${n}?`}>
-      <span className="text-[11px] text-muted">How sure?</span>
+    <div className={`flex items-center gap-2 ${compact ? "" : "mt-2"}`} role="radiogroup" aria-label={`How sure are you about question ${n}?`}>
+      <span className="text-xs text-muted">How sure?</span>
+      <span className="inline-flex rounded-lg border border-line p-0.5">
       {([1, 2, 3] as Confidence[]).map((c) => (
         <button
           key={c}
@@ -491,13 +496,14 @@ function ConfidencePicker({
           role="radio"
           aria-checked={value === c}
           onClick={() => onChange(n, c)}
-          className={`rounded px-1.5 py-0.5 text-[11px] ${
-            value === c ? "bg-ink text-surface" : "text-muted hover:bg-surface-2"
+          className={`h-7 rounded-md px-2.5 text-xs font-medium ${
+            value === c ? "bg-ink text-surface" : "text-muted hover:bg-surface-2 hover:text-ink"
           }`}
         >
           {CONFIDENCE_LABELS[c]}
         </button>
       ))}
+      </span>
     </div>
   );
 }

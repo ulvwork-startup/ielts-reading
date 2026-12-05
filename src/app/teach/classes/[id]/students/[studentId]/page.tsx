@@ -37,7 +37,7 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
       <Link href={`/teach/classes/${r.classId}`} className="text-sm text-muted hover:text-accent">
         ← {r.className}
       </Link>
-      <h1 className="mt-2 font-reading text-3xl font-semibold text-ink" data-testid="student-name">
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink" data-testid="student-name">
         {r.name}
       </h1>
       <p className="mt-1 text-sm text-muted">
@@ -47,7 +47,7 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-surface p-5" aria-label="Question types">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Question types">
           <h2 className="font-semibold text-ink">Question types</h2>
           {typed.length === 0 ? (
             <p className="mt-2 text-sm text-muted">No answers yet.</p>
@@ -59,7 +59,7 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
             </ul>
           )}
         </section>
-        <section className="rounded-xl border border-line bg-surface p-5" aria-label="Sub-skills">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Sub-skills">
           <h2 className="font-semibold text-ink">Sub-skills</h2>
           <ul className="mt-2">
             {r.skillMap.skills.map((s) => (
@@ -96,7 +96,7 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
         ) : (
           <ul className="mt-3 space-y-2" data-testid="student-mistakes">
             {r.mistakes.map((m) => (
-              <li key={m.id} className="rounded-xl border border-line bg-surface p-4 text-sm">
+              <li key={m.id} className="rounded-2xl border border-line bg-surface p-4 sm:p-5 text-sm">
                 <p className="text-xs text-muted">
                   {m.passageTitle} · Q{m.number} · {QUESTION_TYPE_LABELS[m.type]} · {m.errorType}
                 </p>

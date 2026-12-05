@@ -1,38 +1,67 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Calm, paper-like reading surface; one ink-blue accent.
- * Evidence highlight (Phase 2) uses --highlight.
+ * Design language: "ink and highlighter" (docs/DESIGN.md).
+ * Cool paper canvas, one royal-ink accent for everything interactive, a lime marker for
+ * highlights and evidence, amber only for "watch this" (middle mastery, focus lost).
+ * Surfaces: L0 canvas (--bg), L1 panels (--surface, 1px --border + soft shadow), L2 insets (--surface-2).
+ * Type: Instrument Sans for the interface, Newsreader for passages. Weights 400 / 500 / 600 only.
+ * Motion: 100 / 150 / 200 / 300 ms, transform + opacity only, reduced-motion respected.
  */
 :root {
-  --bg: #f7f5f0;
+  --bg: #f4f5f8;
   --surface: #ffffff;
-  --surface-2: #f0ede6;
-  --text: #1d2430;
-  --muted: #5b6472;
-  --border: #e2ddd3;
-  --accent: #1f4e79;
-  --accent-strong: #163a5c;
-  --accent-soft: #e3ecf5;
-  --highlight: #fde9a8;
-  --success: #2f7d4f;
-  --danger: #b3402e;
+  --surface-2: #eceef3;
+  --text: #171a22;
+  --muted: #596070;
+  --border: #e0e3ea;
+  --accent: #3343d1;
+  --accent-strong: #2433a6;
+  --accent-soft: #e8ebfc;
+  --highlight: #e6f27a;
+  --warn: #f6e3b4;
+  --warn-ink: #7a5412;
+  --success: #1d7a52;
+  --danger: #b8392c;
+  --paper: #fbfbf9;
+
+  --shadow-card: 0 1px 2px rgb(23 26 34 / 0.04), 0 4px 16px -8px rgb(23 26 34 / 0.06);
+  --shadow-float: 0 2px 4px rgb(23 26 34 / 0.04), 0 16px 40px -12px rgb(23 26 34 / 0.12);
+  --edge: inset 0 0 0 0 transparent;
+
+  --motion-100: 100ms;
+  --motion-150: 150ms;
+  --motion-200: 200ms;
+  --motion-300: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14171c;
-    --surface: #1b1f26;
-    --surface-2: #222731;
-    --text: #e6e8ec;
-    --muted: #9aa3b2;
-    --border: #2e3440;
-    --accent: #7fb0e0;
-    --accent-strong: #a6c9ec;
-    --accent-soft: #1f2d3d;
-    --highlight: #5c4a14;
-    --success: #6cc08f;
-    --danger: #e3826f;
+    --bg: #111319;
+    --surface: #181b23;
+    --surface-2: #20242e;
+    --text: #e8eaf0;
+    --muted: #9ba2b1;
+    --border: #2a2f3b;
+    --accent: #95a1ff;
+    --accent-strong: #bac2ff;
+    --accent-soft: #1f2442;
+    --highlight: #4d5419;
+    --warn: #4a3a14;
+    --warn-ink: #f1d28c;
+    --success: #5cc795;
+    --danger: #f08a7d;
+    --paper: #1a1d24;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+    --edge: inset 0 1px 0 rgb(255 255 255 / 0.05);
+
+    color-scheme: dark;
   }
 }
 
@@ -47,28 +76,259 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-highlight: var(--highlight);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
   --color-success: var(--success);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-mono: var(--font-ui), system-ui, sans-serif;
   --font-reading: var(--font-reading-serif), Georgia, "Times New Roman", serif;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --shadow-lg: var(--shadow-float);
+  --shadow-md: var(--shadow-card);
 }
 
 html {
   background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.55;
 }
 
-/* Long-form reading text */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--text);
+}
+
+/* Numbers line up in scores, timers and tables. */
+.tabular-nums,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Every bordered panel is an L1 surface: hairline first, then a barely-there shadow. */
+.bg-surface.border,
+.bg-surface.border-line {
+  box-shadow: var(--shadow-card), var(--edge);
+}
+
+/* ---------- Interaction ---------- */
+
+:where(a, button, summary, input, select, textarea, label) {
+  transition:
+    color var(--motion-150) var(--ease-out),
+    background-color var(--motion-150) var(--ease-out),
+    border-color var(--motion-150) var(--ease-out),
+    box-shadow var(--motion-150) var(--ease-out),
+    opacity var(--motion-150) var(--ease-out),
+    transform var(--motion-100) var(--ease-out);
+}
+
+:where(button, a.bg-accent, summary):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+:where(button):disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+/* Native form controls pick up the accent. */
+input[type="radio"],
+input[type="checkbox"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* ---------- Motion ---------- */
+
+/* One quiet arrival per page: the new page fades up 4px. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+main > * {
+  animation: page-in var(--motion-300) var(--ease-out) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise {
+  animation: rise var(--motion-300) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* The band marker slides along the 4–9 scale once, on load. */
+@keyframes marker-in {
+  from {
+    transform: translateX(calc(-1 * var(--travel, 0px)));
+    opacity: 0;
+  }
+}
+.marker-in {
+  animation: marker-in 900ms var(--ease-out) 150ms both;
+}
+@keyframes fill-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fill-in {
+  transform-origin: left;
+  animation: fill-in 900ms var(--ease-out) 150ms both;
+}
+
+/* Highlighter stroke drawn left to right (used on the brand mark and evidence). */
+@keyframes stroke-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.stroke-in {
+  transform-origin: left center;
+  transform-box: fill-box;
+  animation: stroke-in var(--motion-300) var(--ease-out) 200ms both;
+}
+
+/* Menus and popovers open from their anchor. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+details[open] > :not(summary) {
+  animation: pop-in var(--motion-150) var(--ease-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Live status dot: a functional loop (something is happening now). */
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > *,
+  .rise,
+  details[open] > :not(summary) {
+    animation: fade-in var(--motion-100) linear both;
+  }
+  .marker-in,
+  .fill-in,
+  .stroke-in {
+    animation: none;
+  }
+  .live-dot {
+    animation: none;
+  }
+  :where(button, a.bg-accent, summary):active:not(:disabled) {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Reading ---------- */
+
+/* Long-form reading text: serif, 60–72 characters a line, generous leading. */
 .prose-reading {
   font-family: var(--font-reading);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-optical-sizing: auto;
+  max-width: 68ch;
+  hyphens: auto;
+}
+@media (min-width: 768px) {
+  .prose-reading {
+    font-size: 1.1875rem;
+  }
+}
+
+/*
+ * Evidence: the sentence that proves the answer, marked like a highlighter pen and drawn left to right.
+ * Optical exception to the transform/opacity rule: background-size is paint-only and the only way to sweep
+ * a highlight across wrapped lines of text.
+ */
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+.evidence-mark {
+  background-color: transparent;
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 3px;
+  padding: 0 2px;
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--success) 55%, transparent);
+  animation: marker-sweep 600ms var(--ease-out) 100ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .evidence-mark {
+    animation: none;
+  }
 }
 
 /* Numbered answer gap: "____ 9 ____" */
@@ -81,8 +341,23 @@ body {
   padding: 0 0.4rem;
   border-bottom: 2px solid var(--accent);
   color: var(--accent);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  font-size: 0.8rem;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.6;
+}
+
+/* ---------- Chrome ---------- */
+
+/* Space for the phone tab bar so it never covers the end of a page. */
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Thin, quiet scrollbars inside panels. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }

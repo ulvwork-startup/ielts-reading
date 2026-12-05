@@ -43,7 +43,11 @@ export function WordPopover({ target, onClose }: { target: WordTarget; onClose: 
       if (e.target instanceof Element && (e.target.closest("[data-word-popover]") || e.target.closest("[data-w]"))) return;
       onClose();
     };
+    // Scroll events arrive a frame late: one from the scroll that brought the word into view can land just
+    // after the tap. Ignore those for a moment so the card does not close as it opens.
+    const openedAt = performance.now();
     const onScroll = (e: Event) => {
+      if (performance.now() - openedAt < 250) return;
       if (e.target instanceof Element && e.target.closest("[data-word-popover]")) return;
       onClose();
     };
@@ -94,7 +98,7 @@ export function WordPopover({ target, onClose }: { target: WordTarget; onClose: 
       role="dialog"
       aria-label="Dictionary"
       data-testid="word-popover"
-      className="fixed z-[60] max-h-[calc(100vh-1rem)] w-80 -translate-x-1/2 overflow-y-auto rounded-xl border border-line bg-surface p-4 font-sans text-sm shadow-xl"
+      className="fixed z-[60] max-h-[calc(100vh-1rem)] w-80 -translate-x-1/2 overflow-y-auto rounded-2xl border border-line bg-surface p-4 sm:p-5 font-sans text-sm shadow-xl"
       style={{ left, top }}
     >
       {data === "loading" ? (
@@ -132,7 +136,7 @@ export function WordPopover({ target, onClose }: { target: WordTarget; onClose: 
             )}
           </ol>
           <div className="mt-3 rounded-lg bg-surface-2 p-2 text-xs text-ink" data-testid="word-sentence">
-            <span className="mb-0.5 block text-[11px] font-medium uppercase tracking-wide text-muted">In this passage</span>
+            <span className="mb-0.5 block text-xs font-medium text-muted">In this passage</span>
             <SentenceWithWord sentence={data.sentence} word={data.surface} />
           </div>
           <div className="mt-3 flex items-center gap-2">
@@ -152,7 +156,7 @@ export function WordPopover({ target, onClose }: { target: WordTarget; onClose: 
             )}
             {error && <span className="text-xs text-danger">{error}</span>}
           </div>
-          <p className="mt-2 text-[10px] text-muted">Definitions: Open English WordNet (CC BY 4.0)</p>
+          <p className="mt-2 text-xs text-muted">Definitions: Open English WordNet (CC BY 4.0)</p>
         </div>
       )}
     </div>,

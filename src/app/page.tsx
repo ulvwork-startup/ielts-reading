@@ -1,100 +1,187 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { PassageList, PassageListSkeleton } from "@/components/passage-list";
+import { BandScale } from "@/components/shell/band-scale";
 import { getDb } from "@/db/client";
+import { sessionHistory } from "@/db/coach";
+import { currentPlan } from "@/db/dashboard";
 import { getLevel } from "@/db/progress";
+import { dueCount } from "@/db/vocab";
 import { startTodayAction } from "./today/actions";
 import { pendingAssignments } from "@/db/classes";
 import { requireUser } from "@/lib/auth/session";
 
 const STEPS = [
-  { title: "Find your level", text: "A short adaptive test places you on the path that fits you.", href: "/placement" },
-  { title: "One focus a day", text: "The coach picks your weakest point and teaches it from your own mistakes.", href: "/today" },
-  { title: "Measured progress", text: "A weekly timed checkpoint shows whether your practice is working.", href: "/progress" },
+  { title: "Find your level", text: "A short adaptive test places you on the band path that fits you." },
+  { title: "One focus a day", text: "The coach picks your weakest point and teaches it from your own mistakes." },
+  { title: "Measured progress", text: "A weekly timed checkpoint shows whether your practice is working." },
 ];
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <section className="max-w-2xl">
-        <p className="text-sm font-medium text-accent">IELTS Academic Reading</p>
-        <h1 className="mt-2 font-reading text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
-          Train your reading step by step, all the way to Band 9.
-        </h1>
-        <p className="mt-4 text-lg text-muted">
-          Practice built on what learning research shows works: retrieval practice, spaced review and feedback that
-          explains why.
-        </p>
-        <Suspense fallback={<div className="mt-6 h-10 w-64 rounded-lg bg-surface-2" />}>
-          <HomeActions />
-        </Suspense>
-      </section>
-
-      <ol className="mt-12 grid gap-4 sm:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <li key={s.title}>
-            <Link href={s.href} className="block h-full rounded-xl border border-line bg-surface p-5 transition hover:border-accent">
-              <span className="text-xs font-semibold text-accent">Step {i + 1}</span>
-              <h2 className="mt-1 font-semibold text-ink">{s.title}</h2>
-              <p className="mt-1 text-sm text-muted">{s.text}</p>
-            </Link>
-          </li>
-        ))}
-      </ol>
-
-      <section className="mt-14">
-        <h2 className="mb-4 text-lg font-semibold text-ink">Passages</h2>
-        <Suspense fallback={<PassageListSkeleton />}>
-          <PassageList />
-        </Suspense>
-      </section>
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
+      <Suspense fallback={<HomeSkeleton />}>
+        <HomeContent />
+      </Suspense>
     </div>
   );
 }
 
-async function HomeActions() {
+function HomeSkeleton() {
+  return (
+    <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]" aria-busy>
+      <div className="space-y-4">
+        <div className="h-4 w-40 rounded bg-surface-2" />
+        <div className="h-12 w-4/5 rounded-lg bg-surface-2" />
+        <div className="h-14 w-64 rounded-xl bg-surface-2" />
+      </div>
+      <div className="h-64 rounded-2xl bg-surface-2" />
+    </div>
+  );
+}
+
+function greeting(now: Date) {
+  const h = now.getHours();
+  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
+
+async function HomeContent() {
   await connection();
   const user = await requireUser();
+  const now = new Date();
+  const first = user.name.split(" ")[0];
+  const date = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+
   if (user.role === "teacher")
     return (
-      <div className="mt-6">
-        <Link
-          href="/teach"
-          className="inline-flex rounded-lg bg-accent px-6 py-3 text-base font-medium text-surface hover:bg-accent-strong"
-        >
-          Go to my classes
-        </Link>
-        <p className="mt-2 text-sm text-muted">Start a reading in class, watch it live and see each student&apos;s weak points.</p>
-      </div>
-    );
-  const db = getDb();
-  const [level, pending] = await Promise.all([getLevel(db, user.id), pendingAssignments(db, user.id)]);
-  return (
-    <>
-      {pending[0] && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent bg-accent-soft p-4" data-testid="class-reading-banner">
-          <p className="text-sm text-ink">
-            <strong>{pending[0].className}</strong>: your teacher started “{pending[0].title}”.
-          </p>
-          <Link href={`/classes/reading/${pending[0].id}`} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong">
-            Start reading
+      <section className="max-w-2xl">
+        <p className="rise text-sm text-muted">{date}</p>
+        <h1 className="rise mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ ["--i" as string]: 1 }}>
+          {greeting(now)}, {first}.
+        </h1>
+        <p className="rise mt-4 max-w-xl text-lg text-muted" style={{ ["--i" as string]: 2 }}>
+          Start a reading in class, watch it live and see each student&apos;s weak points.
+        </p>
+        <div className="rise mt-8" style={{ ["--i" as string]: 3 }}>
+          <Link href="/teach" className="inline-flex h-12 items-center rounded-xl bg-accent px-6 font-medium text-surface hover:bg-accent-strong">
+            Go to my classes
           </Link>
         </div>
+      </section>
+    );
+
+  const db = getDb();
+  const [level, pending, due, last, plan] = await Promise.all([
+    getLevel(db, user.id),
+    pendingAssignments(db, user.id),
+    dueCount(db, user.id),
+    sessionHistory(db, user.id, 1),
+    currentPlan(db, user.id, now),
+  ]);
+  const lastLine = last[0]?.summary?.session?.lines[0] ?? last[0]?.summary?.checkpoint?.trend;
+
+  return (
+    <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <section>
+        <p className="rise text-sm text-muted">{date}</p>
+        <h1 className="rise mt-2 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl" style={{ ["--i" as string]: 1 }}>
+          {level === null ? `Welcome, ${first}. Let's find your level.` : `${greeting(now)}, ${first}.`}
+        </h1>
+        <p className="rise mt-4 max-w-lg text-lg text-muted" style={{ ["--i" as string]: 2 }}>
+          {level === null
+            ? "Fifteen minutes, adapting to your answers. Then every day has one clear focus."
+            : "One focus today, chosen from your own answers, taught from your own mistakes."}
+        </p>
+
+        {pending[0] && (
+          <div
+            className="rise mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-accent/40 bg-accent-soft p-4 pl-5"
+            style={{ ["--i" as string]: 3 }}
+            data-testid="class-reading-banner"
+          >
+            <p className="flex items-center gap-3 text-sm text-ink">
+              <span aria-hidden className="live-dot h-2 w-2 shrink-0 rounded-full bg-accent" />
+              <span>
+                <strong className="font-semibold">{pending[0].className}</strong>: your teacher started “{pending[0].title}”.
+              </span>
+            </p>
+            <Link
+              href={`/classes/reading/${pending[0].id}`}
+              className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong"
+            >
+              Start reading
+            </Link>
+          </div>
+        )}
+
+        <form action={startTodayAction} className="rise mt-8" style={{ ["--i" as string]: 3 }} data-testid="home-start">
+          <button
+            type="submit"
+            className="group inline-flex h-14 items-center gap-3 rounded-xl bg-accent pl-6 pr-5 text-base font-medium text-surface hover:bg-accent-strong"
+          >
+            Start today&apos;s session
+            <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" className="transition-transform duration-200 group-hover:translate-x-0.5">
+              <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <p className="mt-3 text-sm text-muted">
+            {level === null
+              ? "First, a 15-minute placement test finds your level."
+              : `Band ${level.toFixed(1)} · about 20–25 minutes, one focus, a measured result.`}
+          </p>
+        </form>
+      </section>
+
+      {level === null ? (
+        <ol className="rise rounded-2xl border border-line bg-surface p-2" style={{ ["--i" as string]: 4 }} aria-label="How it works">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="flex gap-4 rounded-xl p-4">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface-2 text-sm font-semibold tabular-nums text-ink">
+                {i + 1}
+              </span>
+              <div>
+                <h2 className="font-semibold text-ink">{s.title}</h2>
+                <p className="mt-0.5 text-sm text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <section className="rise rounded-2xl border border-line bg-surface" style={{ ["--i" as string]: 4 }} aria-label="Where you are">
+          <div className="px-5 pb-4 pt-5 sm:px-6">
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-semibold text-ink">Where you are</h2>
+              <Link href="/path" className="text-sm font-medium text-accent hover:text-accent-strong">
+                My path
+              </Link>
+            </div>
+            <div className="mt-4">
+              <BandScale level={level} goal={plan?.settings.targetBand ?? null} />
+            </div>
+          </div>
+          <ul className="border-t border-line">
+            <HomeRow href="/words" title={due > 0 ? `${due} word${due === 1 ? "" : "s"} to review` : "No words due"} text="Spaced review, each word in its own sentence." />
+            {lastLine && <HomeRow href="/progress" title="Last session" text={lastLine} />}
+            <HomeRow href="/practice" title="Free practice" text="Lessons, passages, speed and the mock test." />
+          </ul>
+        </section>
       )}
-    <form action={startTodayAction} className="mt-6" data-testid="home-start">
-      <button
-        type="submit"
-        className="inline-flex rounded-lg bg-accent px-6 py-3 text-base font-medium text-surface hover:bg-accent-strong"
-      >
-        Start today&apos;s session
-      </button>
-      <p className="mt-2 text-sm text-muted">
-        {level === null
-          ? "First, a 15-minute placement test finds your level."
-          : `Band ${level.toFixed(1)} · about 20–25 minutes, one focus, a measured result.`}
-      </p>
-    </form>
-    </>
+    </div>
+  );
+}
+
+function HomeRow({ href, title, text }: { href: string; title: string; text: string }) {
+  return (
+    <li className="border-b border-line last:border-b-0">
+      <Link href={href} className="group flex items-center gap-4 px-5 py-4 hover:bg-surface-2 sm:px-6 [li:last-child_&]:rounded-b-2xl">
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-ink">{title}</p>
+          <p className="mt-0.5 line-clamp-2 text-sm text-muted">{text}</p>
+        </div>
+        <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
+          <path d="M8 5l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </Link>
+    </li>
   );
 }

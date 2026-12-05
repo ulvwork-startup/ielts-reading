@@ -20,7 +20,7 @@ const TABS = [
 export default async function SpeedPage({ searchParams }: PageProps<"/practice/speed">) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Speed</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Speed</h1>
       <p className="mt-1 text-muted">Read faster without losing the meaning, find the main idea quickly, and locate details in seconds.</p>
       <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <SpeedContent searchParams={searchParams} />
@@ -39,22 +39,22 @@ async function SpeedContent({ searchParams }: { searchParams: PageProps<"/practi
   return (
     <div className="mt-6 space-y-6">
       <div className="grid gap-3 sm:grid-cols-3" data-testid="speed-summary">
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Reading speed</p>
+        <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+          <p className="text-sm font-medium text-muted">Reading speed</p>
           <p className="font-reading text-3xl font-semibold text-ink" data-testid="current-wpm">
             {history.currentWpm ?? "—"} <span className="text-sm font-normal text-muted">WPM</span>
           </p>
           <p className="text-xs text-muted">Exam pace ≈ {TARGET_WPM} WPM · average of your last counted reads</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Skimming</p>
+        <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+          <p className="text-sm font-medium text-muted">Skimming</p>
           <p className="font-reading text-3xl font-semibold text-ink">
             {history.skim.correct}/{history.skim.done}
           </p>
           <p className="text-xs text-muted">main ideas found</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Scanning</p>
+        <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+          <p className="text-sm font-medium text-muted">Scanning</p>
           <p className="font-reading text-3xl font-semibold text-ink">
             {history.scan.correct}/{history.scan.done}
           </p>

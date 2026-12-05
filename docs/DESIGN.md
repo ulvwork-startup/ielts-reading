@@ -81,3 +81,40 @@ Her adımdan sonra kullanıcı görür ve onaylar.
      npx tsx scripts/capture-screens.ts data/keep/design/after
      ```
 - Hackathon videosundaki önce/sonra karşılaştırması bu iki klasörden yapılabilir.
+
+## Tasarım sistemi (2026-12-05, uygulandı)
+Fikir: **mürekkep ve fosforlu kalem.** IELTS Reading'in özü, cevabı kanıtlayan cümleyi bulmak. Uygulamanın kimliği de bu: kraliyet mavisi mürekkep her şeyi etkileşimli yapar, limon sarısı fosforlu kalem kanıtı işaretler.
+
+- **Renk** (`src/app/globals.css`, açık ve koyu tema):
+  - Zemin `--bg` #f4f5f8 (soğuk kâğıt, krem değil). Paneller `--surface` beyaz, 1 px çizgi ve çok hafif gölge.
+  - Vurgu `--accent` #3343d1: yalnızca buton, link, aktif menü ve odak.
+  - `--highlight` #e6f27a: kanıt ve kullanıcı vurguları.
+  - `--warn` (amber): yalnızca "dikkat" durumları (orta ustalık, odak kaybı).
+  - `--paper`: pasaj yüzeyi.
+- **Yazı:**
+  - Arayüz: Instrument Sans. Pasaj metni ve pasaj başlıkları: Newsreader (optik boyutlu serif).
+  - Ağırlıklar 400/500/600, 12 px altı yazı yok.
+  - Büyük harfli küçük etiketler kaldırıldı; etiketler cümle düzeninde.
+- **Hareket** (100/150/200/300 ms, yalnızca transform ve opacity, `prefers-reduced-motion` ile kapanır):
+  - Sayfa geçişinde 4 px'lik yumuşak giriş; ana sayfada sıralı giriş (`.rise`).
+  - Ana sayfadaki band ölçeği yüklenince seviyeye kayar (`.marker-in`, `.fill-in`).
+  - Kanıt cümlesi kalemle çizilir gibi soldan sağa işaretlenir (`.evidence-mark`). Belgelenmiş tek istisna: `background-size`, çünkü vurgu birden çok satıra yayılıyor.
+  - Menüler açılırken küçük bir pop-in. Canlı izlemede "Reading" durumunda yanıp sönen nokta (işlevsel döngü).
+  - Grafikler bir kez çizilerek gelir.
+- **Kabuk:**
+  - Masaüstünde yapışkan üst menü; aktif sayfanın altında bir çizgi.
+  - Telefonda alttaki sekme çubuğu (Today / Practice / Progress / Words / More). More bir sayfa paneli açar.
+  - Öğretmen için menüde ilk sırada "Classes" var.
+- **Okuma ekranı:**
+  - Kâğıt yüzey, satır başına en fazla 68 karakter, telefonda 18 px serif.
+  - Paragraf harfleri solda ayrı bir sütunda.
+  - Telefonda yüzen bir "Questions / Passage" düğmesi metin ile sorular arasında geçiş yapar.
+  - Üst çubukta süre, cevaplanan soru sayısı ve cevaplandıkça dolan bir ilerleme çizgisi var.
+- **Bileşen kuralları:**
+  - Kartlar `rounded-2xl border border-line bg-surface`.
+  - Ana butonlar `h-11 rounded-xl bg-accent`.
+  - Statik bilgi için hap (pill) yok, düz metin kullanılır.
+  - Isı haritası tam hücre renkli; sütun başlıkları kısaltılmış, tam adı ipucunda.
+- **Yeni dosyalar:**
+  - `src/components/shell/`: menü, sekme çubuğu, ikonlar, marka işareti, band ölçeği.
+  - `src/components/auth/auth-shell.tsx`: giriş sayfası. Yanında kanıt kartıyla uygulamanın ana fikrini gösterir.

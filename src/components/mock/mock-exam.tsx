@@ -154,7 +154,7 @@ export function MockExam({
 
   return (
     <div className="mx-auto max-w-[90rem] px-4 pb-16" data-testid="mock-exam">
-      <div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-2 backdrop-blur">
+      <div className="sticky top-16 z-30 -mx-4 mb-6 border-b border-line bg-bg px-4 py-2 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className={`font-mono text-lg font-semibold tabular-nums ${low ? "text-danger" : "text-ink"}`} data-testid="mock-timer" aria-label="Time remaining">
             {clock(remaining)}
@@ -199,7 +199,7 @@ export function MockExam({
               type="button"
               onClick={() => goTo(x.pi, x.first)}
               aria-label={`Question ${x.n}${answered(x.first) ? ", answered" : ""}`}
-              className={`h-6 w-7 rounded text-[11px] tabular-nums ${
+              className={`h-8 w-8 rounded-md text-xs tabular-nums ${
                 answered(x.first) ? "bg-accent text-surface" : x.pi === tab ? "border border-accent text-ink" : "border border-line text-muted"
               }`}
             >

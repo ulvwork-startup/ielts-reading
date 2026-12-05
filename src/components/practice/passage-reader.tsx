@@ -191,7 +191,7 @@ export function PassageReader({
   return (
     <article
       ref={articleRef}
-      className="rounded-xl border border-line bg-surface p-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
+      className="relative rounded-2xl border border-line bg-paper px-5 py-6 sm:px-8 sm:py-8 lg:sticky lg:top-36 lg:max-h-[calc(100vh-10rem)] lg:overflow-y-auto"
       onMouseUp={handleMouseUp}
       onClick={handleWordClick}
       onTouchEnd={handleMouseUp}
@@ -201,7 +201,7 @@ export function PassageReader({
         <button
           type="button"
           onClick={() => setShowNotes((s) => !s)}
-          className="rounded-md border border-line px-2 py-1 text-muted hover:border-accent hover:text-accent"
+          className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-muted hover:border-accent hover:text-accent"
           aria-expanded={showNotes}
         >
           Highlights & notes ({highlights.length})
@@ -237,9 +237,9 @@ export function PassageReader({
         </div>
       )}
 
-      <h1 className="font-reading text-3xl font-semibold leading-tight text-ink">{title}</h1>
+      <h1 className="font-reading text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">{title}</h1>
 
-      <div className="prose-reading mt-6 space-y-5 text-ink">
+      <div className="prose-reading mt-6 space-y-6 text-ink">
         {paragraphs.map((p) => {
           const ranges: MarkRange[] = [
             ...highlights
@@ -248,14 +248,14 @@ export function PassageReader({
             ...(evidenceByParagraph.get(p.label) ?? []),
           ];
           return (
-            <div key={p.label} className="flex gap-4" id={`paragraph-${p.label}`}>
-              <span className="mt-1 select-none font-sans text-sm font-bold text-accent">{p.label}</span>
+            <div key={p.label} className="relative pl-8" id={`paragraph-${p.label}`}>
+              <span className="absolute left-0 top-1.5 select-none font-sans text-xs font-semibold text-accent">{p.label}</span>
               <p data-paragraph-text={p.label}>
                 {segmentText(p.text, ranges).map((s) => {
                   let node: React.ReactNode = withWords(s.text, s.start);
                   if (s.evidence)
                     node = (
-                      <mark data-evidence="true" className="rounded-sm bg-success/20 text-ink underline decoration-success decoration-2 underline-offset-4">
+                      <mark data-evidence="true" className="evidence-mark text-ink">
                         {node}
                       </mark>
                     );
@@ -266,14 +266,14 @@ export function PassageReader({
                       <mark
                         data-hl-id={id}
                         title={note || "Highlight (click to remove)"}
-                        className="cursor-pointer rounded-sm bg-highlight text-ink"
+                        className="cursor-pointer rounded-sm bg-highlight px-px text-ink"
                         onClick={(e) => {
                           const r = (e.target as Element).getBoundingClientRect();
                           setToolbar({ kind: "existing", id, x: r.left + r.width / 2, y: r.top });
                         }}
                       >
                         {node}
-                        {note && <sup className="ml-0.5 font-sans text-[10px] text-accent">✎</sup>}
+                        {note && <sup className="ml-0.5 font-sans text-xs text-accent">✎</sup>}
                       </mark>
                     );
                   }
@@ -285,6 +285,8 @@ export function PassageReader({
         })}
       </div>
 
+      <JumpButton articleRef={articleRef} />
+
       {wordTarget && <WordPopover key={`${wordTarget.paragraph}-${wordTarget.offset}`} target={wordTarget} onClose={closeWord} />}
 
       {toolbar && (
@@ -292,7 +294,7 @@ export function PassageReader({
           data-reader-toolbar
           role="toolbar"
           aria-label="Highlight tools"
-          className="fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-surface p-1.5 font-sans text-sm shadow-lg"
+          className="fixed z-50 -translate-x-1/2 -translate-y-full rounded-xl border border-line bg-surface p-1.5 font-sans text-sm shadow-lg"
           style={{ left: toolbar.x, top: toolbar.y - 8 }}
         >
           {toolbar.kind === "selection" && !toolbar.noting && (
@@ -345,5 +347,47 @@ export function PassageReader({
         </div>
       )}
     </article>
+  );
+}
+
+/**
+ * Phone only: the passage and the questions sit one under the other, so a floating button jumps between them
+ * ("Questions" while the passage is on screen, "Passage" once you have scrolled past it).
+ */
+function JumpButton({ articleRef }: { articleRef: React.RefObject<HTMLElement | null> }) {
+  const [onPassage, setOnPassage] = useState(true);
+  const [hasNext, setHasNext] = useState(false);
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el) return;
+    setHasNext(!!el.nextElementSibling);
+    const io = new IntersectionObserver(([e]) => setOnPassage(e.isIntersecting && e.intersectionRect.bottom > 160), {
+      threshold: [0, 0.05, 0.2],
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [articleRef]);
+  if (!hasNext) return null;
+  const go = () => {
+    const el = articleRef.current;
+    const target = onPassage ? el?.nextElementSibling : el;
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  };
+  return (
+    <button
+      type="button"
+      onClick={go}
+      className="fixed left-1/2 z-30 flex h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 font-sans text-sm font-medium text-surface shadow-lg lg:hidden"
+      style={{ bottom: "calc(80px + env(safe-area-inset-bottom))" }}
+      data-testid="jump-button"
+    >
+      <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" className={`transition-transform duration-200 ${onPassage ? "" : "rotate-180"}`}>
+        <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {onPassage ? "Questions" : "Passage"}
+    </button>
   );
 }

@@ -53,8 +53,8 @@ export function PlacementFlow({ resume, last }: { resume: PlacementStart | null;
   return (
     <div className="space-y-6">
       {last && <PlacementResultView result={last} />}
-      <section className="rounded-xl border border-line bg-surface p-6" data-testid="placement-intro">
-        <h2 className="font-reading text-2xl font-semibold text-ink">{last ? "Take the test again" : "How the test works"}</h2>
+      <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="placement-intro">
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">{last ? "Take the test again" : "How the test works"}</h2>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink">
           <li>
             About 15 minutes: {PLACEMENT_RULES.minSteps}–{PLACEMENT_RULES.maxSteps} short question sets, each on a different passage.

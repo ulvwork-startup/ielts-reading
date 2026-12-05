@@ -159,9 +159,9 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
   const evidenceFor = activeEvidence !== null ? resultsByNumber?.get(activeEvidence) : undefined;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16">
+    <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
       {/* Session bar */}
-      <div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-line bg-bg/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-16 z-30 -mx-4 mb-6 border-b border-line bg-bg px-4 py-3 sm:-mx-6 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {coach ? (
             <span className="text-sm font-medium text-accent-strong">{coach.label}</span>
@@ -170,8 +170,9 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
               ← Passages
             </Link>
           )}
-          <span className="font-mono text-sm tabular-nums text-ink" aria-label="Time elapsed">
-            ⏱ {formatDuration(result ? result.durationMs : elapsed)}
+          <span className="flex items-center gap-1.5 text-sm font-medium tabular-nums text-ink" aria-label="Time elapsed">
+            <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-muted"><circle cx="8" cy="8.5" r="5.75" stroke="currentColor" strokeWidth="1.5" /><path d="M8 5.5v3l2 1.25M6.5 1.75h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+            {formatDuration(result ? result.durationMs : elapsed)}
             <span className={!result && elapsed > (limit ?? PASSAGE_TARGET_MS) ? "text-danger" : "text-muted"}> / {formatDuration(limit ?? PASSAGE_TARGET_MS)}</span>
           </span>
           <span className="text-sm text-muted">
@@ -183,7 +184,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
               <button
                 type="button"
                 onClick={coach.onContinue}
-                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong"
+                className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong"
               >
                 {coach.continueLabel}
               </button>
@@ -191,7 +192,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
               <button
                 type="button"
                 onClick={reset}
-                className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-ink hover:border-accent"
+                className="inline-flex h-10 items-center rounded-xl border border-line bg-surface px-4 text-sm font-medium text-ink hover:border-accent"
               >
                 Try again
               </button>
@@ -200,13 +201,14 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
                 type="button"
                 onClick={() => submit()}
                 disabled={pending}
-                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
+                className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
               >
                 {pending ? "Checking…" : confirming ? `Submit with ${unanswered} unanswered` : "Check answers"}
               </button>
             )}
           </div>
         </div>
+        <div aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent transition-transform duration-300 ease-out" style={{ transform: `scaleX(${items.length ? answeredCount / items.length : 0})` }} />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -217,9 +219,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
           activeEvidence={evidenceFor ? { number: evidenceFor.number, evidence: evidenceFor.evidence } : null}
           meta={
             <>
-              <span className="rounded-full bg-accent-soft px-2.5 py-1 font-medium text-accent-strong">
-                Band {passage.difficulty.toFixed(1)}
-              </span>
+              <span className="font-medium text-accent-strong">Band {passage.difficulty.toFixed(1)}</span>
               <span className="text-muted">
                 {passage.topic} · {passage.wordCount} words
               </span>
@@ -230,7 +230,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
         <div className="space-y-5">
           {result && <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />}
           {!result && (
-            <p className="rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
+            <p className="px-1 text-sm text-muted">
               Answer the questions, then press <strong className="text-ink">Check answers</strong>. Tip: select words in
               the passage to highlight them or add a note. Rating how sure you are helps you spot overconfidence.
             </p>
@@ -268,11 +268,11 @@ function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult;
   const rated = s.byConfidence.filter((c) => c.total > 0);
 
   return (
-    <section className="rounded-xl border border-accent/40 bg-surface p-5" aria-label="Results" data-testid="results">
+    <section className="rise rounded-2xl border border-line bg-surface p-6" aria-label="Results" data-testid="results">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">Your score</p>
-          <p className="font-reading text-4xl font-semibold text-ink" data-testid="score">
+          <p className="text-5xl font-semibold tracking-tight tabular-nums text-ink" data-testid="score">
             {result.score}/{result.maxScore}
           </p>
         </div>
@@ -294,7 +294,7 @@ function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult;
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">By question type</h3>
+          <h3 className="text-sm font-medium text-muted">By question type</h3>
           <ul className="mt-2 space-y-1.5 text-sm">
             {s.byType.map((t) => (
               <li key={t.type}>
@@ -304,9 +304,9 @@ function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult;
                     {t.marks}/{t.max}
                   </span>
                 </div>
-                <div className="mt-0.5 h-1.5 rounded bg-surface-2">
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-2">
                   <div
-                    className={`h-1.5 rounded ${t.marks === t.max ? "bg-success" : "bg-accent"}`}
+                    className={`fill-in h-1.5 rounded-full ${t.marks === t.max ? "bg-success" : "bg-accent"}`}
                     style={{ width: `${(t.marks / Math.max(1, t.max)) * 100}%` }}
                   />
                 </div>
@@ -315,7 +315,7 @@ function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult;
           </ul>
         </div>
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">How sure were you?</h3>
+          <h3 className="text-sm font-medium text-muted">How sure were you?</h3>
           {rated.length === 0 ? (
             <p className="mt-2 text-sm text-muted">Rate your confidence next time to see how well you judge your answers.</p>
           ) : (

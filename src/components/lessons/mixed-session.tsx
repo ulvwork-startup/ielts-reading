@@ -19,7 +19,7 @@ export function MixedSession({ rounds }: { rounds: GroupMaterial[] }) {
     const max = done.reduce((n, r) => n + r.maxScore, 0);
     return (
       <div className="rounded-xl border border-accent/40 bg-surface p-6" data-testid="mixed-summary">
-        <h2 className="font-reading text-2xl font-semibold text-ink">Session complete</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">Session complete</h2>
         <p className="mt-1 text-muted">
           {score}/{max} correct across {rounds.length} different question sets.
         </p>

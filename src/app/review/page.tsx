@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Content review" };
 export default function ReviewPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Content review</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Content review</h1>
       <p className="mt-1 text-muted">
         AI-generated passages. A second model answers every question without seeing the key; passages it fully agrees
         with are published automatically, the rest wait here.
@@ -94,10 +94,10 @@ async function ReviewCard({ summary }: { summary: PassageSummary }) {
   const profile = summary.lexicalProfile;
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-5" data-testid={`review-${summary.slug}`}>
+    <article className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid={`review-${summary.slug}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-reading text-xl font-semibold text-ink">{summary.title}</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-ink">{summary.title}</h3>
           <p className="mt-1 text-xs text-muted">
             Target band {summary.difficulty.toFixed(1)} · vocabulary estimate {summary.estimatedDifficulty?.toFixed(1) ?? "?"} ·{" "}
             {summary.wordCount} words · {summary.questionCount} questions · ${g.usage.totalCost.toFixed(3)}
@@ -159,7 +159,7 @@ async function ReviewCard({ summary }: { summary: PassageSummary }) {
         <div className="prose-reading mt-3 space-y-3 text-sm text-ink">
           {passage.paragraphs.map((p) => (
             <p key={p.label}>
-              <span className="mr-2 font-sans text-xs font-bold text-accent">{p.label}</span>
+              <span className="mr-2 font-sans text-xs font-semibold text-accent">{p.label}</span>
               {p.text}
             </p>
           ))}
@@ -202,7 +202,7 @@ function StatusForm({
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <p className="text-xs text-muted">{label}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums text-ink">{value}</p>
       {hint && <p className="text-xs text-muted">{hint}</p>}

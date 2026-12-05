@@ -11,7 +11,7 @@ const STATUS: Record<LiveStatus, { label: string; className: string }> = {
   not_started: { label: "Not started", className: "bg-surface-2 text-muted" },
   working: { label: "Reading", className: "bg-success/15 text-success" },
   away: { label: "Left the app", className: "bg-danger/15 text-danger" },
-  unfocused: { label: "Focus lost", className: "bg-highlight text-ink" },
+  unfocused: { label: "Focus lost", className: "bg-warn text-warn-ink" },
   no_signal: { label: "No signal", className: "bg-surface-2 text-muted" },
   submitted: { label: "Submitted", className: "bg-accent-soft text-accent-strong" },
 };
@@ -111,8 +111,9 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
               <tr key={s.userId} className="border-b border-line last:border-0" data-testid={`live-row-${s.name}`}>
                 <td className="px-3 py-2 font-medium text-ink">{s.name}</td>
                 <td className="px-3 py-2">
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS[s.status].className}`} data-testid="live-status">
-                    {STATUS[s.status].label}
+                  <span className={`inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium ${STATUS[s.status].className}`}>
+                    {s.status === "working" && <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-success" />}
+                    <span data-testid="live-status">{STATUS[s.status].label}</span>
                   </span>
                 </td>
                 <td className="px-3 py-2 tabular-nums" data-testid="live-question">

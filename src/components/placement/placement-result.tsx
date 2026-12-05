@@ -24,19 +24,19 @@ export function PlacementResultView({ result, justFinished = false }: { result: 
       <p className="text-sm text-muted">{justFinished ? "Your result" : "Your last placement result"}</p>
       <div className="mt-2 flex flex-wrap items-end gap-x-10 gap-y-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Estimated band</p>
+          <p className="text-sm font-medium text-muted">Estimated band</p>
           <p className="font-reading text-5xl font-semibold text-ink" data-testid="placement-band">
             {result.band.toFixed(1)}
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">CEFR level</p>
+          <p className="text-sm font-medium text-muted">CEFR level</p>
           <p className="font-reading text-3xl font-semibold text-ink" data-testid="placement-cefr">
             {result.cefr} <span className="text-base font-normal text-muted">{CEFR_TEXT[result.cefr]}</span>
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Your path starts at</p>
+          <p className="text-sm font-medium text-muted">Your path starts at</p>
           <p className="font-reading text-3xl font-semibold text-ink" data-testid="placement-level">
             Band {result.level.toFixed(1)}
           </p>
@@ -58,7 +58,7 @@ export function PlacementResultView({ result, justFinished = false }: { result: 
             title={`Estimated band ${result.band.toFixed(1)}`}
           />
         </div>
-        <div className="relative mt-1 h-4 text-[11px] tabular-nums text-muted">
+        <div className="relative mt-1 h-4 text-xs tabular-nums text-muted">
           {ticks
             .filter((b) => Number.isInteger(b))
             .map((b) => (

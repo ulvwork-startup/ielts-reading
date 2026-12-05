@@ -48,12 +48,13 @@ export function TutorPanel({ slug, number }: { slug: string; number: number }) {
   };
 
   return (
-    <div className="mt-2" data-testid={`tutor-${number}`}>
-      <button type="button" onClick={toggle} aria-expanded={open} className="text-xs font-medium text-accent hover:underline">
+    <div className={open ? "basis-full" : ""} data-testid={`tutor-${number}`}>
+      <button type="button" onClick={toggle} aria-expanded={open} className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-accent hover:bg-accent-soft">
+        <svg aria-hidden width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0.5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
         {open ? "Close tutor" : "Ask the tutor"}
       </button>
       {open && (
-        <div className="mt-2 rounded-lg border border-line bg-surface-2 p-3 text-sm" role="region" aria-label={`Tutor for question ${number}`}>
+        <div className="mt-2 rounded-xl border border-line bg-surface-2 p-4 text-sm" style={{ animation: "rise 200ms var(--ease-out)" }} role="region" aria-label={`Tutor for question ${number}`}>
           <p className="text-xs text-muted">The tutor helps you think it through. It will not tell you the answer before you answer.</p>
           <ol className="mt-2 max-h-64 space-y-2 overflow-y-auto" data-testid={`tutor-turns-${number}`}>
             {turns.map((t, i) => (
@@ -63,7 +64,7 @@ export function TutorPanel({ slug, number }: { slug: string; number: number }) {
                 data-role={t.role}
               >
                 {plain(t.content)}
-                {t.blocked && <span className="mt-1 block text-[11px] text-muted">(A reply that gave the answer away was replaced with a hint.)</span>}
+                {t.blocked && <span className="mt-1 block text-xs text-muted">(A reply that gave the answer away was replaced with a hint.)</span>}
               </li>
             ))}
             {pending && turns.at(-1)?.role === "user" && <li className="mr-8 px-3 py-2 text-muted">Thinking…</li>}
@@ -96,7 +97,7 @@ export function TutorPanel({ slug, number }: { slug: string; number: number }) {
               Send
             </button>
           </form>
-          <p className="mt-1 text-[11px] text-muted">
+          <p className="mt-1 text-xs text-muted">
             {remaining !== null ? `${remaining} tutor messages left today.` : ""} {error && <span className="text-danger">{error}</span>}
           </p>
         </div>

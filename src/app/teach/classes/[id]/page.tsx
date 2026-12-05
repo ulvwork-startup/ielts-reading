@@ -23,7 +23,25 @@ export default function ClassPage(props: PageProps<"/teach/classes/[id]">) {
 
 const pct = (m: number) => Math.round(m * 100);
 /** Mastery cell colour: red below 60%, amber below 80%, green from 80% (the level-up bar). */
-const cellClass = (m: number) => (m < 0.6 ? "bg-danger/15 text-danger" : m < 0.8 ? "bg-highlight text-ink" : "bg-success/15 text-success");
+/** Short column heads teachers know; the full name is in the tooltip and for screen readers. */
+const SHORT: Record<QuestionType, string> = {
+  true_false_not_given: "T/F/NG",
+  yes_no_not_given: "Y/N/NG",
+  multiple_choice: "MCQ",
+  matching_information: "Info",
+  matching_headings: "Headings",
+  matching_features: "Features",
+  matching_sentence_endings: "Endings",
+  sentence_completion: "Sentence",
+  summary_completion: "Summary",
+  note_completion: "Notes",
+  table_completion: "Table",
+  flow_chart_completion: "Flow-chart",
+  diagram_label_completion: "Diagram",
+  short_answer: "Short ans.",
+};
+
+const cellClass = (m: number) => (m < 0.6 ? "bg-danger/15 text-danger" : m < 0.8 ? "bg-warn text-warn-ink" : "bg-success/15 text-success");
 
 async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">["params"] }) {
   await connection();
@@ -45,18 +63,18 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
       </Link>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-reading text-3xl font-semibold text-ink">{data.name}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{data.name}</h1>
           <p className="mt-1 text-sm text-muted">{data.students.length} students</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface px-5 py-3 text-center">
-          <p className="text-xs uppercase tracking-wide text-muted">Join code</p>
-          <p className="font-mono text-3xl font-semibold tracking-[0.3em] text-ink" data-testid="class-code">
+        <div className="rounded-2xl border border-line bg-surface px-6 py-4 text-center">
+          <p className="text-sm text-muted">Join code</p>
+          <p className="mt-1 text-3xl font-semibold tracking-[0.25em] tabular-nums text-ink" data-testid="class-code">
             {data.code}
           </p>
         </div>
       </div>
 
-      <section className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5" aria-label="Class reading">
+      <section className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Class reading">
         <div>
           <h2 className="font-semibold text-ink">{open ? "A reading is running" : "Reading in class"}</h2>
           <p className="mt-1 text-sm text-muted">
@@ -67,21 +85,21 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
         </div>
         <div className="flex flex-wrap gap-2">
           {open && (
-            <Link href={`/teach/live/${open}`} className="rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong">
+            <Link href={`/teach/live/${open}`} className="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-medium text-surface hover:bg-accent-strong">
               Open the live view
             </Link>
           )}
           {open && (
             <form action={closeAssignmentAction}>
               <input type="hidden" name="assignmentId" value={open} />
-              <button type="submit" className="rounded-lg border border-line px-4 py-2 font-medium text-ink hover:border-danger hover:text-danger">
+              <button type="submit" className="inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-medium text-ink hover:border-danger hover:text-danger">
                 End reading
               </button>
             </form>
           )}
           <Link
             href={`/teach/classes/${data.id}/start`}
-            className={open ? "rounded-lg border border-line px-4 py-2 font-medium text-ink hover:border-accent" : "rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong"}
+            className={open ? "inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-medium text-ink hover:border-accent" : "inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-medium text-surface hover:bg-accent-strong"}
           >
             {open ? "Start a new reading" : "Start a reading"}
           </Link>
@@ -91,42 +109,48 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
       <section className="mt-8" aria-label="Skills by student">
         <h2 className="text-lg font-semibold text-ink">Question types by student</h2>
         <p className="mt-1 text-sm text-muted">
-          Mastery from each student&apos;s own answers (class readings and their own practice). Red is below 60%, green
-          is 80% or more. Click a name for the full report.
+          Mastery from each student&apos;s own answers (class readings and their own practice). Click a name for the full report.
         </p>
+        <ul className="mt-3 flex flex-wrap gap-4 text-sm text-muted" aria-label="Colour key">
+          <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-sm bg-danger/15 ring-1 ring-danger/30" />Below 60%</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-sm bg-warn ring-1 ring-warn-ink/20" />60–79%</li>
+          <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 rounded-sm bg-success/15 ring-1 ring-success/30" />80% or more</li>
+        </ul>
         {data.students.length === 0 ? (
           <p className="mt-3 text-sm text-muted">No students yet. Give them the join code.</p>
         ) : (
-          <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface">
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
             <table className="w-full text-sm" data-testid="class-heatmap">
               <thead>
-                <tr className="border-b border-line text-left text-xs text-muted">
-                  <th className="px-3 py-2 font-medium">Student</th>
-                  <th className="px-3 py-2 font-medium">Level</th>
+                <tr className="border-b border-line text-left text-sm text-muted">
+                  <th className="sticky left-0 z-10 bg-surface px-4 py-3 font-medium">Student</th>
+                  <th className="px-3 py-3 font-medium">Level</th>
                   {typesSeen.map((t) => (
-                    <th key={t} className="px-2 py-2 font-medium" title={QUESTION_TYPE_LABELS[t]}>
-                      {QUESTION_TYPE_LABELS[t]}
+                    <th key={t} className="whitespace-nowrap px-1.5 py-3 text-center font-medium">
+                      <abbr title={QUESTION_TYPE_LABELS[t]} className="no-underline" aria-label={QUESTION_TYPE_LABELS[t]}>
+                        {SHORT[t]}
+                      </abbr>
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {data.students.map((s) => (
-                  <tr key={s.userId} className="border-b border-line last:border-0">
-                    <td className="px-3 py-2">
+                  <tr key={s.userId} className="border-b border-line last:border-0 hover:bg-surface-2/60">
+                    <td className="sticky left-0 z-10 whitespace-nowrap bg-surface px-4 py-2">
                       <Link href={`/teach/classes/${data.id}/students/${s.userId}`} className="font-medium text-accent hover:underline">
                         {s.name}
                       </Link>
                     </td>
-                    <td className="px-3 py-2 tabular-nums text-muted">{s.level === null ? "—" : s.level.toFixed(1)}</td>
+                    <td className="px-3 py-2 tabular-nums text-ink">{s.level === null ? "—" : s.level.toFixed(1)}</td>
                     {typesSeen.map((t) => {
                       const m = s.mastery[t];
                       return (
-                        <td key={t} className="px-2 py-2">
+                        <td key={t} className="px-1 py-1.5">
                           {m === undefined ? (
-                            <span className="text-muted">·</span>
+                            <span className="grid h-10 min-w-14 place-items-center rounded-lg bg-surface-2/50 text-muted" aria-label="No answers">·</span>
                           ) : (
-                            <span className={`inline-block min-w-12 rounded px-1.5 py-0.5 text-center tabular-nums ${cellClass(m)}`}>{pct(m)}%</span>
+                            <span className={`grid h-10 min-w-14 place-items-center rounded-lg font-medium tabular-nums ${cellClass(m)}`}>{pct(m)}%</span>
                           )}
                         </td>
                       );
@@ -145,7 +169,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
           <p className="mt-1 text-sm text-muted">Students grouped by their weakest question type (below 60%).</p>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2" data-testid="class-groups">
             {data.groups.map((g) => (
-              <li key={g.type} className="rounded-xl border border-line bg-surface p-4">
+              <li key={g.type} className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
                 <p className="font-medium text-ink">{QUESTION_TYPE_LABELS[g.type as QuestionType] ?? g.type}</p>
                 <p className="mt-1 text-sm text-muted">{g.userIds.map((u) => nameOf.get(u)).join(", ")}</p>
               </li>
@@ -161,7 +185,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
         ) : (
           <ul className="mt-3 space-y-4">
             {data.assignments.map((a) => (
-              <li key={a.id} className="rounded-xl border border-line bg-surface p-5" data-testid={`assignment-${a.id}`}>
+              <li key={a.id} className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid={`assignment-${a.id}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-semibold text-ink">{a.title}</p>
                   <p className="text-sm text-muted">
@@ -174,7 +198,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
                 </div>
                 {a.questions.length > 0 && (
                   <>
-                    <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted">Hardest questions</p>
+                    <p className="mt-3 text-sm font-medium text-muted">Hardest questions</p>
                     <ul className="mt-1 space-y-1 text-sm" data-testid="hardest-questions">
                       {a.questions.slice(0, 5).map((q) => (
                         <li key={q.number} className="flex flex-wrap gap-x-2">

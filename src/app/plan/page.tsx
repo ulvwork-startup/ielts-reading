@@ -14,7 +14,7 @@ const PACE_STYLE = { on_track: "text-success", reached: "text-success", stretch:
 export default function PlanPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Study plan</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Study plan</h1>
       <p className="mt-1 text-muted">Short daily sessions are worth more than long, rare ones: a little every day, mixing skills, with regular tests.</p>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-surface-2" />}>
         <PlanContent />
@@ -31,15 +31,15 @@ async function PlanContent() {
       <PlanForm initial={current?.settings ?? null} />
       {current && (
         <section data-testid="plan">
-          <div className="rounded-xl border border-line bg-surface p-5">
+          <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap gap-x-10 gap-y-2 text-sm">
               <p>
-                <span className="block text-xs uppercase tracking-wide text-muted">Target</span>
+                <span className="block text-xs text-muted">Target</span>
                 <span className="font-reading text-2xl font-semibold text-ink">Band {current.plan.targetBand.toFixed(1)}</span>
               </p>
               {current.plan.daysLeft !== null && (
                 <p>
-                  <span className="block text-xs uppercase tracking-wide text-muted">Exam in</span>
+                  <span className="block text-xs text-muted">Exam in</span>
                   <span className="font-reading text-2xl font-semibold text-ink" data-testid="plan-days-left">
                     {current.plan.daysLeft} days
                   </span>
@@ -47,7 +47,7 @@ async function PlanContent() {
               )}
               {current.plan.gap !== null && (
                 <p>
-                  <span className="block text-xs uppercase tracking-wide text-muted">To go</span>
+                  <span className="block text-xs text-muted">To go</span>
                   <span className="font-reading text-2xl font-semibold text-ink">{current.plan.gap.toFixed(1)} bands</span>
                 </p>
               )}

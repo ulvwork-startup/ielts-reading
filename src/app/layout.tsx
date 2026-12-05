@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { NavMore } from "@/components/nav-more";
-import { DueBadge } from "@/components/vocab/due-badge";
+import { BrandMark } from "@/components/shell/icons";
+import { MainNav, TabBar } from "@/components/shell/main-nav";
 import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
 import { dueCount } from "@/db/vocab";
@@ -12,9 +12,8 @@ import { currentUser } from "@/lib/auth/session";
 import { UserMenu } from "@/components/auth/user-menu";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const readingSerif = Source_Serif_4({ variable: "--font-reading-serif", subsets: ["latin"] });
+const uiSans = Instrument_Sans({ variable: "--font-ui", subsets: ["latin"] });
+const readingSerif = Newsreader({ variable: "--font-reading-serif", subsets: ["latin"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
   title: { default: "IELTS Reading Trainer", template: "%s · IELTS Reading Trainer" },
@@ -23,45 +22,29 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "IELTS Reading", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#1f4e79" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#111319" },
+  ],
+  viewportFit: "cover",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${readingSerif.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${uiSans.variable} ${readingSerif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <header className="border-b border-line bg-surface">
-          <nav className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-ink">
-              <span
-                aria-hidden
-                className="grid h-7 w-7 place-items-center rounded-md bg-accent text-sm font-bold text-surface"
-              >
-                R
+        <header className="sticky top-0 z-40 border-b border-line bg-bg">
+          <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <Link href="/" className="flex items-center gap-2.5 rounded-lg text-ink" aria-label="IELTS Reading Trainer, home">
+              <BrandMark />
+              <span className="text-[15px] font-semibold tracking-tight">
+                IELTS Reading <span className="font-normal text-muted">Trainer</span>
               </span>
-              IELTS Reading Trainer
             </Link>
-            <div className="flex flex-wrap items-center gap-1 text-sm" aria-label="Main">
-              <Link href="/today" className="rounded-md px-3 py-1.5 font-medium text-ink hover:bg-surface-2">
-                Today
-              </Link>
-              <Link href="/practice" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Practice
-              </Link>
-              <Link href="/progress" className="rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Progress
-              </Link>
-              <Link href="/words" className="flex items-center rounded-md px-3 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
-                Words
-                <Suspense fallback={null}>
-                  <NavDue />
-                </Suspense>
-              </Link>
-              <NavMore />
-              <Suspense fallback={null}>
-                <NavUser />
+            <div className="flex items-center gap-2">
+              <Suspense fallback={<div className="h-10 w-10 rounded-full bg-surface-2" />}>
+                <Chrome />
               </Suspense>
             </div>
           </nav>
@@ -72,35 +55,38 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <ServiceWorker />
         </Suspense>
-        <footer className="border-t border-line py-6 text-center text-xs text-muted">
-          All passages are original and written for practice. IELTS is a registered trademark of its owners; this app
-          is not affiliated with them. ·{" "}
-          <Link href="/review" className="hover:text-ink">
-            Content review
-          </Link>
+        <footer className="border-t border-line">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="max-w-xl">
+              All passages are original and written for practice. IELTS is a registered trademark of its owners; this app is
+              not affiliated with them.
+            </p>
+            <Link href="/review" className="hover:text-ink">
+              Content review
+            </Link>
+          </div>
         </footer>
       </body>
     </html>
   );
 }
 
-/** Cards due now, read at request time (wrapped in Suspense in the nav). */
-async function NavDue() {
-  await connection();
-  const user = await currentUser();
-  if (!user) return null;
-  return <DueBadge initial={await dueCount(getDb(), user.id)} />;
-}
-
-/** Signed-in user's menu (classes, teaching, sign out), or a sign-in link. */
-async function NavUser() {
+/** Navigation, due-word count and account menu for the signed-in user (read at request time), or a sign-in link. */
+async function Chrome() {
   await connection();
   const user = await currentUser();
   if (!user)
     return (
-      <Link href="/login" className="rounded-md px-3 py-1.5 font-medium text-accent hover:bg-surface-2">
+      <Link href="/login" className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-accent hover:bg-surface-2">
         Sign in
       </Link>
     );
-  return <UserMenu name={user.name} role={user.role} />;
+  const due = await dueCount(getDb(), user.id);
+  return (
+    <>
+      <MainNav role={user.role} due={due} />
+      <UserMenu name={user.name} role={user.role} />
+      <TabBar role={user.role} due={due} />
+    </>
+  );
 }

@@ -75,13 +75,13 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
       <section className="rounded-xl border border-accent/40 bg-surface p-6" data-testid="mock-result">
         <div className="flex flex-wrap items-end gap-x-12 gap-y-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Score</p>
+            <p className="text-sm font-medium text-muted">Score</p>
             <p className="font-reading text-5xl font-semibold text-ink" data-testid="mock-score">
               {row.score}/40
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">Estimated band</p>
+            <p className="text-sm font-medium text-muted">Estimated band</p>
             <p className="font-reading text-5xl font-semibold text-ink" data-testid="mock-band">
               {row.band?.toFixed(1)}
             </p>
@@ -104,7 +104,7 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">By passage</h2>
+            <h2 className="text-sm font-medium text-muted">By passage</h2>
             <table className="mt-2 w-full text-sm" data-testid="mock-by-passage">
               <tbody>
                 {passages.map((p, pi) => (
@@ -124,7 +124,7 @@ async function MockView({ params }: { params: PageProps<"/mock/[id]">["params"] 
             </table>
           </div>
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">By question type (weakest first)</h2>
+            <h2 className="text-sm font-medium text-muted">By question type (weakest first)</h2>
             <table className="mt-2 w-full text-sm" data-testid="mock-by-type">
               <tbody>
                 {byType.map((t) => (

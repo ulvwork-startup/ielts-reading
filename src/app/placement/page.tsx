@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Placement test" };
 export default function PlacementPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Placement test</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Placement test</h1>
       <p className="mt-1 mb-6 text-muted">Find your level in about 15 minutes. The test adapts to your answers.</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <PlacementContent />

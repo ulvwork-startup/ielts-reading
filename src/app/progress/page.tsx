@@ -13,8 +13,8 @@ export const metadata: Metadata = { title: "Progress" };
 
 export default function ProgressPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Progress</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Progress</h1>
       <p className="mt-1 text-muted">Where you are, how you are moving, and how regularly you practise.</p>
       <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <ProgressContent />
@@ -31,22 +31,26 @@ async function ProgressContent() {
 
   return (
     <div className="mt-8 space-y-6" data-testid="progress">
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="rise grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-4">
         {[
           { k: "Path level", v: d.level !== null ? `Band ${d.level.toFixed(1)}` : "—", t: "level" },
           { k: "Questions answered", v: String(d.totals.questions), t: "questions" },
           { k: "Mock tests", v: String(d.totals.mocks), t: "mocks" },
           { k: "Words in your deck", v: String(d.totals.words), t: "words" },
-        ].map((x) => (
-          <div key={x.t} className="rounded-xl border border-line bg-surface p-4" data-testid={`stat-${x.t}`}>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">{x.k}</p>
-            <p className="font-reading text-3xl font-semibold text-ink">{x.v}</p>
+        ].map((x, i) => (
+          <div
+            key={x.t}
+            className={`p-5 sm:p-6 ${i % 2 === 1 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""}`}
+            data-testid={`stat-${x.t}`}
+          >
+            <p className="text-sm text-muted">{x.k}</p>
+            <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums text-ink">{x.v}</p>
           </div>
         ))}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-surface p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <h2 className="font-semibold text-ink">Estimated band over time</h2>
           <p className="text-xs text-muted">From placement tests (●) and mock tests (■). Estimates, not official scores.</p>
           {d.bandTrend.length ? (
@@ -65,14 +69,14 @@ async function ProgressContent() {
             </p>
           )}
         </section>
-        <section className="rounded-xl border border-line bg-surface p-5">
+        <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <h2 className="font-semibold text-ink">Sub-skills</h2>
           <p className="text-xs text-muted">Mastery from all your answers. Details on the <Link href="/skills" className="text-accent hover:underline">skill map</Link>.</p>
           <SkillRadar data={radar} />
         </section>
       </div>
 
-      <section className="rounded-xl border border-line bg-surface p-5" data-testid="coach-progress">
+      <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid="coach-progress">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-semibold text-ink">Measured progress</h2>
           <Link href="/today" className="text-sm text-accent hover:underline">
@@ -81,7 +85,7 @@ async function ProgressContent() {
         </div>
         <div className="mt-3 grid gap-6 lg:grid-cols-2">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Weekly checkpoints</h3>
+            <h3 className="text-sm font-medium text-muted">Weekly checkpoints</h3>
             {d.coach.checkpoints.length ? (
               <ol className="mt-2 space-y-1.5 text-sm" data-testid="checkpoint-list">
                 {d.coach.checkpoints.map((c, i) => {
@@ -93,8 +97,8 @@ async function ProgressContent() {
                       <span className="w-24 text-muted">{c.date.slice(0, 10)}</span>
                       <span className="w-20 text-muted">Band {c.band.toFixed(1)}</span>
                       <span className="flex-1">
-                        <span className="block h-2 rounded bg-surface-2">
-                          <span className="block h-2 rounded bg-accent" style={{ width: `${acc}%` }} />
+                        <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
+                          <span className="fill-in block h-2 rounded-full bg-accent" style={{ width: `${acc}%`, animationDelay: `${150 + i * 80}ms` }} />
                         </span>
                       </span>
                       <span className="w-24 text-right tabular-nums text-ink">
@@ -110,7 +114,7 @@ async function ProgressContent() {
             )}
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Recent sessions</h3>
+            <h3 className="text-sm font-medium text-muted">Recent sessions</h3>
             {d.coach.sessions.length ? (
               <ul className="mt-2 space-y-2 text-sm" data-testid="session-list">
                 {d.coach.sessions.map((x) => (
@@ -127,7 +131,7 @@ async function ProgressContent() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-line bg-surface p-5" data-testid="streak">
+      <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid="streak">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-semibold text-ink">Practice rhythm</h2>
           <p className="text-sm text-ink">

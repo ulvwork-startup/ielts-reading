@@ -12,7 +12,7 @@ export function DueBadge({ initial }: { initial: number }) {
   }, []);
   if (n <= 0) return null;
   return (
-    <span className="ml-1 rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-surface" data-testid="nav-due" aria-label={`${n} due`}>
+    <span className="ml-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1.5 text-xs font-semibold leading-none tabular-nums text-surface" data-testid="nav-due" aria-label={`${n} due`}>
       {n}
     </span>
   );

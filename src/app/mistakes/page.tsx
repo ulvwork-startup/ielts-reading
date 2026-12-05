@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "My mistakes" };
 export default function MistakesPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">My mistakes</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">My mistakes</h1>
       <p className="mt-1 text-muted">
         Every wrong answer is kept here with the reason you gave. Similar questions will come back for review later.
       </p>
@@ -73,8 +73,8 @@ async function MistakeList() {
           </ul>
         </section>
       )}
-      <section className="mt-6 rounded-xl border border-line bg-surface p-5" aria-label="Mistakes by reason">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">By reason</h2>
+      <section className="mt-6 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Mistakes by reason">
+        <h2 className="text-sm font-medium text-muted">By reason</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {ERROR_TYPES.filter((t) => counts.has(t)).map((t) => (
             <li key={t} className="flex items-center justify-between rounded-md bg-surface-2 px-3 py-2 text-sm">
@@ -96,7 +96,7 @@ async function MistakeList() {
 
 function MistakeCard({ m }: { m: MistakeEntry }) {
   return (
-    <li className="rounded-xl border border-line bg-surface p-4">
+    <li className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <Link href={`/passages/${m.passageSlug}`} className="font-medium text-accent hover:underline">
           {m.passageTitle}
@@ -118,7 +118,7 @@ function MistakeCard({ m }: { m: MistakeEntry }) {
       </div>
       {m.evidence.length > 0 && (
         <p className="mt-2 border-l-2 border-success pl-3 font-reading text-sm text-ink">
-          <span className="mr-1 font-sans text-xs font-bold text-accent">{m.evidence[0].paragraph}</span>“
+          <span className="mr-1 font-sans text-xs font-semibold text-accent">{m.evidence[0].paragraph}</span>“
           {m.evidence[0].quote}”
         </p>
       )}

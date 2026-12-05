@@ -23,11 +23,11 @@ export function PlanForm({ initial }: { initial: PlanSettings | null }) {
         submitted.current = true;
         action(fd);
       }}
-      className="flex flex-wrap items-end gap-4 rounded-xl border border-line bg-surface p-5"
+      className="flex flex-wrap items-end gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6"
       data-testid="plan-form"
     >
       <label className="text-sm text-ink">
-        <span className="block text-xs font-medium uppercase tracking-wide text-muted">Target band</span>
+        <span className="block text-sm font-medium text-muted">Target band</span>
         <select name="targetBand" defaultValue={initial?.targetBand ?? 7} className="mt-1 rounded-lg border border-line bg-surface px-3 py-2">
           {BANDS.map((b) => (
             <option key={b} value={b}>
@@ -37,11 +37,11 @@ export function PlanForm({ initial }: { initial: PlanSettings | null }) {
         </select>
       </label>
       <label className="text-sm text-ink">
-        <span className="block text-xs font-medium uppercase tracking-wide text-muted">Exam date (optional)</span>
+        <span className="block text-sm font-medium text-muted">Exam date (optional)</span>
         <input type="date" name="examDate" defaultValue={initial?.examDate ?? ""} className="mt-1 rounded-lg border border-line bg-surface px-3 py-2" />
       </label>
       <fieldset className="text-sm text-ink">
-        <legend className="text-xs font-medium uppercase tracking-wide text-muted">Minutes a day</legend>
+        <legend className="text-sm font-medium text-muted">Minutes a day</legend>
         <div className="mt-1 flex gap-1">
           {DAILY_MINUTES.map((m) => (
             <label key={m} className="flex cursor-pointer items-center gap-1 rounded-lg border border-line px-3 py-2 has-[:checked]:border-accent has-[:checked]:bg-accent-soft">

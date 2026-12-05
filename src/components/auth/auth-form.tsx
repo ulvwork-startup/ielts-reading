@@ -37,7 +37,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     });
   };
 
-  const field = "mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-accent focus:outline-none";
+  const field = "mt-1.5 h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-base text-ink hover:border-muted/50 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
   return (
     // onSubmit, not a form action: React resets a form after its action runs, which would wipe the email
     // after a wrong password.
@@ -51,11 +51,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <>
           <fieldset>
             <legend className="text-sm font-medium text-ink">I am a</legend>
-            <div className="mt-1 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Account type">
+            <div className="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Account type">
               {(["student", "teacher"] as const).map((r) => (
                 <label
                   key={r}
-                  className={`cursor-pointer rounded-lg border px-3 py-2 text-sm ${role === r ? "border-accent bg-accent-soft text-accent-strong" : "border-line text-muted"}`}
+                  className={`flex h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${role === r ? "border-accent bg-accent-soft text-accent-strong" : "border-line bg-surface text-muted hover:text-ink"}`}
                 >
                   <input type="radio" name="role" value={r} checked={role === r} onChange={() => setRole(r)} className="sr-only" />
                   {r === "student" ? "Student" : "Teacher"}
@@ -101,7 +101,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-accent px-4 py-2.5 font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
+        className="h-11 w-full rounded-xl bg-accent px-4 font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
       >
         {pending ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}
       </button>
@@ -144,7 +144,7 @@ export function SignOutButton({ className, label = "Sign out" }: { className?: s
           window.location.replace("/login");
         })
       }
-      className={className ?? "block w-full rounded-md px-3 py-1.5 text-left text-muted hover:bg-surface-2 hover:text-ink"}
+      className={className ?? "flex h-10 w-full items-center rounded-lg px-3 text-left text-sm text-muted hover:bg-surface-2 hover:text-danger"}
     >
       {label}
     </button>

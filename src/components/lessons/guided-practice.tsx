@@ -83,7 +83,7 @@ export function GuidedPractice({ material, onDone }: { material: GroupMaterial; 
         paragraphs={passage.paragraphs}
         activeEvidence={highlighted}
         meta={
-          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-strong">
+          <span className="text-sm font-medium text-accent-strong">
             Guided practice · Band {passage.difficulty.toFixed(1)}
           </span>
         }

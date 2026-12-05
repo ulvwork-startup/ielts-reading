@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Lessons" };
 export default function LessonsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">Question-type lessons</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Question-type lessons</h1>
       <p className="mt-1 max-w-2xl text-muted">
         One lesson per IELTS question type: study a worked example, practise with hints, then pass on your own (80%).
         Pass the six core lessons to unlock mixed practice.
@@ -71,7 +71,7 @@ async function LessonGrid() {
             <li key={p.type}>
               <Link
                 href={`/lessons/${typeSlug(p.type)}`}
-                className="flex h-full flex-col rounded-xl border border-line bg-surface p-5 transition hover:border-accent"
+                className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent"
                 data-testid={`lesson-${p.type}`}
               >
                 <div className="flex items-center justify-between text-xs">
@@ -91,7 +91,7 @@ async function LessonGrid() {
                 <p className="mt-1 flex-1 text-sm text-muted">{LESSONS[p.type].tests}</p>
                 {m !== undefined && (
                   <div className="mt-3">
-                    <div className="flex justify-between text-[11px] text-muted">
+                    <div className="flex justify-between text-xs text-muted">
                       <span>Mastery</span>
                       <span>{Math.round(m * 100)}%</span>
                     </div>

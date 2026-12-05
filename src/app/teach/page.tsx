@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "My classes (teacher)" };
 export default function TeachPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-reading text-3xl font-semibold text-ink">My classes</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">My classes</h1>
       <p className="mt-2 text-muted">
         Create a class, give students its code, start a reading in class and watch it live. Each student&apos;s real
         strengths and weaknesses come from their own answers.
@@ -30,7 +30,7 @@ async function Classes() {
   const classes = await listTeacherClasses(getDb(), teacher.id);
   return (
     <>
-      <form action={createClassAction} className="mt-8 flex flex-wrap items-end gap-2 rounded-xl border border-line bg-surface p-5" aria-label="Create a class">
+      <form action={createClassAction} className="mt-8 flex flex-wrap items-end gap-2 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Create a class">
         <label className="text-sm font-medium text-ink">
           New class name
           <input
@@ -52,11 +52,11 @@ async function Classes() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2" data-testid="teacher-classes">
           {classes.map((c) => (
             <li key={c.id}>
-              <Link href={`/teach/classes/${c.id}`} className="block rounded-xl border border-line bg-surface p-5 transition hover:border-accent">
+              <Link href={`/teach/classes/${c.id}`} className="block rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent">
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="font-semibold text-ink">{c.name}</h2>
                   {c.openAssignmentId && (
-                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-strong">Reading live</span>
+                    <span className="text-sm font-medium text-accent-strong">Reading live</span>
                   )}
                 </div>
                 <p className="mt-2 text-sm text-muted">
