@@ -68,6 +68,7 @@
 - Classroom integrity (2026-12-04): students use their own phones, so a web app can't lock the device or block the power-button assistant. Detection + live monitoring (features 28, 29) is the main answer. A real lock needs a native app (Android lock task, which the student can exit on a personal phone; iOS Assessment Mode, which needs an Apple entitlement): later, not before the hackathon. The answer key is already safe: answers never reach the browser before submit.
 
 ## Gotchas
+- Windows PowerShell here blocks scripts (execution policy), so `npm` (npm.ps1) fails in the user's terminal: use `npm.cmd` / `npx.cmd` there (e.g. `npm.cmd run dev`). The Bash tool is not affected.
 - `better-auth` lists many optional peers (vue, svelte, prisma…) and npm 11 reports a bogus conflict: install with `--force`, never `--legacy-peer-deps` (that drops vitest's auto-installed `vite` peer).
 - Env for accounts: `BETTER_AUTH_SECRET` (required outside development), `AUTH_ALLOWED_HOSTS` (extra hosts, e.g. a LAN IP for phones). Add both to `.env.example`.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing Next.js code (see AGENTS.md).

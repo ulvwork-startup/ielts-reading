@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { closeAssignmentAction } from "@/app/teach/actions";
 import type { LiveStatus } from "@/lib/classroom/classroom";
 import { HEARTBEAT_MS } from "@/lib/classroom/classroom";
 import type { LiveView } from "@/db/classes";
@@ -19,6 +20,15 @@ const STATUS: Record<LiveStatus, { label: string; className: string }> = {
 export function LiveMonitor({ initial }: { initial: LiveView }) {
   const [view, setView] = useState(initial);
   const [error, setError] = useState(false);
+  // Clock for the countdown: ticks every second, kept in line with the server clock on each poll.
+  const [now, setNow] = useState(initial.now);
+  const offset = useRef(0);
+
+  useEffect(() => {
+    offset.current = initial.now - Date.now();
+    const id = setInterval(() => setNow(Date.now() + offset.current), 1000);
+    return () => clearInterval(id);
+  }, [initial.now]);
 
   useEffect(() => {
     let stop = false;
@@ -26,8 +36,11 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
       try {
         const res = await fetch(`/api/teach/live/${initial.assignmentId}`, { cache: "no-store" });
         if (!res.ok) throw new Error(String(res.status));
+        const next: LiveView = await res.json();
         if (!stop) {
-          setView(await res.json());
+          offset.current = next.now - Date.now();
+          setView(next);
+          setNow(next.now);
           setError(false);
         }
       } catch {
@@ -41,7 +54,7 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
     };
   }, [initial.assignmentId]);
 
-  const remaining = Math.max(0, view.startedAt + view.timeLimitMs - view.now);
+  const remaining = Math.max(0, view.startedAt + view.timeLimitMs - now);
   const nameOf = new Map(view.students.map((s) => [s.userId, s.name]));
   const counts = view.students.reduce<Record<string, number>>((m, s) => ({ ...m, [s.status]: (m[s.status] ?? 0) + 1 }), {});
 
@@ -49,12 +62,20 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
     <div data-testid="live-monitor">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm">
         <span className="font-mono text-lg tabular-nums text-ink" aria-label="Time left">
-          {view.status === "open" ? `⏱ ${formatDuration(remaining)} left` : "Closed"}
+          {view.status !== "open" ? "Closed" : remaining > 0 ? `⏱ ${formatDuration(remaining)} left` : "Time is up"}
         </span>
         <span className="text-muted">
           {counts.submitted ?? 0}/{view.students.length} submitted · {counts.working ?? 0} reading · {counts.away ?? 0} away
         </span>
         <span className={`ml-auto text-xs ${error ? "text-danger" : "text-muted"}`}>{error ? "Connection lost, retrying…" : "Updates every few seconds"}</span>
+        {view.status === "open" && (
+          <form action={closeAssignmentAction}>
+            <input type="hidden" name="assignmentId" value={view.assignmentId} />
+            <button type="submit" className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-danger hover:text-danger">
+              End reading
+            </button>
+          </form>
+        )}
       </div>
 
       {view.status === "open" && view.students.length === 0 && (

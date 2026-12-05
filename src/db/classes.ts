@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import {
   applyPresence,
   liveStatus,
@@ -82,6 +82,7 @@ export async function createClass(db: Db, teacherId: string, name: string): Prom
 }
 
 export async function listTeacherClasses(db: Db, teacherId: string): Promise<ClassSummary[]> {
+  await closeExpiredAssignments(db);
   const rows = await db.select().from(classes).where(eq(classes.teacherId, teacherId)).orderBy(asc(classes.createdAt));
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
@@ -126,6 +127,22 @@ export async function listStudentClasses(db: Db, userId: string): Promise<Studen
 // ---------- Assignments (feature 26) ----------
 
 export const DEFAULT_ASSIGNMENT_MINUTES = 20;
+/** Answers still count this long after the deadline (auto-submit at 00:00, a slow connection). */
+export const SUBMIT_GRACE_MS = 2 * 60_000;
+
+const deadlineSec = sql`${classAssignments.startedAt} + ${classAssignments.timeLimitMs} / 1000`;
+
+/**
+ * Closes readings whose time (plus the grace period) is over. Runs lazily whenever classes or readings
+ * are read, so a reading never stays "running" after its time just because nobody pressed End.
+ */
+export async function closeExpiredAssignments(db: Db, now = Date.now()): Promise<void> {
+  const cutoff = Math.floor((now - SUBMIT_GRACE_MS) / 1000);
+  await db
+    .update(classAssignments)
+    .set({ status: "closed", closedAt: sql`${deadlineSec}` })
+    .where(and(eq(classAssignments.status, "open"), sql`${deadlineSec} < ${cutoff}`));
+}
 
 export async function startAssignment(
   db: Db,
@@ -184,6 +201,7 @@ export type StudentAssignment = {
 
 /** Open readings in the student's classes that they haven't submitted yet. */
 export async function pendingAssignments(db: Db, userId: string): Promise<StudentAssignment[]> {
+  await closeExpiredAssignments(db);
   const rows = await db
     .select({ a: classAssignments, className: classes.name, slug: passages.slug, title: passages.title, submittedAt: assignmentProgress.submittedAt })
     .from(classMembers)
@@ -212,6 +230,7 @@ export async function pendingAssignments(db: Db, userId: string): Promise<Studen
 
 /** One assignment as the student sees it; null unless they are in the class. */
 export async function getStudentAssignment(db: Db, userId: string, assignmentId: number): Promise<StudentAssignment | null> {
+  await closeExpiredAssignments(db);
   const [row] = await db
     .select({ a: classAssignments, className: classes.name, slug: passages.slug, title: passages.title })
     .from(classAssignments)
@@ -323,8 +342,7 @@ export async function submitAssignment(
   if (!a) throw new ClassAccessError("Assignment not found");
   if (a.submitted) throw new ClassAccessError("Already submitted");
   // A closed assignment still accepts the answers of a student whose time ran out moments ago.
-  const graceMs = 2 * 60_000;
-  if (a.status !== "open" && Date.now() > a.startedAt + a.timeLimitMs + graceMs) throw new ClassAccessError("This reading is closed");
+  if (a.status !== "open" && Date.now() > a.startedAt + a.timeLimitMs + SUBMIT_GRACE_MS) throw new ClassAccessError("This reading is closed");
 
   const [p] = await db
     .select()
@@ -402,6 +420,7 @@ export type LiveView = {
 
 /** What the teacher sees while the reading runs (polled every few seconds). Null unless the teacher owns the class. */
 export async function liveView(db: Db, teacherId: string, assignmentId: number, now = Date.now()): Promise<LiveView | null> {
+  await closeExpiredAssignments(db, Math.max(now, Date.now()));
   const row = await ownedAssignment(db, teacherId, assignmentId);
   if (!row) return null;
   const { a, c } = row;
@@ -513,6 +532,7 @@ export type ClassAnalytics = {
 
 /** Class overview for the teacher: mastery per student and type, weakest-type groups, per-question results. */
 export async function classAnalytics(db: Db, teacherId: string, classId: number): Promise<ClassAnalytics | null> {
+  await closeExpiredAssignments(db);
   const c = await ownedClass(db, teacherId, classId);
   if (!c) return null;
   const roster = await db

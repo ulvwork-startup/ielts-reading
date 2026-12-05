@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { getDb } from "@/db/client";
 import { classAnalytics, listTeacherClasses } from "@/db/classes";
 import { requireTeacher } from "@/lib/auth/session";
+import { closeAssignmentAction } from "../../actions";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES, type QuestionType } from "@/lib/content/schema";
 
 export const metadata: Metadata = { title: "Class" };
@@ -69,6 +70,14 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
             <Link href={`/teach/live/${open}`} className="rounded-lg bg-accent px-4 py-2 font-medium text-surface hover:bg-accent-strong">
               Open the live view
             </Link>
+          )}
+          {open && (
+            <form action={closeAssignmentAction}>
+              <input type="hidden" name="assignmentId" value={open} />
+              <button type="submit" className="rounded-lg border border-line px-4 py-2 font-medium text-ink hover:border-danger hover:text-danger">
+                End reading
+              </button>
+            </form>
           )}
           <Link
             href={`/teach/classes/${data.id}/start`}

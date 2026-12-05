@@ -9,6 +9,8 @@ import { createAuth, type Auth } from "@/lib/auth/auth";
 import { LEGACY_USER_ID } from "./accounts";
 import {
   classAnalytics,
+  closeExpiredAssignments,
+  listTeacherClasses,
   ClassAccessError,
   closeAssignment,
   createClass,
@@ -185,6 +187,18 @@ describe("classes", () => {
     expect(report.classResults[0]).toMatchObject({ leftCount: 1, focusLossCount: 1, score: res.score });
     expect(await studentReport(db, other, classId, ali)).toBeNull();
     expect(await studentReport(db, teacher, classId, outsider)).toBeNull();
+  });
+
+  it("a reading closes by itself once its time and the grace period are over", async () => {
+    const { id } = await startAssignment(db, teacher, { classId, slug: SLUG, minutes: 5 });
+    const started = Date.now();
+    await closeExpiredAssignments(db, started + 6 * 60_000); // inside the 2-minute grace
+    expect((await listTeacherClasses(db, teacher)).find((c) => c.id === classId)?.openAssignmentId).toBe(id);
+    await closeExpiredAssignments(db, started + 8 * 60_000);
+    expect((await liveView(db, teacher, id))?.status).toBe("closed");
+    expect(await pendingAssignments(db, bea)).toEqual([]);
+    // Back to the original reading for the next test.
+    ({ id: assignmentId } = await startAssignment(db, teacher, { classId, slug: SLUG, minutes: 20 }));
   });
 
   it("closing a reading stops new signals and late submissions", async () => {

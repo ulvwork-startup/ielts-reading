@@ -7,7 +7,6 @@ import { LiveMonitor } from "@/components/classroom/live-monitor";
 import { getDb } from "@/db/client";
 import { liveView } from "@/db/classes";
 import { requireTeacher } from "@/lib/auth/session";
-import { closeAssignmentAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Live class reading" };
 
@@ -42,14 +41,6 @@ async function Live({ params }: { params: PageProps<"/teach/live/[id]">["params"
             <span className="font-mono tracking-widest text-ink">{view.code}</span>
           </p>
         </div>
-        {view.status === "open" && (
-          <form action={closeAssignmentAction}>
-            <input type="hidden" name="assignmentId" value={view.assignmentId} />
-            <button type="submit" className="rounded-lg border border-line px-4 py-2 text-sm font-medium text-ink hover:border-danger hover:text-danger">
-              End reading
-            </button>
-          </form>
-        )}
       </div>
       <div className="mt-6">
         <LiveMonitor initial={view} />

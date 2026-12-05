@@ -89,6 +89,10 @@ test("teacher runs a live class reading and sees each student's results", async 
   const assignmentId = Number(teacher.page.url().split("/").pop());
   const row = (name: string) => teacher.page.getByTestId(`live-row-${name}`);
   await expect(row("Ali").getByTestId("live-status")).toHaveText("Not started");
+  // The countdown ticks every second (not only when the poll brings new data, every 2.5 s).
+  const timeLeft = teacher.page.getByLabel("Time left");
+  const first = (await timeLeft.textContent())!;
+  await expect(timeLeft).not.toHaveText(first, { timeout: 1_800 });
 
   // 4. Ali sees it on the home page and opens it. No answers or evidence in the page before submitting.
   await ali.page.goto("/");
@@ -126,6 +130,9 @@ test("teacher runs a live class reading and sees each student's results", async 
 
   // 8. Class analysis: heatmap, hardest question with who got it wrong, student report with the error log.
   await teacher.page.goto(classUrl);
+  // While the reading runs, the class page offers the live view and ending it.
+  await expect(teacher.page.getByRole("link", { name: "Open the live view" })).toBeVisible();
+  await expect(teacher.page.getByRole("button", { name: "End reading" })).toBeVisible();
   await expect(teacher.page.getByTestId("class-heatmap")).toContainText("Ali");
   await expect(teacher.page.getByTestId("hardest-questions")).toContainText("Q3");
   await expect(teacher.page.getByTestId("hardest-questions")).toContainText("wrong: Ali");
