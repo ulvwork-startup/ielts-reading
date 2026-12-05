@@ -15,6 +15,7 @@
 - Roadmap: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
 - Module notes: each `src/lib/<module>/CLAUDE.md` (auth, classroom, coach, content, generation, lessons, mock, placement, plan, practice, progress, speed, tutor, vocab). They also cover that module's `src/db/` file and `src/app/` routes: read the module's note before changing any of them.
 - Principles check for low-utility methods: `docs/PRINCIPLES.md` (re-read before adding a study activity). Demo flow: `docs/DEMO.md`.
+- Redesign brief (direction, reading typography, order, what must not break): `docs/DESIGN.md`. Read it before changing any UI.
 
 ## Open questions
 - Is teacher mode the centre of the hackathon demo? Student age range (consent for minors)? Deferred by the user 2026-12-04.
@@ -34,6 +35,7 @@
 - Rebuild the dictionary from the Open English WordNet JSON release: `npx tsx scripts/build-dictionary.ts <unzipped folder>` (after the bank changes, so new passage words are covered)
 - Forgotten password (no email reset yet): `npm run auth:set-password -- <email> <new password>` (uses `DATABASE_URL`, default `data/local.db`; signs the account out everywhere).
 - Recalibrate IRT item difficulties from stored answers: `npm run irt:calibrate` (`-- --min N` answers per item, default 3)
+- Design screenshots (needs the `web-demo` server on :3300): `npx tsx scripts/capture-screens.ts data/keep/design/<before|after>` (phone + desktop student, desktop teacher, sign-in; GET pages only).
 - Hackathon demo: `npm run demo:seed` (recreates `data/demo.db`: learner with two weeks of history, backdated, plus a teacher with a class and one finished class reading; local demo accounts in `docs/DEMO.md`), then `npm run build` and the `web-demo` launch config (port 3300). Flow: `docs/DEMO.md`.
 - Browser checks without touching `local.db`: copy a DB to `data/preview.db`, then either `web-dev-preview-db` (next dev on :3000; stop any other `next dev` first) or, when another `next dev` already runs here, `npm run build` + `web-build-preview-db` (`next start -p 3200`, `DATABASE_URL=file:data/preview.db`).
 
@@ -63,6 +65,7 @@
 - Accounts and hosting (approved 2026-12-04): Better Auth (Drizzle adapter, email + password; Google sign-in optional) with student / teacher roles. Development stays on the local SQLite file; Turso (hosted libSQL, same schema, no dialect change) and Vercel only when the app is finished: no deployment before then. Live classroom monitoring uses polling every 2–3 s (no WebSocket service).
 - Word frequency lists (approved 2026-11-29): NGSL (general) + NAWL (academic) for lexical-coverage difficulty (feature 4). Verify license and add attribution before shipping the data. Not AWL (unclear commercial terms).
 - Dictionary source (approved 2026-11-30): Open English WordNet (CC BY 4.0; keep the Princeton WordNet notice too) for definitions in tap-a-word and vocabulary review (features 5, 6). Filter it to words in the bank + NGSL + NAWL and ship a small JSON with an ATTRIBUTION note. The main example is always the passage sentence the word came from; WordNet examples are extra. Not Wiktionary (CC BY-SA, 2.9 GB raw, noisy) and no AI-generated definitions for now.
+- Design direction (2026-12-05): full redesign on branch `redesign`. Minimal but premium (quality from type, spacing and restraint, not decoration). Students on phones (mobile-first), teachers on computers; web only for now. Reading screen gets its own typography. Details: `docs/DESIGN.md`.
 - Module order: Academic first. General Training added later as a separate track (its section 3 overlaps Academic skills).
 - Project lives in `C:\dev\ielts_reading` (moved out of OneDrive: syncing node_modules breaks installs).
 - Classroom integrity (2026-12-04): students use their own phones, so a web app can't lock the device or block the power-button assistant. Detection + live monitoring (features 28, 29) is the main answer. A real lock needs a native app (Android lock task, which the student can exit on a personal phone; iOS Assessment Mode, which needs an Apple entitlement): later, not before the hackathon. The answer key is already safe: answers never reach the browser before submit.
