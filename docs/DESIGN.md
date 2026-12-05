@@ -118,3 +118,16 @@ Fikir: **mürekkep ve fosforlu kalem.** IELTS Reading'in özü, cevabı kanıtla
 - **Yeni dosyalar:**
   - `src/components/shell/`: menü, sekme çubuğu, ikonlar, marka işareti, band ölçeği.
   - `src/components/auth/auth-shell.tsx`: giriş sayfası. Yanında kanıt kartıyla uygulamanın ana fikrini gösterir.
+
+## Landing sayfası (2026-12-05)
+- `/` artık herkese açık. Giriş yapmamış ziyaretçi landing sayfasını (`src/components/landing/`), giriş yapan kişi kendi ana sayfasını görüyor. Diğer sayfalar hâlâ girişe yönlendiriyor (`src/proxy.ts`).
+- Akış: hero → bir günün 4 adımı → öğretmenler → araştırma temeli → tekrar çağrı.
+- Hero'da iki buton var: "Find your level" (kayıt) ve "Set up a class" (`/signup?role=teacher`, öğretmen hesabı seçili gelir).
+- Sayfadaki her bilgi gerçek; uydurma sayı ya da iş ortağı yok. Pasaj sayısı veritabanından okunuyor.
+- Hareketli kutucuklar: dört özellik ve ortada marka rozeti. Her kutucuk hafifçe süzülüyor ve ikonu kendi özelliğini canlandırıyor:
+  - Kanıt satırı fosforlu kalemle çiziliyor.
+  - Odak halkası hedefe daralıyor.
+  - Tekrar kartı dönüyor.
+  - Sınıf arkadaşları sırayla çevrimiçi oluyor.
+- Sürekli döngüler yalnızca bu bölümde kullanıldı (kullanıcı isteği). Hepsi transform ve opacity ile çalışıyor ve azaltılmış hareket ayarında duruyor.
+- Test: `e2e/landing.spec.ts`.

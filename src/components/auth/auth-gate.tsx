@@ -19,13 +19,13 @@ export async function AuthGate({ mode }: { mode: "login" | "signup" }) {
       </p>
       <Link
         href={user.role === "teacher" ? "/teach" : "/"}
-        className="block w-full rounded-lg bg-accent px-4 py-2.5 text-center font-medium text-surface hover:bg-accent-strong"
+        className="flex h-11 w-full items-center justify-center rounded-xl bg-accent px-4 font-medium text-surface hover:bg-accent-strong"
       >
         Continue as {user.name}
       </Link>
       <SignOutButton
         label={mode === "signup" ? "Sign out to create another account" : "Sign out to use another account"}
-        className="block w-full rounded-lg border border-line px-4 py-2.5 text-center font-medium text-ink hover:border-accent"
+        className="flex h-11 w-full items-center justify-center rounded-xl border border-line bg-surface px-4 font-medium text-ink hover:border-accent"
       />
     </div>
   );

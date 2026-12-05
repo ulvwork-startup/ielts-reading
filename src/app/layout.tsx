@@ -77,9 +77,14 @@ async function Chrome() {
   const user = await currentUser();
   if (!user)
     return (
-      <Link href="/login" className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-accent hover:bg-surface-2">
-        Sign in
-      </Link>
+      <>
+        <Link href="/login" className="flex h-10 items-center rounded-lg px-3 text-sm font-medium text-ink hover:bg-surface-2">
+          Sign in
+        </Link>
+        <Link href="/signup" className="hidden h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong sm:flex">
+          Create account
+        </Link>
+      </>
     );
   const due = await dueCount(getDb(), user.id);
   return (

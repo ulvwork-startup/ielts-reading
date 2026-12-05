@@ -9,7 +9,8 @@ import { authClient } from "@/lib/auth/client";
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
-  const [role, setRole] = useState<"student" | "teacher">("student");
+  // /signup?role=teacher (from the landing page) preselects the teacher account.
+  const [role, setRole] = useState<"student" | "teacher">(params.get("role") === "teacher" ? "teacher" : "student");
   const [error, setError] = useState<{ text: string; signIn?: boolean } | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [pending, start] = useTransition();

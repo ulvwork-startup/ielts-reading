@@ -9,7 +9,10 @@ import { getLevel } from "@/db/progress";
 import { dueCount } from "@/db/vocab";
 import { startTodayAction } from "./today/actions";
 import { pendingAssignments } from "@/db/classes";
-import { requireUser } from "@/lib/auth/session";
+import { currentUser } from "@/lib/auth/session";
+import { Landing } from "@/components/landing/landing";
+import { passages } from "@/db/schema";
+import { eq } from "drizzle-orm";
 
 const STEPS = [
   { title: "Find your level", text: "A short adaptive test places you on the band path that fits you." },
@@ -17,19 +20,22 @@ const STEPS = [
   { title: "Measured progress", text: "A weekly timed checkpoint shows whether your practice is working." },
 ];
 
+/** Signed out: the public landing page. Signed in: the learner's (or teacher's) home. */
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">
-      <Suspense fallback={<HomeSkeleton />}>
-        <HomeContent />
-      </Suspense>
-    </div>
+    <Suspense fallback={<HomeSkeleton />}>
+      <HomeContent />
+    </Suspense>
   );
+}
+
+function Page({ children }: { children: React.ReactNode }) {
+  return <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16">{children}</div>;
 }
 
 function HomeSkeleton() {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]" aria-busy>
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.1fr_1fr]" aria-busy>
       <div className="space-y-4">
         <div className="h-4 w-40 rounded bg-surface-2" />
         <div className="h-12 w-4/5 rounded-lg bg-surface-2" />
@@ -47,13 +53,15 @@ function greeting(now: Date) {
 
 async function HomeContent() {
   await connection();
-  const user = await requireUser();
+  const user = await currentUser();
+  if (!user) return <Landing passages={await getDb().$count(passages, eq(passages.status, "approved"))} />;
   const now = new Date();
   const first = user.name.split(" ")[0];
   const date = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
   if (user.role === "teacher")
     return (
+      <Page>
       <section className="max-w-2xl">
         <p className="rise text-sm text-muted">{date}</p>
         <h1 className="rise mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl" style={{ ["--i" as string]: 1 }}>
@@ -68,6 +76,7 @@ async function HomeContent() {
           </Link>
         </div>
       </section>
+      </Page>
     );
 
   const db = getDb();
@@ -81,6 +90,7 @@ async function HomeContent() {
   const lastLine = last[0]?.summary?.session?.lines[0] ?? last[0]?.summary?.checkpoint?.trend;
 
   return (
+    <Page>
     <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <section>
         <p className="rise text-sm text-muted">{date}</p>
@@ -167,6 +177,7 @@ async function HomeContent() {
         </section>
       )}
     </div>
+    </Page>
   );
 }
 
