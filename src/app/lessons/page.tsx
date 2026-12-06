@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Lessons" };
 export default function LessonsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Question-type lessons</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Question-type lessons</h1>
       <p className="mt-1 max-w-2xl text-muted">
         One lesson per IELTS question type: study a worked example, practise with hints, then pass on your own (80%).
         Pass the six core lessons to unlock mixed practice.
@@ -43,7 +43,7 @@ async function LessonGrid() {
   return (
     <>
       <section
-        className={`mt-6 rounded-xl border p-5 ${unlocked ? "border-accent bg-accent-soft/50" : "border-line bg-surface"}`}
+        className={`mt-8 border-y border-line py-5 ${unlocked ? "bg-accent-soft px-4" : ""}`}
         data-testid="mixed-card"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -63,48 +63,50 @@ async function LessonGrid() {
         </div>
       </section>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* One ink-ruled list: core lessons first, each row with its stage and mastery. */}
+      <ol className="mt-10 border-t-2 border-ink">
         {progress.map((p, i) => {
           const core = CORE_LESSONS.includes(p.type);
           const m = mastery.get(p.type);
           return (
-            <li key={p.type}>
+            <li key={p.type} className="border-b border-line">
               <Link
                 href={`/lessons/${typeSlug(p.type)}`}
-                className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent"
+                className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-4 hover:bg-accent-soft sm:grid-cols-[3rem_minmax(0,1.4fr)_minmax(0,1fr)_7.5rem] sm:px-2"
                 data-testid={`lesson-${p.type}`}
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted">
-                    Lesson {i + 1}
-                    {core ? " · core" : ""}
+                <span className="display text-2xl tabular-nums text-muted group-hover:text-ink">{i + 1}</span>
+                <span className="min-w-0">
+                  <span className="block text-[17px] font-semibold text-ink">
+                    {LESSONS[p.type].title}
+                    {core && <span className="ml-2 text-xs font-medium text-muted">core</span>}
                   </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 font-medium ${
-                      p.stage === "passed" ? "bg-success/15 text-success" : p.stage === "example" ? "bg-surface-2 text-muted" : "bg-accent-soft text-accent-strong"
-                    }`}
-                  >
-                    {STAGE_LABEL[p.stage]}
-                  </span>
-                </div>
-                <h3 className="mt-2 font-semibold text-ink">{LESSONS[p.type].title}</h3>
-                <p className="mt-1 flex-1 text-sm text-muted">{LESSONS[p.type].tests}</p>
-                {m !== undefined && (
-                  <div className="mt-3">
-                    <div className="flex justify-between text-xs text-muted">
-                      <span>Mastery</span>
-                      <span>{Math.round(m * 100)}%</span>
-                    </div>
-                    <div className="mt-0.5 h-1.5 rounded bg-surface-2">
-                      <div className="h-1.5 rounded bg-accent" style={{ width: `${m * 100}%` }} />
-                    </div>
-                  </div>
-                )}
+                  <span className="mt-0.5 block text-sm text-muted">{LESSONS[p.type].tests}</span>
+                </span>
+                <span className="col-span-3 col-start-2 sm:col-span-1 sm:col-start-auto">
+                  {m !== undefined ? (
+                    <span className="flex items-center gap-3">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+                        <span className={`block h-full rounded-full ${m >= 0.8 ? "bg-success" : "bg-ink"}`} style={{ width: `${m * 100}%` }} />
+                      </span>
+                      <span className="w-10 text-right text-sm tabular-nums text-ink">{Math.round(m * 100)}%</span>
+                    </span>
+                  ) : (
+                    <span className="text-sm text-muted">No answers yet</span>
+                  )}
+                </span>
+                <span
+                  className={`col-start-3 row-start-1 text-right text-sm font-medium sm:col-start-auto sm:row-start-auto ${
+                    p.stage === "passed" ? "text-success" : p.stage === "example" ? "text-muted" : "text-ink underline decoration-highlight decoration-[5px] underline-offset-4"
+                  }`}
+                >
+                  {STAGE_LABEL[p.stage]}
+                </span>
               </Link>
             </li>
           );
         })}
-      </ul>
+      </ol>
     </>
   );
 }

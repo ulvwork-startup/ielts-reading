@@ -30,7 +30,7 @@ async function Today() {
   return (
     <section className="mx-auto max-w-3xl px-4" data-testid="today-start">
       <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Today&apos;s session</h1>
+        <h1 className="display text-4xl sm:text-5xl text-ink">Today&apos;s session</h1>
         <p className="mt-2 text-ink">
           The coach looks at your answers, picks the one thing that will help most today, teaches it from your own mistakes, and then
           measures whether it worked.

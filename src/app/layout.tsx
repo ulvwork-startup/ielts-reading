@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -12,8 +12,26 @@ import { currentUser } from "@/lib/auth/session";
 import { UserMenu } from "@/components/auth/user-menu";
 import "./globals.css";
 
-const uiSans = Instrument_Sans({ variable: "--font-ui", subsets: ["latin"] });
-const readingSerif = Newsreader({ variable: "--font-reading-serif", subsets: ["latin"], axes: ["opsz"] });
+// Bricolage Grotesque (SIL Open Font License 1.1), latin subset, variable opsz/wdth/wght; self-hosted so
+// builds and offline pages do not depend on Google Fonts.
+const uiSans = localFont({
+  src: "./fonts/bricolage-grotesque-latin.woff2",
+  variable: "--font-ui",
+  weight: "200 800",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
+// Newsreader (SIL Open Font License 1.1) for passages, latin subset, variable opsz/wght, self-hosted too.
+const readingSerif = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin-normal.woff2", style: "normal" },
+    { path: "./fonts/newsreader-latin-italic.woff2", style: "italic" },
+  ],
+  variable: "--font-reading-serif",
+  weight: "200 800",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
 
 export const metadata: Metadata = {
   title: { default: "IELTS Reading Trainer", template: "%s · IELTS Reading Trainer" },
@@ -24,8 +42,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f5f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#111319" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#17181c" },
   ],
   viewportFit: "cover",
 };

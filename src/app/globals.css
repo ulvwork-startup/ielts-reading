@@ -1,32 +1,37 @@
 @import "tailwindcss";
 
 /*
- * Design language: "ink and highlighter" (docs/DESIGN.md).
- * Cool paper canvas, one royal-ink accent for everything interactive, a lime marker for
- * highlights and evidence, amber only for "watch this" (middle mastery, focus lost).
- * Surfaces: L0 canvas (--bg), L1 panels (--surface, 1px --border + soft shadow), L2 insets (--surface-2).
- * Type: Instrument Sans for the interface, Newsreader for passages. Weights 400 / 500 / 600 only.
+ * Design language: "highlighter" (docs/DESIGN.md, 2026-12-06).
+ * White paper, ink-black type and controls, and a real fluorescent-yellow highlighter as the one loud
+ * colour: it marks today's focus, evidence, the active tab and key numbers. Two more marker colours
+ * (pink, cyan) only categorise (mistakes, words). Green/red only for right/wrong and mastery.
+ * Surfaces: L0 paper (--bg), L1 white panels with a hairline (no shadow), L2 insets (--surface-2).
+ * Type: Bricolage Grotesque for the interface and display (800 for headlines), Newsreader for passages.
+ * Light by default; a night variant follows prefers-color-scheme (same highlighter on a dark desk).
  * Motion: 100 / 150 / 200 / 300 ms, transform + opacity only, reduced-motion respected.
  */
 :root {
-  --bg: #f4f5f8;
+  --bg: #f7f7f3;
   --surface: #ffffff;
-  --surface-2: #eceef3;
-  --text: #171a22;
-  --muted: #596070;
-  --border: #e0e3ea;
-  --accent: #3343d1;
-  --accent-strong: #2433a6;
-  --accent-soft: #e8ebfc;
-  --highlight: #e6f27a;
-  --warn: #f6e3b4;
-  --warn-ink: #7a5412;
-  --success: #1d7a52;
-  --danger: #b8392c;
-  --paper: #fbfbf9;
+  --surface-2: #eeeee8;
+  --text: #121417;
+  --muted: #5b5f66;
+  --border: #dfdfd7;
+  --accent: #121417;
+  --accent-strong: #000000;
+  --accent-soft: #f4f8c4;
+  --highlight: #e9f542;
+  --highlight-ink: #121417;
+  --marker-pink: #ff6fa3;
+  --marker-cyan: #5fd3e6;
+  --warn: #ffe9a8;
+  --warn-ink: #6b4a00;
+  --success: #17804f;
+  --danger: #d3304b;
+  --paper: #ffffff;
 
-  --shadow-card: 0 1px 2px rgb(23 26 34 / 0.04), 0 4px 16px -8px rgb(23 26 34 / 0.06);
-  --shadow-float: 0 2px 4px rgb(23 26 34 / 0.04), 0 16px 40px -12px rgb(23 26 34 / 0.12);
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-float: 0 2px 4px rgb(18 20 23 / 0.06), 0 18px 40px -14px rgb(18 20 23 / 0.22);
   --edge: inset 0 0 0 0 transparent;
 
   --motion-100: 100ms;
@@ -39,27 +44,29 @@
   color-scheme: light;
 }
 
+/*
+ * Night: the same highlighter on a dark desk. Ink flips to paper-white, the highlighter stays bright
+ * yellow and anything drawn on it keeps dark ink (--highlight-ink), like a real marker under a lamp.
+ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111319;
-    --surface: #181b23;
-    --surface-2: #20242e;
-    --text: #e8eaf0;
-    --muted: #9ba2b1;
-    --border: #2a2f3b;
-    --accent: #95a1ff;
-    --accent-strong: #bac2ff;
-    --accent-soft: #1f2442;
-    --highlight: #4d5419;
-    --warn: #4a3a14;
-    --warn-ink: #f1d28c;
-    --success: #5cc795;
-    --danger: #f08a7d;
-    --paper: #1a1d24;
-
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.6);
-    --edge: inset 0 1px 0 rgb(255 255 255 / 0.05);
+    --bg: #17181c;
+    --surface: #1f2025;
+    --surface-2: #2a2b31;
+    --text: #f1f1ea;
+    --muted: #a6a79f;
+    --border: #34353c;
+    --accent: #f1f1ea;
+    --accent-strong: #ffffff;
+    --accent-soft: #2f3118;
+    --highlight: #e9f542;
+    --highlight-ink: #121417;
+    --warn: #463a12;
+    --warn-ink: #ffd977;
+    --success: #4fcf8e;
+    --danger: #ff6b85;
+    --paper: #1c1d21;
+    --shadow-float: 0 18px 40px -14px rgb(0 0 0 / 0.7);
 
     color-scheme: dark;
   }
@@ -76,12 +83,16 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-highlight: var(--highlight);
+  --color-highlight-ink: var(--highlight-ink);
+  --color-marker-pink: var(--marker-pink);
+  --color-marker-cyan: var(--marker-cyan);
   --color-warn: var(--warn);
   --color-warn-ink: var(--warn-ink);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-paper: var(--paper);
   --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-display: var(--font-ui), system-ui, sans-serif;
   --font-mono: var(--font-ui), system-ui, sans-serif;
   --font-reading: var(--font-reading-serif), Georgia, "Times New Roman", serif;
   --radius-sm: 6px;
@@ -113,6 +124,74 @@ h2,
 h3 {
   text-wrap: balance;
   letter-spacing: -0.015em;
+}
+
+/* Headlines are the voice of the page: heavy, tight, set at the display optical size. */
+h1 {
+  font-variation-settings: "opsz" 96;
+}
+.display {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-variation-settings: "opsz" 96;
+}
+
+/* The highlighter: a marker stroke behind a few words or a number. */
+.marker {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 0.72em;
+  background-position: 0 88%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+}
+.marker-full {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--highlight-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.18em;
+}
+
+/* Drawn left to right once, like a pen stroke (the page's one orchestrated moment). */
+@keyframes marker-draw-thin {
+  from {
+    background-size: 0% 0.72em;
+  }
+}
+@keyframes marker-draw-full {
+  from {
+    background-size: 0% 100%;
+  }
+}
+.marker.draw {
+  animation: marker-draw-thin 700ms var(--ease-out) 250ms both;
+}
+.marker-full.draw {
+  animation: marker-draw-full 700ms var(--ease-out) 250ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker.draw,
+  .marker-full.draw {
+    animation: none;
+  }
+}
+
+/* Links in running text get a marker underline instead of a colour (the accent is ink). */
+a.text-accent:not(.bg-accent) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 0.32em;
+  text-underline-offset: -0.12em;
+  text-decoration-skip-ink: none;
+}
+a.text-accent:not(.bg-accent):hover {
+  background: var(--highlight);
 }
 
 p {
@@ -507,4 +586,54 @@ details[open] > :not(summary) {
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+
+/* ---------- Highlighter layout: sheets, not boxes ---------- */
+
+/*
+ * Panels are sheets of paper on the desk: a heavy ink rule on top, near-square corners and no box
+ * outline, so pages read as sections instead of a grid of identical rounded cards. Form controls and inline buttons keep their box. Floating layers
+ * (menus, sheets, popovers: shadow-lg / shadow-xl) keep their outline.
+ */
+:is(.rounded-2xl, .rounded-xl).border.border-line.bg-surface:not(.shadow-lg, .shadow-xl, input, select, textarea, button, .inline-flex) {
+  border-radius: 4px;
+  border-color: transparent;
+  border-top: 2px solid var(--text);
+}
+
+/*
+ * Per-question tools (How sure? / Tutor) stay quiet until the question is in use: dimmed, still visible
+ * and clickable, full strength once it is answered, hovered or focused. Less repeated noise per item.
+ */
+[data-question]:not([data-answered], :hover, :focus-within) > * > .item-tools,
+[data-question]:not([data-answered], :hover, :focus-within) > .item-tools {
+  opacity: 0.45;
+}
+
+/* Night: whatever sits on the highlighter is written in dark ink; ink buttons become highlighter buttons. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.bg-highlight, .evidence-mark, .marker-full, .marker),
+  :root:not([data-theme="light"]) :is(.bg-highlight, .evidence-mark, .marker-full, .marker) * {
+    color: var(--highlight-ink);
+  }
+  /* A thin marker would leave light text half on yellow: at night it becomes a full marker. */
+  :root:not([data-theme="light"]) .marker {
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+  /* Link underlines sit below the letters at night, so light text never lands on yellow. */
+  :root:not([data-theme="light"]) a.text-accent:not(.bg-accent) {
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.18em;
+  }
+  :root:not([data-theme="light"]) a.text-accent:not(.bg-accent):hover {
+    color: var(--highlight-ink);
+  }
+  :root:not([data-theme="light"]) .bg-ink.text-highlight {
+    background: var(--highlight);
+    color: var(--highlight-ink);
+  }
+  :root:not([data-theme="light"]) .bg-ink.text-highlight:hover {
+    background: #f4fb7a;
+  }
 }

@@ -17,6 +17,7 @@ import {
   sessionView,
   startSession,
   submitTimed,
+  todayPreview,
 } from "./coach";
 import { getPassageBySlug } from "./content";
 import { runMigrations } from "./migrate";
@@ -148,6 +149,10 @@ describe("coached session", () => {
     await newLearner("a", 6);
     await confuseNotGiven("a", 4);
     lastAnswerBefore = (await coachHistory(db, "a")).at(-1)!.answerId;
+    // The home page shows the same target before the session starts, without starting it.
+    const preview = await todayPreview(db, "a", T0);
+    expect(preview?.kind).toBe("daily");
+    expect(await currentSession(db, "a", T0)).toBeNull();
     const row = await startSession(db, "a", T0, 1);
     const view = await sessionView(db, "a", row, T0);
     expect(view.kind).toBe("daily");
@@ -155,6 +160,11 @@ describe("coached session", () => {
     expect(view.target?.type).toBe("true_false_not_given");
     expect(view.target?.message).toMatch(/^You confused NOT GIVEN with FALSE in \d+ of your last 10 True \/ False \/ Not Given questions\.$/);
     expect(view.before.total).toBe(10);
+    if (preview?.kind === "daily") {
+      expect(preview.message).toBe(view.target?.message);
+      expect(preview.before).toEqual(view.before);
+    }
+    expect((await todayPreview(db, "a", T0))?.kind).toBe("resume");
   });
 
   it("teaches from the learner's own mistake, then never sends answers before they are given", async () => {

@@ -45,7 +45,7 @@ export function MainNav({ role, due }: { role: Role; due: number }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex h-10 items-center rounded-lg px-3 font-medium after:absolute after:inset-x-3 after:-bottom-[9px] after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:transition-transform after:duration-200 ${
+            className={`relative flex h-10 items-center rounded-lg px-3 font-medium after:absolute after:inset-x-3 after:-bottom-[9px] after:h-1 after:origin-center after:rounded-full after:bg-highlight after:transition-transform after:duration-200 ${
               active ? "text-ink after:scale-x-100" : "text-muted after:scale-x-0 hover:bg-surface-2 hover:text-ink"
             }`}
           >
@@ -147,10 +147,10 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
                   aria-current={active ? "page" : undefined}
                   className={`flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-accent" : "text-muted"}`}
                 >
-                  <span className={`relative grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 ${active ? "bg-accent-soft" : ""}`}>
+                  <span className={`relative grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 ${active ? "bg-highlight" : ""}`}>
                     <Icon />
                     {item.href === "/words" && due > 0 && (
-                      <span className="absolute -right-0.5 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-xs font-semibold leading-none text-surface tabular-nums">
+                      <span className="absolute -right-0.5 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-marker-cyan px-1 text-xs font-semibold leading-none text-ink tabular-nums">
                         {due}
                       </span>
                     )}
@@ -167,7 +167,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
               aria-expanded={sheet}
               className={`flex h-full w-full flex-col items-center justify-center gap-0.5 text-xs font-medium ${sheet || moreActive ? "text-accent" : "text-muted"}`}
             >
-              <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 ${sheet || moreActive ? "bg-accent-soft" : ""}`}>
+              <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 ${sheet || moreActive ? "bg-highlight" : ""}`}>
                 <IconMore />
               </span>
               More

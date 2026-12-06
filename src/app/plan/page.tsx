@@ -14,7 +14,7 @@ const PACE_STYLE = { on_track: "text-success", reached: "text-success", stretch:
 export default function PlanPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Study plan</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Study plan</h1>
       <p className="mt-1 text-muted">Short daily sessions are worth more than long, rare ones: a little every day, mixing skills, with regular tests.</p>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-surface-2" />}>
         <PlanContent />

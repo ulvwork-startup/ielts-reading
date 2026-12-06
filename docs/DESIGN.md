@@ -131,3 +131,63 @@ Fikir: **mürekkep ve fosforlu kalem.** IELTS Reading'in özü, cevabı kanıtla
   - Sınıf arkadaşları sırayla çevrimiçi oluyor.
 - Sürekli döngüler yalnızca bu bölümde kullanıldı (kullanıcı isteği). Hepsi transform ve opacity ile çalışıyor ve azaltılmış hareket ayarında duruyor.
 - Test: `e2e/landing.spec.ts`.
+
+## Ana yapı: boş değil, bilgi dolu (2026-12-05, kullanıcı onayladı)
+Kullanıcının tespiti: animasyonlar ve fontlar iyi, ama ana yapı yorucu ve çok boş. Kök neden: "minimal" kelimesi az gürültü olarak değil, **az bilgi** olarak uygulanmıştı. Sayfalar kullanıcının durumunu değil, nereye gidebileceğini gösteriyordu. Her sayfa da aynı kalıptaydı: başlık, gri alt yazı, aynı kart ızgarası.
+Kural: her sayfa ilk ekranda kullanıcıya ait bir şey gösterir. Today, Practice ve Progress bir "dashboard" (bir bakışta durum) olarak kuruldu; düzenleme yok, eylemler başka sayfaya götürür.
+
+- **Today** (`src/components/home/student-home.tsx`):
+  - Solda **günün odağı kartı**, butondan önce. İçinde şunlar var:
+    - Koçun seçeceği hedef ve nedeni. `todayPreview()` bunu `startSession` ile aynı mantıktan hesaplar ve hiçbir şey yazmaz; bir test ikisinin aynı hedefi verdiğini denetliyor.
+    - Bu tipteki son başarı ve ustalık, büyük sayılarla.
+    - Oturumun 5 adımı (telefonda gizli).
+  - Yarım kalmış oturumda kart hangi adımda kalındığını gösteriyor ve buton "Continue today's session" oluyor. Haftalık kontrol günündeyse kart kontrolü anlatıyor.
+  - Sağda iki kart:
+    - **Due now:** günü gelen kelimeler ve tekrar edilecek hatalar, sayılarıyla (`mistakeCounts()`).
+    - **Where you are:** band ölçeği, son iki kontrol (ör. 50% → 64%), bir sonraki kontrole kalan gün ve son 3 oturum.
+  - Yükleme sırasında boş ekran yerine sayfanın iskeleti görünüyor.
+- **Practice:**
+  - En üstte tek bir **"Recommended next"** kartı. Öncelik sırası: günü gelen hatalar, sonra geçilmemiş ilk ders, sonra seviyeye uygun pasaj.
+  - Altında liste satırları var; her satırın sağında kullanıcının durumu yazıyor: "0 / 14 passed", "58 due", "Band 6.5", "Not taken".
+- **Progress:**
+  - En üstte sayfanın cevabı: haftalık kontroller (önce → sonra) ve değişimin bir cümlelik yorumu.
+  - Radar grafiği kaldırıldı. Yerine alt beceriler en zayıftan başlayarak çubuklarla gösteriliyor: %60 altı kırmızı, %80 ve üstü yeşil, 80% çizgisi işaretli.
+  - Band grafiği yalnızca 2 ya da daha fazla sonuç varsa çiziliyor. Tek sonuçta büyük sayı ve "tek sonuç bir nokta, trend değil" notu görünüyor.
+- **Ortak düzen:**
+  - Öne çıkan iş için üstünde 1 px vurgu çizgisi olan ana kart; gezinme için liste satırları; durum için büyük sayılar ve ince çubuklar.
+  - Koyu temada `--muted` rengi #a7adbb'ye açıldı.
+  - Izgaralarda `grid-cols-1` ve `min-w-0` kullanılıyor, böylece telefonda yatay taşma olmuyor.
+
+## Fosforlu kalem dili (2026-12-06, kullanıcı seçti; Today onaylandı)
+Önceki dil (lacivert-siyah zemin, tek parlak vurgu, her şey aynı kart) kurallara uyuyordu ama "ölü" görünüyordu. Ölçüm: Today sayfasında 99 öğenin hepsi tek yazı tipindeydi, %79'u 400 ağırlığındaydı, vurgu rengi yalnızca 4 yerde kullanılmıştı. Kullanıcı üç yön arasından **fosforlu kalemi** seçti.
+
+- **Renk** (`globals.css`, şimdilik yalnızca açık tema; gece teması sonra eklenecek):
+  - Zemin `#f7f7f3`, beyaz paneller, mürekkep `#121417`.
+  - Ana renk gerçek fosforlu sarı `#e9f542`. Günün odağı, aktif sekme, kanıt ve önemli sayılar bu renkle işaretlenir.
+  - İki ek kalem rengi yalnızca kategori ayırmak için: pembe `#ff6fa3` hatalar, camgöbeği `#5fd3e6` kelimeler.
+  - Butonlar mürekkep siyahı, üstünde sarı yazı. Gölge yok; derinlik ince çizgilerden geliyor.
+- **Yazı:**
+  - Arayüz ve başlıklar: Bricolage Grotesque. `public` değil `src/app/fonts/` içinde, kendi sunucumuzdan yükleniyor (OFL); Google'a bağlı değil.
+  - Başlıklar `.display` sınıfıyla 800 ağırlıkta, sıkı aralıkla yazılıyor.
+  - Pasajlar ve koçun açıklama cümlesi Newsreader ile.
+- **Araçlar:**
+  - `.marker`: kelimenin altına ince kalem çizgisi.
+  - `.marker-full`: kelimenin tamamını boyayan kalem vurgusu.
+  - `.draw`: vurguyu soldan sağa bir kez çizer; sayfanın tek orkestre edilmiş hareketi bu.
+  - Metin içindeki linklerde renk yerine kalın sarı alt çizgi var.
+- **Today:**
+  - Kart yok. Günün odağı sayfa başlığı olarak yazılıyor ve sarıyla işaretleniyor.
+  - Altında kalın bir mürekkep çizgisi, ardından koçun cümlesi (serif), iki büyük sayı ve buton.
+  - Günü gelen işler pembe ve camgöbeği alt çizgilerle gösteriliyor. Alt bölümde (konum ve bu hafta) kutu yok.
+- **Sıradaki adımlar:** Practice, Progress, Words, okuma ekranı, öğretmen görünümleri, giriş sayfası, landing. Ardından gece teması.
+- **Diğer sayfalar (2026-12-06):**
+  - Tüm uygulamada kutular "kâğıt yaprağı"na çevrildi: üstte kalın mürekkep çizgisi, çerçeve yok, köşeler neredeyse düz (`globals.css`, "sheets, not boxes" kuralı). Form alanları, butonlar ve açılır menüler bu kuralın dışında; kendi kutularını koruyor.
+  - Sayfa başlıkları büyük ve kalın (`display`).
+  - **Practice:** önerilen adım Today gibi sarı başlıkla gösteriliyor; listeler mürekkep çizgili satırlar.
+  - **Progress:** en üstte kontrol sonucu dev bir sayıyla, sarıyla işaretli. Sayılar satırı kutusuz.
+  - **Words:** günü gelen kelime sayısı dev ve sarı; Paraphrase hunter camgöbeği çizgiyle.
+  - **Passages:** 63 kutuluk ızgara yerine band'e göre gruplanmış liste. Her band başlığı sarı çizgiyle işaretli.
+  - **Lessons:** 14 kutu yerine numaralı liste; ustalık %80 ve üstündeyse çubuk yeşil.
+- **Okuma ekranı (2026-12-06):** her sorunun altındaki "How sure? / Tutor" satırı sadeleşti. Kutusu kalktı, seçilen güven derecesi sarıyla işaretleniyor ve "Ask the tutor" yerine kısa "Tutor" yazıyor (ekran okuyucu için adı aynı kaldı). Satır, soru cevaplanana ya da üzerine gelinene kadar soluk duruyor; görünür ve tıklanabilir kalıyor. Boşluk doldurma gruplarında her soru tek satıra indi.
+- **Gece teması (2026-12-06):** sistem koyu temadaysa açılıyor. Zemin `#17181c`, yazı kâğıt beyazı; fosforlu sarı aynı kalıyor ve sarının üstündeki her yazı koyu mürekkeple yazılıyor. Siyah butonlar gece sarı butona dönüşüyor. Metin içi linklerin sarı çizgisi gece harflerin altına iniyor.
+- **Yazı tipleri:** Bricolage Grotesque ve Newsreader artık `src/app/fonts/` içinden yükleniyor (ikisi de SIL Open Font License 1.1). Google Fonts'a erişim olmasa da (önizleme sunucusu, çevrimdışı PWA) doğru yazı tipi görünüyor.

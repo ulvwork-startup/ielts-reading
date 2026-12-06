@@ -6,7 +6,7 @@ export function AuthShell({ title, text, children }: { title: string; text: stri
   return (
     <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-20">
       <div className="mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end">
-        <h1 className="rise text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
+        <h1 className="display rise text-4xl sm:text-5xl text-ink">{title}</h1>
         <p className="rise mt-3 text-muted" style={{ ["--i" as string]: 1 }}>
           {text}
         </p>

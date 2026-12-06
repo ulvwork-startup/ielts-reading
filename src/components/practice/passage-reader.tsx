@@ -237,7 +237,7 @@ export function PassageReader({
         </div>
       )}
 
-      <h1 className="font-reading text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">{title}</h1>
+      <h1 className="display font-reading text-4xl sm:text-5xl leading-tight text-ink">{title}</h1>
 
       <div className="prose-reading mt-6 space-y-6 text-ink">
         {paragraphs.map((p) => {

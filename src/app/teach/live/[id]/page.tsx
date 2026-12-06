@@ -35,7 +35,7 @@ async function Live({ params }: { params: PageProps<"/teach/live/[id]">["params"
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-accent">{view.status === "open" ? "Live class reading" : "Class reading (closed)"}</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-ink">{view.title}</h1>
+          <h1 className="display text-4xl sm:text-5xl text-ink">{view.title}</h1>
           <p className="mt-1 text-sm text-muted">
             Band {view.band.toFixed(1)} · {view.totalQuestions} questions · {Math.round(view.timeLimitMs / 60_000)} minutes · class code{" "}
             <span className="font-mono tracking-widest text-ink">{view.code}</span>

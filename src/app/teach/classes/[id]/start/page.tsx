@@ -51,7 +51,7 @@ async function Start({ params }: { params: PageProps<"/teach/classes/[id]/start"
       <Link href={`/teach/classes/${cls.id}`} className="text-sm text-muted hover:text-accent">
         ← {cls.name}
       </Link>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">Start a reading</h1>
+      <h1 className="display mt-2 text-4xl sm:text-5xl text-ink">Start a reading</h1>
       <p className="mt-1 text-sm text-muted">
         {cls.students} student{cls.students === 1 ? "" : "s"} in {cls.name}. Pick a passage and the time; it opens at once for
         every student, and you watch it live.

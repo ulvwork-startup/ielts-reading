@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Content review" };
 export default function ReviewPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Content review</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Content review</h1>
       <p className="mt-1 text-muted">
         AI-generated passages. A second model answers every question without seeing the key; passages it fully agrees
         with are published automatically, the rest wait here.

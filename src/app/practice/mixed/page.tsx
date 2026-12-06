@@ -22,7 +22,7 @@ export default function MixedPracticePage() {
       <Link href="/lessons" className="text-sm text-muted hover:text-accent">
         ← Lessons
       </Link>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">Mixed practice</h1>
+      <h1 className="display mt-3 text-4xl sm:text-5xl text-ink">Mixed practice</h1>
       <p className="mt-1 mb-6 text-muted">Different question types in a row, as in the real test.</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <MixedContent />

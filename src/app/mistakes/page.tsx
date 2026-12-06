@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "My mistakes" };
 export default function MistakesPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">My mistakes</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">My mistakes</h1>
       <p className="mt-1 text-muted">
         Every wrong answer is kept here with the reason you gave. Similar questions will come back for review later.
       </p>

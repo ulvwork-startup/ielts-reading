@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "My path" };
 export default function PathPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">My path</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">My path</h1>
       <p className="mt-1 text-muted">One level at a time, from Band {LEVELS[0].toFixed(1)} to Band 9. Show mastery at your level to unlock the next.</p>
       <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-surface-2" />}>
         <PathContent />

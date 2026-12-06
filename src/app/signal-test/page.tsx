@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Signal test" };
 export default function SignalTestPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Signal test</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Signal test</h1>
       <p className="mt-2 text-muted">
         Open this page on a phone, then try each action below and come back. The log shows what the browser reported,
         which is exactly what a teacher would see in a class reading.

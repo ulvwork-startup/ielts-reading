@@ -16,51 +16,61 @@ export async function PassageList() {
       </p>
     );
   }
+  // Grouped by band, easiest first: one ink-ruled list per band instead of a wall of identical cards.
+  const bands = [...new Set(passages.map((p) => p.difficulty))].sort((x, y) => x - y);
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {passages.map((p) => (
-        <li key={p.id}>
-          <PassageCard passage={p} />
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-12">
+      {bands.map((band) => {
+        const list = passages.filter((p) => p.difficulty === band);
+        return (
+          <section key={band} aria-labelledby={`band-${band}`}>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 id={`band-${band}`} className="display text-3xl tabular-nums text-ink">
+                <span className="marker">Band {band.toFixed(1)}</span>
+              </h2>
+              <p className="text-sm text-muted">
+                {list.length} passage{list.length === 1 ? "" : "s"}
+              </p>
+            </div>
+            <ul className="mt-3 border-t-2 border-ink">
+              {list.map((p) => (
+                <li key={p.id} className="border-b border-line">
+                  <PassageRow passage={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
-function PassageCard({ passage }: { passage: PassageSummary }) {
+function PassageRow({ passage }: { passage: PassageSummary }) {
   return (
     <Link
       href={`/passages/${passage.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent hover:shadow-sm"
+      className="group grid gap-x-6 gap-y-1 py-4 hover:bg-accent-soft sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] sm:items-center sm:px-2"
     >
-      <div className="mb-3 flex items-center justify-between text-xs">
-        <span className="rounded-full bg-accent-soft px-2.5 py-1 font-medium text-accent-strong">
-          Band {passage.difficulty.toFixed(1)}
+      <span className="min-w-0">
+        <span className="block font-reading text-xl leading-snug text-ink">{passage.title}</span>
+        <span className="mt-0.5 block text-sm text-muted">
+          {passage.topic} · {passage.wordCount} words · {passage.questionCount} questions
         </span>
-        <span className="text-muted">{passage.topic}</span>
-      </div>
-      <h3 className="text-xl font-semibold tracking-tight leading-snug text-ink group-hover:text-accent">
-        {passage.title}
-      </h3>
-      <p className="mt-2 text-sm text-muted">
-        {passage.wordCount} words · {passage.questionCount} questions
-      </p>
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {passage.questionTypes.map((t) => (
-          <li key={t} className="rounded border border-line px-1.5 py-0.5 text-xs text-muted">
-            {QUESTION_TYPE_LABELS[t]}
-          </li>
-        ))}
-      </ul>
+      </span>
+      <span className="text-sm text-muted">{passage.questionTypes.map((t) => QUESTION_TYPE_LABELS[t]).join(", ")}</span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" className="hidden shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink sm:block">
+        <path d="M8 5l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </Link>
   );
 }
 
 export function PassageListSkeleton() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy>
-      {[0, 1, 2].map((i) => (
-        <li key={i} className="h-48 animate-pulse rounded-xl border border-line bg-surface-2" />
+    <ul className="space-y-3 border-t-2 border-ink pt-3" aria-busy aria-label="Loading">
+      {[0, 1, 2, 3].map((i) => (
+        <li key={i} className="h-16 animate-pulse rounded bg-surface-2" />
       ))}
     </ul>
   );

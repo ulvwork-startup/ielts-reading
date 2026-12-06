@@ -30,6 +30,15 @@ export type GroupProps = {
   onReflected?: (number: number) => void;
 };
 
+/** Whether the learner has given any answer for item n (or any item of a multi-answer span). */
+function answered(responses: Record<number, ItemResponse>, n: number, span = 1): boolean {
+  for (let k = n; k < n + span; k++) {
+    const v = responses[k];
+    if (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== "") return true;
+  }
+  return false;
+}
+
 const marksOf = (item: PublicQuestionItem, group: PublicQuestionGroup) =>
   group.type === "multiple_choice" ? group.selectCount : 1;
 
@@ -398,6 +407,7 @@ function ItemShell({
   n,
   span = 1,
   children,
+  responses,
   confidence,
   onConfidence,
   results,
@@ -408,7 +418,7 @@ function ItemShell({
 }: GroupProps & { n: number; span?: number; children: ReactNode }) {
   const result = results?.get(n);
   return (
-    <li className="flex gap-3" data-question={n}>
+    <li className="flex gap-3" data-question={n} data-answered={answered(responses, n, span) ? "" : undefined}>
       <span
         className={`mt-0.5 grid h-6 min-w-6 shrink-0 place-items-center rounded-full px-1.5 text-xs font-semibold ${
           result ? (result.correct ? "bg-success text-surface" : "bg-danger text-surface") : "bg-surface-2 text-ink"
@@ -419,7 +429,7 @@ function ItemShell({
       <div className="min-w-0 flex-1">
         {children}
         {((!result && onConfidence) || itemExtras) && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="item-tools mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
             {!result && onConfidence && <ConfidencePicker n={n} value={confidence[n]} onChange={onConfidence} compact />}
             {itemExtras?.(n)}
           </div>
@@ -440,14 +450,15 @@ function GapItemsFooter(props: GroupProps) {
       {group.items.map((item) => {
         const result = results?.get(item.number);
         return (
-          <li key={item.number} className="text-sm" data-question={item.number}>
+          <li key={item.number} className="text-sm" data-question={item.number} data-answered={answered(props.responses, item.number) ? "" : undefined}>
             {!result && (
-              <div className="flex items-center gap-2">
+              <div className="item-tools flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="w-6 text-xs font-semibold text-muted">{item.number}</span>
                 {onConfidence && <ConfidencePicker n={item.number} value={confidence[item.number]} onChange={onConfidence} compact />}
+                {itemExtras?.(item.number)}
               </div>
             )}
-            {itemExtras && <div className="pl-8">{itemExtras(item.number)}</div>}
+            {result && itemExtras && <div className="pl-8">{itemExtras(item.number)}</div>}
             {result && (
               <div className="flex gap-2">
                 <span
@@ -488,7 +499,7 @@ function ConfidencePicker({
   return (
     <div className={`flex items-center gap-2 ${compact ? "" : "mt-2"}`} role="radiogroup" aria-label={`How sure are you about question ${n}?`}>
       <span className="text-xs text-muted">How sure?</span>
-      <span className="inline-flex rounded-lg border border-line p-0.5">
+      <span className="inline-flex gap-0.5">
       {([1, 2, 3] as Confidence[]).map((c) => (
         <button
           key={c}
@@ -496,8 +507,8 @@ function ConfidencePicker({
           role="radio"
           aria-checked={value === c}
           onClick={() => onChange(n, c)}
-          className={`h-7 rounded-md px-2.5 text-xs font-medium ${
-            value === c ? "bg-ink text-surface" : "text-muted hover:bg-surface-2 hover:text-ink"
+          className={`h-7 rounded px-2 text-xs font-medium ${
+            value === c ? "bg-highlight text-ink" : "text-muted hover:bg-surface-2 hover:text-ink"
           }`}
         >
           {CONFIDENCE_LABELS[c]}

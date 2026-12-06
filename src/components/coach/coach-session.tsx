@@ -85,7 +85,7 @@ function StageBar({ view }: { view: SessionView }) {
     <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
       <p className="text-sm text-muted">{view.kind === "checkpoint" ? "Weekly checkpoint" : "Today's coached session"}</p>
       {view.target && (
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="coach-target" data-type={view.target.type}>
+        <h1 className="display mt-1 text-4xl sm:text-5xl text-ink" data-testid="coach-target" data-type={view.target.type}>
           Focus: {view.target.label}
         </h1>
       )}

@@ -74,7 +74,7 @@ test("progress dashboard: band trend, skill radar, practice rhythm", async ({ pa
   await expect(page.getByTestId("band-trend").locator("svg").first()).toBeVisible();
   await expect(page.getByTestId("band-trend").locator(".trend-dot").first()).toBeVisible();
   expect(await page.getByTestId("band-trend").locator(".trend-dot").count()).toBeGreaterThanOrEqual(3); // 2 placements + 2 mocks earlier
-  await expect(page.getByTestId("skill-radar").locator("svg").first()).toBeVisible();
+  expect(await page.getByTestId("skill-bars").locator("li").count()).toBe(7);
   await expect(page.getByTestId("streak-week")).toContainText(/[1-7] of the last 7 days/);
   // Milestones come from measured improvement only, never from attendance.
   await expect(page.getByTestId("badges")).toContainText("Raised a focus skill (measured)");

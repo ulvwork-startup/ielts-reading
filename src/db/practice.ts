@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNotNull } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNotNull, lte } from "drizzle-orm";
 import type { Evidence, QuestionType } from "../lib/content/schema";
 import { describeResponseFor, itemPrompt } from "../lib/practice/display";
 import { classifyError, TYPE_TIPS, type ErrorType } from "../lib/practice/errors";
@@ -315,4 +315,19 @@ export async function listMistakes(db: Db, userId: string, limit = 100): Promise
 /** Mastery per skill for the learner (used by the results summary; full skill map is Phase 5). */
 export async function getSkillScores(db: Db, userId: string) {
   return db.select().from(skillScores).where(eq(skillScores.userId, userId));
+}
+
+/** Error-log entries whose retry is due now (the "Ready to retry" list on /mistakes), and the whole log size. */
+export async function mistakeCounts(db: Db, userId: string, now = new Date()): Promise<{ due: number; total: number }> {
+  const [[due], [total]] = await Promise.all([
+    db
+      .select({ n: count() })
+      .from(errorLogs)
+      .innerJoin(questions, eq(errorLogs.questionId, questions.id))
+      .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
+      .innerJoin(passages, eq(questionGroups.passageId, passages.id))
+      .where(and(eq(errorLogs.userId, userId), isNotNull(errorLogs.nextReviewAt), lte(errorLogs.nextReviewAt, now), eq(passages.status, "approved"))),
+    db.select({ n: count() }).from(errorLogs).where(eq(errorLogs.userId, userId)),
+  ]);
+  return { due: due?.n ?? 0, total: total?.n ?? 0 };
 }

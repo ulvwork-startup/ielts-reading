@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Words" };
 export default function WordsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Words</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Words</h1>
       <p className="mt-1 text-muted">
         Words you saved while reading, brought back just before you would forget them. Always in the sentence you met them in.
       </p>
@@ -36,14 +36,14 @@ async function WordsContent() {
 
   return (
     <div className="mt-8 space-y-8">
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid="words-summary">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-3 border-b-2 border-ink pb-6" data-testid="words-summary">
         <div>
-          <p className="text-sm font-medium text-muted">Due now</p>
-          <p className="font-reading text-4xl font-semibold text-ink" data-testid="due-count">
-            {due}
+          <p className="text-base font-medium text-ink">Due now</p>
+          <p className="display mt-1 text-7xl tabular-nums text-ink sm:text-8xl" data-testid="due-count">
+            <span className={due > 0 ? "marker-full draw" : ""}>{due}</span>
           </p>
         </div>
-        <div className="text-sm text-muted">
+        <div className="pb-2 text-muted">
           <p>{deck.length} words in your deck.</p>
           {due === 0 && next && <p>Next review: {next.due.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}.</p>}
           {deck.length === 0 && (
@@ -62,16 +62,18 @@ async function WordsContent() {
 
       <Link
         href="/practice/paraphrase"
-        className="block rounded-2xl border border-line bg-surface p-5 sm:p-6 transition hover:border-accent"
+        className="group block border-y border-line py-5 hover:bg-accent-soft sm:px-2"
         data-testid="paraphrase-link"
       >
-        <p className="font-semibold text-ink">Paraphrase hunter →</p>
+        <p className="text-lg font-semibold text-ink">
+          <span className="underline decoration-marker-cyan decoration-[5px] underline-offset-4 group-hover:decoration-[9px]">Paraphrase hunter</span>
+        </p>
         <p className="mt-1 text-sm text-muted">Match question wording to the sentence in the text that says it differently. 8 quick rounds.</p>
       </Link>
 
       {deck.length > 0 && (
         <section>
-          <h2 className="mb-3 font-semibold text-ink">Your deck</h2>
+          <h2 className="mb-3 text-lg font-semibold text-ink">Your deck</h2>
           <ul className="divide-y divide-line rounded-xl border border-line bg-surface" data-testid="deck">
             {deck.map((d) => (
               <li key={d.id} className="grid gap-1 px-4 py-3 text-sm sm:grid-cols-[10rem_1fr_7rem]">

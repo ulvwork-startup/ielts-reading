@@ -37,7 +37,7 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
       <Link href={`/teach/classes/${r.classId}`} className="text-sm text-muted hover:text-accent">
         ← {r.className}
       </Link>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink" data-testid="student-name">
+      <h1 className="display mt-2 text-4xl sm:text-5xl text-ink" data-testid="student-name">
         {r.name}
       </h1>
       <p className="mt-1 text-sm text-muted">

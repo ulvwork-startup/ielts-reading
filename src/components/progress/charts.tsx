@@ -1,6 +1,6 @@
 "use client";
 
-import { CartesianGrid, Line, LineChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useSyncExternalStore } from "react";
 import type { BandPoint } from "@/db/dashboard";
 
@@ -65,26 +65,6 @@ export function BandTrend({ points, target }: { points: BandPoint[]; target: num
             activeDot={{ r: 7 }}
           />
         </LineChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
-
-export function SkillRadar({ data }: { data: { label: string; value: number; attempts: number }[] }) {
-  const animate = useAnimate();
-  return (
-    <div className="h-72" data-testid="skill-radar" aria-label={`Sub-skill mastery: ${data.map((d) => `${d.label} ${d.attempts ? `${d.value}%` : "no data"}`).join(", ")}`}>
-      <ResponsiveContainer width="100%" height="100%">
-        <RadarChart data={data} outerRadius="62%" margin={{ top: 8, right: 24, bottom: 8, left: 24 }}>
-          <PolarGrid stroke={LINE} />
-          <PolarAngleAxis dataKey="label" tick={{ fill: MUTED, fontSize: 12 }} />
-          <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-          <Tooltip
-            contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 13, boxShadow: "var(--shadow-float)", color: "var(--text)" }}
-            formatter={(v, _n, item) => [(item.payload as { attempts: number }).attempts ? `${v}% (${(item.payload as { attempts: number }).attempts} answers)` : "No answers yet", "Mastery"]}
-          />
-          <Radar dataKey="value" stroke={ACCENT} fill={ACCENT} fillOpacity={0.16} strokeWidth={2} isAnimationActive={animate} animationDuration={900} animationEasing="ease-out" />
-        </RadarChart>
       </ResponsiveContainer>
     </div>
   );

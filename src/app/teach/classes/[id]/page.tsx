@@ -63,7 +63,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
       </Link>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{data.name}</h1>
+          <h1 className="display text-4xl sm:text-5xl text-ink">{data.name}</h1>
           <p className="mt-1 text-sm text-muted">{data.students.length} students</p>
         </div>
         <div className="rounded-2xl border border-line bg-surface px-6 py-4 text-center">

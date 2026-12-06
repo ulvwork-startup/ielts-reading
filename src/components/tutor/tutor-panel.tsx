@@ -49,9 +49,9 @@ export function TutorPanel({ slug, number }: { slug: string; number: number }) {
 
   return (
     <div className={open ? "basis-full" : ""} data-testid={`tutor-${number}`}>
-      <button type="button" onClick={toggle} aria-expanded={open} className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-accent hover:bg-accent-soft">
+      <button type="button" onClick={toggle} aria-expanded={open} aria-label={open ? "Close tutor" : "Ask the tutor"} className="inline-flex h-7 items-center gap-1.5 rounded px-2 text-xs font-medium text-muted hover:bg-surface-2 hover:text-ink">
         <svg aria-hidden width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5v5A1.5 1.5 0 0 1 11.5 11H7l-3 2.5V11h0.5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-        {open ? "Close tutor" : "Ask the tutor"}
+        {open ? "Close" : "Tutor"}
       </button>
       {open && (
         <div className="mt-2 rounded-xl border border-line bg-surface-2 p-4 text-sm" style={{ animation: "rise 200ms var(--ease-out)" }} role="region" aria-label={`Tutor for question ${number}`}>

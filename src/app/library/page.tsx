@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Library" };
 export default function LibraryPage(props: PageProps<"/library">) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">Library</h1>
+      <h1 className="display text-4xl sm:text-5xl text-ink">Library</h1>
       <p className="mt-1 max-w-2xl text-muted">
         Read for pleasure: choose topics you like, at a level that feels easy. Lots of easy reading builds speed and vocabulary. No questions here.
       </p>

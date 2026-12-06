@@ -254,6 +254,81 @@ const sameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.g
  * Starts a session: a weekly checkpoint when one is due, otherwise a daily coached session on ONE
  * target chosen from the learner's answers. Resumes the open session instead if there is one.
  */
+/** The target the next daily session will work on (no writes; shared by startSession and the home preview). */
+async function dailyTarget(refs: GroupRef[], rows: SessionRow[], history: HistoryRow[], checkpoints: CheckpointResult[]) {
+  const completed = rows.filter((r) => r.status === "completed");
+  const dailyDone = completed.filter((r) => r.kind === "daily");
+  const candidates = await candidateTypes(refs);
+  const last = pastSession(dailyDone[0]);
+  const trend = checkpointTrend(checkpoints);
+  const lastCheckpointAt = checkpoints.at(-1)?.at ?? 0;
+  // A plateau changes the plan once: for the first daily session after that checkpoint.
+  const plateau = trend.plateau && !dailyDone.some((r) => (r.finishedAt?.getTime() ?? 0) > lastCheckpointAt);
+  let plateauOpt: { avoid: QuestionType[]; prefer: QuestionType | null } | null = null;
+  if (plateau) {
+    const lastCp = completed.find((r) => r.kind === "checkpoint");
+    const cpAttempt = lastCp ? stateOf(lastCp).checkpoint?.attemptId : null;
+    const lost = new Map<QuestionType, number>();
+    for (const h of history) if (h.attemptId === cpAttempt && !h.correct) lost.set(h.type, (lost.get(h.type) ?? 0) + 1);
+    const avoid = dailyDone
+      .slice(0, 2)
+      .map((r) => stateOf(r).target?.type)
+      .filter((t): t is QuestionType => !!t);
+    const prefer = [...lost.entries()].filter(([t]) => !avoid.includes(t) && candidates.includes(t)).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+    plateauOpt = { avoid, prefer };
+  }
+  const target = pickTarget(history, { candidates, last, plateau: plateauOpt });
+  return { target, last, trend, plateau };
+}
+
+/** What the home page shows before the button: the session that would start now, without starting it. */
+export type TodayPreview =
+  | { kind: "resume"; stage: Stage; stages: readonly Stage[]; label: string | null; message: string | null }
+  | { kind: "checkpoint"; note: string }
+  | {
+      kind: "daily";
+      label: string;
+      message: string;
+      planChange: string | null;
+      /** Recent accuracy on the target type (the session's "before" value) and stored mastery. */
+      before: Measure;
+      mastery: number | null;
+      doneToday: boolean;
+    };
+
+export async function todayPreview(db: Db, userId: string, now = new Date()): Promise<TodayPreview | null> {
+  if ((await getLevel(db, userId)) === null) return null;
+  const rows = await sessionsOf(db, userId);
+  const open = rows.find((r) => r.status === "in_progress");
+  if (open && now.getTime() - open.startedAt.getTime() < STALE_MS) {
+    const s = stateOf(open);
+    return {
+      kind: "resume",
+      stage: open.stage as Stage,
+      stages: open.kind === "daily" ? SESSION_STAGES : CHECKPOINT_STAGES,
+      label: s.target?.label ?? (open.kind === "checkpoint" ? "Weekly checkpoint" : null),
+      message: s.target?.message ?? null,
+    };
+  }
+  const history = await coachHistory(db, userId);
+  const checkpoints = await checkpointsOf(db, userId);
+  const dailyDone = rows.filter((r) => r.status === "completed" && r.kind === "daily");
+  if (checkpointDue(checkpoints, dailyDone.length, now.getTime())) return { kind: "checkpoint", note: checkpointTrend(checkpoints).message };
+  const refs = await groupRefs(db);
+  const { target } = await dailyTarget(refs, rows, history, checkpoints);
+  const day = new Date(now);
+  day.setHours(0, 0, 0, 0);
+  return {
+    kind: "daily",
+    label: QUESTION_TYPE_LABELS[target.type],
+    message: target.message,
+    planChange: target.planChange,
+    before: baselineFor(history, target.type, now.getTime()),
+    mastery: await masteryOf(db, userId, target.type),
+    doneToday: dailyDone.some((r) => (r.finishedAt?.getTime() ?? 0) >= day.getTime()),
+  };
+}
+
 export async function startSession(db: Db, userId: string, now = new Date(), seed = Math.floor(Math.random() * 2 ** 31)): Promise<SessionRow> {
   const level = await getLevel(db, userId);
   if (level === null) throw new NeedsPlacementError();
@@ -295,27 +370,7 @@ export async function startSession(db: Db, userId: string, now = new Date(), see
   }
 
   const refs = await groupRefs(db);
-  const candidates = await candidateTypes(refs);
-  const last = pastSession(dailyDone[0]);
-  const trend = checkpointTrend(checkpoints);
-  const lastCheckpointAt = checkpoints.at(-1)?.at ?? 0;
-  // A plateau changes the plan once: for the first daily session after that checkpoint.
-  const plateau = trend.plateau && !dailyDone.some((r) => (r.finishedAt?.getTime() ?? 0) > lastCheckpointAt);
-  let plateauOpt: { avoid: QuestionType[]; prefer: QuestionType | null } | null = null;
-  if (plateau) {
-    const lastCp = completed.find((r) => r.kind === "checkpoint");
-    const cpAttempt = lastCp ? stateOf(lastCp).checkpoint?.attemptId : null;
-    const lost = new Map<QuestionType, number>();
-    for (const h of history) if (h.attemptId === cpAttempt && !h.correct) lost.set(h.type, (lost.get(h.type) ?? 0) + 1);
-    const avoid = dailyDone
-      .slice(0, 2)
-      .map((r) => stateOf(r).target?.type)
-      .filter((t): t is QuestionType => !!t);
-    const prefer = [...lost.entries()].filter(([t]) => !avoid.includes(t) && candidates.includes(t)).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-    plateauOpt = { avoid, prefer };
-  }
-
-  const target = pickTarget(history, { candidates, last, plateau: plateauOpt });
+  const { target, last, trend, plateau } = await dailyTarget(refs, rows, history, checkpoints);
   const before = baselineFor(history, target.type, now.getTime());
   const masteryBefore = await masteryOf(db, userId, target.type);
 
