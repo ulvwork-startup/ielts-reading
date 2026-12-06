@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { BrandMark } from "@/components/shell/icons";
 import { MainNav, TabBar } from "@/components/shell/main-nav";
+import { THEME_SCRIPT, ThemeToggle } from "@/components/shell/theme-toggle";
 import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
 import { dueCount } from "@/db/vocab";
@@ -50,7 +51,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${uiSans.variable} ${readingSerif.variable} h-full antialiased`}>
+    <html lang="en" className={`${uiSans.variable} ${readingSerif.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Applies the saved day/night choice before first paint (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <header className="sticky top-0 z-40 border-b border-line bg-bg">
           <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -60,7 +65,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 IELTS Reading <span className="font-normal text-muted">Trainer</span>
               </span>
             </Link>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <ThemeToggle />
               <Suspense fallback={<div className="h-10 w-10 rounded-full bg-surface-2" />}>
                 <Chrome />
               </Suspense>

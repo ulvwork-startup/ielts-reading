@@ -22,3 +22,22 @@ test("signed-out visitors see the landing page; its buttons lead to sign-up", as
   await page.goto("/progress");
   await expect(page).toHaveURL(/\/login\?next=%2Fprogress/);
 });
+
+test("theme switch: night on a light device, remembered after a reload, and back", async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: "light", storageState: { cookies: [], origins: [] } });
+  const page = await ctx.newPage();
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto("/login");
+  const day = await bg();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const night = await bg();
+  expect(night).not.toBe(day);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await bg()).toBe(night);
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await bg()).toBe(day);
+  await ctx.close();
+});

@@ -7,7 +7,8 @@
  * (pink, cyan) only categorise (mistakes, words). Green/red only for right/wrong and mastery.
  * Surfaces: L0 paper (--bg), L1 white panels with a hairline (no shadow), L2 insets (--surface-2).
  * Type: Bricolage Grotesque for the interface and display (800 for headlines), Newsreader for passages.
- * Light by default; a night variant follows prefers-color-scheme (same highlighter on a dark desk).
+ * Light by default; night follows prefers-color-scheme, and the header switch (ThemeToggle) can force either:
+ * html[data-theme="light" | "dark"], saved in localStorage "ielts:theme" and applied before first paint.
  * Motion: 100 / 150 / 200 / 300 ms, transform + opacity only, reduced-motion respected.
  */
 :root {
@@ -71,6 +72,29 @@
     color-scheme: dark;
   }
 }
+/* Chosen with the theme switch: night even when the device is in light mode. */
+:root[data-theme="dark"] {
+  --bg: #17181c;
+  --surface: #1f2025;
+  --surface-2: #2a2b31;
+  --text: #f1f1ea;
+  --muted: #a6a79f;
+  --border: #34353c;
+  --accent: #f1f1ea;
+  --accent-strong: #ffffff;
+  --accent-soft: #2f3118;
+  --highlight: #e9f542;
+  --highlight-ink: #121417;
+  --warn: #463a12;
+  --warn-ink: #ffd977;
+  --success: #4fcf8e;
+  --danger: #ff6b85;
+  --paper: #1c1d21;
+  --shadow-float: 0 18px 40px -14px rgb(0 0 0 / 0.7);
+
+  color-scheme: dark;
+}
+
 
 @theme inline {
   --color-bg: var(--bg);
@@ -637,3 +661,29 @@ details[open] > :not(summary) {
     background: #f4fb7a;
   }
 }
+/* Chosen with the theme switch: night even when the device is in light mode. */
+:root[data-theme="dark"] :is(.bg-highlight, .evidence-mark, .marker-full, .marker),
+:root[data-theme="dark"] :is(.bg-highlight, .evidence-mark, .marker-full, .marker) * {
+  color: var(--highlight-ink);
+}
+/* A thin marker would leave light text half on yellow: at night it becomes a full marker. */
+:root[data-theme="dark"] .marker {
+  background-size: 100% 100%;
+  background-position: 0 0;
+}
+/* Link underlines sit below the letters at night, so light text never lands on yellow. */
+:root[data-theme="dark"] a.text-accent:not(.bg-accent) {
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.18em;
+}
+:root[data-theme="dark"] a.text-accent:not(.bg-accent):hover {
+  color: var(--highlight-ink);
+}
+:root[data-theme="dark"] .bg-ink.text-highlight {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+:root[data-theme="dark"] .bg-ink.text-highlight:hover {
+  background: #f4fb7a;
+}
+
