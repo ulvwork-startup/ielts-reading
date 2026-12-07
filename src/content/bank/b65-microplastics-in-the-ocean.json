@@ -303,7 +303,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "How microplastics travel through the ocean",
-        "text": "Microplastics are carried across oceans by {{10}} and wind, and some collect in rotating systems called {{11}}. Over time, many particles become coated with {{12}} and bacteria, which makes them heavier so that they sink. Consequently, the {{13}} on the ocean floor may contain more plastic than the surface waters above.",
+        "text": "Microplastics are carried across oceans by {{10}} and wind, and some collect in rotating systems called {{11}}. Over time, many particles become coated with {{12}} and bacteria, which makes them heavier so that they sink. Consequently, the {{13}} at the bottom of the sea may contain a greater quantity of plastic than the water near the surface.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

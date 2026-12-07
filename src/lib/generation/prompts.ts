@@ -1,5 +1,6 @@
 import { nightTrains } from "../../content/seed/night-trains";
 import type { QuestionType } from "../content/schema";
+import { maxCopiedRun, PARAPHRASE_FROM_BAND } from "../content/standards";
 import type { PublicPassage } from "../practice/public";
 import type { ChatMessage } from "./openrouter";
 import type { PassageSpec } from "./types";
@@ -30,8 +31,8 @@ function bandGuidance(band: number): string {
   if (band <= 6.5)
     return "Typical IELTS Academic: medium sentences (16–22 words), academic register, some complex sentences and academic vocabulary. Questions rely on paraphrase and synonyms; distractors are plausible.";
   if (band <= 7.5)
-    return "Demanding: longer sentences (18–26 words) with subordinate clauses, abstract and academic vocabulary, contrasting views and hedging. Questions require careful paraphrase recognition and some inference; distractors repeat words from the text with changed meaning.";
-  return "Very demanding: dense argument, long complex sentences, sophisticated vocabulary, the writer's stance and competing theories. Questions require inference, fine distinctions (e.g. FALSE vs NOT GIVEN) and understanding of the writer's views.";
+    return "Demanding: longer sentences (18–26 words) with subordinate clauses, abstract and academic vocabulary, contrasting views and hedging. Questions require careful paraphrase recognition and some inference; distractors repeat words from the text with changed meaning. At least a third of the items need information from two or more sentences (give each of those sentences as evidence) or an inference.";
+  return "Very demanding: dense argument, long complex sentences, sophisticated vocabulary, the writer's stance and competing theories. Questions require inference, fine distinctions (e.g. FALSE vs NOT GIVEN) and understanding of the writer's views. At least a third of the items need information from two or more sentences (give each of those sentences as evidence) or an inference; distractors repeat words from the text with changed meaning.";
 }
 
 export function generationMessages(spec: PassageSpec): ChatMessage[] {
@@ -61,6 +62,10 @@ Hard rules (a program checks every one; a single violation rejects the passage):
 8. Matching headings/endings: more options than items; each used once.
 9. Facts must be accurate. Do NOT invent statistics, dates, studies, quotations or named researchers. Use well-established general knowledge; prefer descriptions like "researchers have found" over fabricated specifics. If you name a real person or study, only state what is well documented.
 10. British spelling. Neutral academic tone. No headings inside paragraphs. Paragraph labels are single capital letters in order.
+11. Text order (official IELTS rule): in multiple_choice, true_false_not_given, yes_no_not_given, matching_sentence_endings, sentence_completion and short_answer, item 1's answer comes before item 2's answer in the passage, and so on. Matching information/headings/features and summary-type tasks need not follow text order.
+12. Paraphrase (official tests never copy the text into the question): a question stem, statement, sentence beginning, or the line of a summary/note/table/flow chart around a gap may share at most ${maxCopiedRun(spec.targetBand)} consecutive words with its evidence.${spec.targetBand >= PARAPHRASE_FROM_BAND ? " True/False/Not Given, Yes/No/Not Given and multiple-choice statements also reuse no more than a few of the evidence's content words." : ""} Reword with synonyms and changed structure; the gap answer itself is still copied exactly from the passage.
+13. If options can be reused (allowReuse true) the instructions say "You may use any letter more than once"; otherwise they do not mention reuse.
+14. Summary, note, table, flow-chart and diagram answers usually come from one part of the text (two or three neighbouring paragraphs), and the summary covers that part, not the whole passage.
 
 Here is a complete example of a valid passage at band 6.5 (follow its structure, not its topic):
 ${JSON.stringify(nightTrains)}`;

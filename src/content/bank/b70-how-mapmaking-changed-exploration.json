@@ -242,19 +242,19 @@
         "rows": [
           [
             "Medieval mappae mundi",
-            "Continents were arranged according to {{5}} and historical principles rather than measured distances"
+            "Land masses were placed using {{5}} and historical ideas, not measurement"
           ],
           [
             "Portolan charts",
-            "Drawn from compass bearings and estimated {{6}}"
+            "Based on compass directions and approximate {{6}}"
           ],
           [
             "Mercator's projection",
-            "Areas far from the {{7}} appear much larger than their true size"
+            "Regions distant from the {{7}} are greatly exaggerated in size"
           ],
           [
             "Calculating longitude",
-            "Required the time at a fixed {{8}}"
+            "Depended on knowing the hour at a set {{8}}"
           ]
         ],
         "wordLimit": {

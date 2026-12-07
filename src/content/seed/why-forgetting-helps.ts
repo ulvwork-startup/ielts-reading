@@ -173,7 +173,7 @@ export const whyForgettingHelps: Passage = {
         "Group 2: took a recall test without {{12}}",
         "After five minutes: the rereading group did better",
         "After one {{13}}: the testing group remembered more",
-        "Conclusion: tests can be tools for {{14}}, not only for measurement",
+        "Conclusion: testing serves {{14}} as well as assessment",
       ].join("\n"),
       items: [
         {

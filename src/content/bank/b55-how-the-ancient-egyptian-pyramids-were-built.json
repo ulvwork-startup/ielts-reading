@@ -94,15 +94,15 @@
       {
         "number": 10,
         "type": "short_answer",
-        "verifierAnswer": "2013",
-        "verifierReason": "Paragraph D notes that 'In 2013, archaeologists found papyrus documents at Wadi al-Jarf'.",
+        "verifierAnswer": "water",
+        "verifierReason": "Paragraph D mentions a wall painting showing 'a man pouring water onto sand in front of a sledge.'",
         "agrees": true
       },
       {
         "number": 11,
         "type": "short_answer",
-        "verifierAnswer": "water",
-        "verifierReason": "Paragraph D mentions a wall painting showing 'a man pouring water onto sand in front of a sledge.'",
+        "verifierAnswer": "2013",
+        "verifierReason": "Paragraph D notes that 'In 2013, archaeologists found papyrus documents at Wadi al-Jarf'.",
         "agrees": true
       },
       {
@@ -265,7 +265,7 @@
                 "quote": "Most experts agree that ramps were used."
               }
             ],
-            "question": "What does the writer say about how the blocks were lifted into place?",
+            "question": "What does the writer say about the method used to raise the stone blocks?",
             "options": [
               {
                 "key": "A",
@@ -378,20 +378,6 @@
           },
           {
             "number": 10,
-            "skill": "scanning",
-            "evidence": [
-              {
-                "paragraph": "D",
-                "quote": "In 2013, archaeologists found papyrus documents at Wadi al-Jarf"
-              }
-            ],
-            "question": "In which year did archaeologists find the papyrus documents at Wadi al-Jarf?",
-            "acceptedAnswers": [
-              "2013"
-            ]
-          },
-          {
-            "number": 11,
             "skill": "detail",
             "evidence": [
               {
@@ -402,6 +388,20 @@
             "question": "What does the wall painting show a man pouring onto sand?",
             "acceptedAnswers": [
               "water"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "In 2013, archaeologists found papyrus documents at Wadi al-Jarf"
+              }
+            ],
+            "question": "When were the ancient papyrus records discovered at the Wadi al-Jarf site?",
+            "acceptedAnswers": [
+              "2013"
             ]
           },
           {

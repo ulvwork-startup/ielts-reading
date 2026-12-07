@@ -242,11 +242,11 @@
           ],
           [
             "Coral gardening",
-            "Healthy coral is grown in underwater {{6}} and then attached to damaged reefs"
+            "Healthy coral is raised in {{6}} below the sea before being fixed onto damaged reefs"
           ],
           [
             "Heat-tolerant corals",
-            "Scientists are trying to {{7}} corals that can survive hot water"
+            "Researchers hope to {{7}} varieties of coral that tolerate high water temperatures"
           ],
           [
             "Community involvement",
@@ -281,7 +281,8 @@
               }
             ],
             "acceptedAnswers": [
-              "nurseries"
+              "nurseries",
+              "underwater nurseries"
             ]
           },
           {

@@ -11,9 +11,10 @@
 - Workflow: Claude proposes features; only features the user approves get recorded in `docs/FEATURES.md`.
 
 ## Where things are written
-- Approved features (1–29, numbered, with research basis): `docs/FEATURES.md`.
+- Approved features (1–30, numbered, with research basis): `docs/FEATURES.md`.
 - Roadmap: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
 - Module notes: each `src/lib/<module>/CLAUDE.md` (auth, classroom, coach, content, generation, lessons, mock, placement, plan, practice, progress, speed, tutor, vocab). They also cover that module's `src/db/` file and `src/app/` routes: read the module's note before changing any of them.
+- Official IELTS Reading format rules, item-difficulty research and the bank audit: `docs/IELTS-SPEC.md` (read before changing generation prompts, validators or the mock).
 - Principles check for low-utility methods: `docs/PRINCIPLES.md` (re-read before adding a study activity). Demo flow: `docs/DEMO.md`.
 - Redesign brief (direction, reading typography, order, what must not break): `docs/DESIGN.md`. Read it before changing any UI.
 
@@ -26,6 +27,8 @@
 - After changing `src/db/schema.ts`: `npm run db:generate` then `npm run db:migrate`
 - Dev server: `npm run dev` (http://localhost:3000)
 - Generate content (costs OpenRouter credit): `npm run content:generate -- --trial` (2 passages) | `-- --limit N` | `-- --only <spec-id>` | no flag = rest of the 60-passage plan (resumable). Summary: `npm run content:report`. Log: `data/generation-log.jsonl`.
+- Check seed + bank against the content contract and official IELTS rules: `npm run content:audit` (`-- -v` lists each problem).
+- After editing question wording/numbering in the seed or bank: `npm run content:sync` (dry run) then `-- --write` updates an existing DB in place and keeps learners' history; never `db:seed` over a DB with history (the cascade deletes its attempts).
 - After generating or reviewing: `npm run content:export` writes the bank to `src/content/bank/*.json` (commit it; `db:seed` restores it, `db:seed -- --no-bank` skips it). `npm run content:reprofile` recomputes vocabulary profiles.
 - Rebuild word lists from the official CSVs: `npx tsx scripts/build-wordlists.ts <folder>`
 - Lint / types: `npm run lint`, `npm run typecheck`

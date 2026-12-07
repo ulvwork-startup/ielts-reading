@@ -112,6 +112,16 @@ describe("textAnswerMatches", () => {
   it("rejects blanks", () => {
     expect(textAnswerMatches("   ", ["x"])).toBe(false);
   });
+
+  it("accepts numbers as figures or words (official IELTS rule)", () => {
+    const limit = { maxWords: 3, allowNumber: true };
+    expect(textAnswerMatches("seven", ["7"], limit)).toBe(true);
+    expect(textAnswerMatches("7", ["seven"], limit)).toBe(true);
+    expect(textAnswerMatches("twelve weeks", ["12 weeks"], limit)).toBe(true);
+    expect(textAnswerMatches("eight", ["7"], limit)).toBe(false);
+    // The word limit is checked on what the learner typed.
+    expect(textAnswerMatches("2 weeks", ["two weeks"], { maxWords: 2, allowNumber: false })).toBe(false);
+  });
 });
 
 describe("describeCorrectAnswer", () => {

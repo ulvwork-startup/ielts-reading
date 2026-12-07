@@ -303,7 +303,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "How noise affects the body",
-        "text": "Noise affects the body even during sleep. The {{10}} beats faster and sleep becomes lighter. After many nights, people may feel tired and find it hard to {{11}} during the day. A loud sound is treated by the body as a possible danger, so it releases stress {{12}}. If this happens often, blood {{13}} may rise.",
+        "text": "Noise affects the body even during sleep. The {{10}} rate goes up and people sleep less deeply. After many nights, people may feel tired and find it hard to {{11}} during the day. A loud sound is treated by the body as a possible danger, so it releases stress {{12}}. If this happens often, blood {{13}} may rise.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

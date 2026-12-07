@@ -197,9 +197,9 @@
         "type": "flow_chart_completion",
         "title": "How birds prepare for migration",
         "steps": [
-          "The days become {{4}}, and birds sense that it is almost time to leave.",
+          "Daylight hours get {{4}}, which tells birds that their departure is near.",
           "Birds eat much more than usual, feeding for many {{5}} each day.",
-          "The extra energy is stored as {{6}}, which works like fuel for the flight.",
+          "Birds keep the additional energy in the form of {{6}}, which powers the flight.",
           "Birds set off on their journey."
         ],
         "wordLimit": {

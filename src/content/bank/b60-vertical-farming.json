@@ -238,11 +238,11 @@
         "rows": [
           [
             "Energy use",
-            "Lighting, ventilation and cooling all use {{5}}, which is often produced from fossil fuels"
+            "Lights, air circulation and cooling depend on {{5}}, often generated from fossil fuels"
           ],
           [
             "Limited range of crops",
-            "Output is dominated by leafy vegetables such as lettuce and spinach, and by {{6}}"
+            "Most of the produce is salad greens and {{6}}"
           ],
           [
             "Staple crops",
@@ -368,7 +368,7 @@
                 "quote": "Few experts, however, imagine that vertical farms will replace traditional agriculture."
               }
             ],
-            "statement": "Most experts expect vertical farms to replace traditional agriculture eventually.",
+            "statement": "The majority of specialists believe indoor growing will one day take over from conventional farming.",
             "answer": "FALSE"
           }
         ]

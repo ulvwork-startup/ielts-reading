@@ -302,7 +302,7 @@
         "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
         "type": "note_completion",
         "title": "Early quarantine institutions",
-        "text": "Ragusa, 1377\n- Arrivals from infected regions had to wait on offshore {{5}} before entering the city\nVenice, 1423\n- A plague {{6}} was founded on a small island in the lagoon\n- Ships needed a bill of health certifying that the port of departure was free of {{7}}\nLimits of early quarantine\n- The main carriers of plague were {{8}} living on rats, which could evade a cordon",
+        "text": "Ragusa, 1377\n- Arrivals from infected regions had to wait on offshore {{5}} before entering the city\nVenice, 1423\n- A plague {{6}} was set up on an island in the city's lagoon\n- Ships needed a bill of health confirming that the place they sailed from had no {{7}}\nLimits of early quarantine\n- The main carriers of plague were {{8}} living on rats, which could evade a cordon",
         "wordLimit": {
           "maxWords": 1,
           "allowNumber": false
@@ -394,7 +394,7 @@
                 "quote": "miasma theory, which held that illness arose from corrupted air rising from rotting matter"
               }
             ],
-            "question": "Which theory held that illness arose from corrupted air rising from rotting matter?",
+            "question": "Which theory blamed sickness on foul air coming from decaying material?",
             "acceptedAnswers": [
               "miasma theory",
               "miasma"
@@ -409,7 +409,7 @@
                 "quote": "When delegates assembled in Paris in 1851 to harmonise quarantine regulations"
               }
             ],
-            "question": "In which city did delegates meet in 1851 to harmonise quarantine regulations?",
+            "question": "Where did an 1851 international meeting try to make quarantine rules consistent?",
             "acceptedAnswers": [
               "Paris"
             ]

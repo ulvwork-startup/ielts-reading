@@ -307,7 +307,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "The attention business model",
-        "text": "Newspapers and broadcasters learned that {{10}} could be assembled and sold to advertisers. Digital platforms improve on this because they can observe what holds a person's {{11}} and alter the content accordingly. Although users pay no money, economists argue that they pay in time and in {{12}}. However, the measurements on which advertisers depend are merely {{13}} for genuine attention, and so may become unreliable once companies seek to optimise them.",
+        "text": "Newspapers and broadcasters discovered that they could gather {{10}} and then sell them to advertisers. Digital platforms improve on this because they can observe what holds a person's {{11}} and alter the content accordingly. Although users pay no money, economists argue that they pay in time and in {{12}}. However, the measurements on which advertisers depend are merely {{13}} for genuine attention, and so may become unreliable once companies seek to optimise them.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

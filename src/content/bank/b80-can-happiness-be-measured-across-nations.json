@@ -44,15 +44,15 @@
       {
         "number": 4,
         "type": "yes_no_not_given",
-        "verifierAnswer": "YES",
-        "verifierReason": "Paragraph F agrees that 'rankings attract attention out of proportion to their precision', which critics 'rightly stress'.",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph E states that statisticians can adjust for only 'some such tendencies' and that those adjustments rest on assumptions that cannot easily be tested.",
         "agrees": true
       },
       {
         "number": 5,
         "type": "yes_no_not_given",
-        "verifierAnswer": "NO",
-        "verifierReason": "Paragraph E states that statisticians can adjust for only 'some such tendencies' and that those adjustments rest on assumptions that cannot easily be tested.",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph F agrees that 'rankings attract attention out of proportion to their precision', which critics 'rightly stress'.",
         "agrees": true
       },
       {
@@ -70,7 +70,7 @@
         "verifierAnswer": [
           "B"
         ],
-        "verifierReason": "Paragraph D states that a high salary may lead people to rate their lives favourably without making ordinary afternoons any more pleasant.",
+        "verifierReason": "Paragraph C states that critics contend the paradox owes more to the 'limitations of early statistics' than to human psychology.",
         "agrees": true
       },
       {
@@ -79,7 +79,7 @@
         "verifierAnswer": [
           "B"
         ],
-        "verifierReason": "Paragraph C states that critics contend the paradox owes more to the 'limitations of early statistics' than to human psychology.",
+        "verifierReason": "Paragraph D states that a high salary may lead people to rate their lives favourably without making ordinary afternoons any more pleasant.",
         "agrees": true
       },
       {
@@ -202,24 +202,24 @@
             "skill": "inference",
             "evidence": [
               {
-                "paragraph": "F",
-                "quote": "rankings attract attention out of proportion to their precision"
-              }
-            ],
-            "statement": "The writer considers that national happiness rankings are sometimes given more attention than their accuracy justifies.",
-            "answer": "YES"
-          },
-          {
-            "number": 5,
-            "skill": "inference",
-            "evidence": [
-              {
                 "paragraph": "E",
                 "quote": "the adjustments themselves rest on assumptions that cannot easily be tested"
               }
             ],
             "statement": "The writer maintains that statistical adjustments have removed the problem of cultural differences in the way people answer happiness questions.",
             "answer": "NO"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "F",
+                "quote": "rankings attract attention out of proportion to their precision"
+              }
+            ],
+            "statement": "The writer considers that national happiness rankings are sometimes given more attention than their accuracy justifies.",
+            "answer": "YES"
           }
         ]
       },
@@ -262,38 +262,6 @@
           },
           {
             "number": 7,
-            "skill": "inference",
-            "evidence": [
-              {
-                "paragraph": "D",
-                "quote": "a high salary may lead people to rate their lives favourably without making their ordinary afternoons any more pleasant"
-              }
-            ],
-            "question": "What point does the writer make with the example of a high salary in paragraph D?",
-            "options": [
-              {
-                "key": "A",
-                "text": "People with high incomes tend to have more demanding working days."
-              },
-              {
-                "key": "B",
-                "text": "A favourable view of one's life does not guarantee pleasant everyday experience."
-              },
-              {
-                "key": "C",
-                "text": "Evaluative wellbeing cannot be influenced by income."
-              },
-              {
-                "key": "D",
-                "text": "Experienced wellbeing is easier to measure than evaluative wellbeing."
-              }
-            ],
-            "answer": [
-              "B"
-            ]
-          },
-          {
-            "number": 8,
             "skill": "detail",
             "evidence": [
               {
@@ -318,6 +286,38 @@
               {
                 "key": "D",
                 "text": "Happiness cannot meaningfully be compared over long periods."
+              }
+            ],
+            "answer": [
+              "B"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "a high salary may lead people to rate their lives favourably without making their ordinary afternoons any more pleasant"
+              }
+            ],
+            "question": "What point does the writer make with the example of a high salary in paragraph D?",
+            "options": [
+              {
+                "key": "A",
+                "text": "People with high incomes tend to have more demanding working days."
+              },
+              {
+                "key": "B",
+                "text": "A favourable view of one's life does not guarantee pleasant everyday experience."
+              },
+              {
+                "key": "C",
+                "text": "Evaluative wellbeing cannot be influenced by income."
+              },
+              {
+                "key": "D",
+                "text": "Experienced wellbeing is easier to measure than evaluative wellbeing."
               }
             ],
             "answer": [

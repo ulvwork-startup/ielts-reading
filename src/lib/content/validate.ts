@@ -1,4 +1,5 @@
 import { itemMarks, type Passage, type QuestionGroup } from "./schema";
+import { checkStandards } from "./standards";
 import { fitsWordLimit, gapNumbers, normalizeAnswer } from "./text";
 
 /**
@@ -45,6 +46,9 @@ export function validatePassage(passage: Passage): string[] {
 
     problems.push(...checkGroup(group, paragraphs, fullText));
   }
+
+  // Official IELTS format rules and paraphrase rules (docs/IELTS-SPEC.md).
+  problems.push(...checkStandards(passage));
 
   return problems;
 }

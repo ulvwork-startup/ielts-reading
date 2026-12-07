@@ -287,7 +287,7 @@
         "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
         "type": "summary_completion",
         "title": "How Britain got its tea",
-        "text": "At first, Britain bought tea from China and paid for it mostly with {{8}}. Later, British merchants sold {{9}}, which was grown in India, to China to balance the trade. To avoid depending on China, Britain began to grow tea in {{10}}, where a local plant grew wild.",
+        "text": "At first, Britain bought tea from China and paid for it mostly with {{8}}. Later, British merchants sold {{9}}, which was grown in India, to the Chinese so that trade would be more even. To avoid depending on China, Britain began to grow tea in {{10}}, where a local plant grew wild.",
         "wordLimit": {
           "maxWords": 1,
           "allowNumber": false

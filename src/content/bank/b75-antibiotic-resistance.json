@@ -242,7 +242,7 @@
         "rows": [
           [
             "Human prescribing",
-            "Antibiotics are sometimes given for viral illnesses because doctors face {{5}} from patients who expect treatment"
+            "Antibiotics are sometimes given for viral illnesses because doctors feel {{5}} from people hoping for a prescription"
           ],
           [
             "Livestock use",
@@ -272,7 +272,8 @@
               }
             ],
             "acceptedAnswers": [
-              "pressure"
+              "pressure",
+              "under pressure"
             ]
           },
           {

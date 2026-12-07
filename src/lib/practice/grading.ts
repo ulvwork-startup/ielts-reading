@@ -2,16 +2,36 @@ import { itemMarks, type Passage, type QuestionGroup, type QuestionItem, type Wo
 import { fitsWordLimit, normalizeAnswer } from "../content/text";
 import type { ItemResponse, ItemResult, Responses } from "./types";
 
-/** Canonical form for comparing typed answers: normalized, thousands separators removed. */
-function canonical(value: string): string {
+const NUMBER_WORDS: Record<string, string> = Object.fromEntries(
+  [
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty",
+  ]
+    .flatMap((s) => s.split(" "))
+    .map((w, i) => [w, String(i)])
+    .concat([["thirty", "30"], ["forty", "40"], ["fifty", "50"], ["sixty", "60"], ["seventy", "70"], ["eighty", "80"], ["ninety", "90"], ["hundred", "100"]]),
+);
+
+/**
+ * Canonical form for comparing typed answers: normalized, thousands separators removed, and number words written
+ * as figures (IELTS accepts numbers "using figures (1, 2, etc.) or words (one, two, etc.)").
+ */
+function withoutThousandsSeparators(value: string): string {
   return normalizeAnswer(value).replace(/(\d)[,\s](?=\d{3}\b)/g, "$1");
+}
+
+function canonical(value: string): string {
+  return withoutThousandsSeparators(value)
+    .split(" ")
+    .map((w) => NUMBER_WORDS[w] ?? w)
+    .join(" ");
 }
 
 /** True when a typed answer matches one accepted answer and respects the word limit (IELTS marks over-limit answers wrong). */
 export function textAnswerMatches(response: string, accepted: string[], limit?: WordLimit): boolean {
   if (!response.trim()) return false;
+  // The limit applies to what was typed ("two weeks" is two words); "20 000" is one number.
+  if (limit && !fitsWordLimit(withoutThousandsSeparators(response), limit)) return false;
   const r = canonical(response);
-  if (limit && !fitsWordLimit(r, limit)) return false;
   return accepted.some((a) => canonical(a) === r);
 }
 

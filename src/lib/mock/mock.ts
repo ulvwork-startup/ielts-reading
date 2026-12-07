@@ -37,12 +37,27 @@ export function estimatedBand(score: number): number {
   return ACADEMIC_BAND_TABLE.find(([min]) => score >= min)![1];
 }
 
-export type MockCandidate = { slug: string; band: number; marks: number; topic: string; practised?: boolean };
+/** Official total text length of the three sections (docs/IELTS-SPEC.md). */
+export const MOCK_MIN_WORDS = 2150;
+export const MOCK_MAX_WORDS = 2750;
+
+export type MockCandidate = {
+  slug: string;
+  band: number;
+  marks: number;
+  topic: string;
+  practised?: boolean;
+  /** Passage length in words. */
+  words?: number;
+  /** Has a Yes/No/Not Given group, i.e. the writer argues a view: our proxy for "detailed logical argument". */
+  argumentative?: boolean;
+};
 
 /**
  * Three passages of rising difficulty around the learner's level with exactly 40 questions.
  * Passage bands target level −0.5, level, level +0.5 (kept between 5.5 and 8.5, where passages
- * have real-test length); unpractised passages and different topics are preferred.
+ * have real-test length); unpractised passages and different topics are preferred. Official rules
+ * are preferred as far as the bank allows: 2,150–2,750 words in total and at least one argumentative text.
  */
 export function selectMockPassages(candidates: MockCandidate[], level: number | null, seed: number): MockCandidate[] | null {
   const centre = Math.min(8, Math.max(6, level ?? 6));
@@ -60,10 +75,20 @@ export function selectMockPassages(candidates: MockCandidate[], level: number | 
         const cost =
           combo.reduce((s, x, i) => s + Math.abs(x.band - targets[i]), 0) +
           combo.filter((x) => x.practised).length * 0.75 +
-          (new Set(combo.map((x) => x.topic)).size < 3 ? 1 : 0);
+          (new Set(combo.map((x) => x.topic)).size < 3 ? 1 : 0) +
+          lengthPenalty(combo) +
+          (combo.some((x) => x.argumentative !== false) ? 0 : 0.75);
         if (!best || cost < best.cost) best = { combo, cost };
       }
   return best?.combo ?? null;
+}
+
+/** 0 inside the official word range, then 0.5 per 100 words outside it (unknown lengths are not penalised). */
+function lengthPenalty(combo: MockCandidate[]): number {
+  if (combo.some((x) => x.words === undefined)) return 0;
+  const total = combo.reduce((s, x) => s + (x.words ?? 0), 0);
+  const off = total < MOCK_MIN_WORDS ? MOCK_MIN_WORDS - total : total > MOCK_MAX_WORDS ? total - MOCK_MAX_WORDS : 0;
+  return (off / 100) * 0.5;
 }
 
 /** Renumbers a group for the mock's continuous 1–40 numbering: item numbers and {{n}} gaps in any text. */

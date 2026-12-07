@@ -382,7 +382,7 @@
         "instructions": "Complete the summary using NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "The development of early writing in Mesopotamia",
-        "text": "Writing in Mesopotamia appears to have been driven by the {{10}} need to manage an expanding economy, since most surviving early tablets list goods such as rations and livestock. One influential explanation for the first signs points to small clay {{11}}, although it has attracted criticism. A decisive step was the {{12}} principle, which allowed a sign to represent a sound, and the use of a reed {{13}} pressed into wet clay gradually produced wedge-shaped marks.",
+        "text": "Writing in Mesopotamia seems to have arisen from the {{10}} demands of running a growing economy, since most surviving early tablets list goods such as rations and livestock. One influential explanation for the first signs points to small clay {{11}}, although it has attracted criticism. A decisive step was the {{12}} principle, which allowed a sign to represent a sound, and the use of a reed {{13}} pressed into wet clay gradually produced wedge-shaped marks.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

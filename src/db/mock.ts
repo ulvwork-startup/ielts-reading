@@ -22,7 +22,15 @@ export type MockRow = typeof mockTests.$inferSelect;
 
 async function candidates(db: Db, userId: string): Promise<MockCandidate[]> {
   const rows = await db
-    .select({ id: passages.id, slug: passages.slug, band: passages.difficulty, topic: passages.topic, marks: sql<number>`sum(${questions.marks})` })
+    .select({
+      id: passages.id,
+      slug: passages.slug,
+      band: passages.difficulty,
+      topic: passages.topic,
+      words: passages.wordCount,
+      marks: sql<number>`sum(${questions.marks})`,
+      argumentative: sql<number>`max(${questionGroups.type} = 'yes_no_not_given')`,
+    })
     .from(passages)
     .innerJoin(questionGroups, eq(questionGroups.passageId, passages.id))
     .innerJoin(questions, eq(questions.groupId, questionGroups.id))
@@ -36,7 +44,15 @@ async function candidates(db: Db, userId: string): Promise<MockCandidate[]> {
         .where(and(eq(attempts.userId, userId), inArray(attempts.mode, ["practice", "mock"])))
     ).map((r) => r.id),
   );
-  return rows.map((r) => ({ slug: r.slug, band: r.band, topic: r.topic, marks: Number(r.marks), practised: done.has(r.id) }));
+  return rows.map((r) => ({
+    slug: r.slug,
+    band: r.band,
+    topic: r.topic,
+    marks: Number(r.marks),
+    words: r.words,
+    argumentative: Number(r.argumentative) === 1,
+    practised: done.has(r.id),
+  }));
 }
 
 export async function startMock(db: Db, userId: string, opts: { seed?: number; now?: Date } = {}): Promise<MockRow> {

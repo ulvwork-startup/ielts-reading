@@ -23,15 +23,15 @@
       {
         "number": 1,
         "type": "yes_no_not_given",
-        "verifierAnswer": "NO",
-        "verifierReason": "Paragraph B explicitly states that 'PET is also easy to recycle.'",
+        "verifierAnswer": "YES",
+        "verifierReason": "Paragraph A states that plastic in rivers and the sea 'harms fish, birds and other animals.'",
         "agrees": true
       },
       {
         "number": 2,
         "type": "yes_no_not_given",
-        "verifierAnswer": "YES",
-        "verifierReason": "Paragraph A states that plastic in rivers and the sea 'harms fish, birds and other animals.'",
+        "verifierAnswer": "NO",
+        "verifierReason": "Paragraph B explicitly states that 'PET is also easy to recycle.'",
         "agrees": true
       },
       {
@@ -140,24 +140,24 @@
             "skill": "detail",
             "evidence": [
               {
-                "paragraph": "B",
-                "quote": "PET is also easy to recycle."
-              }
-            ],
-            "statement": "PET is a difficult plastic to recycle.",
-            "answer": "NO"
-          },
-          {
-            "number": 2,
-            "skill": "detail",
-            "evidence": [
-              {
                 "paragraph": "A",
                 "quote": "This harms fish, birds and other animals."
               }
             ],
             "statement": "Plastic waste can be bad for animals.",
             "answer": "YES"
+          },
+          {
+            "number": 2,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "PET is also easy to recycle."
+              }
+            ],
+            "statement": "PET is a difficult plastic to recycle.",
+            "answer": "NO"
           },
           {
             "number": 3,

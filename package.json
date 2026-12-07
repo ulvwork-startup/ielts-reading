@@ -18,6 +18,8 @@
     "content:report": "tsx scripts/generate-bank.ts --report",
     "content:reprofile": "tsx scripts/reprofile.ts",
     "content:export": "tsx scripts/export-bank.ts",
+    "content:audit": "tsx scripts/audit-content.ts",
+    "content:sync": "tsx scripts/sync-content.ts",
     "irt:calibrate": "tsx scripts/calibrate.ts",
     "demo:seed": "tsx scripts/seed-demo.ts",
     "auth:set-password": "tsx scripts/set-password.ts"

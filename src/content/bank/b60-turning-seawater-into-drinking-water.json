@@ -311,7 +311,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "How reverse osmosis works",
-        "text": "In reverse osmosis, seawater is forced at {{10}} against a thin membrane that contains {{11}}. Water molecules pass through, but most of the salt is left behind. Since the water does not need to be heated, the method generally uses less {{12}} than thermal distillation. Plants can also be built in {{13}}, so output can be increased as demand rises.",
+        "text": "In reverse osmosis, seawater is forced at {{10}} against a thin membrane that contains {{11}}. Water molecules pass through, but most of the salt is left behind. Since the water does not need to be heated, the method generally uses less {{12}} than thermal distillation. Facilities may be constructed in {{13}}, allowing capacity to grow with demand.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

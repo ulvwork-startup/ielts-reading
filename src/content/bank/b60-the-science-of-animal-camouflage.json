@@ -358,7 +358,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "Colour change in cuttlefish and chameleons",
-        "text": "Cuttlefish can change their pattern in a fraction of a second because their skin contains thousands of tiny {{10}}, which are expanded or contracted by {{11}}. It is surprising that they match their surroundings so accurately, since they appear to be {{12}}. Chameleons, by contrast, change colour mainly for {{13}} rather than to hide.",
+        "text": "Cuttlefish can change their pattern in a fraction of a second because their skin contains thousands of tiny {{10}}, whose size is controlled by {{11}}. It is surprising that they match their surroundings so accurately, since they appear to be {{12}}. Chameleons, by contrast, change colour mainly for {{13}} rather than to hide.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

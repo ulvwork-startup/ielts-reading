@@ -94,15 +94,15 @@
       {
         "number": 10,
         "type": "short_answer",
-        "verifierAnswer": "language nests",
-        "verifierReason": "Paragraph F refers to 'pre-schools called language nests, in which young children are immersed in Maori'.",
+        "verifierAnswer": "religious contexts",
+        "verifierReason": "Paragraph F notes that Hebrew was for centuries 'used mainly in religious contexts'.",
         "agrees": true
       },
       {
         "number": 11,
         "type": "short_answer",
-        "verifierAnswer": "religious contexts",
-        "verifierReason": "Paragraph F notes that Hebrew was for centuries 'used mainly in religious contexts'.",
+        "verifierAnswer": "language nests",
+        "verifierReason": "Paragraph F refers to 'pre-schools called language nests, in which young children are immersed in Maori'.",
         "agrees": true
       },
       {
@@ -165,7 +165,7 @@
                 "quote": "the loss of a language is usually gradual and is often unnoticed by outsiders until very few speakers remain"
               }
             ],
-            "question": "According to paragraph A, how does the loss of a language differ from the extinction of an animal species?",
+            "question": "According to paragraph A, how is the disappearance of a language unlike the extinction of an animal species?",
             "options": [
               {
                 "key": "A",
@@ -197,7 +197,7 @@
                 "quote": "Researchers regard the passing of a language from parents to children as the most important factor in its survival"
               }
             ],
-            "question": "What do researchers regard as the most important factor in the survival of a language?",
+            "question": "According to researchers, what matters most if a language is to continue?",
             "options": [
               {
                 "key": "A",
@@ -290,7 +290,7 @@
         "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
         "type": "note_completion",
         "title": "Pressures on local languages",
-        "text": "Economic pressure\n- A local language may seem to offer no practical advantage in the job {{5}}\nGovernment policy\n- Schools in the past {{6}} children for speaking their mother tongue\n- Feelings of shame can last for {{7}}\nTechnology\n- Some languages have no standard {{8}} system",
+        "text": "Economic pressure\n- A local language may seem to bring no benefit in the labour {{5}}\nGovernment policy\n- In earlier times, pupils were {{6}} by schools if they used their home language\n- Feelings of shame can last for {{7}}\nTechnology\n- Some languages have no standard {{8}} system",
         "wordLimit": {
           "maxWords": 1,
           "allowNumber": false
@@ -367,7 +367,7 @@
                 "quote": "approximately 7,000 languages are spoken in the world today"
               }
             ],
-            "question": "Approximately how many languages are spoken in the world today?",
+            "question": "Roughly how many languages exist worldwide at present?",
             "acceptedAnswers": [
               "7,000"
             ]
@@ -378,12 +378,12 @@
             "evidence": [
               {
                 "paragraph": "F",
-                "quote": "pre-schools called language nests"
+                "quote": "for centuries was used mainly in religious contexts"
               }
             ],
-            "question": "What are the New Zealand pre-schools that immerse young children in Maori called?",
+            "question": "In what kind of contexts was Hebrew mainly used for centuries before it became an everyday language again?",
             "acceptedAnswers": [
-              "language nests"
+              "religious contexts"
             ]
           },
           {
@@ -392,12 +392,12 @@
             "evidence": [
               {
                 "paragraph": "F",
-                "quote": "for centuries was used mainly in religious contexts"
+                "quote": "pre-schools called language nests"
               }
             ],
-            "question": "In what kind of contexts was Hebrew mainly used for centuries before it became an everyday language again?",
+            "question": "What are the New Zealand pre-schools that immerse young children in Maori called?",
             "acceptedAnswers": [
-              "religious contexts"
+              "language nests"
             ]
           },
           {

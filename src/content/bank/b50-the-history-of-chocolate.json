@@ -238,7 +238,7 @@
                 "quote": "Researchers have found traces of cacao in very old pots made by early peoples"
               }
             ],
-            "sentence": "Researchers have found traces of cacao in very old {{8}} made by early peoples.",
+            "sentence": "Remains of cacao have been discovered inside ancient {{8}} produced by early societies.",
             "acceptedAnswers": [
               "pots"
             ]
@@ -252,7 +252,7 @@
                 "quote": "cooks added sugar and cinnamon, and people drank it hot"
               }
             ],
-            "sentence": "In Spain, cooks added sugar and cinnamon, and people drank the chocolate {{9}}.",
+            "sentence": "In Spain the drink was sweetened and spiced, and it was served {{9}}.",
             "acceptedAnswers": [
               "hot"
             ]

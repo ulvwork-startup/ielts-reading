@@ -71,15 +71,15 @@
       {
         "number": 7,
         "type": "short_answer",
-        "verifierAnswer": "estivation",
-        "verifierReason": "Paragraph E states that when animals rest through hot and dry seasons, 'This is called estivation.'",
+        "verifierAnswer": "dormice",
+        "verifierReason": "Paragraph C mentions that 'bears sleep more lightly than small animals such as dormice.'",
         "agrees": true
       },
       {
         "number": 8,
         "type": "short_answer",
-        "verifierAnswer": "dormice",
-        "verifierReason": "Paragraph C mentions that 'bears sleep more lightly than small animals such as dormice.'",
+        "verifierAnswer": "estivation",
+        "verifierReason": "Paragraph E states that when animals rest through hot and dry seasons, 'This is called estivation.'",
         "agrees": true
       },
       {
@@ -291,20 +291,6 @@
             "skill": "scanning",
             "evidence": [
               {
-                "paragraph": "E",
-                "quote": "This is called estivation."
-              }
-            ],
-            "question": "What is the name for resting through hot and dry seasons?",
-            "acceptedAnswers": [
-              "estivation"
-            ]
-          },
-          {
-            "number": 8,
-            "skill": "scanning",
-            "evidence": [
-              {
                 "paragraph": "C",
                 "quote": "small animals such as dormice"
               }
@@ -313,6 +299,20 @@
             "acceptedAnswers": [
               "dormice",
               "dormouse"
+            ]
+          },
+          {
+            "number": 8,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "This is called estivation."
+              }
+            ],
+            "question": "What is the name for resting through hot and dry seasons?",
+            "acceptedAnswers": [
+              "estivation"
             ]
           },
           {

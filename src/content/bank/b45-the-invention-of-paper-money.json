@@ -231,7 +231,7 @@
         "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
         "type": "note_completion",
         "title": "How paper money developed in China",
-        "text": "Tang dynasty\n- Merchants left coins in the capital city and took home a paper {{4}}.\nSong dynasty\n- People in Sichuan used heavy {{5}} coins.\n- The government started to print official notes in the early {{6}} century.",
+        "text": "Tang dynasty\n- Merchants left coins in the capital city and took home a paper {{4}}.\nSong dynasty\n- People in Sichuan used heavy {{5}} coins.\n- The state began issuing its own paper notes at the start of the {{6}} century.",
         "wordLimit": {
           "maxWords": 1,
           "allowNumber": false

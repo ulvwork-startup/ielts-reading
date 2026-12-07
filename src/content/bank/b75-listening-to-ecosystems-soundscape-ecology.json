@@ -44,15 +44,15 @@
       {
         "number": 4,
         "type": "true_false_not_given",
-        "verifierAnswer": "FALSE",
-        "verifierReason": "Paragraph E explicitly states their performance is inconsistent across different habitats, such as temperate woodland versus tropical wetland.",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C states critics suggest patterns could arise from the influence of body size on vocal anatomy.",
         "agrees": true
       },
       {
         "number": 5,
         "type": "true_false_not_given",
-        "verifierAnswer": "TRUE",
-        "verifierReason": "Paragraph C states critics suggest patterns could arise from the influence of body size on vocal anatomy.",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph E explicitly states their performance is inconsistent across different habitats, such as temperate woodland versus tropical wetland.",
         "agrees": true
       },
       {
@@ -191,18 +191,6 @@
           },
           {
             "number": 4,
-            "skill": "inference",
-            "evidence": [
-              {
-                "paragraph": "E",
-                "quote": "an index that works well in temperate woodland may mislead in a tropical wetland"
-              }
-            ],
-            "statement": "Acoustic indices can be relied on to perform equally well in every type of habitat.",
-            "answer": "FALSE"
-          },
-          {
-            "number": 5,
             "skill": "paraphrase",
             "evidence": [
               {
@@ -212,6 +200,18 @@
             ],
             "statement": "Some critics of the acoustic niche hypothesis believe that the physical size of an animal may help to explain patterns in its calls.",
             "answer": "TRUE"
+          },
+          {
+            "number": 5,
+            "skill": "inference",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "an index that works well in temperate woodland may mislead in a tropical wetland"
+              }
+            ],
+            "statement": "Acoustic indices can be relied on to perform equally well in every type of habitat.",
+            "answer": "FALSE"
           }
         ]
       },
@@ -301,7 +301,7 @@
                 "quote": "they create a permanent record that can be re-analysed as techniques improve"
               }
             ],
-            "sentence": "Recorders left in the field produce a {{11}} record that can be re-analysed as techniques improve.",
+            "sentence": "Recorders left in the field produce a {{11}} archive that later, better methods can examine again.",
             "acceptedAnswers": [
               "permanent"
             ]

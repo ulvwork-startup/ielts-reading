@@ -72,15 +72,15 @@
       {
         "number": 8,
         "type": "short_answer",
-        "verifierAnswer": "a loud horn",
-        "verifierReason": "Paragraph E states that in thick fog, some lighthouses have a loud horn.",
+        "verifierAnswer": "electricity",
+        "verifierReason": "Paragraph D states that today most lighthouses use electricity.",
         "agrees": true
       },
       {
         "number": 9,
         "type": "short_answer",
-        "verifierAnswer": "electricity",
-        "verifierReason": "Paragraph D states that today most lighthouses use electricity.",
+        "verifierAnswer": "a loud horn",
+        "verifierReason": "Paragraph E states that in thick fog, some lighthouses have a loud horn.",
         "agrees": true
       }
     ],
@@ -230,11 +230,26 @@
             ],
             "question": "What do sailors count to know which lighthouse they can see?",
             "acceptedAnswers": [
-              "flashes"
+              "flashes",
+              "the flashes"
             ]
           },
           {
             "number": 8,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "D",
+                "quote": "Today most lighthouses use electricity."
+              }
+            ],
+            "question": "What kind of power do most lighthouses use today?",
+            "acceptedAnswers": [
+              "electricity"
+            ]
+          },
+          {
+            "number": 9,
             "skill": "scanning",
             "evidence": [
               {
@@ -247,20 +262,6 @@
               "a loud horn",
               "loud horn",
               "horn"
-            ]
-          },
-          {
-            "number": 9,
-            "skill": "paraphrase",
-            "evidence": [
-              {
-                "paragraph": "D",
-                "quote": "Today most lighthouses use electricity."
-              }
-            ],
-            "question": "What kind of power do most lighthouses use today?",
-            "acceptedAnswers": [
-              "electricity"
             ]
           }
         ]

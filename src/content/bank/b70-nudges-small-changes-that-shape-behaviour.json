@@ -366,7 +366,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "Doubts about nudging",
-        "text": "Critics raise both ethical and empirical concerns. Some see nudging as a subtle form of {{10}}, especially when people do not realise that their choices are being shaped. On the evidence, attempts to reproduce early results at {{11}} have often produced smaller effects, and published estimates may be inflated because dramatic findings are more likely to appear in {{12}}. A further worry is that a focus on individual behaviour may distract attention from {{13}}, such as stricter regulation.",
+        "text": "Critics raise both ethical and empirical concerns. Some see nudging as a subtle form of {{10}}, especially when people do not realise that their choices are being shaped. On the evidence, attempts to reproduce early results at {{11}} have often produced smaller effects, and published estimates may be inflated because striking findings are more readily accepted by {{12}}. A further worry is that a focus on individual behaviour may distract attention from {{13}}, such as stricter regulation.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

@@ -192,7 +192,7 @@ export const beesInTheCity: Passage = {
         {
           number: 16,
           skill: "detail",
-          question: "Which plants can feed bees from early spring until late autumn?",
+          question: "Which type of plant offers bees food from the start of spring to the end of autumn?",
           acceptedAnswers: ["native wildflowers", "wildflowers"],
           evidence: [{ paragraph: "C", quote: "Native wildflowers, by contrast, often provide food from early spring until late autumn." }],
         },

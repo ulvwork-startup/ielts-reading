@@ -51,15 +51,15 @@
       {
         "number": 5,
         "type": "true_false_not_given",
-        "verifierAnswer": "FALSE",
-        "verifierReason": "Paragraph B states that the belief that a camel's hump is full of water 'is not true' because it is actually full of fat.",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph A mentions that Bactrian camels live in Central Asia, 'where winters can be very cold.'",
         "agrees": true
       },
       {
         "number": 6,
         "type": "true_false_not_given",
-        "verifierAnswer": "TRUE",
-        "verifierReason": "Paragraph A mentions that Bactrian camels live in Central Asia, 'where winters can be very cold.'",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph B states that the belief that a camel's hump is full of water 'is not true' because it is actually full of fat.",
         "agrees": true
       },
       {
@@ -222,24 +222,24 @@
             "skill": "detail",
             "evidence": [
               {
-                "paragraph": "B",
-                "quote": "The hump is full of fat."
-              }
-            ],
-            "statement": "A camel's hump is used to store water.",
-            "answer": "FALSE"
-          },
-          {
-            "number": 6,
-            "skill": "detail",
-            "evidence": [
-              {
                 "paragraph": "A",
                 "quote": "Bactrian camels live in Central Asia, where winters can be very cold."
               }
             ],
             "statement": "Some camels live in places with very cold winters.",
             "answer": "TRUE"
+          },
+          {
+            "number": 6,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "The hump is full of fat."
+              }
+            ],
+            "statement": "A camel's hump is used to store water.",
+            "answer": "FALSE"
           },
           {
             "number": 7,

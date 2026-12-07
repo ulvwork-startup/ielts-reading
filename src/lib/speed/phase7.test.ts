@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { SEED_PASSAGES } from "@/content/seed";
 import { loadBank } from "@/content/bank";
-import { gapNumbers } from "@/lib/content/text";
-import { estimatedBand, offsetGroup, selectMockPassages, splitResponses, type MockCandidate } from "@/lib/mock/mock";
+import { countWords, gapNumbers } from "@/lib/content/text";
+import { estimatedBand, MOCK_MAX_WORDS, MOCK_MIN_WORDS, offsetGroup, selectMockPassages, splitResponses, type MockCandidate } from "@/lib/mock/mock";
 import { itemMarks } from "@/lib/content/schema";
 import { timeReport } from "@/lib/practice/timing";
 import { toPublicGroup } from "@/lib/practice/public";
@@ -94,7 +94,24 @@ describe("mock test", () => {
     expect(estimatedBand(0)).toBe(0);
   });
 
-  const candidates: MockCandidate[] = BANK.map((p) => ({ slug: p.slug, band: p.difficulty, marks: marksOf(p), topic: p.topic }));
+  const candidates: MockCandidate[] = BANK.map((p) => ({
+    slug: p.slug,
+    band: p.difficulty,
+    marks: marksOf(p),
+    topic: p.topic,
+    words: countWords(p.paragraphs.map((x) => x.text).join(" ")),
+    argumentative: p.questionGroups.some((g) => g.type === "yes_no_not_given"),
+  }));
+
+  it("prefers the official total length and an argumentative passage when the bank allows it", () => {
+    for (const seed of [1, 2, 3]) {
+      const picked = selectMockPassages(candidates, 7.5, seed)!;
+      const words = picked.reduce((n, p) => n + (p.words ?? 0), 0);
+      expect(words).toBeGreaterThanOrEqual(MOCK_MIN_WORDS);
+      expect(words).toBeLessThanOrEqual(MOCK_MAX_WORDS);
+      expect(picked.some((p) => p.argumentative)).toBe(true);
+    }
+  });
 
   it("picks 3 passages of rising difficulty with exactly 40 questions, near the level", () => {
     for (const level of [null, 4, 6, 7.5, 9]) {

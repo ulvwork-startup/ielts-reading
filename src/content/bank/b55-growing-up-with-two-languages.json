@@ -44,15 +44,15 @@
       {
         "number": 4,
         "type": "true_false_not_given",
-        "verifierAnswer": "FALSE",
-        "verifierReason": "Paragraph C notes that researchers do not all agree about how large these thinking skill benefits are.",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph B explicitly states that code-switching (using words from both languages in one sentence) is a normal part of bilingual speech.",
         "agrees": true
       },
       {
         "number": 5,
         "type": "true_false_not_given",
-        "verifierAnswer": "TRUE",
-        "verifierReason": "Paragraph B explicitly states that code-switching (using words from both languages in one sentence) is a normal part of bilingual speech.",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C notes that researchers do not all agree about how large these thinking skill benefits are.",
         "agrees": true
       },
       {
@@ -187,6 +187,18 @@
           },
           {
             "number": 4,
+            "skill": "paraphrase",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "it is a normal part of bilingual speech"
+              }
+            ],
+            "statement": "Mixing two languages within a single sentence is typical of how bilingual people speak.",
+            "answer": "TRUE"
+          },
+          {
+            "number": 5,
             "skill": "detail",
             "evidence": [
               {
@@ -196,18 +208,6 @@
             ],
             "statement": "All researchers agree that bilingual children have better thinking skills.",
             "answer": "FALSE"
-          },
-          {
-            "number": 5,
-            "skill": "paraphrase",
-            "evidence": [
-              {
-                "paragraph": "B",
-                "quote": "it is a normal part of bilingual speech"
-              }
-            ],
-            "statement": "Using words from two languages in one sentence is a normal part of bilingual speech.",
-            "answer": "TRUE"
           }
         ]
       },
@@ -283,7 +283,7 @@
                 "quote": "Babies can tell two languages apart from very early in life."
               }
             ],
-            "sentence": "Babies can tell two languages apart from very {{10}} in life.",
+            "sentence": "Infants are able to distinguish two languages {{10}} in life.",
             "acceptedAnswers": [
               "early"
             ]
@@ -311,7 +311,7 @@
                 "quote": "the total number of words is often similar, or even larger"
               }
             ],
-            "sentence": "When both languages are counted together, the {{12}} number of words is often similar to that of a one-language child.",
+            "sentence": "If both languages are included, a bilingual child's {{12}} vocabulary tends to match that of a monolingual child.",
             "acceptedAnswers": [
               "total"
             ]
@@ -325,7 +325,7 @@
                 "quote": "Children also need to talk with real people, not only watch screens."
               }
             ],
-            "sentence": "Children need to talk with real people, not only watch {{13}}.",
+            "sentence": "Conversation with real people matters; looking at {{13}} is not enough.",
             "acceptedAnswers": [
               "screens"
             ]

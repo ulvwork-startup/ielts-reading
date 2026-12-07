@@ -23,8 +23,8 @@
       {
         "number": 1,
         "type": "true_false_not_given",
-        "verifierAnswer": "FALSE",
-        "verifierReason": "Paragraph C states that although his background may have deepened suspicion, 'their objections were chiefly substantive.'",
+        "verifierAnswer": "TRUE",
+        "verifierReason": "Paragraph C notes that the contracting Earth theory 'explained a good deal and it was consistent with the physics of the day.'",
         "agrees": true
       },
       {
@@ -37,15 +37,15 @@
       {
         "number": 3,
         "type": "true_false_not_given",
-        "verifierAnswer": "TRUE",
-        "verifierReason": "Paragraph C notes that the contracting Earth theory 'explained a good deal and it was consistent with the physics of the day.'",
+        "verifierAnswer": "FALSE",
+        "verifierReason": "Paragraph C states that on the point of crust strength 'their arithmetic was sound', and Paragraph G confirms 'his critics were right about the physics'.",
         "agrees": true
       },
       {
         "number": 4,
         "type": "true_false_not_given",
         "verifierAnswer": "FALSE",
-        "verifierReason": "Paragraph C states that on the point of crust strength 'their arithmetic was sound', and Paragraph G confirms 'his critics were right about the physics'.",
+        "verifierReason": "Paragraph C states that although his background may have deepened suspicion, 'their objections were chiefly substantive.'",
         "agrees": true
       },
       {
@@ -86,15 +86,15 @@
       {
         "number": 10,
         "type": "sentence_completion",
-        "verifierAnswer": "inadequate",
-        "verifierReason": "Paragraph B states his proposed mechanism was 'swiftly shown to be physically inadequate.'",
+        "verifierAnswer": "land",
+        "verifierReason": "Paragraph B states orthodox geologists accounted for fossils by 'positing land bridges that had subsequently sunk'.",
         "agrees": true
       },
       {
         "number": 11,
         "type": "sentence_completion",
-        "verifierAnswer": "land",
-        "verifierReason": "Paragraph B states orthodox geologists accounted for fossils by 'positing land bridges that had subsequently sunk'.",
+        "verifierAnswer": "inadequate",
+        "verifierReason": "Paragraph B states his proposed mechanism was 'swiftly shown to be physically inadequate.'",
         "agrees": true
       },
       {
@@ -160,25 +160,6 @@
         "items": [
           {
             "number": 1,
-            "skill": "detail",
-            "evidence": [
-              {
-                "paragraph": "C",
-                "quote": "their objections were chiefly substantive"
-              }
-            ],
-            "statement": "Wegener's critics objected mainly to his lack of formal training in geology.",
-            "answer": "FALSE"
-          },
-          {
-            "number": 2,
-            "skill": "detail",
-            "evidence": [],
-            "statement": "Hess's paper on the creation of new crust was rejected by several journals before it was published.",
-            "answer": "NOT_GIVEN"
-          },
-          {
-            "number": 3,
             "skill": "inference",
             "evidence": [
               {
@@ -190,7 +171,14 @@
             "answer": "TRUE"
           },
           {
-            "number": 4,
+            "number": 2,
+            "skill": "detail",
+            "evidence": [],
+            "statement": "Hess's paper on the creation of new crust was rejected by several journals before it was published.",
+            "answer": "NOT_GIVEN"
+          },
+          {
+            "number": 3,
             "skill": "detail",
             "evidence": [
               {
@@ -199,6 +187,18 @@
               }
             ],
             "statement": "Jeffreys's argument about the strength of the Earth's crust was later shown to be mistaken.",
+            "answer": "FALSE"
+          },
+          {
+            "number": 4,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "C",
+                "quote": "their objections were chiefly substantive"
+              }
+            ],
+            "statement": "Wegener's critics objected mainly to his lack of formal training in geology.",
             "answer": "FALSE"
           },
           {
@@ -280,20 +280,6 @@
         "items": [
           {
             "number": 10,
-            "skill": "detail",
-            "evidence": [
-              {
-                "paragraph": "B",
-                "quote": "was swiftly shown to be physically inadequate"
-              }
-            ],
-            "sentence": "Wegener's suggestion about the forces moving continents was swiftly shown to be physically {{10}}.",
-            "acceptedAnswers": [
-              "inadequate"
-            ]
-          },
-          {
-            "number": 11,
             "skill": "paraphrase",
             "evidence": [
               {
@@ -301,9 +287,23 @@
                 "quote": "positing land bridges that had subsequently sunk beneath the waves"
               }
             ],
-            "sentence": "Orthodox geologists explained the spread of fossils by suggesting that {{11}} bridges had later sunk beneath the sea.",
+            "sentence": "Orthodox geologists explained the spread of fossils by suggesting that {{10}} bridges had later sunk beneath the sea.",
             "acceptedAnswers": [
               "land"
+            ]
+          },
+          {
+            "number": 11,
+            "skill": "detail",
+            "evidence": [
+              {
+                "paragraph": "B",
+                "quote": "was swiftly shown to be physically inadequate"
+              }
+            ],
+            "sentence": "Wegener's proposal about what drives the continents was soon found to be physically {{11}}.",
+            "acceptedAnswers": [
+              "inadequate"
             ]
           },
           {

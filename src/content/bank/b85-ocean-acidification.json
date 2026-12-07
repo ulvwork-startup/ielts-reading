@@ -306,7 +306,7 @@
         "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
         "type": "note_completion",
         "title": "Marine organisms and the limits of experiments",
-        "text": "Findings from laboratory experiments\n- Larval oysters and other molluscs grow more slowly and form thinner {{5}}\n- Some photosynthesising organisms may {{6}} from extra dissolved carbon\n- Some calcifiers divert {{7}} from other functions in order to keep growing\n\nLimitations of experiments\n- Most involve abrupt changes lasting weeks, whereas real change is happening over {{8}}",
+        "text": "Findings from laboratory experiments\n- Young oysters and related shellfish develop at a slower rate and have thinner {{5}}\n- Some photosynthesising organisms may {{6}} from extra dissolved carbon\n- Some calcifiers divert {{7}} from other functions in order to keep growing\n\nLimitations of experiments\n- Most involve abrupt changes lasting weeks, whereas real change is happening over {{8}}",
         "wordLimit": {
           "maxWords": 1,
           "allowNumber": false
@@ -383,10 +383,11 @@
                 "quote": "the average pH of surface seawater has fallen by about 0.1 units"
               }
             ],
-            "question": "By approximately how many units has the average pH of surface seawater fallen since the Industrial Revolution?",
+            "question": "Roughly how much has the pH of the ocean's upper layer dropped since industrialisation began?",
             "acceptedAnswers": [
               "0.1 units",
-              "0.1"
+              "0.1",
+              "about 0.1 units"
             ]
           },
           {
@@ -398,7 +399,7 @@
                 "quote": "The oceans have taken up something like a quarter of the carbon dioxide released by human activity"
               }
             ],
-            "question": "What proportion of the carbon dioxide released by human activity have the oceans absorbed?",
+            "question": "What share of humanity's carbon emissions have the seas absorbed?",
             "acceptedAnswers": [
               "a quarter",
               "quarter"

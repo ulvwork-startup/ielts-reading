@@ -79,15 +79,15 @@
       {
         "number": 9,
         "type": "short_answer",
-        "verifierAnswer": "mitigation deterrence",
-        "verifierReason": "Paragraph E refers to the deferral of difficult decisions due to expectations of later removals as 'a phenomenon sometimes called mitigation deterrence'.",
+        "verifierAnswer": "agriculture",
+        "verifierReason": "Paragraph D identifies 'aviation, cement production and agriculture' as sectors that will be extraordinarily hard to decarbonise fully.",
         "agrees": true
       },
       {
         "number": 10,
         "type": "short_answer",
-        "verifierAnswer": "agriculture",
-        "verifierReason": "Paragraph D identifies 'aviation, cement production and agriculture' as sectors that will be extraordinarily hard to decarbonise fully.",
+        "verifierAnswer": "mitigation deterrence",
+        "verifierReason": "Paragraph E refers to the deferral of difficult decisions due to expectations of later removals as 'a phenomenon sometimes called mitigation deterrence'.",
         "agrees": true
       },
       {
@@ -280,20 +280,6 @@
             "skill": "scanning",
             "evidence": [
               {
-                "paragraph": "E",
-                "quote": "a phenomenon sometimes called mitigation deterrence"
-              }
-            ],
-            "question": "What term is used for the possibility that promised future removals may reduce the urgency of cutting emissions now?",
-            "acceptedAnswers": [
-              "mitigation deterrence"
-            ]
-          },
-          {
-            "number": 10,
-            "skill": "scanning",
-            "evidence": [
-              {
                 "paragraph": "D",
                 "quote": "notably aviation, cement production and agriculture"
               }
@@ -301,6 +287,20 @@
             "question": "Besides aviation and cement production, which sector is named as especially hard to decarbonise?",
             "acceptedAnswers": [
               "agriculture"
+            ]
+          },
+          {
+            "number": 10,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "a phenomenon sometimes called mitigation deterrence"
+              }
+            ],
+            "question": "What term is used for the possibility that promised future removals may reduce the urgency of cutting emissions now?",
+            "acceptedAnswers": [
+              "mitigation deterrence"
             ]
           },
           {

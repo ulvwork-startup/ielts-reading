@@ -120,7 +120,7 @@ export const nightTrains: Passage = {
       wordLimit: { maxWords: 2, allowNumber: false },
       columns: ["Difficulty", "Details"],
       rows: [
-        ["Capacity", "Beds take up much more {{9}} than seats"],
+        ["Capacity", "Sleeping berths need considerably more {{9}} than ordinary seating"],
         ["Staffing", "Employees have to work through the {{10}}"],
         ["Track access", "A separate {{11}} must be paid to each national network"],
       ],

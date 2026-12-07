@@ -220,7 +220,30 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
+## Aşama 11: Kendi materyalini yükleme ⬜ (Aşama 10 onaylandıktan sonra başlar)
+**Neden (2026-12-07):** Öğrenciler kitaplardan ve deneme setlerinden de çalışıyor; öğretmenlerin elinde kendi ders materyali var. Bu metinler uygulamaya girdiğinde kanıtlı geri bildirim, hata günlüğü, kelimeye dokunma ve sınıf okuması gibi araçların hepsi onlarla da çalışır.
+**Özellik:** 30
+
+- **Yükleme:** fotoğraf (telefon kamerası), resim veya PDF. Görüntüyü okuyabilen bir model (`OPENROUTER_MODEL_*` env değişkeninden, sabit kodlanmadan) metni ve varsa paragraf harflerini çıkarır.
+- **Kontrol ekranı:** çıkan metin orijinalin yanında gösterilir; kullanıcı düzeltir ve onaylar. Onaylanmadan pasaj kullanılmaz.
+- **Sorular, iki yol:**
+  1. Kitaptaki sorular ve cevap anahtarı da yüklenir (fotoğraftan okunur ya da elle yazılır, sonra kontrol edilir).
+  2. Yalnızca metin yüklenir; sorular mevcut üretim hattıyla üretilir ve kör cevap anahtarı doğrulamasından geçer.
+- **Profil:** kelime profili ve tahmini seviye hesaplanır ("tahmini" etiketiyle).
+- **Çalışma:** yüklenen pasaj normal pasaj gibi çözülür: kanıtlı geri bildirim, hata günlüğü, kelimeye dokunma, AI öğretmen. Cevaplar yine teslimden önce tarayıcıya gitmez.
+- **Öğretmen:** yüklediği pasajı sınıf okuması olarak atayabilir (canlı izleme ve analizle birlikte).
+- **Gizlilik ve telif:** yüklenen metin yalnızca yükleyene (ve öğretmenin atadığı sınıflara) açık; ortak bankaya hiç girmez. Seviye yolunu ve IRT kalibrasyonunu beslemez.
+- **Maliyet:** model çağrıları OpenRouter kredisi harcar; günlük yükleme limiti olur, her çağrının maliyeti kaydedilir.
+
+**Bitti sayılır:** Bir öğrenci telefonla bir pasajın fotoğrafını çekip yüklüyor, metni düzeltip onaylıyor, sorularını (kendi ya da üretilmiş) çözüp kanıtlı geri bildirim alıyor; bir öğretmen yüklediği pasajı sınıfına atıyor; başka bir kullanıcı bu pasajı göremiyor; testler geçiyor.
+**Karar (2026-12-07):** İki soru yolu da ilk sürümde var; hangisini kullanacağını yükleyen seçer.
+**Açık:** Hangi görüntü modeli (örnek fotoğraflarla denenecek)? Günlük limit kaç?
+
+---
+
 ## Sonra (yayından önce veya sonra)
+- Kelime ve gramer modülleri (uygulamayı Reading'in ötesine genişletme; gramer, okuma için cümle çözme, gönderim ve bağlaçlarla başlar)
+- Sınıf ortamı: teslim tarihli ödev, haftalık sınıf sayfası, isimsiz sınıf istatistikleri (öğrenciler birbirinin puanını görmez)
 - General Training yolu (18)
 - Gerçek cihaz kilidi için yerel uygulama (Android lock task, iOS Assessment Mode; Apple izni gerekiyor)
 - Yayın: Turso + Vercel (uygulama tamamlanınca; giriş sistemi Aşama 10'da geliyor)

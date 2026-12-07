@@ -250,7 +250,7 @@
         "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
         "type": "summary_completion",
         "title": "Staying safe near a volcano",
-        "text": "Scientists record small {{8}} beneath a volcano and measure the gases that it releases. They also check whether the ground is {{9}}. To prepare people for danger, local governments produce {{10}} of the danger zones and plan ways for people to leave quickly.",
+        "text": "Scientists record small {{8}} beneath a volcano and measure the gases that it releases. Another sign they look for is {{9}} ground. To prepare people for danger, local governments produce {{10}} of the danger zones and plan ways for people to leave quickly.",
         "wordLimit": {
           "maxWords": 2,
           "allowNumber": false

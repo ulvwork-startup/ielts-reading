@@ -79,29 +79,29 @@
       {
         "number": 9,
         "type": "short_answer",
-        "verifierAnswer": "soft storey",
-        "verifierReason": "Paragraph E identifies this weakness as 'known as a soft storey'.",
-        "agrees": true
-      },
-      {
-        "number": 10,
-        "type": "short_answer",
         "verifierAnswer": "heat",
         "verifierReason": "Paragraph D states that dampers operate by 'turning the energy of motion into heat'.",
         "agrees": true
       },
       {
-        "number": 11,
+        "number": 10,
         "type": "short_answer",
         "verifierAnswer": "tuned mass damper",
         "verifierReason": "Paragraph D defines a 'tuned mass damper' as 'a very heavy weight suspended near the top that swings in the opposite direction'.",
         "agrees": true
       },
       {
-        "number": 12,
+        "number": 11,
         "type": "short_answer",
         "verifierAnswer": "diagonal braces",
         "verifierReason": "Paragraph D states that adding 'diagonal braces' stops the walls from distorting into a parallelogram shape.",
+        "agrees": true
+      },
+      {
+        "number": 12,
+        "type": "short_answer",
+        "verifierAnswer": "soft storey",
+        "verifierReason": "Paragraph E identifies this weakness as 'known as a soft storey'.",
         "agrees": true
       }
     ],
@@ -149,7 +149,7 @@
         "title": "A base isolation system",
         "description": "A cross-section showing a building supported on flexible bearings above a concrete foundation and surrounded by a gap.",
         "labels": [
-          "Lead {{1}} running through the centre of each bearing",
+          "Lead {{1}} at the middle of the bearing",
           "Alternating layers of {{2}} and steel plates",
           "Concrete foundation {{3}} anchored in the ground",
           "Seismic {{4}} surrounding the building"
@@ -257,7 +257,7 @@
                 "quote": "the steel holds the structure together even after the concrete has begun to crack"
               }
             ],
-            "statement": "Steel bars can keep a concrete structure together even when the concrete is cracking.",
+            "statement": "Reinforcement prevents a building from falling apart once cracks appear in its concrete.",
             "answer": "TRUE"
           }
         ]
@@ -272,20 +272,6 @@
         "items": [
           {
             "number": 9,
-            "skill": "scanning",
-            "evidence": [
-              {
-                "paragraph": "E",
-                "quote": "This weakness, known as a soft storey, means that the lowest level is much less rigid than the floors above"
-              }
-            ],
-            "question": "What name is given to the weakness of a building whose lowest level is much less rigid than the floors above?",
-            "acceptedAnswers": [
-              "soft storey"
-            ]
-          },
-          {
-            "number": 10,
             "skill": "detail",
             "evidence": [
               {
@@ -299,7 +285,7 @@
             ]
           },
           {
-            "number": 11,
+            "number": 10,
             "skill": "detail",
             "evidence": [
               {
@@ -307,13 +293,13 @@
                 "quote": "a tuned mass damper, a very heavy weight suspended near the top"
               }
             ],
-            "question": "What is the name of the heavy weight suspended near the top of a tall building that swings against its sway?",
+            "question": "What device, a massive weight hung high up in a tower, moves in the opposite direction to the building's sway?",
             "acceptedAnswers": [
               "tuned mass damper"
             ]
           },
           {
-            "number": 12,
+            "number": 11,
             "skill": "paraphrase",
             "evidence": [
               {
@@ -321,9 +307,23 @@
                 "quote": "adding diagonal braces, which stop the walls from distorting into a parallelogram shape"
               }
             ],
-            "question": "What can be added to a frame to stop the walls from distorting into a parallelogram shape?",
+            "question": "What can be fitted to a frame so that its walls keep their rectangular shape?",
             "acceptedAnswers": [
               "diagonal braces"
+            ]
+          },
+          {
+            "number": 12,
+            "skill": "scanning",
+            "evidence": [
+              {
+                "paragraph": "E",
+                "quote": "This weakness, known as a soft storey, means that the lowest level is much less rigid than the floors above"
+              }
+            ],
+            "question": "What term describes a building whose ground floor is far weaker than the levels over it?",
+            "acceptedAnswers": [
+              "soft storey"
             ]
           }
         ]
