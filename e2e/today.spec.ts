@@ -74,7 +74,7 @@ test("home button starts one coached session with a diagnosed focus and its reas
   await expect(stage(page)).toHaveAttribute("data-stage", "practice");
 });
 
-test("targeted practice: explain a wrong answer before the tutor opens; a reload resumes; sets adapt", async ({ page }) => {
+test("targeted practice: explaining a wrong answer is optional; a reload resumes; sets adapt", async ({ page }) => {
   await page.goto("/today");
   const practice = page.getByTestId("practice");
   await expect(practice).toHaveAttribute("data-round", "1");
@@ -87,8 +87,8 @@ test("targeted practice: explain a wrong answer before the tutor opens; a reload
   await answerWrong(page, group, first);
   await page.getByRole("button", { name: `Check ${first.number}`, exact: true }).click();
   await expect(page.getByTestId(`feedback-${first.number}`)).toContainText(/Incorrect|marks/);
-  // Self-explanation first: no tutor for this item yet.
-  await expect(page.getByTestId(`tutor-${first.number}`)).toHaveCount(0);
+  // The explanation is optional: the tutor is there at once, and the explanation can still be saved.
+  await expect(page.getByTestId(`tutor-${first.number}`)).toBeVisible();
   await page.getByRole("textbox", { name: `Explain question ${first.number}` }).fill("The text said something different from my answer.");
   await page.getByRole("button", { name: "Save my explanation" }).click();
   await expect(page.getByTestId(`tutor-${first.number}`)).toBeVisible();

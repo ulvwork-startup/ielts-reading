@@ -275,7 +275,6 @@ function Practice({ view, onNext }: { view: SessionView; onNext: (v: SessionView
   const [confidence, setConfidence] = useState<Record<number, Confidence>>({});
   const [justifications, setJustifications] = useState<Record<number, string>>({});
   const [results, setResults] = useState<Map<number, CoachChecked>>(() => new Map(p.results.map((r) => [r.number, r])));
-  const [explained, setExplained] = useState<Set<number>>(() => new Set(p.explained));
   const [activeEvidence, setActiveEvidence] = useState<number | null>(null);
   const [errors, setErrors] = useState<Record<number, string>>({});
   const [next, setNext] = useState<SessionView | null>(null);
@@ -304,7 +303,6 @@ function Practice({ view, onNext }: { view: SessionView; onNext: (v: SessionView
   const max = items.reduce((s, i) => s + i.maxMarks, 0);
   const acc = max ? score / max : 0;
   const evidence = activeEvidence !== null ? results.get(activeEvidence) : undefined;
-  const wrongUnexplained = items.filter((i) => !i.correct && !explained.has(i.number)).length;
 
   return (
     <div className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
@@ -322,17 +320,14 @@ function Practice({ view, onNext }: { view: SessionView; onNext: (v: SessionView
       <div className="space-y-4" data-slug={passage.slug} data-testid="practice" data-round={p.round} data-band={p.band}>
         <p className="rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
           Only {view.target?.label}. Answer one question at a time and press <strong className="text-ink">Check</strong>. After a wrong
-          answer, explain it yourself first; then the tutor can help. Aim for {Math.round(DOWN_AT * 100)}–{Math.round(UP_AT * 100)}%: the next set
+          answer, you can explain it in your own words (it helps it stick) or ask the tutor. Aim for {Math.round(DOWN_AT * 100)}–{Math.round(UP_AT * 100)}%: the next set
           gets harder if this is too easy, easier if it is too hard.
         </p>
         <QuestionGroupPractice
           group={group}
           tutorSlug={passage.slug}
-          tutorFor={(n) => {
-            const r = results.get(n);
-            return !!r && (r.correct || explained.has(n));
-          }}
-          onReflected={(n) => setExplained((s) => new Set(s).add(n))}
+          tutorFor={(n) => results.has(n)}
+          onReflected={() => undefined}
           paragraphLabels={passage.paragraphs.map((x) => x.label)}
           responses={responses}
           confidence={confidence}
@@ -378,8 +373,7 @@ function Practice({ view, onNext }: { view: SessionView; onNext: (v: SessionView
                 "Next: a timed full passage, to see whether this carries over to exam conditions."
               )}
             </p>
-            {wrongUnexplained > 0 && <p className="mt-1 text-sm text-muted">Explain your wrong answers above before you go on.</p>}
-            <button type="button" onClick={() => onNext(next)} disabled={wrongUnexplained > 0} className={`mt-3 ${primary}`}>
+            <button type="button" onClick={() => onNext(next)} className={`mt-3 ${primary}`}>
               Continue
             </button>
           </div>

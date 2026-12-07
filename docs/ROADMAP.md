@@ -155,7 +155,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 - **Oturum** (`coach_sessions` tablosu, sunucu tarafında, yenileme sonrası devam ediyor):
   1. Teşhis ve gerekçe.
   2. Öğrencinin son yanlışından çözülmüş örnek: eski cevabı, doğru cevap, pasajda vurgulu kanıt, strateji. Yanlış yoksa dersin çözülmüş örneği.
-  3. İki set hedefli pratik: seviye +0.5 bandından başlıyor; %85 üstünde zorlaşıyor, %70 altında kolaylaşıyor. Yanlıştan sonra kendi açıklaman kaydedilmeden öğretmen açılmıyor ve sonraki sete geçilemiyor.
+  3. İki set hedefli pratik: seviye +0.5 bandından başlıyor; %85 üstünde zorlaşıyor, %70 altında kolaylaşıyor. Yanlıştan sonra kendi açıklamanı yazma kutusu çıkıyor; 2026-12-07 kullanıcı kararıyla isteğe bağlı: açıklama yazmadan da öğretmen açılıyor ve sonraki sete geçilebiliyor.
   4. Hedef tipi içeren, seviyede, 20 dakikalık süreli pasaj. Öğretmen teslimden sonra açılıyor, süre dolunca otomatik teslim.
   5. Tekrar: okunan pasajlardan günü gelen kelimeler ve en fazla 3 günü gelen hata.
   6. Özet: hedef tipte önce/sonra değerleri ve beceri haritası ustalığı (yalnızca kayıtlı cevaplardan), sonraki oturumun hedefi.
