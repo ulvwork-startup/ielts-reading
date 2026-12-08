@@ -83,7 +83,13 @@ export async function generateQuestionsAction(id: unknown): Promise<ActionResult
     if (!u || u.questionsMode !== "generated") throw new UploadError("Upload not found");
     if (u.status !== "questions") throw new UploadError("Confirm the text first.");
     await assertUploadAllowance(db, userId);
-    const models = uploadModels();
+    let models: ReturnType<typeof uploadModels>;
+    try {
+      models = uploadModels();
+    } catch (err) {
+      console.error("[upload]", err instanceof Error ? err.message : err);
+      throw new UploadError("Writing questions is not set up on this server yet (no content model).");
+    }
     try {
       const result = await generateUploadQuestions(u.title || "My passage", labelParagraphs(u.paragraphs), { models });
       await logModelCall(db, {

@@ -44,7 +44,13 @@ export async function POST(req: Request) {
   }
 
   const base64 = bytes.toString("base64");
-  const models = uploadModels();
+  let models: ReturnType<typeof uploadModels>;
+  try {
+    models = uploadModels();
+  } catch (err) {
+    console.error("[upload]", err instanceof Error ? err.message : err);
+    return Response.json({ error: "Reading photos is not set up on this server yet (no vision model). Nothing was uploaded." }, { status: 503 });
+  }
   let read: Awaited<ReturnType<typeof readUpload>> | null = null;
   let failure: string | null = null;
   try {
