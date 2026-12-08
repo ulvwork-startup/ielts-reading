@@ -5,6 +5,7 @@ import { TYPE_TIPS } from "../lib/practice/errors";
 import { gradePassage } from "../lib/practice/grading";
 import { toPublicPassage, type PublicPassage } from "../lib/practice/public";
 import type { Confidence, ItemResponse } from "../lib/practice/types";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { getPassageBySlug } from "./content";
 import type { GradedItem } from "./practice";
@@ -25,7 +26,7 @@ async function candidates(db: Db, userId: string): Promise<MockCandidate[]> {
     .select({
       id: passages.id,
       slug: passages.slug,
-      band: passages.difficulty,
+      band: bankBand,
       topic: passages.topic,
       words: passages.wordCount,
       marks: sql<number>`sum(${questions.marks})`,
@@ -34,7 +35,7 @@ async function candidates(db: Db, userId: string): Promise<MockCandidate[]> {
     .from(passages)
     .innerJoin(questionGroups, eq(questionGroups.passageId, passages.id))
     .innerJoin(questions, eq(questions.groupId, questionGroups.id))
-    .where(and(eq(passages.status, "approved"), eq(passages.track, "academic")))
+    .where(and(inBank, eq(passages.track, "academic")))
     .groupBy(passages.id);
   const done = new Set(
     (

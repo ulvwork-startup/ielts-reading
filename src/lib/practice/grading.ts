@@ -117,7 +117,7 @@ export function describeCorrectAnswer(group: QuestionGroup, item: QuestionItem):
 }
 
 /** The full answer key as responses (first accepted answer each). Used by tests. */
-export function answerKey(passage: Passage): Responses {
+export function answerKey(passage: Pick<Passage, "questionGroups">): Responses {
   const key: Responses = {};
   for (const group of passage.questionGroups)
     for (const item of group.items) key[item.number] = "acceptedAnswers" in item ? item.acceptedAnswers[0] : item.answer;
@@ -129,7 +129,7 @@ export function isAnswered(response: ItemResponse | undefined): boolean {
 }
 
 /** Grades every item of a passage. */
-export function gradePassage(passage: Passage, responses: Responses) {
+export function gradePassage(passage: Pick<Passage, "questionGroups">, responses: Responses) {
   const results: (ItemResult & { group: QuestionGroup; item: QuestionItem })[] = [];
   for (const group of passage.questionGroups) {
     for (const item of group.items) {

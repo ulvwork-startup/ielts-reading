@@ -6,9 +6,9 @@ import { describeCorrectAnswer, gradePassage } from "../lib/practice/grading";
 import { skillKeys, updateMastery } from "../lib/practice/mastery";
 import type { Confidence, ItemResult, Responses } from "../lib/practice/types";
 import type { Db } from "./client";
-import { getPassageBySlug } from "./content";
 import { refreshLevel, type LevelChange } from "./progress";
 import { answers, attempts, errorLogs, passages, questionGroups, questions, skillScores, users } from "./schema";
+import { getReadablePassage, type ReadablePassage } from "./uploads";
 
 export const LOCAL_USER_ID = "local";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -60,8 +60,11 @@ export type RecordOptions = {
 };
 
 export async function recordAttempt(db: Db, userId: string, sub: Submission, opts: RecordOptions = {}): Promise<AttemptResult> {
-  const passage = await getPassageBySlug(db, sub.slug);
+  // The single access rule: bank passages, or an uploaded passage of this user / their class (feature 30).
+  const passage = await getReadablePassage(db, sub.slug, userId);
   if (!passage) throw new Error(`Unknown passage: ${sub.slug}`);
+  // Uploaded passages have unknown difficulty and unverified questions: they never feed the skill map or the level path.
+  const uploaded = passage.status === "private";
 
   const idRows = await db
     .select({ id: questions.id, number: questions.number })
@@ -165,15 +168,17 @@ export async function recordAttempt(db: Db, userId: string, sub: Submission, opt
       });
     }
 
-    // Skill mastery: each item is one observation for its question type and its sub-skill.
-    const observations = graded.results.flatMap((r) =>
+    // Skill mastery: each item is one observation for its question type and its sub-skill (bank passages only).
+    const observations = (uploaded ? [] : graded.results).flatMap((r) =>
       skillKeys(r.type, r.item.skill).map((key) => ({ key, score: r.marksAwarded / r.maxMarks })),
     );
     const keys = [...new Set(observations.map((o) => o.key))];
-    const existing = await tx
-      .select()
-      .from(skillScores)
-      .where(and(eq(skillScores.userId, userId), inArray(skillScores.skill, keys)));
+    const existing = keys.length
+      ? await tx
+          .select()
+          .from(skillScores)
+          .where(and(eq(skillScores.userId, userId), inArray(skillScores.skill, keys)))
+      : [];
     const state = new Map(existing.map((s) => [s.skill, { mastery: s.mastery, count: s.attemptsCount }]));
     for (const o of observations) {
       const s = state.get(o.key) ?? { mastery: 0, count: 0 };
@@ -283,10 +288,10 @@ export async function listMistakes(db: Db, userId: string, limit = 100): Promise
     .orderBy(desc(errorLogs.createdAt), desc(errorLogs.id))
     .limit(limit);
 
-  const passageCache = new Map<string, Awaited<ReturnType<typeof getPassageBySlug>>>();
+  const passageCache = new Map<string, ReadablePassage | null>();
   const entries: MistakeEntry[] = [];
   for (const row of rows) {
-    if (!passageCache.has(row.slug)) passageCache.set(row.slug, await getPassageBySlug(db, row.slug));
+    if (!passageCache.has(row.slug)) passageCache.set(row.slug, await getReadablePassage(db, row.slug, userId));
     const passage = passageCache.get(row.slug);
     if (!passage) continue;
     for (const group of passage.questionGroups) {
@@ -326,7 +331,7 @@ export async function mistakeCounts(db: Db, userId: string, now = new Date()): P
       .innerJoin(questions, eq(errorLogs.questionId, questions.id))
       .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
       .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-      .where(and(eq(errorLogs.userId, userId), isNotNull(errorLogs.nextReviewAt), lte(errorLogs.nextReviewAt, now), eq(passages.status, "approved"))),
+      .where(and(eq(errorLogs.userId, userId), isNotNull(errorLogs.nextReviewAt), lte(errorLogs.nextReviewAt, now), inArray(passages.status, ["approved", "private"]))),
     db.select({ n: count() }).from(errorLogs).where(eq(errorLogs.userId, userId)),
   ]);
   return { due: due?.n ?? 0, total: total?.n ?? 0 };

@@ -16,6 +16,7 @@ export const MORE = [
   { href: "/practice/speed", label: "Speed" },
   { href: "/mock", label: "Mock test" },
   { href: "/library", label: "Library" },
+  { href: "/upload", label: "My material" },
 ];
 
 type Role = "student" | "teacher";

@@ -2,8 +2,8 @@ import type { Passage, QuestionGroup, QuestionItem, QuestionType } from "./schem
 
 /**
  * Official IELTS Academic Reading format rules and our item-quality rules (docs/IELTS-SPEC.md).
- * Pure functions. `validatePassage` runs every rule here, so the bank, seed data, generated
- * and uploaded passages all meet them.
+ * Pure functions. `validatePassage` runs every rule here, so the bank, the seed data and every
+ * generated passage meet them. Uploaded passages (feature 30) are exempt on purpose.
  */
 
 /** Types whose items follow the order of the information in the text (ielts.org; T/F/NG and Y/N/NG by convention). */

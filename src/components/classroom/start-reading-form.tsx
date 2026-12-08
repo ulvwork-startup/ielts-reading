@@ -7,7 +7,8 @@ import { QUESTION_TYPE_LABELS, type QuestionType } from "@/lib/content/schema";
 export type PassageChoice = {
   slug: string;
   title: string;
-  band: number;
+  /** Null for the teacher's own uploaded passage (feature 30): its band is unknown. */
+  band: number | null;
   topic: string;
   words: number;
   questions: number;
@@ -32,12 +33,18 @@ export function StartReadingForm({
   passages: PassageChoice[];
   defaultMinutes: number;
 }) {
-  const bands = useMemo(() => [...new Set(passages.map((p) => p.band))].sort((a, b) => a - b), [passages]);
+  const bands = useMemo(() => [...new Set(passages.flatMap((p) => (p.band === null ? [] : [p.band])))].sort((a, b) => a - b), [passages]);
+  const hasOwn = passages.some((p) => p.band === null);
+  const bandLabel = (b: number | null) => (b === null ? "Own material" : `Band ${b.toFixed(1)}`);
   const types = useMemo(() => [...new Set(passages.flatMap((p) => p.types))], [passages]);
   const [band, setBand] = useState<string>("all");
   const [type, setType] = useState<string>("all");
   const [slug, setSlug] = useState<string | null>(null);
-  const shown = passages.filter((p) => (band === "all" || p.band === Number(band)) && (type === "all" || p.types.includes(type as QuestionType)));
+  const shown = passages.filter(
+    (p) =>
+      (band === "all" || (band === "own" ? p.band === null : p.band === Number(band))) &&
+      (type === "all" || p.types.includes(type as QuestionType)),
+  );
   const chosen = passages.find((p) => p.slug === slug) ?? null;
 
   return (
@@ -56,6 +63,7 @@ export function StartReadingForm({
           Band
           <select value={band} onChange={(e) => setBand(e.target.value)} className="mt-1 block rounded-lg border border-line bg-surface px-3 py-2 text-ink">
             <option value="all">All bands</option>
+            {hasOwn && <option value="own">My uploads</option>}
             {bands.map((b) => (
               <option key={b} value={b}>
                 Band {b.toFixed(1)}
@@ -86,7 +94,7 @@ export function StartReadingForm({
               <input type="radio" name="slug" value={p.slug} required checked={slug === p.slug} onChange={() => setSlug(p.slug)} className="sr-only" />
               <span className="flex items-baseline justify-between gap-2">
                 <span className="font-semibold text-ink">{p.title}</span>
-                <span className="shrink-0 text-sm font-medium text-ink">Band {p.band.toFixed(1)}</span>
+                <span className="shrink-0 text-sm font-medium text-ink">{bandLabel(p.band)}</span>
               </span>
               <span className="mt-1 block text-xs text-muted">
                 {p.topic} · {p.words} words · {p.questions} questions
@@ -113,7 +121,7 @@ export function StartReadingForm({
         <p className="flex-1 pb-2 text-sm text-muted" data-testid="chosen-passage">
           {chosen ? (
             <>
-              Selected: <strong className="text-ink">{chosen.title}</strong> (Band {chosen.band.toFixed(1)})
+              Selected: <strong className="text-ink">{chosen.title}</strong> ({bandLabel(chosen.band)})
             </>
           ) : (
             "Choose a passage above."

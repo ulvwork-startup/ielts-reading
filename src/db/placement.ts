@@ -5,6 +5,7 @@ import { placementOutcome, selectNextGroup, shouldStop, type CandidateGroup, typ
 import { ABILITY_PRIOR, calibrate, estimateAbility, priorDifficulty, type Observation, type Response } from "../lib/placement/irt";
 import { startingLevel } from "../lib/progress/levels";
 import type { Confidence, Responses } from "../lib/practice/types";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { groupMaterial, type GroupMaterial } from "./lessons";
 import { recordAttempt } from "./practice";
@@ -34,7 +35,7 @@ export async function bankItems(db: Db): Promise<BankItem[]> {
       slug: passages.slug,
       groupIndex: questionGroups.position,
       type: questionGroups.type,
-      band: passages.difficulty,
+      band: bankBand,
       number: questions.number,
       skill: questions.skill,
       marks: questions.marks,
@@ -43,7 +44,7 @@ export async function bankItems(db: Db): Promise<BankItem[]> {
     .from(questions)
     .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(and(eq(passages.status, "approved"), eq(passages.track, "academic")));
+    .where(and(inBank, eq(passages.track, "academic")));
   return rows.map(({ difficulty, ...r }) => {
     const prior = priorDifficulty(r.band, r.type, r.skill);
     return { ...r, prior, b: difficulty ?? prior, calibrated: difficulty !== null };
@@ -263,7 +264,11 @@ export async function calibrateBank(db: Db, opts: { minResponses?: number } = {}
     .select({ person: attempts.userId, item: answers.questionId, awarded: answers.marksAwarded, marks: questions.marks })
     .from(answers)
     .innerJoin(attempts, eq(answers.attemptId, attempts.id))
-    .innerJoin(questions, eq(answers.questionId, questions.id));
+    .innerJoin(questions, eq(answers.questionId, questions.id))
+    .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
+    .innerJoin(passages, eq(questionGroups.passageId, passages.id))
+    // Shared bank only: answers on uploaded passages (feature 30) never calibrate difficulties or abilities.
+    .where(inBank);
   const responses: Response[] = rows.map((r) => ({ person: r.person, item: String(r.item), marks: r.marks, awarded: r.awarded }));
   const result = calibrate(responses, priors, { minResponses: opts.minResponses });
   for (const [id, { b }] of result.items) await db.update(questions).set({ difficulty: b }).where(eq(questions.id, Number(id)));

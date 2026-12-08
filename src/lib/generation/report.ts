@@ -3,7 +3,7 @@ import type { GenerationRecord } from "./types";
 
 type BankRow = {
   status: "approved" | "needs_review" | "rejected";
-  source: "original" | "ai_generated";
+  source: "original" | "ai_generated" | "uploaded";
   difficulty: number;
   questionTypes: QuestionType[];
   generation: GenerationRecord | null;

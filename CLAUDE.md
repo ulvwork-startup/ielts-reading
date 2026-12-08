@@ -13,7 +13,7 @@
 ## Where things are written
 - Approved features (1–30, numbered, with research basis): `docs/FEATURES.md`.
 - Roadmap: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
-- Module notes: each `src/lib/<module>/CLAUDE.md` (auth, classroom, coach, content, generation, lessons, mock, placement, plan, practice, progress, speed, tutor, vocab). They also cover that module's `src/db/` file and `src/app/` routes: read the module's note before changing any of them.
+- Module notes: each `src/lib/<module>/CLAUDE.md` (auth, classroom, coach, content, generation, lessons, mock, placement, plan, practice, progress, speed, tutor, upload, vocab). They also cover that module's `src/db/` file and `src/app/` routes: read the module's note before changing any of them.
 - Official IELTS Reading format rules, item-difficulty research and the bank audit: `docs/IELTS-SPEC.md` (read before changing generation prompts, validators or the mock).
 - Principles check for low-utility methods: `docs/PRINCIPLES.md` (re-read before adding a study activity). Demo flow: `docs/DEMO.md`.
 - Redesign brief (direction, reading typography, order, what must not break): `docs/DESIGN.md`. Read it before changing any UI.
@@ -30,6 +30,7 @@
 - Check seed + bank against the content contract and official IELTS rules: `npm run content:audit` (`-- -v` lists each problem).
 - After editing question wording/numbering in the seed or bank: `npm run content:sync` (dry run) then `-- --write` updates an existing DB in place and keeps learners' history; never `db:seed` over a DB with history (the cascade deletes its attempts).
 - After generating or reviewing: `npm run content:export` writes the bank to `src/content/bank/*.json` (commit it; `db:seed` restores it, `db:seed -- --no-bank` skips it). `npm run content:reprofile` recomputes vocabulary profiles.
+- Own material (feature 30): `OPENROUTER_MODEL_VISION` (reads photos/PDFs; tried `anthropic/claude-sonnet-5.5`), `UPLOAD_DAILY_LIMIT` (default 10), `UPLOAD_MOCK=1` (free stand-in models, set for e2e). Details: `src/lib/upload/CLAUDE.md`.
 - Rebuild word lists from the official CSVs: `npx tsx scripts/build-wordlists.ts <folder>`
 - Lint / types: `npm run lint`, `npm run typecheck`
 - Unit tests: `npm test` (one file: `npx vitest run path/to/file.test.ts`)
@@ -43,6 +44,7 @@
 - Browser checks without touching `local.db`: copy a DB to `data/preview.db`, then either `web-dev-preview-db` (next dev on :3000; stop any other `next dev` first) or, when another `next dev` already runs here, `npm run build` + `web-build-preview-db` (`next start -p 3200`, `DATABASE_URL=file:data/preview.db`).
 
 ## Conventions (whole app)
+- Private uploaded passages (feature 30) are the one exception to the next rule: `insertUploadedPassage`, no validation. Any new query over `passages` filters with `inBank` (`src/db/bank.ts`); any learner page that can meet a private passage loads it with `getReadablePassage`.
 - Content goes in only through `upsertPassage()` (Zod contract + cross-checks, see `src/lib/content/CLAUDE.md`); never insert content rows directly. Only `approved` passages reach learners.
 - Answers live in `questions.answer`, separate from prompt `data`. Never send answers to the client before the learner submits: pages pass `toPublicPassage()` output only; grading happens in the server action (`src/app/passages/[slug]/actions.ts` → `recordAttempt`). Unit + e2e tests check for leaks. Drills that need a right answer rebuild it on the server from question id + seed.
 - Scoring lives only in `src/lib/practice/grading.ts`.

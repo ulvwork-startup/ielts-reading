@@ -14,6 +14,7 @@ import {
   wpmOf,
 } from "../lib/speed/speed";
 import type { Responses } from "../lib/practice/types";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { getPassageBySlug } from "./content";
 import { bumpSkill, itemFor } from "./items";
@@ -44,7 +45,7 @@ export type ReadingMaterial = {
 /** A passage at the learner's level that has enough recall questions for the comprehension check. */
 export async function readingMaterial(db: Db, userId: string, seed = Math.floor(Math.random() * 2 ** 31)): Promise<ReadingMaterial | null> {
   const level = await getLevel(db, userId);
-  const rows = await db.select({ slug: passages.slug, band: passages.difficulty }).from(passages).where(and(eq(passages.status, "approved"), eq(passages.track, "academic")));
+  const rows = await db.select({ slug: passages.slug, band: bankBand }).from(passages).where(and(inBank, eq(passages.track, "academic")));
   const rand = mulberry32(seed);
   const ordered = [...rows].sort(() => rand() - 0.5).sort((a, b) => Number(!near(a.band, level)) - Number(!near(b.band, level)));
   for (const r of ordered) {
@@ -136,11 +137,11 @@ export async function speedHistory(db: Db, userId: string): Promise<SpeedHistory
 
 async function itemRows(db: Db) {
   return db
-    .select({ questionId: questions.id, slug: passages.slug, band: passages.difficulty, type: questionGroups.type })
+    .select({ questionId: questions.id, slug: passages.slug, band: bankBand, type: questionGroups.type })
     .from(questions)
     .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(and(eq(passages.status, "approved"), eq(passages.track, "academic")));
+    .where(and(inBank, eq(passages.track, "academic")));
 }
 
 export type SkimPublic = { questionId: number; seed: number; title: string; paragraph: string; text: string; options: string[]; seconds: number };

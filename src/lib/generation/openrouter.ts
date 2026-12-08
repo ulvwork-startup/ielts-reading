@@ -4,7 +4,13 @@ import type { Usage } from "./types";
  * Minimal OpenRouter chat client (OpenAI-compatible API). Cost comes back in usage.cost (credits = USD)
  * on every response; no extra request parameter is needed (OpenRouter docs: usage accounting).
  */
-export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+/** Message parts for models that read images or PDFs (OpenRouter multimodal format). */
+export type ContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string } }
+  | { type: "file"; file: { filename: string; file_data: string } };
+
+export type ChatMessage = { role: "system" | "user" | "assistant"; content: string | ContentPart[] };
 
 export type ChatRequest = {
   model: string;

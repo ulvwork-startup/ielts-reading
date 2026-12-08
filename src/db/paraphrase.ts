@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { mulberry32 } from "../lib/lessons/progress";
 import { buildDrill, PARAPHRASE_TYPES, toPublicDrill, type PublicDrill } from "../lib/vocab/paraphrase";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { bumpSkill, itemFor } from "./items";
 import { getLevel } from "./progress";
@@ -20,11 +21,11 @@ export async function paraphraseRound(db: Db, userId: string, opts: { size?: num
   const seed = opts.seed ?? Math.floor(Math.random() * 2 ** 31);
   const level = await getLevel(db, userId);
   const rows = await db
-    .select({ questionId: questions.id, slug: passages.slug, band: passages.difficulty, type: questionGroups.type })
+    .select({ questionId: questions.id, slug: passages.slug, band: bankBand, type: questionGroups.type })
     .from(questions)
     .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(and(eq(passages.status, "approved"), eq(passages.track, "academic")));
+    .where(and(inBank, eq(passages.track, "academic")));
   const near = (band: number) => level === null || Math.abs(band - Math.min(level, 8.5)) <= 0.5;
   let pool = rows.filter((r) => PARAPHRASE_TYPES.includes(r.type) && near(r.band));
   if (pool.length < size * 2) pool = rows.filter((r) => PARAPHRASE_TYPES.includes(r.type));

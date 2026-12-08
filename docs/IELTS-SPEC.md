@@ -1,6 +1,6 @@
 # IELTS Academic Reading: format rules and difficulty (researched 2026-12-07)
 
-The rules the content pipeline, validators, mock test and upload feature (30) must follow. Section 1–3 are the official format (paraphrased from ielts.org, not copied). Section 4 is research on what makes items hard. Section 5 is an audit of our bank against both. Section 6 lists the gaps.
+The rules the content pipeline, validators, and mock test must follow (uploaded passages, feature 30, are exempt). Section 1–3 are the official format (paraphrased from ielts.org, not copied). Section 4 is research on what makes items hard. Section 5 is an audit of our bank against both. Section 6 lists the gaps.
 
 Official Cambridge/IELTS passages and questions are copyrighted: we follow the format, never the content.
 
@@ -77,7 +77,7 @@ Measured with a one-off script over `src/content/bank/*.json` (not in the repo; 
 
 ## 6. Rules in force (approved and built 2026-12-07)
 
-Code: `src/lib/content/standards.ts`, run by `validatePassage`, so every stored passage (seed, bank, generated, uploaded) must pass. `npm run content:audit` checks seed + bank without a database.
+Code: `src/lib/content/standards.ts`, run by `validatePassage`, so every stored passage of the shared bank (seed, bank, generated) must pass. **Uploaded passages (feature 30) are exempt**: they are the uploader's own responsibility, private, and never validated or changed. `npm run content:audit` checks seed + bank without a database.
 
 | Rule | Kind | Where |
 |---|---|---|

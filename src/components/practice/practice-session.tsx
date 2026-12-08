@@ -219,7 +219,9 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
           activeEvidence={evidenceFor ? { number: evidenceFor.number, evidence: evidenceFor.evidence } : null}
           meta={
             <>
-              <span className="font-medium text-accent-strong">Band {passage.difficulty.toFixed(1)}</span>
+              <span className="font-medium text-accent-strong">
+                {passage.difficulty === null ? "Own material" : `Band ${passage.difficulty.toFixed(1)}`}
+              </span>
               <span className="text-muted">
                 {passage.topic} · {passage.wordCount} words
               </span>
@@ -228,6 +230,22 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
         />
 
         <div className="space-y-5">
+          {passage.questionsOrigin && (
+            <p data-testid="questions-origin" className="border-l-4 border-warn px-3 py-1 text-sm text-ink">
+              {passage.questionsOrigin === "generated" ? (
+                <>
+                  <strong>Not verified.</strong> These questions were written by AI for your own text and were not checked
+                  by a second model or a person. An answer key can be wrong: if feedback looks wrong, trust the text.
+                </>
+              ) : (
+                <>
+                  <strong>Your own questions.</strong> The questions and answer key are the ones you entered; the app did
+                  not check them.
+                </>
+              )}{" "}
+              Results here do not change your level or skill map.
+            </p>
+          )}
           {result && <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />}
           {!result && (
             <p className="px-1 text-sm text-muted">

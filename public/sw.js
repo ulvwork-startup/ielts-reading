@@ -4,12 +4,14 @@
  * - Static build files (/_next/static/, /icons/) are cache-first: their names change with every build.
  * - Any other page that cannot load offline shows /offline.
  * Answers are never cached: grading always happens on the server (Server Actions are POST, not cached).
+ * Uploaded passages (/passages/own-*, feature 30) are private and are NEVER saved, so their text does not stay
+ * on a shared device. v2 also drops every page saved by v1.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const OFFLINE_URL = "/offline";
-const READABLE = /^\/(passages|library)\/[a-z0-9-]+$/;
+const READABLE = /^\/(passages|library)\/(?!own-)[a-z0-9-]+$/;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

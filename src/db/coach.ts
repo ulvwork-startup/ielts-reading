@@ -29,6 +29,7 @@ import { describeCorrectAnswer } from "../lib/practice/grading";
 import { toPublicGroup, toPublicPassage, type PublicPassage } from "../lib/practice/public";
 import type { Confidence, ItemResponse, Responses } from "../lib/practice/types";
 import { PASSAGE_TARGET_MS } from "../lib/practice/timing";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { getPassageBySlug } from "./content";
 import { getLessonProgress, groupMaterial, groupRefs, fullGroup, type GroupMaterial } from "./lessons";
@@ -101,7 +102,7 @@ const TEMPLATE_TYPES: QuestionType[] = ["summary_completion", "note_completion",
 
 export type HistoryRow = AnswerObs & { answerId: number; questionId: number; slug: string; number: number; band: number; attemptId: number };
 
-/** Every stored answer of the learner, oldest first, in the shape the coach uses. */
+/** Every stored answer of the learner on shared-bank passages, oldest first (uploaded passages never steer the coach). */
 export async function coachHistory(db: Db, userId: string): Promise<HistoryRow[]> {
   const rows = await db
     .select({
@@ -114,7 +115,7 @@ export async function coachHistory(db: Db, userId: string): Promise<HistoryRow[]
       number: questions.number,
       type: questionGroups.type,
       slug: passages.slug,
-      band: passages.difficulty,
+      band: bankBand,
       at: answers.createdAt,
     })
     .from(answers)
@@ -122,7 +123,7 @@ export async function coachHistory(db: Db, userId: string): Promise<HistoryRow[]
     .innerJoin(questions, eq(answers.questionId, questions.id))
     .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(eq(attempts.userId, userId))
+    .where(and(eq(attempts.userId, userId), inBank))
     .orderBy(answers.id);
   return rows.map((r) => ({
     answerId: r.answerId,

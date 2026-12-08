@@ -2,7 +2,7 @@ import type { Passage, QuestionGroup, QuestionItem } from "../content/schema";
 import { QUESTION_TYPE_LABELS } from "../content/schema";
 import { describeCorrectAnswer } from "../practice/grading";
 import { itemPrompt } from "../practice/display";
-import type { ChatFn, ChatMessage } from "../generation/openrouter";
+import type { ChatFn, ChatMessage, ContentPart } from "../generation/openrouter";
 
 /**
  * AI tutor (feature 20): Socratic hints that lead the learner to the evidence and explain WHY,
@@ -172,8 +172,9 @@ export function buildTutorMessages(c: TutorContext): ChatMessage[] {
  */
 export function createMockTutor(): ChatFn {
   return async (req) => {
-    const last = req.messages[req.messages.length - 1].content;
-    const facts = req.messages[1]?.content ?? "";
+    const text = (c: string | ContentPart[] | undefined) => (typeof c === "string" ? c : (c ?? []).map((p) => (p.type === "text" ? p.text : "")).join(""));
+    const last = text(req.messages[req.messages.length - 1].content);
+    const facts = text(req.messages[1]?.content);
     const correct = facts.match(/Correct answer: ([^.\n]+)/)?.[1];
     // Misbehaving on purpose: states every possible judgement as the answer, so the real one is among them.
     const content = /LEAK/.test(last)

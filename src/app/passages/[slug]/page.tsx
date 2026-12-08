@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PracticeSession } from "@/components/practice/practice-session";
 import { getDb } from "@/db/client";
-import { getPassageBySlug } from "@/db/content";
+import { getReadablePassage } from "@/db/uploads";
+import { requireUserId } from "@/lib/auth/session";
 import { toPublicPassage } from "@/lib/practice/public";
 
 export default function PassagePage(props: PageProps<"/passages/[slug]">) {
@@ -17,7 +18,8 @@ export default function PassagePage(props: PageProps<"/passages/[slug]">) {
 async function PassageView({ params }: { params: PageProps<"/passages/[slug]">["params"] }) {
   await connection();
   const { slug } = await params;
-  const passage = await getPassageBySlug(getDb(), slug);
+  // Bank passages for everyone; an uploaded passage (feature 30) only for its owner and the classes it was assigned to.
+  const passage = await getReadablePassage(getDb(), slug, await requireUserId());
   if (!passage) notFound();
 
   // Only the public view (no answers, no evidence) is sent to the browser.

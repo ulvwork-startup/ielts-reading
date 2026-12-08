@@ -4,8 +4,13 @@ import type { LexicalProfile } from "../lib/content/lexical";
 import type { Evidence, Paragraph, QuestionType, Skill } from "../lib/content/schema";
 import type { GenerationRecord } from "../lib/generation/types";
 
-export const PASSAGE_STATUSES = ["approved", "needs_review", "rejected"] as const;
+/** "private" = an uploaded passage (feature 30): only its owner and the classes it is assigned to can open it. */
+export const PASSAGE_STATUSES = ["approved", "needs_review", "rejected", "private"] as const;
 export type PassageStatus = (typeof PASSAGE_STATUSES)[number];
+/** Statuses a shared-bank passage can have (the bank never stores "private"). */
+export type BankStatus = Exclude<PassageStatus, "private">;
+export const PASSAGE_SOURCES = ["original", "ai_generated", "uploaded"] as const;
+export type PassageSource = (typeof PASSAGE_SOURCES)[number];
 import { ERROR_TYPES } from "../lib/practice/errors";
 
 const createdAt = () =>
@@ -49,10 +54,14 @@ export const passages = sqliteTable("passages", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
   title: text("title").notNull(),
-  track: text("track", { enum: ["academic", "general"] }).notNull(),
-  difficulty: real("difficulty").notNull(),
+  /** Null only for uploaded passages (feature 30): their track is unknown. */
+  track: text("track", { enum: ["academic", "general"] }),
+  /** Target band. Null only for uploaded passages; every shared-bank passage has one. */
+  difficulty: real("difficulty"),
   topic: text("topic").notNull(),
-  source: text("source", { enum: ["original", "ai_generated"] }).notNull(),
+  source: text("source", { enum: PASSAGE_SOURCES }).notNull(),
+  /** The uploader of an uploaded passage (status "private"); null for the shared bank. */
+  ownerUserId: text("owner_user_id").references(() => users.id, { onDelete: "cascade" }),
   paragraphs: text("paragraphs", { mode: "json" }).$type<Paragraph[]>().notNull(),
   wordCount: integer("word_count").notNull(),
   /** Only "approved" passages are shown to learners. Generated content may wait for review. */
@@ -63,7 +72,7 @@ export const passages = sqliteTable("passages", {
   /** For AI-generated passages: models, cost, blind-verification results, review flags. */
   generation: text("generation", { mode: "json" }).$type<GenerationRecord>(),
   createdAt: createdAt(),
-});
+}, (t) => [index("passages_owner_idx").on(t.ownerUserId)]);
 
 /** A block of questions sharing one type and one set of instructions (e.g. "Questions 1–4, T/F/NG"). */
 export const questionGroups = sqliteTable(
@@ -569,6 +578,70 @@ export const assignmentEvents = sqliteTable(
     durationMs: integer("duration_ms"),
   },
   (t) => [index("assignment_events_idx").on(t.assignmentId, t.userId)],
+);
+
+// ---------- Own material (feature 30) ----------
+
+export const UPLOAD_STATUSES = ["review", "questions", "published"] as const;
+export type UploadStatus = (typeof UPLOAD_STATUSES)[number];
+export const UPLOAD_QUESTION_MODES = ["generated", "own"] as const;
+export type UploadQuestionsMode = (typeof UPLOAD_QUESTION_MODES)[number];
+
+/**
+ * An upload in progress: the original file (kept only until the passage is published, so the uploader can
+ * compare it with the text that was read), then the uploader's corrected text and questions.
+ * Nothing here is validated against the IELTS rules: the uploader is responsible for it (decision 2026-12-08).
+ */
+export const uploads = sqliteTable(
+  "uploads",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** review = check the text; questions = add/check questions; published = a private passage exists. */
+    status: text("status", { enum: UPLOAD_STATUSES }).notNull().default("review"),
+    questionsMode: text("questions_mode", { enum: UPLOAD_QUESTION_MODES }).notNull(),
+    /** "image/jpeg", "image/png", "image/webp" or "application/pdf". */
+    mimeType: text("mime_type"),
+    /** The original file, base64; cleared when the passage is published. */
+    original: text("original"),
+    title: text("title").notNull().default(""),
+    /** Paragraph texts in order (labels A, B, C... are given on publish). */
+    paragraphs: text("paragraphs", { mode: "json" }).$type<string[]>().notNull(),
+    /**
+     * Questions. Path 1 (questionsMode "own"): the uploader's editable questions (DraftQuestion[], src/lib/upload/own-questions.ts),
+     * turned into groups on publish. Path 2 ("generated"): generated groups in the content-contract shape.
+     */
+    questionGroups: text("question_groups", { mode: "json" }).$type<Record<string, unknown>[]>(),
+    passageId: integer("passage_id").references(() => passages.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (t) => [index("uploads_user_idx").on(t.userId, t.createdAt), index("uploads_passage_idx").on(t.passageId)],
+);
+
+/** Every model call made for an upload (reading the file, generating questions), with its cost; the daily limit counts these. */
+export const modelCalls = sqliteTable(
+  "model_calls",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    uploadId: integer("upload_id").references(() => uploads.id, { onDelete: "set null" }),
+    purpose: text("purpose", { enum: ["read_text", "generate_questions"] }).notNull(),
+    model: text("model").notNull(),
+    ok: integer("ok", { mode: "boolean" }).notNull(),
+    cost: real("cost").notNull().default(0),
+    promptTokens: integer("prompt_tokens"),
+    completionTokens: integer("completion_tokens"),
+    error: text("error"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("model_calls_user_idx").on(t.userId, t.createdAt)],
 );
 
 // ---------- Relations (for db.query) ----------

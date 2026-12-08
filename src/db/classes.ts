@@ -14,7 +14,7 @@ import {
 import type { QuestionType } from "../lib/content/schema";
 import { buildSkillMap, type SkillMap } from "../lib/progress/levels";
 import type { Db } from "./client";
-import { getPassageBySlug } from "./content";
+import { getReadablePassage } from "./uploads";
 import { listMistakes, recordAttempt, type AttemptResult, type MistakeEntry, type Submission } from "./practice";
 import {
   answers,
@@ -152,7 +152,8 @@ export async function startAssignment(
   await requireTeacher(db, teacherId);
   const c = await ownedClass(db, teacherId, input.classId);
   if (!c) throw new ClassAccessError("Class not found");
-  const passage = await getPassageBySlug(db, input.slug);
+  // Bank passages, or the teacher's own uploaded passage (feature 30), through the single access rule.
+  const passage = await getReadablePassage(db, input.slug, teacherId);
   if (!passage) throw new ClassAccessError("Passage not found");
   const minutes = Math.min(90, Math.max(5, Math.round(input.minutes)));
   const now = new Date();
@@ -408,7 +409,8 @@ export type LiveView = {
   code: string;
   title: string;
   slug: string;
-  band: number;
+  /** Null for an uploaded passage (band unknown). */
+  band: number | null;
   status: "open" | "closed";
   startedAt: number;
   timeLimitMs: number;

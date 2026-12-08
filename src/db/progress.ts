@@ -11,19 +11,23 @@ import {
   type LevelStatus,
   type SkillMap,
 } from "../lib/progress/levels";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { answers, attempts, passages, questionGroups, questions, skillScores, users } from "./schema";
 
-/** The learner's scored answers since the current level started, with the band of each passage, oldest first. */
+/**
+ * The learner's scored answers since the current level started, with the band of each passage, oldest first.
+ * Only shared-bank passages count: uploaded passages (feature 30) have no known band and never move the level path.
+ */
 export async function levelHistory(db: Db, userId: string, sinceAnswerId = 0): Promise<LevelMark[]> {
   const rows = await db
-    .select({ band: passages.difficulty, awarded: answers.marksAwarded, marks: questions.marks })
+    .select({ band: bankBand, awarded: answers.marksAwarded, marks: questions.marks })
     .from(answers)
     .innerJoin(attempts, eq(answers.attemptId, attempts.id))
     .innerJoin(questions, eq(answers.questionId, questions.id))
     .innerJoin(questionGroups, eq(questions.groupId, questionGroups.id))
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(and(eq(attempts.userId, userId), gt(answers.id, sinceAnswerId)))
+    .where(and(eq(attempts.userId, userId), gt(answers.id, sinceAnswerId), inBank))
     .orderBy(asc(answers.id));
   return rows;
 }
@@ -108,7 +112,7 @@ export async function recommendPassages(
   const limit = opts.limit ?? 3;
   const band = Math.min(opts.level, LEVELS[LEVELS.length - 1]);
   const rows = await db.query.passages.findMany({
-    where: eq(passages.status, "approved"),
+    where: inBank,
     columns: { id: true, slug: true, title: true, topic: true, difficulty: true, wordCount: true, track: true },
     with: { questionGroups: { columns: { type: true } } },
   });
@@ -122,7 +126,7 @@ export async function recommendPassages(
   );
 
   const candidates = rows
-    .filter((p) => p.track === "academic" && !practised.has(p.id))
+    .flatMap((p) => (p.track === "academic" && p.difficulty !== null && !practised.has(p.id) ? [{ ...p, difficulty: p.difficulty }] : []))
     .map((p) => {
       const types = [...new Set(p.questionGroups.map((g) => g.type))];
       const hasFocus = !!opts.focusType && types.includes(opts.focusType);

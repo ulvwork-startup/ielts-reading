@@ -32,8 +32,9 @@ export default defineConfig({
     url: `http://localhost:${PORT}/login`,
     timeout: 300_000,
     reuseExistingServer: false,
-    // TUTOR_MOCK: the AI tutor answers with a free, deterministic stand-in (no OpenRouter calls in tests).
+    // TUTOR_MOCK / UPLOAD_MOCK: the AI tutor, the vision model and the question writer are free, deterministic
+    // stand-ins (no OpenRouter calls in tests).
     // BETTER_AUTH_SECRET: a test-only value for the throwaway e2e database.
-    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1", BETTER_AUTH_SECRET: "e2e-only-secret-not-for-real-use-0123456789abcdef" },
+    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1", UPLOAD_MOCK: "1", BETTER_AUTH_SECRET: "e2e-only-secret-not-for-real-use-0123456789abcdef" },
   },
 });

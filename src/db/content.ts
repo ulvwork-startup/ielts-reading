@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne, type SQL } from "drizzle-orm";
 import { estimateDifficulty, lexicalProfile, type LexicalProfile } from "../lib/content/lexical";
 import {
   itemMarks,
@@ -7,12 +7,13 @@ import {
   type Passage,
   type QuestionGroup,
   type QuestionItem,
+  type Track,
 } from "../lib/content/schema";
 import { countWords } from "../lib/content/text";
 import { validatePassage } from "../lib/content/validate";
 import type { GenerationRecord } from "../lib/generation/types";
 import type { Db } from "./client";
-import { passages, questionGroups, questions, type PassageStatus } from "./schema";
+import { passages, questionGroups, questions, type BankStatus, type PassageSource, type PassageStatus } from "./schema";
 
 const ITEM_META_KEYS = new Set(["number", "skill", "evidence", "answer", "acceptedAnswers"]);
 
@@ -23,7 +24,7 @@ const ITEM_META_KEYS = new Set(["number", "skill", "evidence", "answer", "accept
 export async function upsertPassage(
   db: Db,
   input: Passage,
-  opts: { status?: PassageStatus; generation?: GenerationRecord } = {},
+  opts: { status?: BankStatus; generation?: GenerationRecord } = {},
 ): Promise<number> {
   const passage = PassageSchema.parse(input);
   const profile = lexicalProfile(passage.paragraphs.map((p) => p.text));
@@ -100,18 +101,25 @@ export type PassageSummary = {
   wordCount: number;
   questionCount: number;
   questionTypes: QuestionGroup["type"][];
-  status: PassageStatus;
-  source: "original" | "ai_generated";
+  /** Never "private": uploaded passages are not listed. */
+  status: BankStatus;
+  source: PassageSource;
   estimatedDifficulty: number | null;
   lexicalProfile: LexicalProfile | null;
   generation: GenerationRecord | null;
 };
 
-/** Passages for learners (approved only) or, with a status filter, for the review screen. */
-export async function listPassages(db: Db, opts: { status?: PassageStatus | "all" } = {}): Promise<PassageSummary[]> {
+/**
+ * Shared-bank passages for learners (approved only) or, with a status filter, for the review screen.
+ * Uploaded passages (status "private") are never listed here, not even with "all".
+ */
+export async function listPassages(
+  db: Db,
+  opts: { status?: BankStatus | "all" } = {},
+): Promise<PassageSummary[]> {
   const status = opts.status ?? "approved";
   const rows = await db.query.passages.findMany({
-    where: status === "all" ? undefined : eq(passages.status, status),
+    where: status === "all" ? ne(passages.status, "private") : eq(passages.status, status),
     orderBy: [asc(passages.difficulty), asc(passages.title)],
     with: { questionGroups: { columns: { type: true }, with: { questions: { columns: { marks: true } } } } },
   });
@@ -119,13 +127,14 @@ export async function listPassages(db: Db, opts: { status?: PassageStatus | "all
     id: p.id,
     slug: p.slug,
     title: p.title,
-    track: p.track,
-    difficulty: p.difficulty,
+    // Bank passages always have both (only uploaded passages leave them empty, and those are excluded above).
+    track: p.track ?? "academic",
+    difficulty: p.difficulty ?? 0,
     topic: p.topic,
     wordCount: p.wordCount,
     questionCount: p.questionGroups.reduce((n, g) => n + g.questions.reduce((m, q) => m + q.marks, 0), 0),
     questionTypes: [...new Set(p.questionGroups.map((g) => g.type))],
-    status: p.status,
+    status: p.status === "private" ? "rejected" : p.status,
     source: p.source,
     estimatedDifficulty: p.estimatedDifficulty,
     lexicalProfile: p.lexicalProfile,
@@ -133,7 +142,7 @@ export async function listPassages(db: Db, opts: { status?: PassageStatus | "all
   }));
 }
 
-export async function setPassageStatus(db: Db, slug: string, status: PassageStatus): Promise<void> {
+export async function setPassageStatus(db: Db, slug: string, status: BankStatus): Promise<void> {
   const [row] = await db.select({ generation: passages.generation }).from(passages).where(eq(passages.slug, slug));
   if (!row) throw new Error(`Unknown passage: ${slug}`);
   const generation = row.generation ? { ...row.generation, reviewedAt: new Date().toISOString() } : null;
@@ -147,9 +156,12 @@ export async function setPassageStatus(db: Db, slug: string, status: PassageStat
  */
 export async function reprofilePassages(
   db: Db,
-  decide: (passage: Passage, generation: GenerationRecord, estimate: number) => { status: PassageStatus; flags: string[] },
+  decide: (passage: Passage, generation: GenerationRecord, estimate: number) => { status: BankStatus; flags: string[] },
 ): Promise<{ updated: number; released: string[] }> {
-  const rows = await db.select({ slug: passages.slug, status: passages.status, generation: passages.generation }).from(passages);
+  const rows = await db
+    .select({ slug: passages.slug, status: passages.status, generation: passages.generation })
+    .from(passages)
+    .where(ne(passages.status, "private"));
   const released: string[] = [];
   for (const row of rows) {
     const passage = await getPassageBySlug(db, row.slug, { includeUnapproved: true });
@@ -258,13 +270,21 @@ export async function updateQuestionsInPlace(db: Db, input: Passage): Promise<"m
   return "updated";
 }
 
-export async function getPassageBySlug(
-  db: Db,
-  slug: string,
-  opts: { includeUnapproved?: boolean } = {},
-): Promise<(Passage & { id: number; wordCount: number; status: PassageStatus }) | null> {
+/** A stored passage with its questions: the shared bank, or an uploaded passage (feature 30) with band and track unknown. */
+export type StoredPassage = Omit<Passage, "difficulty" | "track" | "source"> & {
+  id: number;
+  wordCount: number;
+  status: PassageStatus;
+  difficulty: number | null;
+  track: Track | null;
+  source: PassageSource;
+  ownerUserId: string | null;
+};
+
+/** Loads one passage row and rebuilds its question groups into the content shape (no access check: callers do it). */
+export async function loadStoredPassage(db: Db, where: SQL): Promise<StoredPassage | null> {
   const row = await db.query.passages.findFirst({
-    where: opts.includeUnapproved ? eq(passages.slug, slug) : and(eq(passages.slug, slug), eq(passages.status, "approved")),
+    where,
     with: {
       questionGroups: {
         orderBy: [asc(questionGroups.position)],
@@ -294,6 +314,31 @@ export async function getPassageBySlug(
     paragraphs: row.paragraphs,
     wordCount: row.wordCount,
     status: row.status,
+    ownerUserId: row.ownerUserId,
     questionGroups: groups,
   };
+}
+
+/**
+ * Loads a shared-bank passage with all question groups, rebuilt into the validated content shape.
+ * Learners only ever get approved passages; the review screen passes includeUnapproved.
+ * Uploaded passages (status "private") are never returned here: they open only through
+ * getReadablePassage (src/db/uploads.ts), which checks who is asking.
+ */
+export async function getPassageBySlug(
+  db: Db,
+  slug: string,
+  opts: { includeUnapproved?: boolean } = {},
+): Promise<(Passage & { id: number; wordCount: number; status: PassageStatus }) | null> {
+  const p = await loadStoredPassage(
+    db,
+    opts.includeUnapproved
+      ? and(eq(passages.slug, slug), ne(passages.status, "private"))!
+      : and(eq(passages.slug, slug), eq(passages.status, "approved"))!,
+  );
+  if (!p) return null;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- bank passages have no owner
+  const { ownerUserId: _owner, ...rest } = p;
+  // Bank passages always have a band, a track and a bank source (only uploads leave them empty).
+  return { ...rest, difficulty: p.difficulty ?? 0, track: p.track ?? "academic", source: p.source === "uploaded" ? "original" : p.source };
 }

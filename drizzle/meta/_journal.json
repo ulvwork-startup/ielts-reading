@@ -64,6 +64,13 @@
       "when": 1796402249106,
       "tag": "0008_accounts_classes",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796716190629,
+      "tag": "0009_own_material",
+      "breakpoints": true
     }
   ]
 }

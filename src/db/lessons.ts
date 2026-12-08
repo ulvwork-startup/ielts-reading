@@ -3,6 +3,7 @@ import type { Evidence, QuestionGroup, QuestionType } from "../lib/content/schem
 import { LESSON_ORDER } from "../lib/lessons/content";
 import { advance, newProgress, type GroupRef, type LessonEvent, type LessonProgress } from "../lib/lessons/progress";
 import { toPublicGroup, type PublicQuestionGroup } from "../lib/practice/public";
+import { bankBand, inBank } from "./bank";
 import type { Db } from "./client";
 import { getPassageBySlug } from "./content";
 import { lessonProgress, passages, questionGroups, skillScores, users } from "./schema";
@@ -14,11 +15,11 @@ export async function groupRefs(db: Db, type?: QuestionType): Promise<GroupRef[]
       slug: passages.slug,
       groupIndex: questionGroups.position,
       type: questionGroups.type,
-      difficulty: passages.difficulty,
+      difficulty: bankBand,
     })
     .from(questionGroups)
     .innerJoin(passages, eq(questionGroups.passageId, passages.id))
-    .where(type ? and(eq(passages.status, "approved"), eq(questionGroups.type, type)) : eq(passages.status, "approved"))
+    .where(type ? and(inBank, eq(questionGroups.type, type)) : inBank)
     .orderBy(asc(passages.difficulty), asc(passages.slug), asc(questionGroups.position));
   return rows;
 }

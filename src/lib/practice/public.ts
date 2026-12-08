@@ -1,4 +1,4 @@
-import type { Passage, QuestionGroup } from "../content/schema";
+import type { Passage, QuestionGroup, Track } from "../content/schema";
 
 /**
  * Client-safe views of content: everything the learner may see BEFORE submitting.
@@ -12,8 +12,17 @@ type PublicGroupOf<G> = G extends { items: (infer I)[] } ? Omit<G, "items"> & { 
 export type PublicQuestionGroup = PublicGroupOf<QuestionGroup>;
 export type PublicQuestionItem = PublicQuestionGroup["items"][number];
 
-export type PublicPassage = Omit<Passage, "questionGroups"> & {
+/** Any stored passage: the shared bank, or an uploaded one (feature 30) whose band and track are unknown. */
+type PassageLike = Omit<Passage, "difficulty" | "track" | "source"> & {
+  difficulty: number | null;
+  track: Track | null;
+  source: "original" | "ai_generated" | "uploaded";
   wordCount: number;
+  /** Uploaded passages only: questions from the uploader's book ("own") or generated and not verified. */
+  questionsOrigin?: "own" | "generated" | null;
+};
+
+export type PublicPassage = Omit<PassageLike, "questionGroups"> & {
   questionGroups: PublicQuestionGroup[];
 };
 
@@ -26,7 +35,7 @@ export function toPublicGroup(group: QuestionGroup): PublicQuestionGroup {
   return { ...group, items } as PublicQuestionGroup;
 }
 
-export function toPublicPassage(passage: Passage & { wordCount: number }): PublicPassage {
+export function toPublicPassage(passage: PassageLike): PublicPassage {
   return {
     slug: passage.slug,
     title: passage.title,
@@ -37,5 +46,6 @@ export function toPublicPassage(passage: Passage & { wordCount: number }): Publi
     paragraphs: passage.paragraphs,
     wordCount: passage.wordCount,
     questionGroups: passage.questionGroups.map(toPublicGroup),
+    ...(passage.questionsOrigin ? { questionsOrigin: passage.questionsOrigin } : {}),
   };
 }

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { PassageStatus } from "../../db/schema";
+import type { BankStatus } from "../../db/schema";
 import { PassageSchema, type Passage } from "../../lib/content/schema";
 import type { GenerationRecord } from "../../lib/generation/types";
 
-export type BankEntry = { status: PassageStatus; generation: GenerationRecord | null; passage: Passage };
+export type BankEntry = { status: BankStatus; generation: GenerationRecord | null; passage: Passage };
 
 /** Generated passages exported by `npm run content:export` (one JSON file per passage). Server/scripts only. */
 export function loadBank(dir = path.join(process.cwd(), "src", "content", "bank")): BankEntry[] {

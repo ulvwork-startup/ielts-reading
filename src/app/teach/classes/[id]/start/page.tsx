@@ -6,8 +6,10 @@ import { Suspense } from "react";
 import { StartReadingForm } from "@/components/classroom/start-reading-form";
 import { getDb } from "@/db/client";
 import { DEFAULT_ASSIGNMENT_MINUTES, listTeacherClasses } from "@/db/classes";
+import { inBank } from "@/db/bank";
 import { listPassages } from "@/db/content";
 import { passages as passageRows } from "@/db/schema";
+import { ownUploadedPassages } from "@/db/uploads";
 import { requireTeacher } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Start a reading" };
@@ -30,12 +32,15 @@ async function Start({ params }: { params: PageProps<"/teach/classes/[id]/start"
   // Only the teacher's own classes.
   const cls = (await listTeacherClasses(db, teacher.id)).find((c) => c.id === id);
   if (!cls) notFound();
-  const [summaries, texts] = await Promise.all([
+  const [summaries, texts, own] = await Promise.all([
     listPassages(db),
-    db.select({ slug: passageRows.slug, paragraphs: passageRows.paragraphs }).from(passageRows),
+    db.select({ slug: passageRows.slug, paragraphs: passageRows.paragraphs }).from(passageRows).where(inBank),
+    // The teacher's own uploaded passages (feature 30): private, listed only for their owner.
+    ownUploadedPassages(db, teacher.id),
   ]);
   const firstParagraph = new Map(texts.map((t) => [t.slug, t.paragraphs[0]?.text ?? ""]));
-  const passages = summaries.map((p) => ({
+  const ownChoices = own.map((p) => ({ ...p, band: null, topic: "Own material" }));
+  const bankChoices = summaries.map((p) => ({
       slug: p.slug,
       title: p.title,
       band: p.difficulty,
@@ -46,6 +51,7 @@ async function Start({ params }: { params: PageProps<"/teach/classes/[id]/start"
       // Only the start of the text: the teacher's choice needs no answers.
       preview: (firstParagraph.get(p.slug) ?? "").slice(0, 280),
   }));
+  const passages = [...ownChoices, ...bankChoices];
   return (
     <>
       <Link href={`/teach/classes/${cls.id}`} className="text-sm text-muted hover:text-accent">

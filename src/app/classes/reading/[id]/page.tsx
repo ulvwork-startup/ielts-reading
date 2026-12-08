@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { ClassReading } from "@/components/classroom/class-reading";
 import { getDb } from "@/db/client";
 import { getStudentAssignment } from "@/db/classes";
-import { getPassageBySlug } from "@/db/content";
+import { getReadablePassage } from "@/db/uploads";
 import { requireUserId } from "@/lib/auth/session";
 import { toPublicPassage } from "@/lib/practice/public";
 
@@ -42,7 +42,7 @@ async function Reading({ params }: { params: PageProps<"/classes/reading/[id]">[
         </Link>
       </div>
     );
-  const passage = await getPassageBySlug(db, a.slug);
+  const passage = await getReadablePassage(db, a.slug, userId);
   if (!passage) notFound();
   // Public view only: no answers or evidence before submitting.
   return (

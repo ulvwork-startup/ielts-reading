@@ -6,7 +6,7 @@ import type { ChatMessage } from "./openrouter";
 import type { PassageSpec } from "./types";
 
 /** Exact JSON shape of every question type (the contract in src/lib/content/schema.ts). */
-const TYPE_FORMATS: Record<QuestionType, string> = {
+export const TYPE_FORMATS: Record<QuestionType, string> = {
   true_false_not_given: `{"type":"true_false_not_given","instructions":"...","items":[{"number":1,"skill":"detail","statement":"...","answer":"TRUE"|"FALSE"|"NOT_GIVEN","evidence":[{"paragraph":"B","quote":"exact text"}]}]}`,
   yes_no_not_given: `{"type":"yes_no_not_given","instructions":"...","items":[{"number":1,"skill":"inference","statement":"(about the WRITER'S claims/views)","answer":"YES"|"NO"|"NOT_GIVEN","evidence":[...]}]}`,
   multiple_choice: `{"type":"multiple_choice","instructions":"Choose the correct letter, A, B, C or D.","selectCount":1,"items":[{"number":1,"skill":"detail","question":"...","options":[{"key":"A","text":"..."},{"key":"B","text":"..."},{"key":"C","text":"..."},{"key":"D","text":"..."}],"answer":["C"],"evidence":[...]}]}  (for "Choose TWO letters, A–E": selectCount 2, five options, answer has 2 keys, and the item uses TWO question numbers, so the next item number is number+2)`,

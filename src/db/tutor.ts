@@ -2,7 +2,7 @@ import { and, asc, desc, eq, gte, sum, count } from "drizzle-orm";
 import { createOpenRouterChat, type ChatFn } from "../lib/generation/openrouter";
 import { buildTutorMessages, createMockTutor, leaksAnswer, safeHint, secretsFor, TUTOR_DAILY_LIMIT, TUTOR_MAX_TOKENS } from "../lib/tutor/tutor";
 import type { Db } from "./client";
-import { getPassageBySlug } from "./content";
+import { getReadablePassage } from "./uploads";
 import { answers, attempts, questionGroups, questions, tutorMessages, users } from "./schema";
 
 /** AI tutor (feature 20): limits, history, the answer guard and cost logging. */
@@ -32,7 +32,7 @@ async function questionRow(db: Db, passageId: number, number: number) {
 }
 
 export async function tutorHistory(db: Db, userId: string, slug: string, number: number): Promise<TutorTurn[]> {
-  const p = await getPassageBySlug(db, slug);
+  const p = await getReadablePassage(db, slug, userId);
   if (!p) return [];
   const rows = await db
     .select({ role: tutorMessages.role, content: tutorMessages.content, blocked: tutorMessages.blocked })
@@ -62,7 +62,7 @@ export async function askTutor(
   opts: { chat?: ChatFn; model?: string; now?: Date } = {},
 ): Promise<TutorReply> {
   const now = opts.now ?? new Date();
-  const p = await getPassageBySlug(db, input.slug);
+  const p = await getReadablePassage(db, input.slug, userId);
   if (!p) throw new Error("Unknown passage");
   const group = p.questionGroups.find((g) => g.items.some((i) => i.number === input.number));
   const item = group?.items.find((i) => i.number === input.number);

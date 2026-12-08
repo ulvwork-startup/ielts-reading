@@ -1,4 +1,4 @@
-import type { PassageStatus } from "../../db/schema";
+import type { BankStatus } from "../../db/schema";
 import { DIFFICULTY_TOLERANCE, estimateDifficulty, lexicalProfile } from "../content/lexical";
 import { itemMarks, PassageSchema, type Passage } from "../content/schema";
 import { validatePassage } from "../content/validate";
@@ -18,7 +18,7 @@ export type PipelineConfig = {
 };
 
 export type PipelineResult =
-  | { ok: true; passage: Passage; status: PassageStatus; generation: GenerationRecord }
+  | { ok: true; passage: Passage; status: BankStatus; generation: GenerationRecord }
   | { ok: false; specId: string; reason: string; problems: string[]; usage: Usage; generatorCalls: number };
 
 /** Parses a model reply into a passage and lists every contract violation. */
@@ -94,7 +94,7 @@ export function decideStatus(
   passage: Passage,
   verification: ItemVerification[],
   estimatedDifficulty: number,
-): { status: PassageStatus; flags: string[] } {
+): { status: BankStatus; flags: string[] } {
   const flags: string[] = [];
   const marksByNumber = new Map(passage.questionGroups.flatMap((g) => g.items.map((i) => [i.number, itemMarks(i)] as const)));
   const totalMarks = [...marksByNumber.values()].reduce((a, b) => a + b, 0);

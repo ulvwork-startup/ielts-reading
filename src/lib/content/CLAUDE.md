@@ -5,3 +5,4 @@
 - Gaps in templates are written `{{n}}` (n = question number). Multi-select MC items take several numbers (`itemMarks`).
 - Seed passages (`src/content/seed/`) are original, hand-checked, and together must keep covering all 14 types (a test enforces it).
 - Lexical profile (`lexical.ts`) is computed in `upsertPassage`. `estimateDifficulty` is a vocabulary-only sanity check (frequency lists miss concrete everyday words); the passage's `difficulty` is the target band.
+- Private passages (feature 30, `src/lib/upload/CLAUDE.md`): `status = "private"`, `source = "uploaded"`, nullable `difficulty`/`track`. They bypass this contract on purpose and are inserted by `insertUploadedPassage`. `listPassages`, `getPassageBySlug` and `reprofilePassages` never return or touch them; shared queries filter with `inBank` / `bankBand` (`src/db/bank.ts`). `upsertPassage` / `setPassageStatus` accept only bank statuses.

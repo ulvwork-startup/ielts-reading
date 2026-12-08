@@ -3,7 +3,7 @@ import { lookupWord, primaryDefinition, type LookupResult } from "../lib/vocab/d
 import { GRADES, newCard, previewIntervals, reviewCard, type Grade } from "../lib/vocab/srs";
 import { normalizeWord, sentenceAt, wordSpans } from "../lib/vocab/words";
 import type { Db } from "./client";
-import { getPassageBySlug } from "./content";
+import { getReadablePassage } from "./uploads";
 import { passages, users, vocabCards, vocabReviews } from "./schema";
 
 /**
@@ -22,7 +22,7 @@ export async function lookupInPassage(
   userId: string,
   input: { slug: string; paragraph: string; offset: number },
 ): Promise<WordLookup | null> {
-  const passage = await getPassageBySlug(db, input.slug);
+  const passage = await getReadablePassage(db, input.slug, userId);
   const text = passage?.paragraphs.find((p) => p.label === input.paragraph)?.text;
   if (!text) return null;
   const spans = wordSpans(text);

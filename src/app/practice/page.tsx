@@ -137,6 +137,7 @@ async function Hub() {
       detail: "Reading speed, checked for comprehension",
     },
     { href: "/library", label: "Library", status: "No questions", detail: "Easy passages to read for pleasure" },
+    { href: "/upload", label: "My material", status: "Upload", detail: "A photo or PDF of a passage from your book" },
   ];
   const exam: Row[] = [
     {
