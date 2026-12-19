@@ -6,6 +6,8 @@ import { JoinClassForm } from "@/components/classroom/join-class-form";
 import { getDb } from "@/db/client";
 import { listStudentClasses, pendingAssignments, studentClassResults } from "@/db/classes";
 import { LocalTime } from "@/components/shell/local-time";
+import { Avatar } from "@/components/profile/avatar";
+import { classPeople } from "@/db/profiles";
 import { requireStudent } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My classes" };
@@ -26,11 +28,14 @@ async function Classes() {
   await connection();
   const user = await requireStudent();
   const db = getDb();
-  const [classes, pending, results] = await Promise.all([
+  const [classes, pending, results, people] = await Promise.all([
     listStudentClasses(db, user.id),
     pendingAssignments(db, user.id),
     studentClassResults(db, user.id),
+    // Teacher and classmates: names and photos only (feature 36).
+    classPeople(db, user.id),
   ]);
+  const peopleOf = new Map(people.map((p) => [p.classId, p]));
   const done = results.filter((r) => r.myPct !== null || r.state === "missed");
   return (
     <>
@@ -101,12 +106,41 @@ async function Classes() {
           <p className="mt-2 text-sm text-muted">You haven&apos;t joined a class yet.</p>
         ) : (
           <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface" data-testid="student-classes">
-            {classes.map((c) => (
-              <li key={c.id} className="flex justify-between px-4 py-3 text-sm">
-                <span className="font-medium text-ink">{c.name}</span>
-                <span className="text-muted">Teacher: {c.teacher}</span>
-              </li>
-            ))}
+            {classes.map((c) => {
+              const p = peopleOf.get(c.id);
+              return (
+                <li key={c.id} className="px-4 py-3 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">{c.name}</span>
+                    {p ? (
+                      <Link href={`/profile/${p.teacher.id}`} className="flex items-center gap-2 text-muted hover:text-accent">
+                        <Avatar name={p.teacher.name} image={p.teacher.image} size={24} />
+                        Teacher: {p.teacher.name}
+                      </Link>
+                    ) : (
+                      <span className="text-muted">Teacher: {c.teacher}</span>
+                    )}
+                  </div>
+                  {p && p.classmates.length > 0 && (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer text-muted hover:text-ink">
+                        {p.classmates.length} classmate{p.classmates.length === 1 ? "" : "s"}
+                      </summary>
+                      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2" data-testid="classmates">
+                        {p.classmates.map((m) => (
+                          <li key={m.id}>
+                            <Link href={`/profile/${m.id}`} className="flex items-center gap-2 text-ink hover:text-accent">
+                              <Avatar name={m.name} image={m.image} size={24} />
+                              {m.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

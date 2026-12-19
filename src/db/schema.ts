@@ -32,8 +32,13 @@ export const users = sqliteTable("users", {
   displayName: text("display_name").notNull(),
   email: text("email").unique(),
   emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
+  /** Profile photo (feature 36): a small JPEG data URL (shrunk in the browser), or null for the initial. */
   image: text("image"),
   role: text("role", { enum: ROLES }).notNull().default("student"),
+  /** Profile (feature 36): a few lines about the person, shown to people in the same class. */
+  bio: text("bio"),
+  /** Profile, teachers only: school or institution. */
+  school: text("school"),
   updatedAt: integer("updated_at", { mode: "timestamp" })
     .notNull()
     .default(sql`0`)

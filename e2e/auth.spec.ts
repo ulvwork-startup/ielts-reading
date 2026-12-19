@@ -52,6 +52,7 @@ test("a teacher account is not a learner: no placement, practice or progress, on
   // The navigation offers only the teacher's tools.
   const nav = page.getByLabel("Main");
   await expect(nav.getByRole("link", { name: "Classes" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Passages" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "My material" })).toBeVisible();
   for (const name of ["Today", "Practice", "Progress", "Words"]) await expect(nav.getByRole("link", { name })).toHaveCount(0);
   await expect(nav.getByText("More")).toHaveCount(0);

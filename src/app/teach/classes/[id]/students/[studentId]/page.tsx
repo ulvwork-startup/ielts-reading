@@ -40,6 +40,9 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
       <h1 className="display mt-2 text-4xl sm:text-5xl text-ink" data-testid="student-name">
         {r.name}
       </h1>
+      <Link href={`/profile/${studentId}`} className="mt-1 inline-block text-sm font-medium text-accent hover:underline">
+        Profile and goal
+      </Link>
       <p className="mt-1 text-sm text-muted">
         Level {r.level === null ? "not placed yet" : `Band ${r.level.toFixed(1)}`}
         {r.skillMap.weakestType && ` · weakest type: ${QUESTION_TYPE_LABELS[r.skillMap.weakestType.key]}`}

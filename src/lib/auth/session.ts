@@ -9,13 +9,13 @@ import { getAuth } from "./auth";
  * gets the user from here, never from the browser. Read once per request (React cache).
  */
 
-export type CurrentUser = { id: string; name: string; email: string; role: Role };
+export type CurrentUser = { id: string; name: string; email: string; role: Role; image: string | null };
 
 export const currentUser = cache(async (): Promise<CurrentUser | null> => {
   const s = await getAuth().api.getSession({ headers: await headers() });
   if (!s) return null;
   const role = (s.user as { role?: string }).role === "teacher" ? "teacher" : "student";
-  return { id: s.user.id, name: s.user.name, email: s.user.email, role };
+  return { id: s.user.id, name: s.user.name, email: s.user.email, role, image: s.user.image ?? null };
 });
 
 /** The signed-in user; sends anyone else to the sign-in page. */

@@ -112,7 +112,7 @@ async function Chrome() {
   return (
     <>
       <MainNav role={user.role} due={due} />
-      <UserMenu name={user.name} role={user.role} reviewer={isReviewer(user)} />
+      <UserMenu name={user.name} image={user.image} role={user.role} reviewer={isReviewer(user)} />
       <TabBar role={user.role} due={due} />
     </>
   );
