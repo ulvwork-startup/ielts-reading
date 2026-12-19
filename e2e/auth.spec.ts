@@ -64,3 +64,21 @@ test("a teacher account is not a learner: no placement, practice or progress, on
   await page.goto("/upload");
   await expect(page.getByRole("heading", { name: "My material" })).toBeVisible();
 });
+
+test("content review (answer keys) is closed to everyone but listed reviewers", async ({ browser }) => {
+  const learner = await browser.newPage();
+  await signUp(learner, { name: "Lale", email: "lale@e2e.test", role: "student" });
+  await learner.goto("/review");
+  await expect(learner.getByText("This page could not be found.")).toBeVisible();
+  await expect(learner.getByRole("heading", { name: "Content review" })).toHaveCount(0);
+  await learner.getByTestId("user-menu").locator("summary").click();
+  await expect(learner.getByRole("link", { name: "Content review" })).toHaveCount(0);
+
+  // REVIEW_EMAILS lists reviewer@e2e.test in playwright.config.ts.
+  const reviewer = await browser.newPage();
+  await signUp(reviewer, { name: "Rana", email: "reviewer@e2e.test", role: "student" });
+  await reviewer.getByTestId("user-menu").locator("summary").click();
+  await reviewer.getByRole("link", { name: "Content review" }).click();
+  await expect(reviewer.getByRole("heading", { name: "Content review" })).toBeVisible();
+  await Promise.all([learner.context().close(), reviewer.context().close()]);
+});

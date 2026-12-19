@@ -9,7 +9,7 @@ import { THEME_SCRIPT, ThemeToggle } from "@/components/shell/theme-toggle";
 import { OfflineBanner, ServiceWorker } from "@/components/pwa/service-worker";
 import { getDb } from "@/db/client";
 import { dueCount } from "@/db/vocab";
-import { currentUser } from "@/lib/auth/session";
+import { currentUser, isReviewer } from "@/lib/auth/session";
 import { UserMenu } from "@/components/auth/user-menu";
 import "./globals.css";
 
@@ -85,9 +85,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               All passages are original and written for practice. IELTS is a registered trademark of its owners; this app is
               not affiliated with them.
             </p>
-            <Link href="/review" className="hover:text-ink">
-              Content review
-            </Link>
           </div>
         </footer>
       </body>
@@ -115,7 +112,7 @@ async function Chrome() {
   return (
     <>
       <MainNav role={user.role} due={due} />
-      <UserMenu name={user.name} role={user.role} />
+      <UserMenu name={user.name} role={user.role} reviewer={isReviewer(user)} />
       <TabBar role={user.role} due={due} />
     </>
   );

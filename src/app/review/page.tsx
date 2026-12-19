@@ -10,6 +10,7 @@ import { bankReport } from "@/lib/generation/report";
 import { describeResponse, itemPrompt } from "@/lib/practice/display";
 import { describeCorrectAnswer } from "@/lib/practice/grading";
 import { setReviewStatusAction } from "./actions";
+import { requireReviewer } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Content review" };
 
@@ -30,6 +31,8 @@ export default function ReviewPage() {
 
 async function ReviewContent() {
   await connection();
+  // Shows answer keys: reviewers only (REVIEW_EMAILS), everyone else gets the not-found screen.
+  await requireReviewer();
   const db = getDb();
   const all = await listPassages(db, { status: "all" });
   const generated = all.filter((p) => p.source === "ai_generated");

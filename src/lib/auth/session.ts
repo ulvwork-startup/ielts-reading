@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import type { Role } from "@/db/schema";
 import { getAuth } from "./auth";
@@ -48,4 +48,24 @@ export async function requireStudent(): Promise<CurrentUser> {
 
 export async function requireStudentId(): Promise<string> {
   return (await requireStudent()).id;
+}
+
+/**
+ * Content reviewers: accounts whose email is listed in REVIEW_EMAILS (comma-separated). The review page shows
+ * answer keys and can approve or reject passages, so nobody else may open it. Unset = closed to everyone.
+ */
+export function isReviewer(u: Pick<CurrentUser, "email"> | null): boolean {
+  if (!u) return false;
+  const allowed = (process.env.REVIEW_EMAILS ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return allowed.includes(u.email.toLowerCase());
+}
+
+/** Review page and actions: anyone who is not a reviewer gets the not-found screen. */
+export async function requireReviewer(): Promise<CurrentUser> {
+  const u = await requireUser();
+  if (!isReviewer(u)) notFound();
+  return u;
 }

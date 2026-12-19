@@ -34,7 +34,8 @@ export default defineConfig({
     reuseExistingServer: false,
     // TUTOR_MOCK / UPLOAD_MOCK: the AI tutor, the vision model and the question writer are free, deterministic
     // stand-ins (no OpenRouter calls in tests).
+    // REVIEW_EMAILS: the one account allowed on /review (answer keys).
     // BETTER_AUTH_SECRET: a test-only value for the throwaway e2e database.
-    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1", UPLOAD_MOCK: "1", BETTER_AUTH_SECRET: "e2e-only-secret-not-for-real-use-0123456789abcdef" },
+    env: { DATABASE_URL: E2E_DB, TUTOR_MOCK: "1", UPLOAD_MOCK: "1", REVIEW_EMAILS: "reviewer@e2e.test", BETTER_AUTH_SECRET: "e2e-only-secret-not-for-real-use-0123456789abcdef" },
   },
 });

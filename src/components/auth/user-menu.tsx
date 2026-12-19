@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { SignOutButton } from "./auth-form";
 
 /** Account menu: the teacher's classes or the student's classes, and sign out. */
-export function UserMenu({ name, role }: { name: string; role: "student" | "teacher" }) {
+export function UserMenu({ name, role, reviewer = false }: { name: string; role: "student" | "teacher"; reviewer?: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -15,6 +15,8 @@ export function UserMenu({ name, role }: { name: string; role: "student" | "teac
     return () => document.removeEventListener("click", close);
   }, []);
   const links = role === "teacher" ? [{ href: "/teach", label: "My classes (teacher)" }] : [{ href: "/classes", label: "My classes" }];
+  // The content review page shows answer keys: only reviewers (REVIEW_EMAILS) get the link.
+  if (reviewer) links.push({ href: "/review", label: "Content review" });
   return (
     <details ref={ref} className="relative" data-testid="user-menu">
       <summary
