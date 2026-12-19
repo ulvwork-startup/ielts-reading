@@ -26,6 +26,7 @@ export default function UploadPage() {
 }
 
 const STATUS_LABEL = { review: "Check the text", questions: "Add questions", published: "Ready" } as const;
+const FILE_STATUS_LABEL = { review: "Add the answer key", questions: "Add the answer key", published: "Ready" } as const;
 
 async function Uploads() {
   await connection();
@@ -37,7 +38,7 @@ async function Uploads() {
   return (
     <>
       <section className="mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Upload a passage">
-        <UploadForm remaining={usage.remaining} limit={usage.limit} />
+        <UploadForm remaining={usage.remaining} limit={usage.limit} teacher={teacher} />
       </section>
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-ink">Your passages</h2>
@@ -50,7 +51,8 @@ async function Uploads() {
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{u.title || "Untitled passage"}</p>
                   <p className="text-xs text-muted">
-                    {STATUS_LABEL[u.status]} · {u.questionsMode === "own" ? "book questions" : "generated questions (not verified)"} ·{" "}
+                    {(u.questionsMode === "file" ? FILE_STATUS_LABEL : STATUS_LABEL)[u.status]} ·{" "}
+                    {u.questionsMode === "file" ? "file with your answer key" : u.questionsMode === "own" ? "book questions" : "generated questions (not verified)"} ·{" "}
                     {u.createdAt.toLocaleDateString("en-GB")}
                   </p>
                 </div>

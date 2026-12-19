@@ -6,6 +6,7 @@ import { countWords } from "../lib/content/text";
 import { draftQuestionProblems, draftToGroups, DraftQuestionsSchema } from "../lib/upload/own-questions";
 import { labelParagraphs } from "../lib/upload/paragraphs";
 import { checkUploadedStructure, UploadedPassageSchema, type UploadedPassage } from "../lib/upload/schema";
+import { answerKeyProblems, answerKeyToGroups, FILE_PASSAGE_TEXT, KeyRowsSchema } from "../lib/upload/answer-key";
 import type { Db } from "./client";
 import { loadStoredPassage, type StoredPassage } from "./content";
 import {
@@ -57,17 +58,51 @@ export async function canReadPassage(db: Db, passage: PassageRef, userId: string
 }
 
 export type ReadablePassage = StoredPassage & {
-  /** Set for uploaded passages: whether the questions came from the uploader's book or were generated. */
+  /** Set for uploaded passages: book questions, generated, or a file with a typed answer key (feature 35). */
   questionsOrigin: UploadQuestionsMode | null;
+  /** File passages only: the file's type ("application/pdf", "image/jpeg"...), served by /api/passage-file/[slug]. */
+  fileType: string | null;
 };
 
 /** A passage the user may open (bank or own/assigned upload), or null: the same answer for "missing" and "not yours". */
 export async function getReadablePassage(db: Db, slug: string, userId: string): Promise<ReadablePassage | null> {
   const p = await loadStoredPassage(db, eq(passages.slug, slug));
   if (!p || !(await canReadPassage(db, p, userId))) return null;
-  if (p.status !== "private") return { ...p, questionsOrigin: null };
-  const [u] = await db.select({ mode: uploads.questionsMode }).from(uploads).where(eq(uploads.passageId, p.id)).limit(1);
-  return { ...p, questionsOrigin: u?.mode ?? "own" };
+  if (p.status !== "private") return { ...p, questionsOrigin: null, fileType: null };
+  const [u] = await db
+    .select({ mode: uploads.questionsMode, mimeType: uploads.mimeType })
+    .from(uploads)
+    .where(eq(uploads.passageId, p.id))
+    .limit(1);
+  return { ...p, questionsOrigin: u?.mode ?? "own", fileType: u?.mode === "file" ? u.mimeType : null };
+}
+
+/**
+ * The file of a file passage (feature 35), for anyone who may read the passage (owner, members of a class it was
+ * assigned to), through the same access rule as the text. Null for anyone else, and for passages that are not files.
+ */
+export async function getPassageFile(db: Db, slug: string, userId: string): Promise<{ mimeType: string; bytes: Buffer } | null> {
+  const [row] = await db
+    .select({ id: passages.id, status: passages.status, ownerUserId: passages.ownerUserId, mode: uploads.questionsMode, mimeType: uploads.mimeType, original: uploads.original })
+    .from(passages)
+    .innerJoin(uploads, eq(uploads.passageId, passages.id))
+    .where(eq(passages.slug, slug))
+    .limit(1);
+  if (!row || row.mode !== "file" || !row.original || !row.mimeType) return null;
+  if (!(await canReadPassage(db, row, userId))) return null;
+  return { mimeType: row.mimeType, bytes: Buffer.from(row.original, "base64") };
+}
+
+/** Files kept without AI reading (feature 35) one user may upload per day: no model cost, but storage. */
+export const FILE_UPLOAD_DAILY_LIMIT = 20;
+
+export async function assertFileUploadAllowance(db: Db, userId: string, now = new Date()) {
+  const [today] = await db
+    .select({ n: count() })
+    .from(uploads)
+    .where(and(eq(uploads.userId, userId), eq(uploads.questionsMode, "file"), gte(uploads.createdAt, startOfDay(now))));
+  if ((today?.n ?? 0) >= FILE_UPLOAD_DAILY_LIMIT)
+    throw new UploadError(`Daily limit reached: ${FILE_UPLOAD_DAILY_LIMIT} files a day. Try again tomorrow.`);
 }
 
 // ---------- Daily limit and cost log ----------
@@ -142,6 +177,8 @@ export async function createUpload(
     questionGroups?: Record<string, unknown>[] | null;
   },
 ): Promise<number> {
+  // File mode (feature 35) has no text to check: it starts at the answer key.
+  const status = input.questionsMode === "file" ? ("questions" as const) : ("review" as const);
   const [row] = await db
     .insert(uploads)
     .values({
@@ -152,6 +189,7 @@ export async function createUpload(
       title: input.title.slice(0, 200),
       paragraphs: input.paragraphs,
       questionGroups: input.questionGroups ?? null,
+      status,
     })
     .returning({ id: uploads.id });
   return row.id;
@@ -255,6 +293,10 @@ type DraftLike = { title: string; paragraphs: string[]; questionsMode: UploadQue
  * turns them into groups here; path 2 ("generated") stores the generated groups as they are.
  */
 export function uploadGroups(draft: DraftLike): unknown[] {
+  if (draft.questionsMode === "file") {
+    const rows = KeyRowsSchema.catch([]).parse(draft.questionGroups ?? []);
+    return answerKeyProblems(rows).length === 0 ? answerKeyToGroups(rows) : [];
+  }
   if (draft.questionsMode === "own") return draftToGroups(DraftQuestionsSchema.catch([]).parse(draft.questionGroups ?? []));
   return Array.isArray(draft.questionGroups) ? draft.questionGroups : [];
 }
@@ -264,13 +306,18 @@ export function draftToPassage(draft: DraftLike, slug: string): unknown {
   return {
     slug,
     title: draft.title.trim() || "My passage",
-    paragraphs: labelParagraphs(draft.paragraphs),
+    // A file passage keeps one placeholder paragraph: the app needs one, students see the file instead.
+    paragraphs: labelParagraphs(draft.questionsMode === "file" ? [FILE_PASSAGE_TEXT] : draft.paragraphs),
     questionGroups: uploadGroups(draft),
   };
 }
 
 /** Structure problems that would stop the draft from being published (empty list = can publish). */
 export function draftProblems(draft: DraftLike): string[] {
+  if (draft.questionsMode === "file") {
+    const key = answerKeyProblems(KeyRowsSchema.catch([]).parse(draft.questionGroups ?? []));
+    if (key.length > 0) return key;
+  }
   if (draft.questionsMode === "own") {
     const drafts = DraftQuestionsSchema.catch([]).parse(draft.questionGroups ?? []);
     if (drafts.length === 0) return ["Add at least one question."];
@@ -339,9 +386,11 @@ export async function publishUpload(db: Db, userId: string, id: number): Promise
   if (problems.length > 0) throw new UploadError(problems.join(" "));
   const slug = `${UPLOAD_SLUG_PREFIX}${randomBytes(9).toString("hex")}`;
   const passageId = await insertUploadedPassage(db, userId, draftToPassage(u, slug) as UploadedPassage);
+  // A file passage (feature 35) keeps its file: students read it. Otherwise the original is dropped on publish.
+  const keep = u.questionsMode === "file";
   await db
     .update(uploads)
-    .set({ status: "published", passageId, original: null, mimeType: null, updatedAt: new Date() })
+    .set({ status: "published", passageId, ...(keep ? {} : { original: null, mimeType: null }), updatedAt: new Date() })
     .where(eq(uploads.id, id));
   return slug;
 }

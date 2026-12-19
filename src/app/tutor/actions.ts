@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { getReadablePassage } from "@/db/uploads";
 import { pendingAssignments } from "@/db/classes";
 import { askTutor, tutorHistory, tutorUsage, TutorLimitError, type TutorTurn } from "@/db/tutor";
 import { MAX_QUESTION_CHARS } from "@/lib/tutor/tutor";
@@ -24,6 +25,9 @@ export async function askTutorAction(
   // During a class reading the tutor opens only after submitting (the client hides it; this enforces it).
   if ((await pendingAssignments(getDb(), userId)).some((a) => a.slug === p.slug))
     return { ok: false, error: "The tutor opens after you submit this class reading." };
+  // A file passage (feature 35) has no text for the tutor to explain from (the client hides the tutor there too).
+  if ((await getReadablePassage(getDb(), p.slug, userId))?.fileType)
+    return { ok: false, error: "The tutor is not available on a file passage." };
   try {
     const r = await askTutor(getDb(), userId, p);
     return { ok: true, reply: r.reply, blocked: r.blocked, remaining: r.remaining };

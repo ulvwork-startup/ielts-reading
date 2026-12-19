@@ -15,6 +15,7 @@ import {
 } from "@/db/uploads";
 import { requireUserId } from "@/lib/auth/session";
 import { generateUploadQuestions, uploadModels } from "@/lib/upload/models";
+import { KeyRowsSchema } from "@/lib/upload/answer-key";
 import { DraftQuestionsSchema } from "@/lib/upload/own-questions";
 import { labelParagraphs } from "@/lib/upload/paragraphs";
 
@@ -70,6 +71,22 @@ export async function saveOwnQuestionsAction(input: unknown): Promise<ActionResu
     const u = await getUpload(db, userId, id);
     if (!u || u.questionsMode !== "own") throw new UploadError("Upload not found");
     await saveUploadQuestions(db, userId, id, questions);
+    return {};
+  });
+}
+
+const KeyInput = z.object({ id: Id, title: z.string().max(200), rows: KeyRowsSchema });
+
+/** File mode (feature 35): the title and the typed answer key of a file kept as it is. */
+export async function saveAnswerKeyAction(input: unknown): Promise<ActionResult> {
+  const userId = await requireUserId();
+  return run(async () => {
+    const { id, title, rows } = KeyInput.parse(input);
+    const db = getDb();
+    const u = await getUpload(db, userId, id);
+    if (!u || u.questionsMode !== "file") throw new UploadError("Upload not found");
+    await saveUploadText(db, userId, id, { title, paragraphs: [], confirm: false });
+    await saveUploadQuestions(db, userId, id, rows);
     return {};
   });
 }

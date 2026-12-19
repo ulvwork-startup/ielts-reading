@@ -11,6 +11,7 @@ import { formatDuration, summarize } from "@/lib/practice/summary";
 import { PASSAGE_TARGET_MS, timeReport } from "@/lib/practice/timing";
 import { TimeCoach } from "./time-coach";
 import { CONFIDENCE_LABELS, type Confidence, type ItemResponse } from "@/lib/practice/types";
+import { FileViewer } from "@/components/upload/file-viewer";
 import { PassageReader } from "./passage-reader";
 import { QuestionGroupPractice } from "./question-inputs";
 
@@ -212,6 +213,13 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
+        {passage.fileType ? (
+          // A file passage (feature 35): the teacher's PDF or photo instead of text; it holds the questions too.
+          <section aria-label="Passage file" className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+            <h1 className="mb-3 text-2xl font-semibold tracking-tight text-ink">{passage.title}</h1>
+            <FileViewer src={`/api/passage-file/${passage.slug}`} type={passage.fileType} title={passage.title} />
+          </section>
+        ) : (
         <PassageReader
           slug={passage.slug}
           title={passage.title}
@@ -228,11 +236,17 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
             </>
           }
         />
+        )}
 
         <div className="space-y-5">
           {passage.questionsOrigin && (
             <p data-testid="questions-origin" className="border-l-4 border-warn px-3 py-1 text-sm text-ink">
-              {passage.questionsOrigin === "generated" ? (
+              {passage.questionsOrigin === "file" ? (
+                <>
+                  <strong>Answer sheet.</strong> Read the text and the questions on the file, then give each answer here.
+                  The answer key is your teacher&apos;s; the app did not check it.
+                </>
+              ) : passage.questionsOrigin === "generated" ? (
                 <>
                   <strong>Not verified.</strong> These questions were written by AI for your own text and were not checked
                   by a second model or a person. An answer key can be wrong: if feedback looks wrong, trust the text.
@@ -247,7 +261,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
             </p>
           )}
           {result && <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />}
-          {!result && (
+          {!result && !passage.fileType && (
             <p className="px-1 text-sm text-muted">
               Answer the questions, then press <strong className="text-ink">Check answers</strong>. Tip: select words in
               the passage to highlight them or add a note. Rating how sure you are helps you spot overconfidence.
@@ -257,7 +271,8 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
             <QuestionGroupPractice
               key={g.items[0].number}
               group={g}
-              tutorSlug={passage.slug}
+              // No tutor on a file passage: the app has no text to explain from.
+              tutorSlug={passage.fileType ? undefined : passage.slug}
               tutorFor={coach?.tutor === "after" ? () => result !== null : undefined}
               paragraphLabels={passage.paragraphs.map((p) => p.label)}
               responses={responses}

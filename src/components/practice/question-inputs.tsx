@@ -145,7 +145,11 @@ function GroupBody(props: GroupProps) {
                     Choose {group.selectCount} ({chosen.length}/{group.selectCount} selected)
                   </p>
                 )}
-                <ul className="mt-2 space-y-1.5" role={group.selectCount === 1 ? "radiogroup" : "group"}>
+                {/* Keys only (a file passage's answer sheet, feature 35): one row of letter buttons. */}
+                <ul
+                  className={item.options.every((o) => o.text === o.key) ? "mt-2 flex flex-wrap gap-1.5" : "mt-2 space-y-1.5"}
+                  role={group.selectCount === 1 ? "radiogroup" : "group"}
+                >
                   {item.options.map((o) => {
                     const selected = chosen.includes(o.key);
                     return (
@@ -167,7 +171,7 @@ function GroupBody(props: GroupProps) {
                           >
                             {o.key}
                           </span>
-                          <span>{o.text}</span>
+                          {o.text !== o.key && <span>{o.text}</span>}
                         </button>
                       </li>
                     );

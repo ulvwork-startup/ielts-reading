@@ -18,8 +18,10 @@ type PassageLike = Omit<Passage, "difficulty" | "track" | "source"> & {
   track: Track | null;
   source: "original" | "ai_generated" | "uploaded";
   wordCount: number;
-  /** Uploaded passages only: questions from the uploader's book ("own") or generated and not verified. */
-  questionsOrigin?: "own" | "generated" | null;
+  /** Uploaded passages only: questions from the uploader's book ("own"), generated and not verified, or a file with a typed key. */
+  questionsOrigin?: "own" | "generated" | "file" | null;
+  /** File passages (feature 35): the file's type. The browser loads the file from /api/passage-file/[slug]. */
+  fileType?: string | null;
 };
 
 export type PublicPassage = Omit<PassageLike, "questionGroups"> & {
@@ -47,5 +49,6 @@ export function toPublicPassage(passage: PassageLike): PublicPassage {
     wordCount: passage.wordCount,
     questionGroups: passage.questionGroups.map(toPublicGroup),
     ...(passage.questionsOrigin ? { questionsOrigin: passage.questionsOrigin } : {}),
+    ...(passage.fileType ? { fileType: passage.fileType } : {}),
   };
 }

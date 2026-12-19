@@ -593,7 +593,8 @@ export const assignmentEvents = sqliteTable(
 
 export const UPLOAD_STATUSES = ["review", "questions", "published"] as const;
 export type UploadStatus = (typeof UPLOAD_STATUSES)[number];
-export const UPLOAD_QUESTION_MODES = ["generated", "own"] as const;
+/** "file" (feature 35): kept as the uploaded file (no AI reading); the teacher types only the answer key. */
+export const UPLOAD_QUESTION_MODES = ["generated", "own", "file"] as const;
 export type UploadQuestionsMode = (typeof UPLOAD_QUESTION_MODES)[number];
 
 /**

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { UPLOAD_QUESTION_MODES } from "@/db/schema";
-import { assertUploadAllowance, createUpload, logModelCall, UploadError } from "@/db/uploads";
+import { assertFileUploadAllowance, assertUploadAllowance, createUpload, logModelCall, UploadError } from "@/db/uploads";
 import { getAuth } from "@/lib/auth/auth";
 import { ACCEPTED_TYPES, MAX_IMAGE_BYTES, MAX_PDF_BYTES, readUpload, uploadModels, type AcceptedType } from "@/lib/upload/models";
 import { sniffType } from "@/lib/upload/sniff";
@@ -36,6 +36,23 @@ export async function POST(req: Request) {
   if (bytes.length > max) return Response.json({ error: `The file is too large (${Math.round(max / 1024 / 1024)} MB at most).` }, { status: 413 });
 
   const db = getDb();
+  const base64 = bytes.toString("base64");
+
+  // Feature 35: a teacher keeps the file as it is (no AI reading, no model cost) and types only the answer key.
+  if (mode.data === "file") {
+    if ((s.user as { role?: string }).role !== "teacher")
+      return Response.json({ error: "Only teachers can keep a file without reading it." }, { status: 403 });
+    try {
+      await assertFileUploadAllowance(db, userId);
+    } catch (err) {
+      if (err instanceof UploadError) return Response.json({ error: err.message }, { status: 429 });
+      throw err;
+    }
+    const title = String(form?.get("title") ?? "").trim().slice(0, 200);
+    const id = await createUpload(db, userId, { questionsMode: "file", mimeType: type, original: base64, title, paragraphs: [], questionGroups: [] });
+    return Response.json({ id, read: false });
+  }
+
   try {
     await assertUploadAllowance(db, userId);
   } catch (err) {
@@ -43,7 +60,6 @@ export async function POST(req: Request) {
     throw err;
   }
 
-  const base64 = bytes.toString("base64");
   let models: ReturnType<typeof uploadModels>;
   try {
     models = uploadModels();

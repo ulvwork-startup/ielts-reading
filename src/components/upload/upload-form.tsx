@@ -24,10 +24,13 @@ async function shrink(file: File): Promise<Blob> {
   }
 }
 
-export function UploadForm({ remaining, limit }: { remaining: number; limit: number }) {
+/** `teacher`: may also keep a file as it is, without AI reading (feature 35). */
+export function UploadForm({ remaining, limit, teacher = false }: { remaining: number; limit: number; teacher?: boolean }) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
-  const [mode, setMode] = useState<"generated" | "own">("generated");
+  const [mode, setMode] = useState<"generated" | "own" | "file">("generated");
+  const [title, setTitle] = useState("");
+  const keepFile = mode === "file";
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<"idle" | "shrinking" | "reading">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +53,7 @@ export function UploadForm({ remaining, limit }: { remaining: number; limit: num
     const blob = await shrink(file);
     body.append("file", blob, blob === file ? file.name : "photo.jpg");
     body.append("questions", mode);
+    if (keepFile) body.append("title", title);
     setStatus("reading");
     try {
       const res = await fetch("/api/upload", { method: "POST", body });
@@ -84,6 +88,40 @@ export function UploadForm({ remaining, limit }: { remaining: number; limit: num
         />
       </div>
 
+      {teacher && (
+        <fieldset>
+          <legend className="font-semibold text-ink">Turn it into text?</legend>
+          <label className="mt-2 flex items-start gap-2 text-sm text-ink">
+            <input type="radio" name="keep" checked={!keepFile} onChange={() => setMode("generated")} className="mt-1" />
+            <span>
+              <strong>Yes, read the text.</strong> AI reads the page into text you check; students then get tap-a-word,
+              evidence feedback and the tutor.
+            </span>
+          </label>
+          <label className="mt-2 flex items-start gap-2 text-sm text-ink">
+            <input type="radio" name="keep" checked={keepFile} onChange={() => setMode("file")} className="mt-1" data-testid="keep-file" />
+            <span>
+              <strong>No, keep it as a file.</strong> Students read your PDF or photo as it is and answer on an answer sheet
+              in the app. You type only the answer key, and the app marks it. No AI, no daily read limit.
+            </span>
+          </label>
+        </fieldset>
+      )}
+
+      {keepFile && (
+        <label className="block text-sm font-medium text-ink">
+          Title
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            maxLength={200}
+            placeholder="e.g. Cambridge 18, Test 2, Passage 1"
+            className="mt-1 block w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-accent focus:outline-none"
+          />
+        </label>
+      )}
+
+      {!keepFile && (
       <fieldset>
         <legend className="font-semibold text-ink">Questions</legend>
         <label className="mt-2 flex items-start gap-2 text-sm text-ink">
@@ -101,13 +139,21 @@ export function UploadForm({ remaining, limit }: { remaining: number; limit: num
           </span>
         </label>
       </fieldset>
+      )}
 
       <div className="border-l-4 border-warn px-3 py-1 text-sm text-ink" data-testid="upload-warning">
-        <p>
-          <strong>Before you upload:</strong> your file is sent to an AI model (through OpenRouter) to read the text. Don&apos;t
-          upload anything with personal details. The passage stays private to you (and to a class you assign it to) and is
-          never added to the app&apos;s shared bank.
-        </p>
+        {keepFile ? (
+          <p>
+            <strong>Before you upload:</strong> the file is stored as it is and shown to the students of a class you assign it
+            to. Don&apos;t upload anything with personal details. It is never added to the app&apos;s shared bank.
+          </p>
+        ) : (
+          <p>
+            <strong>Before you upload:</strong> your file is sent to an AI model (through OpenRouter) to read the text. Don&apos;t
+            upload anything with personal details. The passage stays private to you (and to a class you assign it to) and is
+            never added to the app&apos;s shared bank.
+          </p>
+        )}
         <p className="mt-1">
           You are responsible for what you upload: use material you are allowed to copy for your own study. The app does
           not check or change your text or your answer key.
@@ -125,14 +171,24 @@ export function UploadForm({ remaining, limit }: { remaining: number; limit: num
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={!file || !agreed || busy || remaining <= 0}
+          disabled={!file || !agreed || busy || (!keepFile && remaining <= 0)}
           className="inline-flex h-11 items-center rounded-full bg-ink px-6 font-semibold text-highlight disabled:opacity-40"
         >
-          {status === "shrinking" ? "Preparing…" : status === "reading" ? "Reading the text…" : "Upload and read"}
+          {status === "shrinking"
+            ? "Preparing…"
+            : status === "reading"
+              ? keepFile
+                ? "Uploading…"
+                : "Reading the text…"
+              : keepFile
+                ? "Upload file"
+                : "Upload and read"}
         </button>
-        <span className="text-sm text-muted" data-testid="upload-remaining">
-          {remaining > 0 ? `${remaining} of ${limit} reads left today` : `Daily limit reached (${limit}). Try again tomorrow.`}
-        </span>
+        {!keepFile && (
+          <span className="text-sm text-muted" data-testid="upload-remaining">
+            {remaining > 0 ? `${remaining} of ${limit} reads left today` : `Daily limit reached (${limit}). Try again tomorrow.`}
+          </span>
+        )}
       </div>
     </form>
   );

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { AnswerKeyEditor } from "@/components/upload/answer-key-editor";
 import { UploadEditor } from "@/components/upload/upload-editor";
+import { KeyRowsSchema } from "@/lib/upload/answer-key";
 import { getDb } from "@/db/client";
 import { draftProblems, getUpload, uploadGroups, uploadUsage } from "@/db/uploads";
 import { requireUser } from "@/lib/auth/session";
@@ -45,12 +47,19 @@ async function Draft({ params }: { params: PageProps<"/upload/[id]">["params"] }
           types: [...new Set(groups.map((g) => QUESTION_TYPE_LABELS[g.type] ?? g.type))],
         }
       : null;
+  // File mode (feature 35): the file beside the answer key.
+  if (u.questionsMode === "file")
+    return (
+      <AnswerKeyEditor
+        upload={{ id: u.id, status: u.status, mimeType: u.mimeType, hasOriginal: u.hasOriginal, title: u.title, rows: KeyRowsSchema.catch([]).parse(u.questionGroups ?? []) }}
+      />
+    );
   return (
     <UploadEditor
       upload={{
         id: u.id,
         status: u.status,
-        questionsMode: u.questionsMode,
+        questionsMode: u.questionsMode === "own" ? "own" : "generated",
         mimeType: u.mimeType,
         hasOriginal: u.hasOriginal,
         title: u.title,

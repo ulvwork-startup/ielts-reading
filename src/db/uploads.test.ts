@@ -8,7 +8,7 @@ import type { Passage } from "@/lib/content/schema";
 import { validatePassage } from "@/lib/content/validate";
 import { createMockTutor } from "@/lib/tutor/tutor";
 import { MOCK_QUESTIONS, MOCK_READ } from "@/lib/upload/models";
-import { createClass, joinClass, startAssignment } from "./classes";
+import { createClass, joinClass, setHomework, startAssignment } from "./classes";
 import { createDb, type Db } from "./client";
 import { coachHistory } from "./coach";
 import { getPassageBySlug, listPassages } from "./content";
@@ -30,6 +30,7 @@ import {
   draftProblems,
   getReadablePassage,
   getUpload,
+  getPassageFile,
   getUploadOriginal,
   insertUploadedPassage,
   listUploads,
@@ -291,5 +292,39 @@ describe("drafts to passages", () => {
     const [u] = (await listUploads(db, owner)).filter((x) => x.status === "published");
     await deleteUpload(db, owner, u.id);
     expect(await getReadablePassage(db, u.slug!, owner)).toBeNull();
+  });
+});
+
+describe("file passages: kept as the file, graded from a typed answer key (feature 35)", () => {
+  it("starts at the answer key, keeps the file after publishing, and shows it only to its class", async () => {
+    const pdf = Buffer.from("%PDF-1.4 fake").toString("base64");
+    const id = await createUpload(db, teacher, { questionsMode: "file", mimeType: "application/pdf", original: pdf, title: "Book page", paragraphs: [], questionGroups: [] });
+    expect((await getUpload(db, teacher, id))?.status).toBe("questions");
+    expect(draftProblems((await getUpload(db, teacher, id))!)).toEqual(["Add at least one question."]);
+
+    await saveUploadQuestions(db, teacher, id, [
+      { kind: "tfng", answer: "FALSE", style: "letters", choices: 4, maxWords: 3 },
+      { kind: "choice", answer: "C", style: "letters", choices: 4, maxWords: 3 },
+      { kind: "words", answer: "glass / a glass", style: "letters", choices: 4, maxWords: 2 },
+    ]);
+    expect(draftProblems((await getUpload(db, teacher, id))!)).toEqual([]);
+    const slug = await publishUpload(db, teacher, id);
+
+    // The file stays (other uploads drop theirs on publish).
+    expect(await getUploadOriginal(db, teacher, id)).not.toBeNull();
+    const mine = await getReadablePassage(db, slug, teacher);
+    expect(mine).toMatchObject({ questionsOrigin: "file", fileType: "application/pdf" });
+    expect(mine?.questionGroups.flatMap((g) => g.items.map((i) => i.number))).toEqual([1, 2, 3]);
+    expect((await getPassageFile(db, slug, teacher))?.bytes.toString()).toBe("%PDF-1.4 fake");
+
+    const cls = await createClass(db, teacher, "File class");
+    const student = await signUp("Filestudent", "student");
+    await joinClass(db, student, cls.code);
+    expect(await getPassageFile(db, slug, student)).toBeNull(); // not before it is assigned
+    const hw = await setHomework(db, teacher, { classId: cls.id, slug, minutes: 20, dueAt: Date.now() + 60 * 60_000 });
+    if (!hw.ok) throw new Error(hw.error);
+    expect(await getPassageFile(db, slug, student)).not.toBeNull();
+    expect(await getPassageFile(db, slug, other)).toBeNull();
+    expect(await getPassageFile(db, slug, otherTeacher)).toBeNull();
   });
 });
