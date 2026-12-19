@@ -173,6 +173,22 @@ export async function closeExpiredAssignments(db: Db, now = Date.now()): Promise
     .where(and(eq(classAssignments.status, "open"), eq(classAssignments.kind, "homework"), sql`${classAssignments.dueAt} < ${cutoff}`));
 }
 
+/**
+ * Teacher passage browser (feature 34): is this passage open right now as a class reading or homework in a class
+ * another teacher owns? Anyone can open a teacher account, so while it is, the answer key stays hidden from every
+ * other teacher (a student with a second, teacher account must not read the key of their own class reading).
+ */
+export async function answerKeyLocked(db: Db, teacherId: string, passageId: number, now = Date.now()): Promise<boolean> {
+  await closeExpiredAssignments(db, now);
+  const [row] = await db
+    .select({ id: classAssignments.id })
+    .from(classAssignments)
+    .innerJoin(classes, eq(classes.id, classAssignments.classId))
+    .where(and(eq(classAssignments.passageId, passageId), eq(classAssignments.status, "open"), sql`${classes.teacherId} <> ${teacherId}`))
+    .limit(1);
+  return Boolean(row);
+}
+
 export async function startAssignment(
   db: Db,
   teacherId: string,

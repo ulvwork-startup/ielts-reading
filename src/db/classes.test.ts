@@ -8,6 +8,7 @@ import { setPassword } from "@/lib/auth/admin";
 import { createAuth, type Auth } from "@/lib/auth/auth";
 import { LEGACY_USER_ID } from "./accounts";
 import {
+  answerKeyLocked,
   classAnalytics,
   closeExpiredAssignments,
   listTeacherClasses,
@@ -30,7 +31,7 @@ import {
 import { createDb, type Db } from "./client";
 import { runMigrations } from "./migrate";
 import { recordAttempt } from "./practice";
-import { attempts, users } from "./schema";
+import { attempts, passages, users } from "./schema";
 import { seed } from "./seed";
 
 let dir: string;
@@ -336,5 +337,31 @@ describe("homework, weekly summary and anonymous statistics (features 31–33)",
     expect((await liveView(db, teacher, hw.id, now + 31 * MIN))?.status).toBe("open");
     await closeExpiredAssignments(db, now + 33 * MIN);
     expect((await liveView(db, teacher, hw.id, now + 33 * MIN))?.status).toBe("closed");
+  });
+});
+
+describe("teacher passage browser (feature 34)", () => {
+  it("hides the answer key from other teachers while a class is doing the passage", async () => {
+    const owner = await signUp("Kim", "teacher");
+    const stranger = await signUp("Lee", "teacher");
+    const [{ id: passageId }] = await db.select({ id: passages.id }).from(passages).where(eq(passages.slug, SLUG));
+    const cls = await createClass(db, owner, "Key lock");
+    const now = Date.now();
+    // Close anything earlier tests left open on this passage.
+    await closeExpiredAssignments(db, now + 90 * 24 * 60 * 60_000);
+    expect(await answerKeyLocked(db, stranger, passageId, now)).toBe(false);
+
+    const hw = await setHomework(db, owner, { classId: cls.id, slug: SLUG, minutes: 20, dueAt: now + 60 * 60_000 });
+    if (!hw.ok) throw new Error(hw.error);
+    expect(await answerKeyLocked(db, stranger, passageId, now)).toBe(true);
+    // The class's own teacher still sees it.
+    expect(await answerKeyLocked(db, owner, passageId, now)).toBe(false);
+    // After the due time and grace period the key is visible again.
+    expect(await answerKeyLocked(db, stranger, passageId, now + 63 * 60_000)).toBe(false);
+
+    const live = await startAssignment(db, owner, { classId: cls.id, slug: SLUG, minutes: 20 });
+    expect(await answerKeyLocked(db, stranger, passageId)).toBe(true);
+    await closeAssignment(db, owner, live.id);
+    expect(await answerKeyLocked(db, stranger, passageId)).toBe(false);
   });
 });

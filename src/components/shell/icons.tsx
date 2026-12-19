@@ -50,6 +50,12 @@ export const IconClasses = ({ className }: P) => (
     <path d="M15.5 6.5a3 3 0 0 1 0 5.5M17 14.8c1.8.5 3 1.9 3.5 4.2" />
   </svg>
 );
+export const IconBook = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <path d="M12 6.5c-1.8-1.3-4.3-2-7.5-2v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2z" />
+    <path d="M12 6.5v13" />
+  </svg>
+);
 export const IconChevron = ({ className }: P) => (
   <svg {...base} className={className} width={16} height={16}>
     <path d="M7 10l5 5 5-5" />

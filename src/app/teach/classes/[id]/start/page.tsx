@@ -32,7 +32,9 @@ async function Start({
   searchParams: PageProps<"/teach/classes/[id]/start">["searchParams"];
 }) {
   await connection();
-  const homework = (await searchParams).mode === "homework";
+  const query = await searchParams;
+  const homework = query.mode === "homework";
+  const initialSlug = typeof query.slug === "string" ? query.slug : null;
   const teacher = await requireTeacher();
   const id = Number((await params).id);
   const db = getDb();
@@ -58,7 +60,8 @@ async function Start({
       // Only the start of the text: the teacher's choice needs no answers.
       preview: (firstParagraph.get(p.slug) ?? "").slice(0, 280),
   }));
-  const passages = [...ownChoices, ...bankChoices];
+  // A passage chosen on the Passages page (feature 34) comes first, already selected.
+  const passages = [...ownChoices, ...bankChoices].sort((a, b) => Number(b.slug === initialSlug) - Number(a.slug === initialSlug));
   return (
     <>
       <Link href={`/teach/classes/${cls.id}`} className="text-sm text-muted hover:text-accent">
@@ -77,6 +80,7 @@ async function Start({
           passages={passages}
           defaultMinutes={DEFAULT_ASSIGNMENT_MINUTES}
           initialMode={homework ? "homework" : "live"}
+          initialSlug={initialSlug}
         />
       </div>
     </>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DueBadge } from "@/components/vocab/due-badge";
-import { IconChevron, IconClasses, IconMore, IconPractice, IconProgress, IconToday, IconWords } from "./icons";
+import { IconBook, IconChevron, IconClasses, IconMore, IconPractice, IconProgress, IconToday, IconWords } from "./icons";
 
 export const MORE = [
   { href: "/path", label: "My path" },
@@ -26,6 +26,7 @@ function primary(role: Role) {
   if (role === "teacher")
     return [
       { href: "/teach", label: "Classes", icon: IconClasses, match: ["/", "/teach"] },
+      { href: "/teach/passages", label: "Passages", icon: IconBook, match: ["/teach/passages"] },
       { href: "/upload", label: "My material", icon: IconPractice, match: ["/upload"] },
     ];
   return [
@@ -37,14 +38,28 @@ function primary(role: Role) {
 }
 
 const isActive = (path: string, match: string[]) => match.some((m) => path === m || (m !== "/" && path.startsWith(`${m}/`)));
+/** Length of the longest entry of `match` that covers `path` (0 = none). */
+const matchLength = (path: string, match: string[]) =>
+  Math.max(0, ...match.filter((m) => path === m || (m !== "/" && path.startsWith(`${m}/`))).map((m) => m.length));
+/** The primary item the path belongs to: the most specific match, so /teach/passages is "Passages", not "Classes". */
+function activeHref(path: string, items: { href: string; match: string[] }[]) {
+  let best: string | null = null;
+  let len = 0;
+  for (const item of items) {
+    const l = matchLength(path, item.match);
+    if (l > len) [best, len] = [item.href, l];
+  }
+  return best;
+}
 
 /** Desktop navigation (top bar). The phone gets <TabBar> instead. */
 export function MainNav({ role, due }: { role: Role; due: number }) {
   const path = usePathname();
+  const current = activeHref(path, primary(role));
   return (
     <div className="hidden items-center gap-1 text-sm md:flex" aria-label="Main">
       {primary(role).map((item) => {
-        const active = isActive(path, item.match);
+        const active = item.href === current;
         return (
           <Link
             key={item.href}
@@ -107,6 +122,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- close the sheet after navigating
   useEffect(() => setSheet(false), [path]);
   const items = primary(role).slice(0, 4);
+  const current = activeHref(path, items);
   const moreActive = MORE.some((m) => isActive(path, [m.href]));
 
   return (
@@ -141,9 +157,9 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <ul className={`mx-auto grid h-16 max-w-md ${role === "teacher" ? "grid-cols-2" : "grid-cols-5"}`}>
+        <ul className={`mx-auto grid h-16 max-w-md ${role === "teacher" ? "grid-cols-3" : "grid-cols-5"}`}>
           {items.map((item) => {
-            const active = isActive(path, item.match);
+            const active = item.href === current;
             const Icon = item.icon;
             return (
               <li key={item.href}>

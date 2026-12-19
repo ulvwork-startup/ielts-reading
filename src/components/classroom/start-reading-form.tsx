@@ -43,8 +43,11 @@ export function StartReadingForm({
   passages,
   defaultMinutes,
   initialMode = "live",
+  initialSlug = null,
 }: {
   initialMode?: "live" | "homework";
+  /** Preselected passage (from the teacher's Passages page, feature 34). */
+  initialSlug?: string | null;
   classId: number;
   students: number;
   code: string;
@@ -57,7 +60,7 @@ export function StartReadingForm({
   const types = useMemo(() => [...new Set(passages.flatMap((p) => p.types))], [passages]);
   const [band, setBand] = useState<string>("all");
   const [type, setType] = useState<string>("all");
-  const [slug, setSlug] = useState<string | null>(null);
+  const [slug, setSlug] = useState<string | null>(passages.some((p) => p.slug === initialSlug) ? initialSlug : null);
   const shown = passages.filter(
     (p) =>
       (band === "all" || (band === "own" ? p.band === null : p.band === Number(band))) &&
