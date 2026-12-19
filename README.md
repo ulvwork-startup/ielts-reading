@@ -7,6 +7,8 @@ An AI-powered coach for the IELTS Academic Reading test, built for two audiences
 
 **Live demo:** https://ielts-reading-three.vercel.app (sign up as a student or a teacher; it's free)
 
+![IELTS Reading Trainer home page](docs/screenshots/01-landing.png)
+
 ## The problem
 
 IELTS Reading is where many candidates get stuck, and most practice tools are just a pile of past papers and an answer key. Learners practise a lot but rarely learn *why* they keep losing marks: confusing NOT GIVEN with FALSE, missing paraphrases, running out of time. Teachers have a second problem, and it got worse with AI. During an in-class reading, students can open an AI assistant or the answer key on their phone in seconds, and students hide their mistakes, so the teacher can't see each student's real weaknesses. A paper reading tells the teacher a score at the end; it doesn't tell them who struggled, where, or who didn't really read.
@@ -23,6 +25,16 @@ IELTS Reading is where many candidates get stuck, and most practice tools are ju
 
 Answers never reach students' browsers before they submit, and the AI tutor stays closed during a class reading until the student submits.
 
+<table>
+<tr>
+<td width="72%"><img src="docs/screenshots/04-live.png" alt="Teacher's live view: each student's progress, and Elif marked 'Left the app'"></td>
+<td><img src="docs/screenshots/08-phone-reading.png" alt="A student's phone during a class reading"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/02-class.png" alt="Class page: join code and a students by question-type mastery heatmap"></td>
+</tr>
+</table>
+
 ### For learners
 
 - **Daily coached session**: one button. The coach diagnoses one target from your skill map and error log, shows a worked example built from *your own* mistake, gives targeted practice just above your level (aiming for 70–85% success), then a timed passage, then an honest before/after summary. If nothing improved, it says so and changes the plan.
@@ -34,6 +46,10 @@ Answers never reach students' browsers before they submit, and the AI tutor stay
 - **Speed and exam practice**: words-per-minute tracking, skimming/scanning drills, a time coach, and a full 60-minute mock test in the real format.
 - **Upload your own passage**: photograph a page from a book or a handout; a vision model reads it, you check the text, and it becomes a study passage (private to you).
 - Installable PWA that works on phones.
+
+| Today: one focus | Coached session | Progress, measured |
+|---|---|---|
+| ![Today page](docs/screenshots/05-today.png) | ![Coached session: targeted practice with feedback](docs/screenshots/06-session.png) | ![Progress page with weekly checkpoints](docs/screenshots/07-progress.png) |
 
 Every method is chosen from learning-science research (retrieval practice, spacing, interleaving, worked examples, self-explanation, deliberate practice) and low-utility methods like passive rereading are avoided on purpose.
 
