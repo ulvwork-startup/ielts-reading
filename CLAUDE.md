@@ -11,7 +11,7 @@
 - Workflow: Claude proposes features; only features the user approves get recorded in `docs/FEATURES.md`.
 
 ## Where things are written
-- Approved features (1–30, numbered, with research basis): `docs/FEATURES.md`.
+- Approved features (1–36, numbered, with research basis): `docs/FEATURES.md`.
 - Roadmap: `docs/ROADMAP.md`. Work one phase at a time; a phase closes only after the user tries it and approves. Update the status marks there when a phase starts or ends.
 - Module notes: each `src/lib/<module>/CLAUDE.md` (auth, classroom, coach, content, generation, lessons, mock, placement, plan, practice, progress, speed, tutor, upload, vocab). They also cover that module's `src/db/` file and `src/app/` routes: read the module's note before changing any of them.
 - Official IELTS Reading format rules, item-difficulty research and the bank audit: `docs/IELTS-SPEC.md` (read before changing generation prompts, validators or the mock).
@@ -53,7 +53,7 @@
 - Server components that read the DB: wrap in `<Suspense>` and call `await connection()` first (Next 16 Cache Components would otherwise prerender DB data at build time).
 - Server actions behind a running session (lessons, coach) must not call `revalidatePath`: it re-renders the open screen and swaps its questions mid-session.
 - DB code under `src/db/` uses relative imports (scripts run via tsx without the `@/` alias).
-- Navigation: Today / Practice (hub at `/practice`) / Progress / Words, the rest under `NavMore`. Pages are never removed, only moved.
+- Navigation: students Today / Practice (hub at `/practice`) / Progress / Words, the rest under `NavMore`; teachers Classes / Passages / My material. Pages are never removed, only moved.
 - PWA: `src/app/manifest.ts`, icons from `node scripts/make-icons.mjs`, hand-written `public/sw.js` (no Serwist plugin) registered by `ServiceWorker` in production only. Bump `VERSION` in `sw.js` when its caching rules change. Only GET pages under `/passages/` and `/library/` are saved; Server Actions are never cached.
 
 ## Decisions

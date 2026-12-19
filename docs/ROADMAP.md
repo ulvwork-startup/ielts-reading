@@ -294,6 +294,23 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
+## Aşama 13: Öğretmenin pasajları, dosya modu, profiller 🔄 (başladı 2026-12-19, Ülvi'nin denemesini bekliyor)
+**Sonuç (2026-12-19):**
+- **Passages sekmesi (34):** Öğretmen menüsü artık üç sekme: Classes, Passages, My material (telefonda da üç sekme). `/teach/passages` sayfası bankadaki 63 pasajı arama, band ve soru tipi filtresiyle listeliyor. Bir pasaj açılınca tam metin (paragraf harfleriyle), bütün sorular, cevap anahtarı ve kanıt cümlesi görünüyor. "Start in class" ya da "Set as homework" düğmesi, pasaj seçili gelecek şekilde sınıfın başlatma sayfasını açıyor.
+- **Cevap anahtarı kilidi:** Herkes öğretmen hesabı açabildiği için, pasaj başka bir öğretmenin sınıfında açık bir okuma ya da ödevse cevap anahtarı o süre boyunca gizli kalıyor ("Another class is doing this passage right now"). Sorular yine görünüyor. Sınıfın kendi öğretmeni anahtarı görmeye devam ediyor (`answerKeyLocked`).
+- **Dosya modu (35):** Öğretmen My material'da "Turn it into text?" sorusuna "No, keep it as a file" diyebiliyor. Dosya (PDF ya da fotoğraf) yapay zekâya gönderilmiyor, model çağrısı ve günlük okuma limiti yok (dosya limiti günde 20). Öğretmen yalnız cevap anahtarını yazıyor: soru başına True/False/Not Given, Yes/No/Not Given, listeden harf ya da roma rakamı (A–D, i–viii...), ya da kelime (kabul edilen cevaplar "/" ile, kelime sınırıyla). Öğrenci dosyayı uygulamanın içinde görüyor: PDF sayfaları pdf.js ile çiziliyor, böylece Android telefonlarda da açılıyor ve yeni sekme açmak gerekmiyor (sınıf okumasında "Left the app" sayılmıyor). Cevaplar "Answer sheet"e giriliyor ve diğer pasajlar gibi puanlanıyor. Sınıf okuması, ödev, canlı izleme ve öğretmen analizi değişmeden çalışıyor. Dosya pasajında yapay zekâ öğretmen yok (açıklayacağı bir metin yok).
+- **Profiller (36):** Herkesin profili var (`/profile` düzenleme, `/profile/[id]` görüntüleme): ad, fotoğraf (tarayıcıda 256 px'e küçültülüyor), kısa tanıtım; öğretmende okul. Öğrencinin hedef bandı ve sınav tarihi yalnız kendisine ve öğretmenine görünüyor (düzenleme Study plan'da). Profili yalnız aynı sınıfı paylaşan kişiler açabiliyor, başkası "bulunamadı" görüyor. Öğrencinin `/classes` sayfasında öğretmen ve sınıf arkadaşları fotoğraf ve adlarıyla listeleniyor; puan hiçbir profilde yok. Öğretmen öğrenci raporundan "Profile and goal" ile profile geçiyor. Başlıktaki hesap menüsünde fotoğraf ve "My profile" var.
+- **Testler:** Unit testler (cevap anahtarı, anahtar kilidi, dosya erişimi, profil görünürlüğü) ve yeni bir e2e (`e2e/teacher-tools.spec.ts`: Passages, kilit, dosya modu ile ödev ve puan, profil) geçiyor.
+- **Veritabanı:** `drizzle/0011_profiles.sql` (`users.bio`, `users.school`). Canlı Turso veritabanında deploy'dan önce migrate gerekir. Dosya modu için migration gerekmiyor.
+- **Maliyet:** Yeni model çağrısı yok ($0). Yeni bağımlılık: `pdfjs-dist`.
+
+**Neden (2026-12-19, Ülvi'nin isteği):** Öğretmen bankadaki pasajları sınıfa vermeden önce baştan sona okuyabilmeli. Elindeki kitap sayfasını yapay zekâya okutmadan, olduğu gibi sınıfa verebilmeli. Öğretmen ve öğrenciler birbirini adıyla ve yüzüyle tanımalı.
+**Özellikler:** 34, 35, 36
+**Karar (2026-12-19):** Öğretmen menüsü üç sekme (Classes + Passages + My material). Bu, "iki sekme kalır" kararının yerini alıyor.
+**Açık:** Telefonda A4 bir PDF sayfası küçük görünüyor (iki parmakla yakınlaştırılabiliyor); "dosya / cevaplar" sekmeli bir telefon görünümü sonra düşünülebilir. Yayınlanmış bir dosyanın cevap anahtarı şimdilik değiştirilemiyor (diğer yüklemeler gibi); yanlış anahtar için silip yeniden yüklemek gerekiyor.
+
+---
+
 ## Sonra (yayından önce veya sonra)
 - Kelime ve gramer modülleri (uygulamayı Reading'in ötesine genişletme; gramer, okuma için cümle çözme, gönderim ve bağlaçlarla başlar)
 - General Training yolu (18)
