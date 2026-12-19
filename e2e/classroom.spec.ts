@@ -136,7 +136,7 @@ test("teacher runs a live class reading and sees each student's results", async 
   await expect(teacher.page.getByTestId("class-heatmap")).toContainText("Ali");
   await expect(teacher.page.getByTestId("hardest-questions")).toContainText("Q3");
   await expect(teacher.page.getByTestId("hardest-questions")).toContainText("wrong: Ali");
-  await teacher.page.getByRole("link", { name: "Ali" }).click();
+  await teacher.page.getByTestId("class-heatmap").getByRole("link", { name: "Ali" }).click();
   await expect(teacher.page.getByTestId("student-name")).toHaveText("Ali");
   await expect(teacher.page.getByTestId("student-mistakes")).toContainText("Answered: FALSE");
   await expect(teacher.page.getByText("left the app 1×")).toBeVisible();
@@ -191,4 +191,95 @@ test("signal test page works without signing in", async ({ page }) => {
   await expect(page.getByTestId("signal-log")).toContainText("loaded");
   await setHidden(page, true);
   await expect(page.getByTestId("signal-log")).toContainText("left the app");
+});
+
+test("homework: students do it on their own time, the teacher sees who did and the week", async ({ browser }, testInfo) => {
+  test.setTimeout(150_000);
+  const baseURL = testInfo.project.use.baseURL!;
+  const make = (u: { name: string; email: string; role: "student" | "teacher" }) => person(browser, baseURL, u);
+  const teacher = await make({ name: "Mr Polat", email: "polat@e2e.test", role: "teacher" });
+  await teacher.page.getByLabel("New class name").fill("Homework C1");
+  await teacher.page.getByRole("button", { name: "Create class" }).click();
+  const code = (await teacher.page.getByTestId("class-code").textContent())!.trim();
+  const classUrl = teacher.page.url();
+  const students = [];
+  for (const [name, email] of [
+    ["Ada", "hw-ada@e2e.test"],
+    ["Bora", "hw-bora@e2e.test"],
+    ["Cara", "hw-cara@e2e.test"],
+  ]) {
+    const s = await make({ name, email, role: "student" });
+    await s.page.goto("/classes");
+    await s.page.getByLabel("Class code").fill(code);
+    await s.page.getByRole("button", { name: "Join" }).click();
+    await expect(s.page.getByRole("status")).toContainText("You joined Homework C1");
+    students.push(s);
+  }
+  const [ada, bora, cara] = students;
+
+  // 1. The teacher sets homework: same passage picker, "Homework" with a due time (default: a week from now).
+  await teacher.page.goto(classUrl);
+  await teacher.page.getByRole("link", { name: "Set homework" }).click();
+  await expect(teacher.page.getByRole("heading", { name: "Set homework" })).toBeVisible();
+  await teacher.page.getByRole("combobox", { name: "Band" }).selectOption(String(passage.difficulty));
+  await teacher.page.getByRole("radiogroup", { name: "Passage" }).getByText(passage.title).click();
+  // A due time too soon is refused before sending.
+  const due = teacher.page.getByLabel("Due");
+  const weekLater = await due.inputValue();
+  await due.fill("2020-01-01T10:00");
+  await expect(teacher.page.getByRole("alert").filter({ hasText: "at least 10 minutes" })).toBeVisible();
+  await expect(teacher.page.getByRole("button", { name: "Set homework" })).toBeDisabled();
+  await due.fill(weekLater);
+  await teacher.page.getByRole("button", { name: "Set homework" }).click();
+  await expect(teacher.page.getByRole("status")).toContainText("Homework set");
+  await expect(teacher.page.getByTestId("open-homework")).toContainText("0 of 3 submitted");
+
+  // 2. Students see it; nothing runs until Start. The tutor and answers stay closed until they submit.
+  await ada.page.goto("/");
+  await expect(ada.page.getByTestId("class-reading-banner")).toContainText("homework");
+  await ada.page.goto("/classes");
+  await ada.page.getByTestId("pending-homework").getByRole("link", { name: "Open homework" }).click();
+  await expect(ada.page.getByTestId("homework-start")).toContainText("20 minutes");
+  const readingUrl = ada.page.url();
+  const before = await (await ada.context.request.get(readingUrl)).text();
+  expect(before).not.toContain(passage.paragraphs[0].text.slice(0, 40)); // no text before Start
+  await ada.page.getByRole("button", { name: "Start now" }).click();
+  await expect(ada.page.getByText(passage.paragraphs[0].text.slice(0, 40))).toBeVisible();
+  await expect(ada.page.getByRole("button", { name: /Ask the tutor/ })).toHaveCount(0);
+  await ada.page.locator('li[data-question="3"]').getByRole("radio", { name: "FALSE", exact: true }).click();
+  await ada.page.getByRole("button", { name: "Check answers" }).click();
+  await ada.page.getByRole("button", { name: /Submit with \d+ unanswered/ }).click();
+  await expect(ada.page.getByTestId("score")).toHaveText("0/16");
+
+  await bora.page.goto(readingUrl);
+  await bora.page.getByRole("button", { name: "Start now" }).click();
+  await bora.page.locator('li[data-question="3"]').getByRole("radio", { name: "NOT GIVEN", exact: true }).click();
+  await bora.page.getByRole("button", { name: "Check answers" }).click();
+  await bora.page.getByRole("button", { name: /Submit with \d+ unanswered/ }).click();
+  await expect(bora.page.getByTestId("score")).toHaveText("1/16");
+
+  // 3. Only two submissions: no class average yet, and never anyone's name or score.
+  await ada.page.goto("/classes");
+  await expect(ada.page.getByTestId("class-results")).toContainText("You: 0%");
+  await expect(ada.page.getByTestId("class-average")).toHaveText("Class average after 3 submissions");
+  expect(await ada.page.locator("body").innerText()).not.toContain("Bora");
+
+  // 4. The teacher sees who did it and who has not started; the week sums it up.
+  await teacher.page.goto(classUrl);
+  await expect(teacher.page.getByTestId("open-homework")).toContainText("2 of 3 submitted");
+  await expect(teacher.page.getByTestId("homework-not-submitted")).toContainText("Cara (not started)");
+  await expect(teacher.page.getByTestId("week-row-Ada")).toContainText("1/1");
+  await expect(teacher.page.getByTestId("week-row-Cara")).toContainText("No practice");
+
+  // 5. The teacher ends it: Cara missed it and can no longer start it.
+  await teacher.page.getByTestId("open-homework").getByRole("link", { name: "Details" }).click();
+  await expect(teacher.page.getByTestId("homework-due")).toContainText("Due");
+  await expect(teacher.page.getByTestId("live-row-Bora").getByTestId("live-status")).toHaveText("Submitted");
+  await teacher.page.getByRole("button", { name: "End homework now" }).click();
+  await expect(teacher.page.getByTestId("live-row-Cara").getByTestId("live-status")).toHaveText("Missed");
+  await cara.page.goto(readingUrl);
+  await expect(cara.page.getByRole("heading", { name: "This homework is closed" })).toBeVisible();
+  await teacher.page.goto(classUrl);
+  await expect(teacher.page.getByTestId("week-row-Cara")).toContainText("Missed homework");
+  await Promise.all([teacher, ada, bora, cara].map((p) => p.context.close()));
 });

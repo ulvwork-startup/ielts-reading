@@ -10,6 +10,7 @@ import { getLevel } from "@/db/progress";
 import { dueCount } from "@/db/vocab";
 import { startTodayAction } from "./today/actions";
 import { pendingAssignments } from "@/db/classes";
+import { LocalTime } from "@/components/shell/local-time";
 import { currentUser } from "@/lib/auth/session";
 import { Landing } from "@/components/landing/landing";
 import { passages } from "@/db/schema";
@@ -79,7 +80,8 @@ async function HomeContent() {
     checkpointsOf(db, user.id),
   ]);
 
-  const banner = pending[0] && (
+  const first_ = pending[0];
+  const banner = first_ && (
     <div
       className="rise mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-accent/40 bg-accent-soft p-4 pl-5"
       style={{ ["--i" as string]: 2 }}
@@ -87,15 +89,22 @@ async function HomeContent() {
     >
       <p className="flex items-center gap-3 text-sm text-ink">
         <span aria-hidden className="live-dot h-2 w-2 shrink-0 rounded-full bg-accent" />
-        <span>
-          <strong className="font-semibold">{pending[0].className}</strong>: your teacher started “{pending[0].title}”.
-        </span>
+        {first_.kind === "homework" ? (
+          <span>
+            <strong className="font-semibold">{first_.className}</strong>: homework “{first_.title}”, due <LocalTime t={first_.dueAt!} />.
+            {pending.length > 1 && ` (+${pending.length - 1} more)`}
+          </span>
+        ) : (
+          <span>
+            <strong className="font-semibold">{first_.className}</strong>: your teacher started “{first_.title}”.
+          </span>
+        )}
       </p>
       <Link
-        href={`/classes/reading/${pending[0].id}`}
+        href={first_.kind === "homework" ? "/classes" : `/classes/reading/${first_.id}`}
         className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong"
       >
-        Start reading
+        {first_.kind === "homework" ? "See homework" : "Start reading"}
       </Link>
     </div>
   );

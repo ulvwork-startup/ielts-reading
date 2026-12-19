@@ -18,14 +18,21 @@ export default function StartPage(props: PageProps<"/teach/classes/[id]/start">)
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-surface-2" />}>
-        <Start params={props.params} />
+        <Start params={props.params} searchParams={props.searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Start({ params }: { params: PageProps<"/teach/classes/[id]/start">["params"] }) {
+async function Start({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/teach/classes/[id]/start">["params"];
+  searchParams: PageProps<"/teach/classes/[id]/start">["searchParams"];
+}) {
   await connection();
+  const homework = (await searchParams).mode === "homework";
   const teacher = await requireTeacher();
   const id = Number((await params).id);
   const db = getDb();
@@ -57,14 +64,20 @@ async function Start({ params }: { params: PageProps<"/teach/classes/[id]/start"
       <Link href={`/teach/classes/${cls.id}`} className="text-sm text-muted hover:text-accent">
         ← {cls.name}
       </Link>
-      <h1 className="display mt-2 text-4xl sm:text-5xl text-ink">Start a reading</h1>
+      <h1 className="display mt-2 text-4xl sm:text-5xl text-ink">{homework ? "Set homework" : "Start a reading"}</h1>
       <p className="mt-1 text-sm text-muted">
-        {cls.students} student{cls.students === 1 ? "" : "s"} in {cls.name}. Pick a passage and the time; it opens at once for
-        every student, and you watch it live.
-        {cls.openAssignmentId && " Starting a new one ends the reading that is running now."}
+        {cls.students} student{cls.students === 1 ? "" : "s"} in {cls.name}. Pick a passage and the time, in class now or as homework.
+        {cls.openAssignmentId && " Starting a new reading in class ends the one that is running now (homework stays open)."}
       </p>
       <div className="mt-6">
-        <StartReadingForm classId={cls.id} students={cls.students} code={cls.code} passages={passages} defaultMinutes={DEFAULT_ASSIGNMENT_MINUTES} />
+        <StartReadingForm
+          classId={cls.id}
+          students={cls.students}
+          code={cls.code}
+          passages={passages}
+          defaultMinutes={DEFAULT_ASSIGNMENT_MINUTES}
+          initialMode={homework ? "homework" : "live"}
+        />
       </div>
     </>
   );

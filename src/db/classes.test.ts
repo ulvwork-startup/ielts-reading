@@ -19,9 +19,13 @@ import {
   liveView,
   pendingAssignments,
   recordHeartbeat,
+  setHomework,
   startAssignment,
+  startHomework,
+  studentClassResults,
   studentReport,
   submitAssignment,
+  weeklySummary,
 } from "./classes";
 import { createDb, type Db } from "./client";
 import { runMigrations } from "./migrate";
@@ -206,5 +210,131 @@ describe("classes", () => {
     await closeAssignment(db, teacher, assignmentId);
     expect(await pendingAssignments(db, bea)).toEqual([]);
     expect(await recordHeartbeat(db, bea, assignmentId, { currentQuestion: 1, answered: 0, presence: "active" })).toBe(false);
+  });
+});
+
+describe("homework, weekly summary and anonymous statistics (features 31–33)", () => {
+  const MIN = 60_000;
+  let teacher: string;
+  let other: string;
+  let dan: string;
+  let eda: string;
+  let fay: string;
+  let outsider: string;
+  let classId: number;
+  const none = { confidence: {}, timeMs: {} };
+
+  beforeAll(async () => {
+    teacher = await signUp("Teacher4", "teacher");
+    other = await signUp("Teacher5", "teacher");
+    dan = await signUp("Dan", "student");
+    eda = await signUp("Eda", "student");
+    fay = await signUp("Fay", "student");
+    outsider = await signUp("Gus", "student");
+    const c = await createClass(db, teacher, "Homework class");
+    classId = c.id;
+    for (const s of [dan, eda, fay]) await joinClass(db, s, c.code);
+  });
+
+  it("only the owner sets homework, with a usable due time", async () => {
+    const now = Date.now();
+    await expect(setHomework(db, other, { classId, slug: SLUG, minutes: 20, dueAt: now + 60 * MIN })).rejects.toBeInstanceOf(ClassAccessError);
+    expect(await setHomework(db, teacher, { classId, slug: SLUG, minutes: 20, dueAt: now + 5 * MIN })).toMatchObject({ ok: false });
+  });
+
+  it("students start homework when they like; it stays open next to a live reading", async () => {
+    const now = Date.now();
+    const hw = await setHomework(db, teacher, { classId, slug: SLUG, minutes: 20, dueAt: now + 60 * MIN });
+    if (!hw.ok) throw new Error(hw.error);
+    const live = await startAssignment(db, teacher, { classId, slug: SLUG, minutes: 20 });
+    // Live first, then homework; starting a live reading does not close homework.
+    expect((await pendingAssignments(db, dan)).map((a) => [a.id, a.kind])).toEqual([
+      [live.id, "live"],
+      [hw.id, "homework"],
+    ]);
+    expect((await listTeacherClasses(db, teacher)).find((c) => c.id === classId)?.openAssignmentId).toBe(live.id);
+    await closeAssignment(db, teacher, live.id);
+
+    expect(await getStudentAssignment(db, outsider, hw.id)).toBeNull();
+    await expect(startHomework(db, outsider, hw.id)).rejects.toBeInstanceOf(ClassAccessError);
+    // No signals before Start: the timer has not begun.
+    expect(await recordHeartbeat(db, dan, hw.id, { currentQuestion: 1, answered: 0, presence: "active" })).toBe(false);
+
+    const started = await startHomework(db, dan, hw.id);
+    expect(started.myStartedAt).not.toBeNull();
+    expect(started.deadline).toBe(started.myStartedAt! + 20 * MIN);
+    // Pressing Start again keeps the first start.
+    expect((await startHomework(db, dan, hw.id)).myStartedAt).toBe(started.myStartedAt);
+    expect(await recordHeartbeat(db, dan, hw.id, { currentQuestion: 2, answered: 1, presence: "away" })).toBe(true);
+    await startHomework(db, eda, hw.id);
+
+    await submitAssignment(db, dan, hw.id, { responses: { 1: "TRUE", 2: "TRUE", 3: "NOT GIVEN" }, ...none });
+    await submitAssignment(db, eda, hw.id, { responses: { 1: "FALSE" }, ...none });
+    await expect(submitAssignment(db, fay, hw.id, { responses: {}, ...none })).rejects.toBeInstanceOf(ClassAccessError); // never started
+
+    // Two submissions: the class average stays hidden.
+    const mine = (await studentClassResults(db, dan)).find((r) => r.assignmentId === hw.id)!;
+    expect(mine).toMatchObject({ kind: "homework", state: "submitted", classAvgPct: null, submittedCount: 2 });
+    expect(mine.myPct).not.toBeNull();
+    expect(Object.keys(mine)).not.toContain("names");
+
+    // The teacher ends it early: Fay, who never started, missed it; the teacher sees who.
+    await expect(closeAssignment(db, other, hw.id)).rejects.toBeInstanceOf(ClassAccessError);
+    await closeAssignment(db, teacher, hw.id);
+    const a = (await classAnalytics(db, teacher, classId))!.assignments.find((x) => x.id === hw.id)!;
+    expect(a).toMatchObject({ kind: "homework", status: "closed", submitted: 2 });
+    expect(a.notSubmitted).toEqual([{ userId: fay, name: "Fay", state: "missed" }]);
+    const v = (await liveView(db, teacher, hw.id))!;
+    expect(v.kind).toBe("homework");
+    expect(v.students.find((s) => s.userId === fay)!.homework).toBe("missed");
+    expect(v.students.find((s) => s.userId === dan)!).toMatchObject({ homework: "submitted", leftCount: 1 });
+    expect(await pendingAssignments(db, fay)).toEqual([]);
+    await expect(startHomework(db, fay, hw.id)).rejects.toBeInstanceOf(ClassAccessError);
+  });
+
+  it("a student's time never runs past the due time", async () => {
+    const now = Date.now();
+    const hw = await setHomework(db, teacher, { classId, slug: SLUG, minutes: 30, dueAt: now + 15 * MIN });
+    if (!hw.ok) throw new Error(hw.error);
+    const a = await startHomework(db, fay, hw.id, new Date(now + 10 * MIN));
+    expect(a.deadline).toBe(Math.floor((now + 15 * MIN) / 1000) * 1000); // stored to the second
+  });
+
+  it("shows the class average once 3 students submitted, never who scored what", async () => {
+    const hw = await setHomework(db, teacher, { classId, slug: SLUG, minutes: 20, dueAt: Date.now() + 60 * MIN });
+    if (!hw.ok) throw new Error(hw.error);
+    for (const s of [dan, eda, fay]) {
+      await startHomework(db, s, hw.id);
+      await submitAssignment(db, s, hw.id, { responses: { 1: "TRUE" }, ...none });
+    }
+    const r = (await studentClassResults(db, eda)).find((x) => x.assignmentId === hw.id)!;
+    expect(r.submittedCount).toBe(3);
+    expect(r.classAvgPct).not.toBeNull();
+    expect(JSON.stringify(r)).not.toMatch(/Dan|Fay/);
+    expect(await studentClassResults(db, outsider)).toEqual([]);
+  });
+
+  it("sums up the week for the teacher and flags who needs attention", async () => {
+    expect(await weeklySummary(db, other, classId)).toBeNull();
+    const w = (await weeklySummary(db, teacher, classId))!;
+    expect(w.rows.map((r) => r.name)).toEqual(["Dan", "Eda", "Fay"]);
+    const dan_ = w.rows.find((r) => r.name === "Dan")!;
+    expect(dan_.answers).toBeGreaterThan(0);
+    expect(dan_.activeDays).toBe(1);
+    expect(dan_.homeworkDone).toBe(2);
+    const fay_ = w.rows.find((r) => r.name === "Fay")!;
+    expect(fay_.homeworkMissed).toBe(1);
+    expect(fay_.flags).toContain("missed_homework");
+    expect(w.totals.homeworkSet).toBe(3);
+  });
+
+  it("homework closes by itself after its due time and the grace period", async () => {
+    const now = Date.now();
+    const hw = await setHomework(db, teacher, { classId, slug: SLUG, minutes: 20, dueAt: now + 30 * MIN });
+    if (!hw.ok) throw new Error(hw.error);
+    await closeExpiredAssignments(db, now + 31 * MIN); // inside the grace period
+    expect((await liveView(db, teacher, hw.id, now + 31 * MIN))?.status).toBe("open");
+    await closeExpiredAssignments(db, now + 33 * MIN);
+    expect((await liveView(db, teacher, hw.id, now + 33 * MIN))?.status).toBe("closed");
   });
 });

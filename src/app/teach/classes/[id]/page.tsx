@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getDb } from "@/db/client";
-import { classAnalytics, listTeacherClasses } from "@/db/classes";
+import { classAnalytics, listTeacherClasses, weeklySummary } from "@/db/classes";
+import { LocalTime } from "@/components/shell/local-time";
+import type { HomeworkState } from "@/lib/classroom/classroom";
 import { requireTeacher } from "@/lib/auth/session";
 import { closeAssignmentAction } from "../../actions";
 import { QUESTION_TYPE_LABELS, QUESTION_TYPES, type QuestionType } from "@/lib/content/schema";
@@ -15,7 +17,7 @@ export default function ClassPage(props: PageProps<"/teach/classes/[id]">) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-surface-2" />}>
-        <ClassView params={props.params} />
+        <ClassView params={props.params} searchParams={props.searchParams} />
       </Suspense>
     </div>
   );
@@ -43,14 +45,25 @@ const SHORT: Record<QuestionType, string> = {
 
 const cellClass = (m: number) => (m < 0.6 ? "bg-danger/15 text-danger" : m < 0.8 ? "bg-warn text-warn-ink" : "bg-success/15 text-success");
 
-async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">["params"] }) {
+const HW_STATE: Record<HomeworkState, string> = { to_do: "not started", in_progress: "working on it", submitted: "submitted", missed: "missed" };
+
+async function ClassView({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/teach/classes/[id]">["params"];
+  searchParams: PageProps<"/teach/classes/[id]">["searchParams"];
+}) {
   await connection();
+  const justSet = Number((await searchParams).homework);
   const teacher = await requireTeacher();
   const id = Number((await params).id);
   const db = getDb();
   // classAnalytics returns null unless this teacher owns the class.
   const data = Number.isInteger(id) ? await classAnalytics(db, teacher.id, id) : null;
   if (!data) notFound();
+  const week = (await weeklySummary(db, teacher.id, id))!;
+  const homework = data.assignments.filter((a) => a.kind === "homework" && a.status === "open");
   const summaries = await listTeacherClasses(db, teacher.id);
   const open = summaries.find((c) => c.id === id)?.openAssignmentId ?? null;
   const nameOf = new Map(data.students.map((s) => [s.userId, s.name]));
@@ -104,6 +117,110 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
             {open ? "Start a new reading" : "Start a reading"}
           </Link>
         </div>
+      </section>
+
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-label="Homework">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-semibold text-ink">Homework</h2>
+            <p className="mt-1 text-sm text-muted">
+              A reading due later: students start it when they like, each with their own timer, and you see who did it.
+            </p>
+          </div>
+          <Link
+            href={`/teach/classes/${data.id}/start?mode=homework`}
+            className="inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-medium text-ink hover:border-accent"
+          >
+            Set homework
+          </Link>
+        </div>
+        {justSet > 0 && homework.some((h) => h.id === justSet) && (
+          <p role="status" className="mt-4 rounded-lg bg-accent-soft px-4 py-2 text-sm text-accent-strong">
+            Homework set. Students see it on their home page and under My classes.
+          </p>
+        )}
+        {homework.length > 0 && (
+          <ul className="mt-4 divide-y divide-line border-t border-line" data-testid="open-homework">
+            {homework.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                <div className="min-w-0">
+                  <p className="font-medium text-ink">{h.title}</p>
+                  <p className="text-sm text-muted">
+                    Due <LocalTime t={h.dueAt!} /> · {h.submitted} of {data.students.length} submitted
+                  </p>
+                </div>
+                <Link href={`/teach/live/${h.id}`} className="text-sm text-accent hover:underline">
+                  Details
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-8" aria-label="This week">
+        <h2 className="text-lg font-semibold text-ink">This week</h2>
+        <p className="mt-1 text-sm text-muted">
+          The last 7 days: each student&apos;s own practice and class work. Homework counts once it is done or missed.
+          {week.weakestType && (
+            <>
+              {" "}
+              The class&apos;s weakest question type this week:{" "}
+              <strong className="text-ink" data-testid="week-weakest-type">
+                {QUESTION_TYPE_LABELS[week.weakestType.type as QuestionType] ?? week.weakestType.type}
+              </strong>{" "}
+              ({week.weakestType.accuracyPct}% right over {week.weakestType.answers} answers).
+            </>
+          )}
+        </p>
+        {week.rows.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">No students yet.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full text-sm" data-testid="week-table">
+              <thead>
+                <tr className="border-b border-line text-left text-sm text-muted">
+                  <th className="px-4 py-3 font-medium">Student</th>
+                  <th className="px-3 py-3 text-right font-medium">Active days</th>
+                  <th className="px-3 py-3 text-right font-medium">Answers</th>
+                  <th className="px-3 py-3 text-right font-medium">Right</th>
+                  <th className="px-3 py-3 text-right font-medium">Minutes</th>
+                  <th className="px-3 py-3 text-right font-medium">Homework</th>
+                  <th className="px-4 py-3 font-medium">Needs attention</th>
+                </tr>
+              </thead>
+              <tbody>
+                {week.rows.map((r) => (
+                  <tr key={r.userId} className="border-b border-line last:border-0" data-testid={`week-row-${r.name}`}>
+                    <td className="whitespace-nowrap px-4 py-2.5">
+                      <Link href={`/teach/classes/${data.id}/students/${r.userId}`} className="font-medium text-accent hover:underline">
+                        {r.name}
+                      </Link>
+                    </td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-ink">{r.activeDays}/7</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-ink">{r.answers}</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-ink">{r.accuracyPct === null ? "—" : `${r.accuracyPct}%`}</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-ink">{r.minutes}</td>
+                    <td className="px-3 py-2.5 text-right tabular-nums text-ink">{r.homeworkSet === 0 ? "—" : `${r.homeworkDone}/${r.homeworkSet}`}</td>
+                    <td className="px-4 py-2.5">
+                      {r.flags.length === 0 ? (
+                        <span className="text-muted">—</span>
+                      ) : (
+                        <span className="flex flex-wrap gap-1.5">
+                          {r.flags.map((f) => (
+                            <span key={f} className="rounded-full bg-warn px-2.5 py-0.5 text-xs font-medium text-warn-ink">
+                              {f === "no_practice" ? "No practice" : `Missed homework${r.homeworkMissed > 1 ? ` ×${r.homeworkMissed}` : ""}`}
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section className="mt-8" aria-label="Skills by student">
@@ -179,7 +296,7 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
       )}
 
       <section className="mt-8" aria-label="Class readings">
-        <h2 className="text-lg font-semibold text-ink">Class readings</h2>
+        <h2 className="text-lg font-semibold text-ink">Readings and homework</h2>
         {data.assignments.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No readings yet.</p>
         ) : (
@@ -187,15 +304,38 @@ async function ClassView({ params }: { params: PageProps<"/teach/classes/[id]">[
             {data.assignments.map((a) => (
               <li key={a.id} className="rounded-2xl border border-line bg-surface p-5 sm:p-6" data-testid={`assignment-${a.id}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-semibold text-ink">{a.title}</p>
+                  <p className="font-semibold text-ink">
+                    {a.kind === "homework" && (
+                      <span className="mr-2 rounded-full bg-surface-2 px-2.5 py-0.5 align-middle text-xs font-medium text-muted">Homework</span>
+                    )}
+                    {a.title}
+                  </p>
                   <p className="text-sm text-muted">
-                    {new Date(a.startedAt).toLocaleDateString("en-GB")} · {a.submitted} submitted
+                    {a.kind === "homework" ? (
+                      <>
+                        {a.status === "open" ? "Due" : "Was due"} <LocalTime t={a.dueAt!} />
+                      </>
+                    ) : (
+                      new Date(a.startedAt).toLocaleDateString("en-GB")
+                    )}{" "}
+                    · {a.submitted} submitted
                     {a.averagePct !== null && ` · average ${a.averagePct}%`} ·{" "}
                     <Link href={`/teach/live/${a.id}`} className="text-accent hover:underline">
-                      {a.status === "open" ? "Live view" : "Details"}
+                      {a.status === "open" && a.kind === "live" ? "Live view" : "Details"}
                     </Link>
                   </p>
                 </div>
+                {a.kind === "homework" && a.notSubmitted.length > 0 && (
+                  <p className="mt-2 text-sm" data-testid="homework-not-submitted">
+                    <span className="text-muted">Not submitted: </span>
+                    {a.notSubmitted.map((n, i) => (
+                      <span key={n.userId} className={n.state === "missed" ? "text-danger" : "text-ink"}>
+                        {i > 0 && ", "}
+                        {n.name} ({HW_STATE[n.state]})
+                      </span>
+                    ))}
+                  </p>
+                )}
                 {a.questions.length > 0 && (
                   <>
                     <p className="mt-3 text-sm font-medium text-muted">Hardest questions</p>

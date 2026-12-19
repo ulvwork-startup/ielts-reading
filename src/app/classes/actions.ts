@@ -1,8 +1,9 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import { joinClass, submitAssignment, type JoinResult } from "@/db/classes";
+import { joinClass, startHomework, submitAssignment, type JoinResult } from "@/db/classes";
 import type { AttemptResult } from "@/db/practice";
 import { requireStudentId } from "@/lib/auth/session";
 
@@ -30,4 +31,11 @@ export async function submitAssignmentAction(input: unknown): Promise<AttemptRes
     confidence: keyed(p.confidence),
     timeMs: keyed(p.timeMs),
   });
+}
+
+/** Starts the student's own timer for a homework (feature 31), then opens the reading. */
+export async function startHomeworkAction(form: FormData): Promise<void> {
+  const id = z.coerce.number().int().positive().parse(form.get("assignmentId"));
+  await startHomework(getDb(), await requireStudentId(), id);
+  redirect(`/classes/reading/${id}`);
 }

@@ -264,9 +264,38 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
+## Aşama 12: Ders dışı sınıf: ödev, haftalık özet, isimsiz istatistik 🔄 (başladı 2026-12-19, Ülvi'nin denemesini bekliyor)
+**Sonuç (2026-12-19):**
+- **Ödev (31):** Öğretmen "Start a reading" sayfasında "In class now / Homework" seçiyor; ödevde son tarih (varsayılan: bir hafta sonra 23:59, öğretmenin saat diliminde) ve dakika. Çok yakın ya da 60 günden uzak tarih gönderilmeden reddediliyor. Sınıf sayfasında "Homework" bölümü (açık ödevler, "3 of 4 submitted") ve okumalar listesinde "Not submitted: Cara (not started)", "Mert (missed)". Ayrıntı sayfası canlı görünümü kullanıyor: geri sayım yerine son tarih, öğrenci durumu "Missed", "End homework now".
+- **Öğrenci:** Ana sayfa bandı ve `/classes` ödevi son tarihle gösteriyor. "Open homework" → başlat ekranı (süre, son tarih, öğretmenin neyi gördüğü) → "Start now". Süre o an başlıyor, son tarihi geçemiyor; sayfayı yenilemek süreyi sıfırlamıyor. Başlamadan metin tarayıcıya gitmiyor.
+- **Haftalık özet (32):** Sınıf sayfasında "This week" tablosu: aktif gün, cevap, doğruluk, dakika, ödev (yapılan / yapılan + kaçırılan), "No practice" ve "Missed homework" işaretleri, sınıfın haftalık en zayıf soru tipi.
+- **İsimsiz istatistik (33):** Öğrencinin `/classes` sayfasında "My results": kendi yüzdesi ve sınıf ortalaması; 3 tesliminden az olunca "Class average after 3 submissions". Başka öğrencinin adı ya da puanı yok.
+- **Testler:** Unit testler (ödev, haftalık özet ve isimsiz ortalama için yeni DB ve saf testler) ve 58 e2e (yeni ödev akışı: 3 öğrenci, biri kaçırıyor) geçiyor. Demo verisinde iki ödev var: geçen haftaki (Mert kaçırdı) ve açık olan (demo öğrenci henüz yapmadı).
+- **Maliyet:** Yeni model çağrısı yok ($0). Veritabanına iki sütun eklendi (`drizzle/0010_homework.sql`); canlı Turso veritabanında deploy'dan önce migrate gerekir.
+
+**Neden (2026-12-19, Ülvi onayı):** Öğretmenin uygulamayı her hafta kullanması için yalnız sınıf içi canlı okuma yetmiyor: ödev verip takip edebilmeli ve sınıfın haftasını tek bakışta görebilmeli. Öğrenci de sınıf içindeki yerini isim ve sıralama görmeden bilmeli.
+**Özellikler:** 31, 32, 33
+
+**Tasarım:**
+- Ödev, mevcut `class_assignments` tablosunda `kind = "homework"` ve `due_at` alanıyla tutulur (yeni tablo yok). Canlı okuma `kind = "live"`; "sınıfta tek açık okuma" kuralı yalnız canlı okumalar için geçerli.
+- Öğrencinin süresi "Start" düğmesine bastığı an başlar (`assignment_progress.started_at`); bitiş = min(başlangıç + süre, son tarih). Son tarihten sonra başlanamaz; teslim, kişisel bitiş + 2 dk tolerans içinde kabul edilir. Ödev son tarihte (+tolerans) kendiliğinden kapanır.
+- Bütünlük kuralları aynı: açık ve teslim edilmemiş ödevin pasajında AI öğretmen ve normal değerlendirme kapalı; cevaplar teslimden önce tarayıcıya gitmez; uygulamadan çıkma kaydedilir ve öğretmen ödev ayrıntısında görür.
+- Haftalık özet ve isimsiz istatistik yalnız var olan verilerden (denemeler, cevaplar, ödev teslimleri) hesaplanır; yeni model çağrısı yok ($0). Sınıf ortalaması en az 3 teslimle gösterilir.
+
+**Sıra:**
+1. Veri modeli + ödev mantığı (`src/db/classes.ts`, migration, unit testler).
+2. Öğretmen: "Start a reading" sayfasında "In class now / Homework" seçimi, son tarih; sınıf sayfasında ödev listesi (teslim eden / etmeyen / kaçıran).
+3. Öğrenci: `/classes` ve ana sayfada ödevler, başlat ekranı, kişisel süre, teslim.
+4. Haftalık sınıf özeti (32).
+5. Öğrenci tarafında isimsiz sınıf ortalaması (33).
+6. Demo verisi, e2e testleri, dokümanlar.
+
+**Bitti sayılır:** Öğretmen son tarihli bir ödev veriyor; iki öğrenci farklı zamanlarda başlayıp teslim ediyor, biri kaçırıyor; öğretmen kimin teslim ettiğini, kimin kaçırdığını ve soru analizini görüyor; sınıf sayfasında haftalık özet doğru; öğrenci kendi puanını sınıf ortalamasıyla görüyor ama başkasının adını ya da puanını görmüyor; testler geçiyor.
+
+---
+
 ## Sonra (yayından önce veya sonra)
 - Kelime ve gramer modülleri (uygulamayı Reading'in ötesine genişletme; gramer, okuma için cümle çözme, gönderim ve bağlaçlarla başlar)
-- Sınıf ortamı: teslim tarihli ödev, haftalık sınıf sayfası, isimsiz sınıf istatistikleri (öğrenciler birbirinin puanını görmez)
 - General Training yolu (18)
 - Gerçek cihaz kilidi için yerel uygulama (Android lock task, iOS Assessment Mode; Apple izni gerekiyor)
 - Yayın: Turso + Vercel (uygulama tamamlanınca; giriş sistemi Aşama 10'da geliyor)

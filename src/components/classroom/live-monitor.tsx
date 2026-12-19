@@ -6,6 +6,7 @@ import type { LiveStatus } from "@/lib/classroom/classroom";
 import { HEARTBEAT_MS } from "@/lib/classroom/classroom";
 import type { LiveView } from "@/db/classes";
 import { formatDuration } from "@/lib/practice/summary";
+import { LocalTime } from "@/components/shell/local-time";
 
 const STATUS: Record<LiveStatus, { label: string; className: string }> = {
   not_started: { label: "Not started", className: "bg-surface-2 text-muted" },
@@ -15,8 +16,12 @@ const STATUS: Record<LiveStatus, { label: string; className: string }> = {
   no_signal: { label: "No signal", className: "bg-surface-2 text-muted" },
   submitted: { label: "Submitted", className: "bg-accent-soft text-accent-strong" },
 };
+const MISSED = { label: "Missed", className: "bg-danger/15 text-danger" };
 
-/** Teacher's live view of a class reading: polls every ~2.5 s (no WebSocket service). */
+/**
+ * Teacher's live view of a class reading or homework (feature 31): polls every ~2.5 s (no WebSocket service).
+ * Homework shows its due time instead of a countdown, and "Missed" for students who can no longer do it.
+ */
 export function LiveMonitor({ initial }: { initial: LiveView }) {
   const [view, setView] = useState(initial);
   const [error, setError] = useState(false);
@@ -56,14 +61,22 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
 
   const remaining = Math.max(0, view.startedAt + view.timeLimitMs - now);
   const nameOf = new Map(view.students.map((s) => [s.userId, s.name]));
+  const hw = view.kind === "homework";
   const counts = view.students.reduce<Record<string, number>>((m, s) => ({ ...m, [s.status]: (m[s.status] ?? 0) + 1 }), {});
 
   return (
     <div data-testid="live-monitor">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm">
-        <span className="font-mono text-lg tabular-nums text-ink" aria-label="Time left">
-          {view.status !== "open" ? "Closed" : remaining > 0 ? `⏱ ${formatDuration(remaining)} left` : "Time is up"}
-        </span>
+        {hw ? (
+          <span className="text-base text-ink" data-testid="homework-due">
+            {view.status === "open" ? "Due " : "Closed · was due "}
+            <LocalTime t={view.dueAt!} />
+          </span>
+        ) : (
+          <span className="font-mono text-lg tabular-nums text-ink" aria-label="Time left">
+            {view.status !== "open" ? "Closed" : remaining > 0 ? `⏱ ${formatDuration(remaining)} left` : "Time is up"}
+          </span>
+        )}
         <span className="text-muted">
           {counts.submitted ?? 0}/{view.students.length} submitted · {counts.working ?? 0} reading · {counts.away ?? 0} away
         </span>
@@ -72,7 +85,7 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
           <form action={closeAssignmentAction}>
             <input type="hidden" name="assignmentId" value={view.assignmentId} />
             <button type="submit" className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-danger hover:text-danger">
-              End reading
+              {hw ? "End homework now" : "End reading"}
             </button>
           </form>
         )}
@@ -87,7 +100,10 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
       )}
       {view.status === "open" && view.students.length > 0 && (counts.not_started ?? 0) === view.students.length && (
         <p className="mt-4 rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted" data-testid="live-waiting">
-          Waiting for students to open the reading: it is on their home page and under My classes. Class code{" "}
+          {hw
+            ? "Nobody has started yet: students see the homework on their home page and under My classes."
+            : "Waiting for students to open the reading: it is on their home page and under My classes."}{" "}
+          Class code{" "}
           <strong className="font-mono tracking-widest text-ink">{view.code}</strong>.
         </p>
       )}
@@ -107,13 +123,15 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
             </tr>
           </thead>
           <tbody>
-            {view.students.map((s) => (
+            {view.students.map((s) => {
+              const st = s.homework === "missed" ? MISSED : STATUS[s.status];
+              return (
               <tr key={s.userId} className="border-b border-line last:border-0" data-testid={`live-row-${s.name}`}>
                 <td className="px-3 py-2 font-medium text-ink">{s.name}</td>
                 <td className="px-3 py-2">
-                  <span className={`inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium ${STATUS[s.status].className}`}>
-                    {s.status === "working" && <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-success" />}
-                    <span data-testid="live-status">{STATUS[s.status].label}</span>
+                  <span className={`inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium ${st.className}`}>
+                    {s.status === "working" && s.homework !== "missed" && <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-success" />}
+                    <span data-testid="live-status">{st.label}</span>
                   </span>
                 </td>
                 <td className="px-3 py-2 tabular-nums" data-testid="live-question">
@@ -140,7 +158,8 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
                 </td>
                 <td className="px-3 py-2 tabular-nums">{s.score === null ? "—" : `${s.score}/${s.maxScore}`}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>

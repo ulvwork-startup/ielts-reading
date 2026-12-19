@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { startAssignmentAction } from "@/app/teach/actions";
+import { useEffect, useMemo, useState } from "react";
+import { setHomeworkAction, startAssignmentAction } from "@/app/teach/actions";
+import { dueAtProblem } from "@/lib/classroom/classroom";
 import { QUESTION_TYPE_LABELS, type QuestionType } from "@/lib/content/schema";
 
 export type PassageChoice = {
@@ -16,9 +17,24 @@ export type PassageChoice = {
   preview: string;
 };
 
+/** "YYYY-MM-DDTHH:mm" in the browser's time zone, for <input type="datetime-local">. */
+function toLocalInput(t: number) {
+  const d = new Date(t);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/** Default due time: a week from today at 23:59, local time. */
+function defaultDue() {
+  const d = new Date();
+  d.setDate(d.getDate() + 7);
+  d.setHours(23, 59, 0, 0);
+  return toLocalInput(d.getTime());
+}
+
 /**
- * Teacher picks the passage and the time for a class reading. Filters by band and question type;
- * each card shows what the passage trains and the start of the text.
+ * Teacher picks the passage and the time for a class reading (now, in class) or homework (due later, feature 31).
+ * Filters by band and question type; each card shows what the passage trains and the start of the text.
  */
 export function StartReadingForm({
   classId,
@@ -26,7 +42,9 @@ export function StartReadingForm({
   code,
   passages,
   defaultMinutes,
+  initialMode = "live",
 }: {
+  initialMode?: "live" | "homework";
   classId: number;
   students: number;
   code: string;
@@ -46,10 +64,47 @@ export function StartReadingForm({
       (type === "all" || p.types.includes(type as QuestionType)),
   );
   const chosen = passages.find((p) => p.slug === slug) ?? null;
+  const [mode, setMode] = useState<"live" | "homework">(initialMode);
+  // Set after mount: the default depends on the browser's clock and time zone.
+  const [due, setDue] = useState("");
+  // The browser clock, refreshed every 30 s, to check the due time ("at least 10 minutes from now").
+  const [clock, setClock] = useState(0);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only default
+    setDue(defaultDue());
+    setClock(Date.now());
+    const id = setInterval(() => setClock(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const dueMs = due ? new Date(due).getTime() : Number.NaN;
+  const dueProblem = mode === "homework" && due && clock ? dueAtProblem(dueMs, clock) : null;
 
   return (
-    <form action={startAssignmentAction} className="space-y-6" aria-label="Start a reading">
+    <form action={mode === "homework" ? setHomeworkAction : startAssignmentAction} className="space-y-6" aria-label="Start a reading">
       <input type="hidden" name="classId" value={classId} />
+      {mode === "homework" && <input type="hidden" name="dueAt" value={Number.isFinite(dueMs) ? dueMs : ""} />}
+
+      <fieldset className="inline-flex rounded-xl border border-line bg-surface p-1" role="radiogroup" aria-label="When">
+        {(
+          [
+            ["live", "In class now"],
+            ["homework", "Homework"],
+          ] as const
+        ).map(([m, label]) => (
+          <label
+            key={m}
+            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-medium ${mode === m ? "bg-accent text-surface" : "text-muted hover:text-ink"}`}
+          >
+            <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="sr-only" />
+            {label}
+          </label>
+        ))}
+      </fieldset>
+      <p className="-mt-3 text-sm text-muted">
+        {mode === "live"
+          ? "Opens at once for every student, with one end time for everyone; you watch it live."
+          : "Students start it whenever they like before the due time; each one's timer runs from their own start. The tutor and the answers stay closed until they submit."}
+      </p>
       {students === 0 && (
         <p className="rounded-xl border border-warn bg-warn px-4 py-3 text-sm text-warn-ink" data-testid="no-students-warning">
           No students have joined this class yet. Give them the code <strong className="font-mono tracking-widest">{code}</strong>{" "}
@@ -118,6 +173,20 @@ export function StartReadingForm({
             className="mt-1 block w-24 rounded-lg border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
+        {mode === "homework" && (
+          <label className="text-sm font-medium text-ink">
+            Due
+            <input
+              type="datetime-local"
+              value={due}
+              onChange={(e) => setDue(e.target.value)}
+              required
+              aria-invalid={dueProblem ? true : undefined}
+              aria-describedby={dueProblem ? "due-problem" : undefined}
+              className="mt-1 block rounded-lg border border-line bg-surface px-3 py-2 text-ink"
+            />
+          </label>
+        )}
         <p className="flex-1 pb-2 text-sm text-muted" data-testid="chosen-passage">
           {chosen ? (
             <>
@@ -129,11 +198,16 @@ export function StartReadingForm({
         </p>
         <button
           type="submit"
-          disabled={!chosen}
+          disabled={!chosen || (mode === "homework" && (!due || Boolean(dueProblem)))}
           className="rounded-lg bg-accent px-5 py-2.5 font-medium text-surface hover:bg-accent-strong disabled:opacity-50"
         >
-          Start reading for the class
+          {mode === "homework" ? "Set homework" : "Start reading for the class"}
         </button>
+        {dueProblem && (
+          <p id="due-problem" role="alert" className="basis-full text-sm text-danger">
+            {dueProblem}
+          </p>
+        )}
       </div>
     </form>
   );

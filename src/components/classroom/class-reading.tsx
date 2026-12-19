@@ -12,6 +12,7 @@ type Props = {
   className: string;
   startedAt: number;
   timeLimitMs: number;
+  kind?: "live" | "homework";
   passage: PublicPassage;
 };
 
@@ -26,7 +27,7 @@ function presenceNow(): Presence {
  * teacher: current question, answered count, and leaving the app / losing focus. Only activity inside
  * this page is reported; nothing about other apps.
  */
-export function ClassReading({ assignmentId, className, startedAt, timeLimitMs, passage }: Props) {
+export function ClassReading({ assignmentId, className, kind = "live", startedAt, timeLimitMs, passage }: Props) {
   const router = useRouter();
   const answered = useRef(0);
   const question = useRef<number | null>(null);
@@ -88,7 +89,7 @@ export function ClassReading({ assignmentId, className, startedAt, timeLimitMs, 
       startedAt,
       timeLimitMs,
       tutor: "after",
-      label: `Class reading · ${className}`,
+      label: `${kind === "homework" ? "Homework" : "Class reading"} · ${className}`,
       continueLabel: "Back to my classes",
       onContinue: () => router.push("/classes"),
       onAnsweredChange,
@@ -96,7 +97,7 @@ export function ClassReading({ assignmentId, className, startedAt, timeLimitMs, 
         done.current = true;
       },
     }),
-    [assignmentId, className, onAnsweredChange, router, startedAt, timeLimitMs],
+    [assignmentId, className, kind, onAnsweredChange, router, startedAt, timeLimitMs],
   );
 
   return (
@@ -106,7 +107,7 @@ export function ClassReading({ assignmentId, className, startedAt, timeLimitMs, 
         data-testid="class-monitor-note"
         data-presence={presence}
       >
-        Your teacher sees your progress in this reading and when you leave this page. The AI tutor opens after you submit.
+        Your teacher sees your progress in this {kind === "homework" ? "homework" : "reading"} and when you leave this page. The AI tutor opens after you submit.
       </p>
       <PracticeSession passage={passage} coach={coach} />
     </>

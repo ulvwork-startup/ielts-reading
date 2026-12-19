@@ -28,7 +28,7 @@ Geçmişin tamamı gerçek uygulama fonksiyonlarıyla üretilir, yalnızca saat 
 
 **Demo hesapları** (yalnızca yerel `data/demo.db` için; şifre hepsinde `demo-password-1`):
 - Öğrenci: `learner@demo.test` (iki haftalık geçmiş)
-- Öğretmen: `teacher@demo.test`. "IELTS Prep – Demo class" sınıfında demo öğrenci ve üç sınıf arkadaşı (Deniz, Elif, Mert) var. Bitmiş bir sınıf okumasında Elif uygulamadan iki kez çıkmış, Mert'te bir odak kaybı işareti var.
+- Öğretmen: `teacher@demo.test`. "IELTS Prep – Demo class" sınıfında demo öğrenci ve üç sınıf arkadaşı (Deniz, Elif, Mert) var. Bitmiş bir sınıf okumasında Elif uygulamadan iki kez çıkmış, Mert'te bir odak kaybı işareti var. İki ödev var: geçen haftaki (Mert kaçırdı, "This week" tablosunda "Missed homework") ve 5 gün sonra teslim edilecek açık ödev (üç sınıf arkadaşı yaptı, demo öğrenci henüz yapmadı, `/classes` sayfasında "Open homework").
 
 Canlı izlemeyi göstermek için iki ayrı tarayıcı penceresi kullan (biri gizli pencere): öğretmen olarak yeni bir okuma başlat, öğrenci olarak katıl.
 

@@ -77,7 +77,10 @@ async function Report({ params }: { params: PageProps<"/teach/classes/[id]/stude
           <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-surface text-sm">
             {r.classResults.map((c) => (
               <li key={c.assignmentId} className="flex flex-wrap justify-between gap-2 px-4 py-3">
-                <span className="font-medium text-ink">{c.title}</span>
+                <span className="font-medium text-ink">
+                  {c.title}
+                  {c.kind === "homework" && <span className="ml-2 text-xs font-normal text-muted">homework</span>}
+                </span>
                 <span className="text-muted">
                   {c.score === null ? "not submitted" : `${c.score}/${c.maxScore}`} · left the app {c.leftCount}× ({formatDuration(c.leftMs)})
                   {c.focusLossCount > 0 && ` · focus lost ${c.focusLossCount}×`}

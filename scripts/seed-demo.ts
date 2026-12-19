@@ -14,16 +14,16 @@
  * learner and three classmates with one finished class reading (including leaving the app).
  */
 import { rmSync } from "node:fs";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { createDb, type Db } from "../src/db/client";
 import { checkPracticeItem, continueSession, getSession, sessionView, startSession, submitTimed } from "../src/db/coach";
 import { getPassageBySlug } from "../src/db/content";
 import { runMigrations } from "../src/db/migrate";
 import { activePlacement, startPlacement, submitPlacementStep } from "../src/db/placement";
-import { closeAssignment, createClass, joinClass, recordHeartbeat, startAssignment, submitAssignment } from "../src/db/classes";
+import { closeAssignment, createClass, joinClass, recordHeartbeat, setHomework, startAssignment, startHomework, submitAssignment } from "../src/db/classes";
 import { recordAttempt } from "../src/db/practice";
 import { createAuth } from "../src/lib/auth/auth";
-import { coachSessions, users } from "../src/db/schema";
+import { classAssignments, coachSessions, users } from "../src/db/schema";
 import { seed } from "../src/db/seed";
 import { addToDeck } from "../src/db/vocab";
 import { mulberry32 } from "../src/lib/lessons/progress";
@@ -185,6 +185,9 @@ async function main() {
   }
 
   await demoClass(db, account, atLevel);
+  // Coach sessions run on a simulated clock but finish on the real one, so a few timed attempts look hours long.
+  // Give them the length they were meant to have (19 minutes, as submitted above).
+  await db.run(sql`UPDATE attempts SET finished_at = started_at + 19 * 60 WHERE finished_at - started_at > 3600`);
 
   const done = await db.select().from(coachSessions);
   console.log(`\nDemo learner ready in ${url}: placed at Band ${result.band} (path level ${level}), ${done.length} sessions.`);
@@ -231,7 +234,32 @@ async function demoClass(db: Db, account: (name: string, email: string, role: "s
     await submitAssignment(db, s.id, id, { responses, confidence: {}, timeMs: {} });
   }
   await closeAssignment(db, teacher, id);
-  console.log(`Teacher demo: class "${c.name}" (code ${c.code}), 4 students, 1 class reading.`);
+
+  // Homework (feature 31). Last week's: the demo learner, Deniz and Elif did it, Mert missed it.
+  const hwSlug = (n: number) => slugs[Math.max(0, slugs.length - 1 - n)] ?? slugs[0];
+  const doHomework = async (hwId: number, hwPassage: string, students: { id: string; skill: number }[]) => {
+    const hp = (await getPassageBySlug(db, hwPassage))!;
+    const hkey = answerKey(hp);
+    for (const s of students) {
+      await startHomework(db, s.id, hwId);
+      const responses: Responses = {};
+      for (const n of Object.keys(hkey).map(Number)) responses[n] = answerWith(hkey[n], s.skill);
+      await submitAssignment(db, s.id, hwId, { responses, confidence: {}, timeMs: {} });
+    }
+  };
+  const past = await setHomework(db, teacher, { classId: c.id, slug: hwSlug(1), minutes: 20, dueAt: Date.now() + 60 * 60_000 });
+  if (!past.ok) throw new Error(past.error);
+  await doHomework(past.id, hwSlug(1), [{ id: USER, skill: 7 }, mates[0], mates[1]]);
+  const twoDaysAgo = new Date(Date.now() - 2 * 86_400_000);
+  await db
+    .update(classAssignments)
+    .set({ startedAt: new Date(twoDaysAgo.getTime() - 3 * 86_400_000), dueAt: twoDaysAgo, closedAt: twoDaysAgo, status: "closed" })
+    .where(eq(classAssignments.id, past.id));
+  // This week's, due in 5 days: the classmates have done it, the demo learner still has it to do.
+  const open = await setHomework(db, teacher, { classId: c.id, slug: hwSlug(2), minutes: 20, dueAt: Date.now() + 5 * 86_400_000 });
+  if (!open.ok) throw new Error(open.error);
+  await doHomework(open.id, hwSlug(2), mates);
+  console.log(`Teacher demo: class "${c.name}" (code ${c.code}), 4 students, 1 class reading, 2 homework (1 open, Mert missed 1).`);
 }
 
 main().catch((e) => {

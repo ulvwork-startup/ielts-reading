@@ -10,7 +10,14 @@ import {
   questionStats,
   STALE_AFTER_MS,
   weakestGroups,
+  anonymousAverage,
+  dueAtProblem,
+  homeworkDeadline,
+  homeworkState,
+  weakestTypeOfWeek,
+  weeklyRows,
   type PresenceCounters,
+  type WeekAnswer,
 } from "./classroom";
 
 const fresh: PresenceCounters = { presence: "active", presenceSince: 0, leftCount: 0, leftMs: 0, focusLossCount: 0, focusLossMs: 0 };
@@ -97,5 +104,76 @@ describe("class analytics", () => {
       { type: "tfng", userIds: ["a", "b"] },
       { type: "mc", userIds: ["c"] },
     ]);
+  });
+});
+
+describe("homework (feature 31)", () => {
+  const now = 1_000_000_000_000;
+  const min = 60_000;
+  it("accepts a due time between 10 minutes and 60 days away", () => {
+    expect(dueAtProblem(now + 9 * min, now)).toMatch(/10 minutes/);
+    expect(dueAtProblem(now + 10 * min, now)).toBeNull();
+    expect(dueAtProblem(now + 61 * 86_400_000, now)).toMatch(/60 days/);
+    expect(dueAtProblem(Number.NaN, now)).toMatch(/Choose/);
+  });
+  it("a student's own deadline never passes the due time", () => {
+    expect(homeworkDeadline(now, 20 * min, now + 60 * min)).toBe(now + 20 * min);
+    expect(homeworkDeadline(now, 20 * min, now + 5 * min)).toBe(now + 5 * min);
+  });
+  it("tells to do / in progress / submitted / missed", () => {
+    const hw = { timeLimitMs: 20 * min, dueAt: now + 60 * min };
+    const grace = 2 * min;
+    expect(homeworkState({ startedAt: null, submittedAt: null }, hw, now, grace)).toBe("to_do");
+    expect(homeworkState({ startedAt: null, submittedAt: null }, hw, now + 61 * min, grace)).toBe("missed");
+    expect(homeworkState({ startedAt: now, submittedAt: null }, hw, now + 21 * min, grace)).toBe("in_progress");
+    expect(homeworkState({ startedAt: now, submittedAt: null }, hw, now + 23 * min, grace)).toBe("missed");
+    expect(homeworkState({ startedAt: now, submittedAt: now + 5 * min }, hw, now + 99 * min, grace)).toBe("submitted");
+  });
+});
+
+describe("anonymous class average (feature 33)", () => {
+  it("is hidden below 3 submissions", () => {
+    expect(anonymousAverage([])).toBeNull();
+    expect(anonymousAverage([0.5, 1])).toBeNull();
+    expect(anonymousAverage([0.5, 1, 0.75])).toBe(75);
+  });
+});
+
+describe("weekly class summary (feature 32)", () => {
+  const day = 86_400_000;
+  const a = (userId: string, at: number, correct: boolean, type = "tfng"): WeekAnswer => ({ userId, attemptId: 1, at, correct, type });
+  it("counts active days, answers, accuracy, minutes and homework, and flags who needs attention", () => {
+    const rows = weeklyRows(["ali", "bea"], {
+      answers: [a("ali", 0, true), a("ali", 1000, false), a("ali", 2 * day, true)],
+      attempts: [
+        { userId: "ali", startedAt: 0, finishedAt: 10 * 60_000 },
+        { userId: "ali", startedAt: 0, finishedAt: 10 * 60 * 60_000 }, // left open: capped at 90 min
+        { userId: "ali", startedAt: 0, finishedAt: null },
+      ],
+      homework: [
+        { userId: "ali", state: "submitted" },
+        { userId: "bea", state: "missed" },
+        { userId: "bea", state: "to_do" },
+      ],
+    });
+    expect(rows[0]).toEqual({
+      userId: "ali", activeDays: 2, answers: 3, accuracyPct: 67, minutes: 100,
+      homeworkSet: 1, homeworkDone: 1, homeworkMissed: 0, flags: [],
+    });
+    // The open homework Bea has not done yet does not count against her.
+    expect(rows[1]).toMatchObject({ answers: 0, accuracyPct: null, homeworkSet: 1, homeworkMissed: 1, flags: ["no_practice", "missed_homework"] });
+  });
+  it("counts days in the given UTC offset", () => {
+    // 23:30 and 00:30 UTC are the same day at UTC+4 (03:30 and 04:30).
+    const t = 10 * day - 30 * 60_000;
+    expect(weeklyRows(["ali"], { answers: [a("ali", t, true), a("ali", t + 3_600_000, true)], attempts: [], homework: [] })[0].activeDays).toBe(2);
+    expect(weeklyRows(["ali"], { answers: [a("ali", t, true), a("ali", t + 3_600_000, true)], attempts: [], homework: [] }, 240)[0].activeDays).toBe(1);
+  });
+  it("names the weakest type only with enough answers", () => {
+    const few = [a("x", 0, false, "matching_headings"), a("x", 0, false, "matching_headings")];
+    const tfng = [true, true, false, true, true].map((c) => a("x", 0, c, "tfng"));
+    const mcq = [true, false, false, true, false, true].map((c) => a("x", 0, c, "mcq"));
+    expect(weakestTypeOfWeek([...few, ...tfng, ...mcq])).toEqual({ type: "mcq", accuracyPct: 50, answers: 6 });
+    expect(weakestTypeOfWeek(few)).toBeNull();
   });
 });

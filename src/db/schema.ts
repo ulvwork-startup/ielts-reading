@@ -511,7 +511,13 @@ export const classMembers = sqliteTable(
   (t) => [primaryKey({ columns: [t.classId, t.userId] }), index("class_members_user_idx").on(t.userId)],
 );
 
-/** A reading the teacher starts for the whole class (one passage, timed). */
+export const ASSIGNMENT_KINDS = ["live", "homework"] as const;
+export type AssignmentKind = (typeof ASSIGNMENT_KINDS)[number];
+
+/**
+ * A reading the teacher gives the class (one passage, timed). "live": started in class, one deadline for everyone
+ * (startedAt + timeLimit). "homework" (feature 31): open until dueAt; each student's timer starts when they press Start.
+ */
 export const classAssignments = sqliteTable(
   "class_assignments",
   {
@@ -523,6 +529,9 @@ export const classAssignments = sqliteTable(
       .notNull()
       .references(() => passages.id, { onDelete: "cascade" }),
     timeLimitMs: integer("time_limit_ms").notNull(),
+    kind: text("kind", { enum: ASSIGNMENT_KINDS }).notNull().default("live"),
+    /** Homework only: no start or submission after this (plus the grace period). */
+    dueAt: integer("due_at", { mode: "timestamp" }),
     status: text("status", { enum: ["open", "closed"] }).notNull().default("open"),
     startedAt: integer("started_at", { mode: "timestamp" }).notNull(),
     closedAt: integer("closed_at", { mode: "timestamp" }),
