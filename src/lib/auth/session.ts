@@ -35,3 +35,17 @@ export async function requireTeacher(): Promise<CurrentUser> {
   if (u.role !== "teacher") redirect("/");
   return u;
 }
+
+/**
+ * Learner pages and actions (placement, practice, progress, words, plan, classes as a member...): teachers are
+ * sent to their classes. A teacher account never takes the placement test or builds learner history.
+ */
+export async function requireStudent(): Promise<CurrentUser> {
+  const u = await requireUser();
+  if (u.role === "teacher") redirect("/teach");
+  return u;
+}
+
+export async function requireStudentId(): Promise<string> {
+  return (await requireStudent()).id;
+}

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PassageReader } from "@/components/practice/passage-reader";
 import { getDb } from "@/db/client";
 import { getPassageBySlug } from "@/db/content";
+import { requireStudent } from "@/lib/auth/session";
 
 /** Reading view for the library: the text only (tap a word for its meaning), no questions. */
 export default function LibraryReadPage(props: PageProps<"/library/[slug]">) {
@@ -17,6 +18,7 @@ export default function LibraryReadPage(props: PageProps<"/library/[slug]">) {
 
 async function ReadView({ params }: { params: PageProps<"/library/[slug]">["params"] }) {
   await connection();
+  await requireStudent();
   const { slug } = await params;
   const p = await getPassageBySlug(getDb(), slug);
   if (!p) notFound();

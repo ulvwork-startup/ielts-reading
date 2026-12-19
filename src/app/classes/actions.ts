@@ -4,11 +4,11 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { joinClass, submitAssignment, type JoinResult } from "@/db/classes";
 import type { AttemptResult } from "@/db/practice";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export async function joinClassAction(_prev: JoinResult | null, form: FormData): Promise<JoinResult> {
   const code = z.string().max(20).parse(form.get("code") ?? "");
-  return joinClass(getDb(), await requireUserId(), code);
+  return joinClass(getDb(), await requireStudentId(), code);
 }
 
 const NumberKey = z.coerce.number().int().min(1).max(200);
@@ -25,7 +25,7 @@ const SubmitSchema = z.object({
 /** Grades a class reading on the server (answers reach the browser only in this result). */
 export async function submitAssignmentAction(input: unknown): Promise<AttemptResult> {
   const p = SubmitSchema.parse(input);
-  return submitAssignment(getDb(), await requireUserId(), p.assignmentId, {
+  return submitAssignment(getDb(), await requireStudentId(), p.assignmentId, {
     responses: keyed(p.responses),
     confidence: keyed(p.confidence),
     timeMs: keyed(p.timeMs),

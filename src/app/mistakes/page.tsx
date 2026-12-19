@@ -6,7 +6,7 @@ import { getDb } from "@/db/client";
 import { listMistakes, type MistakeEntry } from "@/db/practice";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { ERROR_TYPE_LABELS, ERROR_TYPES, type ErrorType } from "@/lib/practice/errors";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My mistakes" };
 
@@ -26,7 +26,7 @@ export default function MistakesPage() {
 
 async function MistakeList() {
   await connection();
-  const mistakes = await listMistakes(getDb(), (await requireUserId()));
+  const mistakes = await listMistakes(getDb(), (await requireStudentId()));
 
   if (mistakes.length === 0) {
     return (

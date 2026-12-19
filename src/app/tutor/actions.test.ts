@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 // Server actions read the signed-in user from the session; here a fixed test learner stands in for it.
 const USER = "tutor-test-learner";
-vi.mock("@/lib/auth/session", () => ({ requireUserId: async () => USER }));
+vi.mock("@/lib/auth/session", () => ({ requireStudentId: async () => USER }));
 
 // The server action runs against a temporary database with the free mock tutor (no OpenRouter calls).
 const dir = mkdtempSync(path.join(tmpdir(), "ielts-tutor-action-"));

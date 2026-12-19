@@ -1,7 +1,7 @@
 # Accounts (Phase 10)
 
 - Better Auth, email + password (`auth.ts`). Its user model is our `users` table (`modelName: "users"`, `name` → `displayName`) plus `role` (`student` | `teacher`, chosen at sign-up, checked in the `before` hook). Tables `session`, `account`, `verification` follow its core schema; change them only together with the Better Auth version.
-- Server code gets the user only from `session.ts`: `currentUser()` (cached per request), `requireUser()` / `requireUserId()` (redirect to `/login`), `requireTeacher()` (students go home). Route handlers use `getAuth().api.getSession({ headers: req.headers })` and answer 401. Every Server Action re-checks the session itself.
+- Server code gets the user only from `session.ts`: `currentUser()` (cached per request), `requireUser()` / `requireUserId()` (redirect to `/login`), `requireTeacher()` (students go home), `requireStudent()` / `requireStudentId()` (teachers go to `/teach`). Route handlers use `getAuth().api.getSession({ headers: req.headers })` and answer 401. Every Server Action re-checks the session itself.
 - `src/proxy.ts` only redirects visitors without a session cookie (public: `/` (landing page when signed out), `/login`, `/signup`, `/signal-test`, `/offline`; API routes excluded). It is not the security check.
 - Layout parts that read the session (`NavDue`, `NavUser`) must use `currentUser()`, never `require*`: they also render on `/login`, where a redirect would loop.
 - Legacy data: the first student account to sign up takes over the old `local` learner (`claimLegacyData` in `src/db/accounts.ts`). Add new learner tables to `LEARNER_TABLES` there.
@@ -12,3 +12,4 @@
 - Form errors by code: `USER_ALREADY_EXISTS*` → "already exists" + link to sign in; `INVALID_EMAIL_OR_PASSWORD` → "Email or password is wrong". "Show password" toggle on both forms.
 - No email reset yet: `setPassword` (`admin.ts`, tested) behind `npm run auth:set-password`.
 - Scripts can call `createAuth(db).api.signUpEmail(...)` directly (demo seed, DB tests).
+- Roles are separate experiences (user decision 2026-12-19): a teacher account is never a learner. Every learner page and Server Action (today, placement, practice, passages, lessons, mock, progress, path, plan, skills, words, mistakes, library, tutor, `/classes`) uses `requireStudent*`, so a teacher never takes placement or builds history. `/` sends teachers to `/teach`; their nav is only Classes + My material (no More menu, no word count). `/upload` is shared: teachers publish to use a passage in a class ("Publish for my classes"), students to practise. Covered by `e2e/auth.spec.ts`. New learner pages must use `requireStudent*`.

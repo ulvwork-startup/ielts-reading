@@ -7,7 +7,7 @@ import { ClassReading } from "@/components/classroom/class-reading";
 import { getDb } from "@/db/client";
 import { getStudentAssignment } from "@/db/classes";
 import { getReadablePassage } from "@/db/uploads";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 import { toPublicPassage } from "@/lib/practice/public";
 
 export const metadata: Metadata = { title: "Class reading" };
@@ -23,7 +23,7 @@ export default function ClassReadingPage(props: PageProps<"/classes/reading/[id]
 async function Reading({ params }: { params: PageProps<"/classes/reading/[id]">["params"] }) {
   await connection();
   const id = Number((await params).id);
-  const userId = await requireUserId();
+  const userId = await requireStudentId();
   const db = getDb();
   // Only members of the class get the assignment; everyone else sees "not found".
   const a = Number.isInteger(id) ? await getStudentAssignment(db, userId, id) : null;

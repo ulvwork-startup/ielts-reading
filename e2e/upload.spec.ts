@@ -144,8 +144,8 @@ test("a teacher assigns their own upload as a class reading", async ({ browser }
   await upload(teacher.page, "I have the book's questions.");
   await teacher.page.getByLabel("Title").fill("Handout: hedgerows");
   await teacher.page.getByRole("button", { name: "The text is correct" }).click();
-  await teacher.page.getByRole("button", { name: "Publish and practise" }).click();
-  await expect(teacher.page).toHaveURL(/\/passages\/own-/);
+  await teacher.page.getByRole("button", { name: "Publish for my classes" }).click();
+  await expect(teacher.page.getByRole("link", { name: "Go to my classes" })).toBeVisible();
 
   await teacher.page.goto("/teach");
   await teacher.page.getByLabel("New class name").fill("Friday C1");

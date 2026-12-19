@@ -8,7 +8,7 @@ import { recordAttempt, type AttemptResult, type GradedItem } from "@/db/practic
 import { QUESTION_TYPES, type QuestionType } from "@/lib/content/schema";
 import type { LessonProgress } from "@/lib/lessons/progress";
 import { judgementFeedback, missingJustifications } from "@/lib/lessons/not-given";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 // Server Functions are reachable by direct POST: validate everything.
 const TypeSchema = z.enum(QUESTION_TYPES as [QuestionType, ...QuestionType[]]);
@@ -39,7 +39,7 @@ const withJudgement = (type: QuestionType, r: GradedItem): CheckedItem => ({
 
 export async function completeExampleAction(type: unknown): Promise<LessonProgress> {
   const t = TypeSchema.parse(type);
-  const p = await applyLessonEvent(getDb(), (await requireUserId()), t, { kind: "example_done" });
+  const p = await applyLessonEvent(getDb(), (await requireStudentId()), t, { kind: "example_done" });
   return p;
 }
 
@@ -67,7 +67,7 @@ export async function checkItemAction(input: unknown): Promise<{ attemptId: numb
 
   const res = await recordAttempt(
     getDb(),
-    (await requireUserId()),
+    (await requireStudentId()),
     {
       slug: p.slug,
       responses: { [p.number]: p.response },
@@ -82,7 +82,7 @@ export async function checkItemAction(input: unknown): Promise<{ attemptId: numb
 
 export async function completeGuidedAction(type: unknown): Promise<LessonProgress> {
   const t = TypeSchema.parse(type);
-  const p = await applyLessonEvent(getDb(), (await requireUserId()), t, { kind: "guided_done" });
+  const p = await applyLessonEvent(getDb(), (await requireStudentId()), t, { kind: "guided_done" });
   return p;
 }
 
@@ -115,14 +115,14 @@ export async function submitGroupAction(
 
   const res = await recordAttempt(
     getDb(),
-    (await requireUserId()),
+    (await requireStudentId()),
     { slug: p.slug, responses, confidence: keyed(p.confidence), timeMs: keyed(p.timeMs), startedAt: p.startedAt },
     { mode: p.mode === "lesson" ? "lesson" : "practice", numbers: p.numbers, justifications },
   );
 
   let progress: LessonProgress | null = null;
   if (p.mode === "lesson") {
-    progress = await applyLessonEvent(getDb(), (await requireUserId()), type, {
+    progress = await applyLessonEvent(getDb(), (await requireStudentId()), type, {
       kind: "independent_result",
       score: res.score / Math.max(1, res.maxScore),
     });

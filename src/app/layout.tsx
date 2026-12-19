@@ -110,7 +110,8 @@ async function Chrome() {
         </Link>
       </>
     );
-  const due = await dueCount(getDb(), user.id);
+  // Teachers have no word deck (they do not study in the app).
+  const due = user.role === "teacher" ? 0 : await dueCount(getDb(), user.id);
   return (
     <>
       <MainNav role={user.role} due={due} />

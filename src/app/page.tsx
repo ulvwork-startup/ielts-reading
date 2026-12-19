@@ -14,6 +14,7 @@ import { currentUser } from "@/lib/auth/session";
 import { Landing } from "@/components/landing/landing";
 import { passages } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
 
 const STEPS = [
   { title: "Find your level", text: "A short adaptive test places you on the band path that fits you." },
@@ -21,7 +22,7 @@ const STEPS = [
   { title: "Measured progress", text: "A weekly timed checkpoint shows whether your practice is working." },
 ];
 
-/** Signed out: the public landing page. Signed in: the learner's (or teacher's) home. */
+/** Signed out: the public landing page. Signed in: the learner's home (teachers go to /teach). */
 export default function Home() {
   return (
     <Suspense fallback={<HomeSkeleton />}>
@@ -63,25 +64,8 @@ async function HomeContent() {
   const first = user.name.split(" ")[0];
   const date = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
-  if (user.role === "teacher")
-    return (
-      <Page>
-      <section className="max-w-2xl">
-        <p className="rise text-sm text-muted">{date}</p>
-        <h1 className="display rise mt-2 text-4xl text-ink sm:text-5xl" style={{ ["--i" as string]: 1 }}>
-          {greeting(now)}, {first}.
-        </h1>
-        <p className="rise mt-4 max-w-xl text-lg text-muted" style={{ ["--i" as string]: 2 }}>
-          Start a reading in class, watch it live and see each student&apos;s weak points.
-        </p>
-        <div className="rise mt-8" style={{ ["--i" as string]: 3 }}>
-          <Link href="/teach" className="inline-flex h-12 items-center rounded-xl bg-accent px-6 font-medium text-surface hover:bg-accent-strong">
-            Go to my classes
-          </Link>
-        </div>
-      </section>
-      </Page>
-    );
+  // Teachers have their own home: their classes. They never see the learner dashboard or placement.
+  if (user.role === "teacher") redirect("/teach");
 
   const db = getDb();
   const [level, pending, due, recent, plan, preview, mistakes, checkpoints] = await Promise.all([

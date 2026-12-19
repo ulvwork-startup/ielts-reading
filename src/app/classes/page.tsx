@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { JoinClassForm } from "@/components/classroom/join-class-form";
 import { getDb } from "@/db/client";
 import { listStudentClasses, pendingAssignments } from "@/db/classes";
-import { requireUser } from "@/lib/auth/session";
+import { requireStudent } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My classes" };
 
@@ -23,17 +23,7 @@ export default function ClassesPage() {
 
 async function Classes() {
   await connection();
-  const user = await requireUser();
-  if (user.role === "teacher")
-    return (
-      <p className="mt-8 rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
-        This is the student page. Your classes are under{" "}
-        <Link href="/teach" className="text-accent hover:underline">
-          Teach
-        </Link>
-        .
-      </p>
-    );
+  const user = await requireStudent();
   const db = getDb();
   const [classes, pending] = await Promise.all([listStudentClasses(db, user.id), pendingAssignments(db, user.id)]);
   return (

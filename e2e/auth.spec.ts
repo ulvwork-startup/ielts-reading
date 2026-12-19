@@ -44,3 +44,23 @@ test("sign up, sign out, sign in again (wrong password refused)", async ({ page 
   await expect(page).toHaveURL(/\/progress$/);
   await expect(page.getByTestId("user-menu")).toContainText("Deniz");
 });
+
+test("a teacher account is not a learner: no placement, practice or progress, only classroom tools", async ({ page }) => {
+  await signUp(page, { name: "Mr Aydin", email: "aydin@e2e.test", role: "teacher" });
+  await expect(page).toHaveURL(/\/teach$/);
+
+  // The navigation offers only the teacher's tools.
+  const nav = page.getByLabel("Main");
+  await expect(nav.getByRole("link", { name: "Classes" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "My material" })).toBeVisible();
+  for (const name of ["Today", "Practice", "Progress", "Words"]) await expect(nav.getByRole("link", { name })).toHaveCount(0);
+  await expect(nav.getByText("More")).toHaveCount(0);
+
+  // Learner pages send a teacher to their classes instead of starting placement or recording history.
+  for (const path of ["/", "/today", "/placement", "/practice", "/progress", "/words", "/passages", "/mistakes", "/classes", "/library"]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL(/\/teach$/);
+  }
+  await page.goto("/upload");
+  await expect(page.getByRole("heading", { name: "My material" })).toBeVisible();
+});

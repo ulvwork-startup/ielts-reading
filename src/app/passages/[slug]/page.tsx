@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PracticeSession } from "@/components/practice/practice-session";
 import { getDb } from "@/db/client";
 import { getReadablePassage } from "@/db/uploads";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 import { toPublicPassage } from "@/lib/practice/public";
 
 export default function PassagePage(props: PageProps<"/passages/[slug]">) {
@@ -19,7 +19,7 @@ async function PassageView({ params }: { params: PageProps<"/passages/[slug]">["
   await connection();
   const { slug } = await params;
   // Bank passages for everyone; an uploaded passage (feature 30) only for its owner and the classes it was assigned to.
-  const passage = await getReadablePassage(getDb(), slug, await requireUserId());
+  const passage = await getReadablePassage(getDb(), slug, await requireStudentId());
   if (!passage) notFound();
 
   // Only the public view (no answers, no evidence) is sent to the browser.

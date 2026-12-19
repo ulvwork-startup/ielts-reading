@@ -7,7 +7,7 @@ import { getDb } from "@/db/client";
 import { getLessonProgress, groupMaterial, groupRefs, typeMastery } from "@/db/lessons";
 import { CORE_LESSONS, LESSONS } from "@/lib/lessons/content";
 import { mixedUnlocked, planMixedRounds } from "@/lib/lessons/progress";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Mixed practice" };
 
@@ -34,7 +34,7 @@ export default function MixedPracticePage() {
 async function MixedContent() {
   await connection();
   const db = getDb();
-  const progress = await getLessonProgress(db, (await requireUserId()));
+  const progress = await getLessonProgress(db, (await requireStudentId()));
   if (!mixedUnlocked(progress)) {
     const missing = CORE_LESSONS.filter((t) => progress.find((p) => p.type === t)?.stage !== "passed");
     return (
@@ -51,7 +51,7 @@ async function MixedContent() {
   }
 
   const passed = progress.filter((p) => p.stage === "passed").map((p) => p.type);
-  const plan = planMixedRounds(await groupRefs(db), passed, await typeMastery(db, (await requireUserId())), ROUNDS, sessionSeed());
+  const plan = planMixedRounds(await groupRefs(db), passed, await typeMastery(db, (await requireStudentId())), ROUNDS, sessionSeed());
   const rounds = (await Promise.all(plan.map((ref) => groupMaterial(db, ref)))).filter((m) => m !== null);
   return <MixedSession rounds={rounds} />;
 }

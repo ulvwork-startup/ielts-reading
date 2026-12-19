@@ -7,7 +7,7 @@ import { SKILL_LABELS } from "@/components/progress/progress-parts";
 import { getDb } from "@/db/client";
 import { dashboard } from "@/db/dashboard";
 import { tutorUsage } from "@/db/tutor";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Progress" };
 
@@ -26,7 +26,7 @@ export default function ProgressPage() {
 async function ProgressContent() {
   await connection();
   const db = getDb();
-  const userId = await requireUserId();
+  const userId = await requireStudentId();
   const [d, tutor] = await Promise.all([dashboard(db, userId), tutorUsage(db, userId)]);
   const cps = d.coach.checkpoints;
   const acc = (c: { correct: number; total: number }) => Math.round((c.correct / Math.max(1, c.total)) * 100);

@@ -7,7 +7,7 @@ import { fullGroup, getLessonProgress, groupMaterial, groupRefs } from "@/db/les
 import { QUESTION_TYPES, type QuestionType } from "@/lib/content/schema";
 import { LESSONS } from "@/lib/lessons/content";
 import { pickLessonGroups } from "@/lib/lessons/progress";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 /** URL uses dashes: /lessons/true-false-not-given */
 const toType = (slug: string) => slug.replace(/-/g, "_") as QuestionType;
@@ -26,7 +26,7 @@ async function LessonView({ params }: { params: PageProps<"/lessons/[type]">["pa
   if (!QUESTION_TYPES.includes(type)) notFound();
 
   const db = getDb();
-  const progress = (await getLessonProgress(db, (await requireUserId()))).find((p) => p.type === type)!;
+  const progress = (await getLessonProgress(db, (await requireStudentId()))).find((p) => p.type === type)!;
   const picks = pickLessonGroups(await groupRefs(db, type), progress.attempts);
   if (!picks) notFound();
 

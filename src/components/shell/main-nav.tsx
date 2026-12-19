@@ -22,14 +22,18 @@ export const MORE = [
 type Role = "student" | "teacher";
 
 function primary(role: Role) {
-  const items = [
+  // Teachers do not study in the app: no placement, practice, progress or words, only their classroom tools.
+  if (role === "teacher")
+    return [
+      { href: "/teach", label: "Classes", icon: IconClasses, match: ["/", "/teach"] },
+      { href: "/upload", label: "My material", icon: IconPractice, match: ["/upload"] },
+    ];
+  return [
     { href: "/today", label: "Today", icon: IconToday, match: ["/", "/today"] },
     { href: "/practice", label: "Practice", icon: IconPractice, match: ["/practice", "/passages", "/lessons", "/mock", "/placement"] },
     { href: "/progress", label: "Progress", icon: IconProgress, match: ["/progress", "/skills", "/path"] },
     { href: "/words", label: "Words", icon: IconWords, match: ["/words"] },
   ];
-  if (role === "teacher") items.unshift({ href: "/teach", label: "Classes", icon: IconClasses, match: ["/teach"] });
-  return items;
 }
 
 const isActive = (path: string, match: string[]) => match.some((m) => path === m || (m !== "/" && path.startsWith(`${m}/`)));
@@ -55,7 +59,7 @@ export function MainNav({ role, due }: { role: Role; due: number }) {
           </Link>
         );
       })}
-      <MoreMenu />
+      {role === "student" && <MoreMenu />}
     </div>
   );
 }
@@ -137,7 +141,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+        <ul className={`mx-auto grid h-16 max-w-md ${role === "teacher" ? "grid-cols-2" : "grid-cols-5"}`}>
           {items.map((item) => {
             const active = isActive(path, item.match);
             const Icon = item.icon;
@@ -161,6 +165,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
               </li>
             );
           })}
+          {role === "student" && (
           <li>
             <button
               type="button"
@@ -174,6 +179,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
               More
             </button>
           </li>
+          )}
         </ul>
       </nav>
     </>

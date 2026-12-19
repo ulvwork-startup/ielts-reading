@@ -16,7 +16,7 @@ import {
   type SessionView,
 } from "@/db/coach";
 import { type AttemptResult } from "@/db/practice";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 // Server Functions are reachable by direct POST: validate everything.
 // They never call revalidatePath: the session screen updates from the returned view.
@@ -28,12 +28,12 @@ const Confidence = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 const keyed = <T>(r: Record<string, T>) =>
   Object.fromEntries(Object.entries(r).map(([k, v]) => [Num.parse(Number(k)), v])) as Record<number, T>;
 
-const view = async (row: Parameters<typeof sessionView>[2]) => sessionView(getDb(), (await requireUserId()), row);
+const view = async (row: Parameters<typeof sessionView>[2]) => sessionView(getDb(), (await requireStudentId()), row);
 
 /** Home page and /today: start (or resume) today's session, or go to the placement test first. */
 export async function startTodayAction(): Promise<void> {
   try {
-    await startSession(getDb(), (await requireUserId()));
+    await startSession(getDb(), (await requireStudentId()));
   } catch (e) {
     if (e instanceof NeedsPlacementError) redirect("/placement");
     throw e;
@@ -43,14 +43,14 @@ export async function startTodayAction(): Promise<void> {
 
 export async function continueAction(input: unknown): Promise<SessionView> {
   const p = z.object({ id: Id, from: z.enum(["diagnose", "teach", "review"]) }).parse(input);
-  return view(await continueSession(getDb(), (await requireUserId()), p.id, p.from));
+  return view(await continueSession(getDb(), (await requireStudentId()), p.id, p.from));
 }
 
 export async function checkPracticeAction(input: unknown): Promise<{ result: CoachChecked; view: SessionView }> {
   const p = z
     .object({ id: Id, number: Num, response: ResponseSchema, confidence: Confidence.optional(), justification: z.string().max(2000).optional() })
     .parse(input);
-  const { row, result } = await checkPracticeItem(getDb(), (await requireUserId()), p.id, p);
+  const { row, result } = await checkPracticeItem(getDb(), (await requireStudentId()), p.id, p);
   return { result, view: await view(row) };
 }
 
@@ -63,7 +63,7 @@ export async function submitTimedAction(input: unknown): Promise<{ result: Attem
       timeMs: z.record(z.string(), z.number().min(0).max(4 * 60 * 60 * 1000)),
     })
     .parse(input);
-  const { row, result } = await submitTimed(getDb(), (await requireUserId()), p.id, {
+  const { row, result } = await submitTimed(getDb(), (await requireStudentId()), p.id, {
     responses: keyed(p.responses),
     confidence: keyed(p.confidence),
     timeMs: keyed(p.timeMs),
@@ -73,11 +73,11 @@ export async function submitTimedAction(input: unknown): Promise<{ result: Attem
 
 export async function checkReviewAction(input: unknown): Promise<{ result: CoachChecked; view: SessionView }> {
   const p = z.object({ id: Id, slug: Slug, number: Num, response: ResponseSchema, justification: z.string().max(2000).optional() }).parse(input);
-  const { row, result } = await checkReviewItem(getDb(), (await requireUserId()), p.id, p);
+  const { row, result } = await checkReviewItem(getDb(), (await requireStudentId()), p.id, p);
   return { result, view: await view(row) };
 }
 
 export async function finishCardsAction(input: unknown): Promise<SessionView> {
   const { id } = z.object({ id: Id }).parse(input);
-  return view(await finishReviewCards(getDb(), (await requireUserId()), id));
+  return view(await finishReviewCards(getDb(), (await requireStudentId()), id));
 }

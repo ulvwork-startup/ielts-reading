@@ -8,7 +8,7 @@ import { listMocks } from "@/db/mock";
 import { mistakeCounts } from "@/db/practice";
 import { getLevel, recommendPassages } from "@/db/progress";
 import { speedHistory } from "@/db/speed";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 import { CORE_LESSONS, LESSON_ORDER, typeSlug } from "@/lib/lessons/content";
 import { mixedUnlocked } from "@/lib/lessons/progress";
@@ -53,7 +53,7 @@ type Row = { href: string; label: string; status: string; detail?: string; stron
 async function Hub() {
   await connection();
   const db = getDb();
-  const userId = await requireUserId();
+  const userId = await requireStudentId();
   const level = await getLevel(db, userId);
   const [lessons, mistakes, rec, speed, mocks] = await Promise.all([
     getLessonProgress(db, userId),

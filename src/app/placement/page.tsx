@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PlacementFlow } from "@/components/placement/placement-flow";
 import { getDb } from "@/db/client";
 import { activePlacement, currentPlacementMaterial, latestPlacement, resultOf } from "@/db/placement";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Placement test" };
 
@@ -23,11 +23,11 @@ export default function PlacementPage() {
 async function PlacementContent() {
   await connection();
   const db = getDb();
-  const active = await activePlacement(db, (await requireUserId()));
+  const active = await activePlacement(db, (await requireStudentId()));
   // An unfinished test resumes at its current question set.
   const material = active ? await currentPlacementMaterial(db, active) : null;
   const resume =
     active && material ? { testId: active.id, startedAt: active.startedAt.getTime(), step: active.steps.length + 1, material } : null;
-  const last = await latestPlacement(db, (await requireUserId()));
+  const last = await latestPlacement(db, (await requireStudentId()));
   return <PlacementFlow resume={resume} last={last ? resultOf(last) : null} />;
 }

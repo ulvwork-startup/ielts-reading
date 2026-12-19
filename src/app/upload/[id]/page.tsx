@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { UploadEditor } from "@/components/upload/upload-editor";
 import { getDb } from "@/db/client";
 import { draftProblems, getUpload, uploadGroups, uploadUsage } from "@/db/uploads";
-import { requireUserId } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 import { QUESTION_TYPE_LABELS, type QuestionGroup } from "@/lib/content/schema";
 import { DraftQuestionsSchema } from "@/lib/upload/own-questions";
 
@@ -27,7 +27,8 @@ export default function UploadDraftPage(props: PageProps<"/upload/[id]">) {
 
 async function Draft({ params }: { params: PageProps<"/upload/[id]">["params"] }) {
   await connection();
-  const userId = await requireUserId();
+  const user = await requireUser();
+  const userId = user.id;
   const id = Number((await params).id);
   const db = getDb();
   // Owner only: anyone else gets the not-found screen (same as a missing upload).
@@ -60,6 +61,7 @@ async function Draft({ params }: { params: PageProps<"/upload/[id]">["params"] }
       generated={generated}
       problems={u.status === "questions" ? draftProblems(u) : []}
       remaining={usage.remaining}
+      teacher={user.role === "teacher"}
     />
   );
 }

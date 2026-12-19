@@ -4,7 +4,7 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { savePlan } from "@/db/dashboard";
 import { DAILY_MINUTES, type DailyMinutes } from "@/lib/plan/plan";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 // Validated: Server Functions are reachable by direct POST.
 const Schema = z.object({
@@ -21,6 +21,6 @@ export async function savePlanAction(_prev: { error: string | null }, form: Form
   const p = Schema.safeParse({ targetBand: form.get("targetBand"), examDate: form.get("examDate") ?? "", dailyMinutes: form.get("dailyMinutes") });
   if (!p.success) return { error: "Check the target band, exam date and daily minutes." };
   if (p.data.examDate && new Date(`${p.data.examDate}T23:59:59`) < new Date()) return { error: "The exam date is in the past." };
-  await savePlan(getDb(), (await requireUserId()), { targetBand: p.data.targetBand, examDate: p.data.examDate, dailyMinutes: p.data.dailyMinutes as DailyMinutes });
+  await savePlan(getDb(), (await requireStudentId()), { targetBand: p.data.targetBand, examDate: p.data.examDate, dailyMinutes: p.data.dailyMinutes as DailyMinutes });
   return { error: null };
 }

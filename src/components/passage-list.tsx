@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
+import { requireStudent } from "@/lib/auth/session";
 import { getDb } from "@/db/client";
 import { listPassages, type PassageSummary } from "@/db/content";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
@@ -8,6 +9,7 @@ import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
 export async function PassageList() {
   // Read at request time so newly added passages appear without a rebuild.
   await connection();
+  await requireStudent();
   const passages = await listPassages(getDb());
   if (passages.length === 0) {
     return (

@@ -41,12 +41,15 @@ export function UploadEditor({
   generated,
   problems,
   remaining,
+  teacher = false,
 }: {
   upload: EditorUpload;
   ownQuestions: DraftQuestion[];
   generated: { count: number; types: string[] } | null;
   problems: string[];
   remaining: number;
+  /** Teachers prepare class readings: they publish to use the passage in a class, not to practise it. */
+  teacher?: boolean;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -216,9 +219,9 @@ export function UploadEditor({
               type="button"
               className={primary}
               disabled={pending}
-              onClick={() => act(() => publishAction(upload.id), (r) => router.push(`/passages/${r.slug}`))}
+              onClick={() => act(() => publishAction(upload.id), teacher ? undefined : (r) => router.push(`/passages/${r.slug}`))}
             >
-              Publish and practise
+              {teacher ? "Publish for my classes" : "Publish and practise"}
             </button>
           )}
         </div>
@@ -228,10 +231,19 @@ export function UploadEditor({
         <section className="mt-6 rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-semibold text-ink">{upload.title || "Untitled passage"}</h2>
           <p className="mt-1 text-sm text-muted">Published. Only you can open it, and a class if you are a teacher and assign it. The original file was deleted.</p>
-          {upload.passageSlug && (
-            <Link href={`/passages/${upload.passageSlug}`} className={`${primary} mt-4`}>
-              Practise
-            </Link>
+          {teacher ? (
+            <>
+              <p className="mt-2 text-sm text-muted">Open a class and choose “Start a reading”: it is listed under “My uploads”.</p>
+              <Link href="/teach" className={`${primary} mt-4`}>
+                Go to my classes
+              </Link>
+            </>
+          ) : (
+            upload.passageSlug && (
+              <Link href={`/passages/${upload.passageSlug}`} className={`${primary} mt-4`}>
+                Practise
+              </Link>
+            )
           )}
         </section>
       )}

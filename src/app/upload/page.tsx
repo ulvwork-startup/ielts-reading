@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { UploadForm } from "@/components/upload/upload-form";
 import { getDb } from "@/db/client";
 import { listUploads, uploadUsage } from "@/db/uploads";
-import { requireUserId } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "My material" };
 
@@ -14,8 +14,9 @@ export default function UploadPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="display text-4xl sm:text-5xl text-ink">My material</h1>
       <p className="mt-2 text-muted">
-        Study a passage from your own book or handout: take a photo or upload a PDF, check the text, then add the
-        book&apos;s questions or let the app write some. Evidence feedback, tap-a-word and the tutor work on it too.
+        Use a passage from your own book or handout: take a photo or upload a PDF, check the text, then add the
+        book&apos;s questions or let the app write some. Students practise it with evidence feedback, tap-a-word and
+        the tutor; teachers start it as a class reading.
       </p>
       <Suspense fallback={<div className="mt-8 h-60 animate-pulse rounded-xl bg-surface-2" />}>
         <Uploads />
@@ -28,7 +29,9 @@ const STATUS_LABEL = { review: "Check the text", questions: "Add questions", pub
 
 async function Uploads() {
   await connection();
-  const userId = await requireUserId();
+  const user = await requireUser();
+  const userId = user.id;
+  const teacher = user.role === "teacher";
   const db = getDb();
   const [items, usage] = await Promise.all([listUploads(db, userId), uploadUsage(db, userId)]);
   return (
@@ -52,7 +55,12 @@ async function Uploads() {
                   </p>
                 </div>
                 <div className="flex gap-3 text-sm">
-                  {u.slug && (
+                  {u.slug && teacher && (
+                    <Link href="/teach" className="font-medium text-ink underline decoration-highlight decoration-4 underline-offset-4">
+                      Use in a class
+                    </Link>
+                  )}
+                  {u.slug && !teacher && (
                     <Link href={`/passages/${u.slug}`} className="font-medium text-ink underline decoration-highlight decoration-4 underline-offset-4">
                       Practise
                     </Link>

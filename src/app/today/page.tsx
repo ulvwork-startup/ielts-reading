@@ -7,7 +7,7 @@ import { getDb } from "@/db/client";
 import { currentSession, sessionView } from "@/db/coach";
 import { getLevel } from "@/db/progress";
 import { startTodayAction } from "./actions";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Today" };
 
@@ -24,9 +24,9 @@ export default function TodayPage() {
 async function Today() {
   await connection();
   const db = getDb();
-  if ((await getLevel(db, (await requireUserId()))) === null) redirect("/placement");
-  const row = await currentSession(db, (await requireUserId()));
-  if (row) return <CoachSession key={row.id} initial={await sessionView(db, (await requireUserId()), row)} />;
+  if ((await getLevel(db, (await requireStudentId()))) === null) redirect("/placement");
+  const row = await currentSession(db, (await requireStudentId()));
+  if (row) return <CoachSession key={row.id} initial={await sessionView(db, (await requireStudentId()), row)} />;
   return (
     <section className="mx-auto max-w-3xl px-4" data-testid="today-start">
       <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">

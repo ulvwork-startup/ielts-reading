@@ -5,7 +5,7 @@ import { getDb } from "@/db/client";
 import { currentPlacementMaterial, startPlacement, submitPlacementStep, type StepOutcome } from "@/db/placement";
 import { setLevel } from "@/db/progress";
 import { LEVELS } from "@/lib/progress/levels";
-import { requireUserId } from "@/lib/auth/session";
+import { requireStudentId } from "@/lib/auth/session";
 
 // Server Functions are reachable by direct POST: validate everything.
 // No revalidatePath here: it would re-render the page and swap the open question set.
@@ -19,7 +19,7 @@ export type PlacementStart = { testId: number; startedAt: number; step: number; 
 
 export async function startPlacementAction(): Promise<PlacementStart> {
   const db = getDb();
-  const test = await startPlacement(db, (await requireUserId()));
+  const test = await startPlacement(db, (await requireStudentId()));
   const material = await currentPlacementMaterial(db, test);
   if (!material) throw new Error("Could not load the first question set");
   return { testId: test.id, startedAt: test.startedAt.getTime(), step: 1, material };
@@ -36,7 +36,7 @@ export async function submitPlacementStepAction(input: unknown): Promise<StepOut
       timeMs: z.record(z.string(), z.number().min(0).max(4 * 60 * 60 * 1000)),
     })
     .parse(input);
-  return submitPlacementStep(getDb(), (await requireUserId()), {
+  return submitPlacementStep(getDb(), (await requireStudentId()), {
     testId: p.testId,
     slug: p.slug,
     groupIndex: p.groupIndex,
@@ -48,5 +48,5 @@ export async function submitPlacementStepAction(input: unknown): Promise<StepOut
 
 /** Skip the test and start the path at the first level. */
 export async function startAtFirstLevelAction(): Promise<void> {
-  await setLevel(getDb(), (await requireUserId()), LEVELS[0]);
+  await setLevel(getDb(), (await requireStudentId()), LEVELS[0]);
 }
