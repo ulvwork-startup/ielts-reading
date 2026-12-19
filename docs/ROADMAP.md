@@ -185,7 +185,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 10: Öğretmen ve sınıf modu 🔄 (onay bekliyor)
+## Aşama 10: Öğretmen ve sınıf modu ✅ (onaylandı 2026-12-19)
 **Sonuç (2026-12-04):**
 - **Hesaplar:** Better Auth ile e-posta + şifre; kayıt olurken "Student" ya da "Teacher" seçiliyor (rol sunucuda denetleniyor). Kayıt, giriş (yanlış şifre uyarısıyla) ve çıkış e2e ile denetleniyor; çıkıştan sonra sayfa tamamen yenileniyor, böylece ortak bir sınıf cihazında önceki kişinin sayfaları önbellekte kalmıyor. Giriş yapmamış ziyaretçi `/login` sayfasına gidiyor. Sabit `local` kullanıcı 28 sayfa ve sunucu işleminde giriş yapmış kullanıcıyla değişti (`src/lib/auth/session.ts`). Yerel veriler kaybolmadı: ilk kayıt olan öğrenci hesabı eski `local` öğrencinin tüm verisini (denemeler, ustalık, kelimeler, planlar, oturumlar, seviye) devralıyor. Bu, `data/preview.db` üzerinde denendi; senin `data/local.db` dosyan yalnızca migrate edildi, verin ilk öğrenci kaydını bekliyor (yedek: `data/local.before-accounts.db`).
 - **Sınıf ve katılma (26):** Öğretmen `/teach` sayfasında sınıf kuruyor; 6 haneli kod, karışan karakterler olmadan (0/O, 1/I/L yok). Öğrenci `/classes` sayfasında kodu küçük harf ya da boşlukla yazsa da katılıyor.
@@ -216,11 +216,12 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 4. Öğretmen analiz paneli (27).
 
 **Bitti sayılır:** Bir öğretmen hesap açıp sınıf kuruyor; iki öğrenci kodla katılıyor; öğretmen bir reading atıyor ve öğrencilerin hangi soruda olduğunu ve uygulamadan çıkışlarını canlı görüyor; teslimden sonra öğrenci ve sınıf analizini görüyor; bir öğrenci başka bir öğrencinin ya da başka bir sınıfın verisini göremiyor; testler geçiyor.
-**Açık:** Hackathon sunumunun merkezi bu mu olacak, öğrencilerin yaş aralığı ne: kullanıcı sonra karar verecek. Gemini panelinin tespiti gerçek telefonda test edilecek.
+**Karar (2026-12-19):** Hackathon demo videosu öğretmen moduyla açılıyor; canlı sınıf akışı yayındaki sitede (Turso + Vercel) uçtan uca denendi.
+**Açık:** Gemini panelinin tespiti gerçek telefonda test edilecek.
 
 ---
 
-## Aşama 11: Kendi materyalini yükleme 🔄 (onay bekliyor)
+## Aşama 11: Kendi materyalini yükleme ✅ (onaylandı 2026-12-19)
 **Sonuç (2026-12-08):**
 - **Yükleme (`/upload`, menüde "More → My material"):** Fotoğraf (JPEG, PNG, WebP) ya da PDF. Telefonda fotoğraf göndermeden önce tarayıcıda küçültülüyor (uzun kenar 2000 px, JPEG). Ayrı bir rota (`/api/upload`) var; oturum denetleniyor (giriş yoksa 401). Sınırlar: fotoğraf 4 MB, PDF 8 MB. Dosya türü adından değil baytlarından anlaşılıyor. Günlük limit `UPLOAD_DAILY_LIMIT` (varsayılan 10) ve ekranda kalan hak yazıyor. Görüntü modeli `OPENROUTER_MODEL_VISION` env değişkeninden geliyor. PDF modele dosya olarak gidiyor, görüntüye çevrilmiyor. Her model çağrısı `model_calls` tablosuna yazılıyor (model, token, maliyet, hata).
 - **Uyarı:** Yükleme ekranı dosyanın bir yapay zekâ modeline (OpenRouter) gönderildiğini, kişisel bilgi yüklenmemesi gerektiğini, metnin özel kaldığını ve sorumluluğun yükleyende olduğunu söylüyor. "I understand" işaretlenmeden yükleme yapılamıyor.
@@ -235,7 +236,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 - **Veritabanı:** `0009_own_material` migration'ı elle yazıldı. Yeni tablolar `uploads` ve `model_calls` eklendi, `passages` tablosuna `owner_user_id` eklendi, `track` ve `difficulty` boş olabiliyor. `data/preview.db` üzerinde denendi: 63 pasaj, 17 deneme ve 94 cevap korundu. Senin `data/local.db` dosyan migrate edildi (yedek: `data/local.before-uploads.db`). Ortak banka ve mevcut doğrulama kuralları değişmedi.
 - **Testler:** `src/db/uploads.test.ts` (10 test) şunları denetliyor: başka kullanıcının hiçbir yoldan erişememesi, ortak sorgulardan ve seviye yolundan dışlanma, doğrulama uygulanmaması, taslağın yalnızca sahibine açık olması, öğretmen ataması, yol 1 ve silme. Ayrıca `src/lib/upload/upload.test.ts` (10 test) ve `sw.test.ts` (2 test) var. `e2e/upload.spec.ts` (3 test) sahte görüntü modeliyle (`UPLOAD_MOCK=1`) yol 2, yol 1 ve öğretmen atamasını uçtan uca, başka bir kullanıcıyla ve girişsiz istekle denetliyor.
 - **Gerçek model denemesi:** `anthropic/claude-sonnet-5.5` ile denendi (görüntü ve soru üretimi; içerik modeliyle aynı). Ekran görüntüsüne çevrilmiş 3 paragraflık bir sayfa, başlık, metin, 3 kitap sorusu ve cevap anahtarı dahil harfi harfine doğru okundu. İlk denemede model bazı alanlara `null` yazdığı için kitap soruları düşüyordu. Artık her soru ayrı ve hoşgörülü okunuyor; uymayan soru tek başına atılıyor. Soru üretimi 7 soru verdi (TFNG 3, MC 2, kısa cevap 2). **Harcama: 3 çağrı, toplam ≈ $0,035** (okuma ≈ $0,0075 × 2, üretim ≈ $0,020).
-- **Senin yapman gereken:** `.env.example` dosyasına `OPENROUTER_MODEL_VISION=` ve `UPLOAD_DAILY_LIMIT=` satırlarını ekle (benim bu dosyaya yazma iznim yoktu). Gerçek yükleme için `.env.local` dosyasına `OPENROUTER_MODEL_VISION` değerini ekle (örneğin `anthropic/claude-sonnet-5.5`). Telefon fotoğrafıyla bir deneme yap.
+- **Yayın (2026-12-18):** `OPENROUTER_MODEL_VISION` `.env.example` dosyasında ve Vercel'de ayarlı. Açık: telefon fotoğrafıyla canlıda bir deneme.
 
 **Neden (2026-12-07):** Öğrenciler kitaplardan ve deneme setlerinden de çalışıyor; öğretmenlerin elinde kendi ders materyali var. Bu metinler uygulamaya girdiğinde kanıtlı geri bildirim, hata günlüğü, kelimeye dokunma ve sınıf okuması gibi araçların hepsi onlarla da çalışır.
 **Özellik:** 30
