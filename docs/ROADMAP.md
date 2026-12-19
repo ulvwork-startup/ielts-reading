@@ -264,7 +264,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 12: Ders dışı sınıf: ödev, haftalık özet, isimsiz istatistik 🔄 (başladı 2026-12-19, Ülvi'nin denemesini bekliyor)
+## Aşama 12: Ders dışı sınıf: ödev, haftalık özet, isimsiz istatistik ✅ (onaylandı 2026-12-19)
 **Sonuç (2026-12-19):**
 - **Ödev (31):** Öğretmen "Start a reading" sayfasında "In class now / Homework" seçiyor; ödevde son tarih (varsayılan: bir hafta sonra 23:59, öğretmenin saat diliminde) ve dakika. Çok yakın ya da 60 günden uzak tarih gönderilmeden reddediliyor. Sınıf sayfasında "Homework" bölümü (açık ödevler, "3 of 4 submitted") ve okumalar listesinde "Not submitted: Cara (not started)", "Mert (missed)". Ayrıntı sayfası canlı görünümü kullanıyor: geri sayım yerine son tarih, öğrenci durumu "Missed", "End homework now".
 - **Öğrenci:** Ana sayfa bandı ve `/classes` ödevi son tarihle gösteriyor. "Open homework" → başlat ekranı (süre, son tarih, öğretmenin neyi gördüğü) → "Start now". Süre o an başlıyor, son tarihi geçemiyor; sayfayı yenilemek süreyi sıfırlamıyor. Başlamadan metin tarayıcıya gitmiyor.
