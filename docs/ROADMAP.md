@@ -294,7 +294,7 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 13: Öğretmenin pasajları, dosya modu, profiller 🔄 (başladı 2026-12-19, Ülvi'nin denemesini bekliyor)
+## Aşama 13: Öğretmenin pasajları, dosya modu, profiller ✅ (onaylandı 2026-12-19)
 **Sonuç (2026-12-19):**
 - **Passages sekmesi (34):** Öğretmen menüsü artık üç sekme: Classes, Passages, My material (telefonda da üç sekme). `/teach/passages` sayfası bankadaki 63 pasajı arama, band ve soru tipi filtresiyle listeliyor. Bir pasaj açılınca tam metin (paragraf harfleriyle), bütün sorular, cevap anahtarı ve kanıt cümlesi görünüyor. "Start in class" ya da "Set as homework" düğmesi, pasaj seçili gelecek şekilde sınıfın başlatma sayfasını açıyor.
 - **Cevap anahtarı kilidi:** Herkes öğretmen hesabı açabildiği için, pasaj başka bir öğretmenin sınıfında açık bir okuma ya da ödevse cevap anahtarı o süre boyunca gizli kalıyor ("Another class is doing this passage right now"). Sorular yine görünüyor. Sınıfın kendi öğretmeni anahtarı görmeye devam ediyor (`answerKeyLocked`).
