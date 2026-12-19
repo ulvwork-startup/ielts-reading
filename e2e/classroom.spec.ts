@@ -233,6 +233,10 @@ test("homework: students do it on their own time, the teacher sees who did and t
   await teacher.page.getByRole("button", { name: "Set homework" }).click();
   await expect(teacher.page.getByRole("status")).toContainText("Homework set");
   await expect(teacher.page.getByTestId("open-homework")).toContainText("0 of 3 submitted");
+  // The class list shows it too, with who needs attention this week (nobody has practised yet).
+  await teacher.page.goto("/teach");
+  await expect(teacher.page.getByTestId("class-card-status")).toContainText("1 open homework");
+  await expect(teacher.page.getByTestId("class-card-status")).toContainText("3 students need attention");
 
   // 2. Students see it; nothing runs until Start. The tutor and answers stay closed until they submit.
   await ada.page.goto("/");

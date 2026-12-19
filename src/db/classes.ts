@@ -76,7 +76,17 @@ async function isMember(db: Db, userId: string, classId: number) {
 
 // ---------- Classes and joining (feature 26) ----------
 
-export type ClassSummary = { id: number; name: string; code: string; students: number; openAssignmentId: number | null };
+export type ClassSummary = {
+  id: number;
+  name: string;
+  code: string;
+  students: number;
+  /** The live reading running now, if any. */
+  openAssignmentId: number | null;
+  /** Open homework (feature 31) and the nearest due time among them. */
+  openHomework: number;
+  nextDueAt: number | null;
+};
 
 export async function createClass(db: Db, teacherId: string, name: string): Promise<ClassSummary> {
   await requireTeacher(db, teacherId);
@@ -85,7 +95,7 @@ export async function createClass(db: Db, teacherId: string, name: string): Prom
   for (let i = 0; i < 10; i++) {
     const code = makeClassCode();
     const [row] = await db.insert(classes).values({ teacherId, name: clean, code }).onConflictDoNothing().returning();
-    if (row) return { id: row.id, name: row.name, code: row.code, students: 0, openAssignmentId: null };
+    if (row) return { id: row.id, name: row.name, code: row.code, students: 0, openAssignmentId: null, openHomework: 0, nextDueAt: null };
   }
   throw new Error("Could not create a unique class code");
 }
@@ -97,16 +107,21 @@ export async function listTeacherClasses(db: Db, teacherId: string): Promise<Cla
   const ids = rows.map((r) => r.id);
   const members = await db.select({ classId: classMembers.classId }).from(classMembers).where(inArray(classMembers.classId, ids));
   const open = await db
-    .select({ id: classAssignments.id, classId: classAssignments.classId })
+    .select({ id: classAssignments.id, classId: classAssignments.classId, kind: classAssignments.kind, dueAt: classAssignments.dueAt })
     .from(classAssignments)
-    .where(and(inArray(classAssignments.classId, ids), eq(classAssignments.status, "open"), eq(classAssignments.kind, "live")));
-  return rows.map((r) => ({
-    id: r.id,
-    name: r.name,
-    code: r.code,
-    students: members.filter((m) => m.classId === r.id).length,
-    openAssignmentId: open.find((o) => o.classId === r.id)?.id ?? null,
-  }));
+    .where(and(inArray(classAssignments.classId, ids), eq(classAssignments.status, "open")));
+  return rows.map((r) => {
+    const hw = open.filter((o) => o.classId === r.id && o.kind === "homework");
+    return {
+      id: r.id,
+      name: r.name,
+      code: r.code,
+      students: members.filter((m) => m.classId === r.id).length,
+      openAssignmentId: open.find((o) => o.classId === r.id && o.kind === "live")?.id ?? null,
+      openHomework: hw.length,
+      nextDueAt: hw.length ? Math.min(...hw.map((h) => h.dueAt!.getTime())) : null,
+    };
+  });
 }
 
 export type JoinResult = { ok: true; classId: number; name: string } | { ok: false; error: string };
