@@ -1,0 +1,133 @@
+{
+  "wordFormation": [
+    { "id": "wf-001", "level": "B1", "root": "CONSTRUCT", "sentence": "The ___ of the new bridge took almost three years.", "answers": ["construction"], "explanation": "After \"the\" and before \"of\" we need a noun: construct → construction (-ion)." },
+    { "id": "wf-002", "level": "B1", "root": "ABLE", "sentence": "Despite looking for an hour, she was ___ to find a parking space.", "answers": ["unable"], "explanation": "\"Despite looking for an hour\" tells us she failed, so the meaning is negative: able → unable (un-)." },
+    { "id": "wf-003", "level": "B2", "root": "GROW", "sentence": "There has been steady ___ in the number of online courses.", "answers": ["growth"], "explanation": "After an adjective (\"steady\") we need a noun: grow → growth (-th)." },
+    { "id": "wf-004", "level": "B1", "root": "CONFUSE", "sentence": "The instructions were so ___ that nobody knew what to do.", "answers": ["confusing"], "explanation": "-ing adjectives describe the thing that causes the feeling (the instructions); -ed adjectives describe how people feel (confused)." },
+    { "id": "wf-005", "level": "B1", "root": "COMMUNICATE", "sentence": "Good ___ is essential if you want to work well in a team.", "answers": ["communication"], "explanation": "After an adjective (\"good\") and as the subject of the sentence we need a noun: communicate → communication." },
+    { "id": "wf-006", "level": "B2", "root": "POLITE", "sentence": "He apologised for his ___ behaviour at the meeting.", "answers": ["impolite"], "explanation": "People apologise for bad behaviour, so the meaning is negative: polite → impolite (im- before p)." },
+    { "id": "wf-007", "level": "B1", "root": "EXTREME", "sentence": "The film was ___ long, and half the audience fell asleep.", "answers": ["extremely"], "explanation": "The gap describes an adjective (\"long\"), so we need an adverb: extreme → extremely (-ly)." },
+    { "id": "wf-008", "level": "B2", "root": "SATISFY", "sentence": "Scientists are still looking for a ___ explanation for the results.", "answers": ["satisfactory", "satisfying"], "explanation": "Between \"a\" and a noun we need an adjective: satisfy → satisfactory (good enough). \"Satisfying\" is also accepted." },
+    { "id": "wf-009", "level": "B1", "root": "POPULATE", "sentence": "The ___ of the city has doubled in the last twenty years.", "answers": ["population"], "explanation": "After \"the\" and before \"of\" we need a noun: populate → population." },
+    { "id": "wf-010", "level": "B1", "root": "LEGAL", "sentence": "In most countries it is ___ to drive without a licence.", "answers": ["illegal"], "explanation": "Driving without a licence is against the law, so the meaning is negative: legal → illegal (il- before l)." },
+    { "id": "wf-011", "level": "C1", "root": "ESTIMATE", "sentence": "We ___ how long the project would take, so we missed the deadline.", "answers": ["underestimated"], "explanation": "They missed the deadline, so they thought it would take less time than it did: estimate → underestimate, in the past tense (-d)." },
+    { "id": "wf-012", "level": "B2", "root": "WILLING", "sentence": "Her ___ to help others made her very popular at school.", "answers": ["willingness"], "explanation": "After a possessive (\"her\") we need a noun: willing → willingness (-ness)." },
+    { "id": "wf-013", "level": "B2", "root": "FLEX", "sentence": "The company offers ___ working hours, so you can start late if you need to.", "answers": ["flexible"], "explanation": "Before a noun phrase (\"working hours\") we need an adjective: flex → flexible (-ible)." },
+    { "id": "wf-014", "level": "B2", "root": "ANXIOUS", "sentence": "Many students suffer from ___ before important exams.", "answers": ["anxiety"], "explanation": "After \"suffer from\" we need a noun: anxious → anxiety. Note the spelling change." },
+    { "id": "wf-015", "level": "B2", "root": "STRONG", "sentence": "The new law will ___ the rights of workers.", "answers": ["strengthen"], "explanation": "After \"will\" we need a verb: strong → strength → strengthen (-en makes verbs)." },
+    { "id": "wf-016", "level": "B1", "root": "CHOOSE", "sentence": "You have to make a ___ between the two offers by Friday.", "answers": ["choice"], "explanation": "After \"make a\" we need a noun: choose → choice." },
+    { "id": "wf-017", "level": "C1", "root": "BREATH", "sentence": "The view from the top of the mountain was absolutely ___.", "answers": ["breathtaking"], "explanation": "A compound adjective: breath + taking = breathtaking (extremely beautiful). \"Absolutely\" goes with strong adjectives." },
+    { "id": "wf-018", "level": "B1", "root": "HEALTH", "sentence": "Fast food is often cheap but ___.", "answers": ["unhealthy"], "explanation": "\"But\" sets up a contrast with the good point (cheap), so we need a negative adjective: health → healthy → unhealthy." },
+    { "id": "wf-019", "level": "B1", "root": "SUCCEED", "sentence": "The ___ of the experiment depends on accurate measurements.", "answers": ["success"], "explanation": "After \"the\" and before \"of\" we need a noun: succeed → success." },
+    { "id": "wf-020", "level": "B2", "root": "EMOTION", "sentence": "He gave a very ___ speech that moved the whole audience.", "answers": ["emotional"], "explanation": "After \"very\" and before a noun we need an adjective: emotion → emotional (-al)." },
+    { "id": "wf-021", "level": "B1", "root": "POLLUTE", "sentence": "Air ___ is a serious problem in many large cities.", "answers": ["pollution"], "explanation": "\"Air ___\" is a compound noun and the subject of the sentence: pollute → pollution." },
+    { "id": "wf-022", "level": "B1", "root": "MANAGE", "sentence": "The project failed because of poor ___.", "answers": ["management"], "explanation": "After an adjective (\"poor\") we need a noun: manage → management (-ment)." },
+    { "id": "wf-023", "level": "B2", "root": "CONFIDENT", "sentence": "She answered every question ___, without any hesitation.", "answers": ["confidently"], "explanation": "The gap describes how she answered (a verb), so we need an adverb: confident → confidently." },
+    { "id": "wf-024", "level": "B2", "root": "OPTIMISM", "sentence": "Despite the difficult economy, many graduates feel ___ about finding a good job soon.", "answers": ["optimistic"], "explanation": "After \"feel\" we need an adjective. \"Despite the difficult economy\" points to a positive feeling: optimism → optimistic." },
+    { "id": "wf-025", "level": "B1", "root": "SUIT", "sentence": "This film is not ___ for children under twelve.", "answers": ["suitable"], "explanation": "After \"is not\" and before \"for\" we need an adjective: suit → suitable (-able)." },
+    { "id": "wf-026", "level": "B2", "root": "SHORT", "sentence": "There is a serious ___ of qualified nurses in rural hospitals.", "answers": ["shortage"], "explanation": "After \"a serious\" and before \"of\" we need a noun: short → shortage (not having enough)." },
+    { "id": "wf-027", "level": "B2", "root": "FRIEND", "sentence": "The ___ between the two writers lasted for more than fifty years.", "answers": ["friendship"], "explanation": "After \"the\" we need a noun for the relationship: friend → friendship (-ship)." },
+    { "id": "wf-028", "level": "B2", "root": "CONTRIBUTE", "sentence": "The coach praised his ___ to the team's success.", "answers": ["contribution"], "explanation": "After a possessive (\"his\") we need a noun: contribute → contribution." },
+    { "id": "wf-029", "level": "C1", "root": "SURPRISE", "sentence": "The results were ___ different from what we had expected.", "answers": ["surprisingly"], "explanation": "The gap describes an adjective (\"different\"), so we need an adverb: surprise → surprising → surprisingly." },
+    { "id": "wf-030", "level": "C1", "root": "RELY", "sentence": "The old car was so ___ that it broke down almost every week.", "answers": ["unreliable"], "explanation": "A car that breaks down every week cannot be trusted: rely → reliable → unreliable (un- + -able, y → i)." }
+  ],
+  "wordBox": [
+    {
+      "id": "wb-01",
+      "level": "B1",
+      "topic": "Study",
+      "words": ["deadline", "revise", "attend", "grade", "essay", "lecture", "timetable"],
+      "items": [
+        { "id": "wb-01-1", "sentence": "I have to finish my ___ by Friday, or the teacher won't accept it.", "answer": "essay", "explanation": "You finish and hand in a piece of writing: an essay." },
+        { "id": "wb-01-2", "sentence": "Students must ___ at least 80% of classes to take the final exam.", "answer": "attend", "explanation": "You attend classes (go to them). \"Attend\" takes no preposition." },
+        { "id": "wb-01-3", "sentence": "The ___ for applications is 15 March, so don't leave it too late.", "answer": "deadline", "explanation": "A deadline is the last date by which something must be done." },
+        { "id": "wb-01-4", "sentence": "Professor Lee's ___ on climate change was so popular that some students had to stand.", "answer": "lecture", "explanation": "A lecture is a talk given to students; \"a lecture on\" a topic." },
+        { "id": "wb-01-5", "sentence": "I always ___ my notes the night before an exam.", "answer": "revise", "explanation": "To revise (British English) is to study again what you have learned, before an exam." }
+      ]
+    },
+    {
+      "id": "wb-02",
+      "level": "B1",
+      "topic": "Work",
+      "words": ["salary", "colleague", "promote", "apply", "hire", "staff", "retire"],
+      "items": [
+        { "id": "wb-02-1", "sentence": "She decided to ___ for the manager's job after seeing the advert.", "answer": "apply", "explanation": "You apply for a job: you ask formally to be given it." },
+        { "id": "wb-02-2", "sentence": "My ___ helped me finish the report when I was ill.", "answer": "colleague", "explanation": "A colleague is a person you work with." },
+        { "id": "wb-02-3", "sentence": "Once he turns 65, he plans to ___ and spend more time with his grandchildren.", "answer": "retire", "explanation": "To retire is to stop working because of your age." },
+        { "id": "wb-02-4", "sentence": "The company has 200 ___, most of whom work from home.", "answer": "staff", "explanation": "Staff are the people who work for an organisation. A number before it is fine: \"200 staff\"." },
+        { "id": "wb-02-5", "sentence": "The job is interesting, but the ___ is too low to pay my rent.", "answer": "salary", "explanation": "A salary is the money you are paid for your job." }
+      ]
+    },
+    {
+      "id": "wb-03",
+      "level": "B2",
+      "topic": "Environment",
+      "words": ["waste", "reduce", "species", "climate", "renewable", "protect", "flood"],
+      "items": [
+        { "id": "wb-03-1", "sentence": "Wind and solar power are examples of ___ energy.", "answer": "renewable", "explanation": "Renewable energy comes from sources that do not run out, such as wind and sun." },
+        { "id": "wb-03-2", "sentence": "Many ___ of birds are in danger because their forests are disappearing.", "answer": "species", "explanation": "A species is a type of animal or plant. The plural is also \"species\"." },
+        { "id": "wb-03-3", "sentence": "We can ___ the amount of plastic we use by carrying our own bags.", "answer": "reduce", "explanation": "To reduce is to make something smaller in amount." },
+        { "id": "wb-03-4", "sentence": "Heavy rain caused a ___ that closed the main road for two days.", "answer": "flood", "explanation": "A flood is a large amount of water covering land that is usually dry." },
+        { "id": "wb-03-5", "sentence": "New laws were introduced to ___ the rainforest from illegal logging.", "answer": "protect", "explanation": "You protect something from danger: \"protect ... from\"." }
+      ]
+    },
+    {
+      "id": "wb-04",
+      "level": "B2",
+      "topic": "Health",
+      "words": ["symptom", "cure", "diagnose", "prevent", "recover", "treatment", "survey"],
+      "items": [
+        { "id": "wb-04-1", "sentence": "A high temperature is a common ___ of flu.", "answer": "symptom", "explanation": "A symptom is a sign of an illness: \"a symptom of\" flu." },
+        { "id": "wb-04-2", "sentence": "It took her six weeks to fully ___ from the operation.", "answer": "recover", "explanation": "You recover from an illness or an operation: you become well again." },
+        { "id": "wb-04-3", "sentence": "Washing your hands regularly helps to ___ the spread of infection.", "answer": "prevent", "explanation": "To prevent is to stop something from happening." },
+        { "id": "wb-04-4", "sentence": "There is still no ___ for the common cold; doctors can only ease the symptoms.", "answer": "cure", "explanation": "A cure ends an illness completely. \"Doctors can only ease the symptoms\" shows there is treatment but no cure." },
+        { "id": "wb-04-5", "sentence": "Doctors were able to ___ the illness early thanks to a simple blood test.", "answer": "diagnose", "explanation": "To diagnose is to find out what illness someone has." }
+      ]
+    },
+    {
+      "id": "wb-05",
+      "level": "C1",
+      "topic": "Technology",
+      "words": ["device", "delete", "update", "privacy", "access", "rely", "charge"],
+      "items": [
+        { "id": "wb-05-1", "sentence": "Many people ___ on their phones to find their way around a new city.", "answer": "rely", "explanation": "You rely on something when you need it and trust it: \"rely on\"." },
+        { "id": "wb-05-2", "sentence": "Remember to ___ your apps when a new version comes out.", "answer": "update", "explanation": "To update an app is to install its newest version." },
+        { "id": "wb-05-3", "sentence": "Students can ___ the library's online journals from home with their university password.", "answer": "access", "explanation": "To access something is to be able to open and use it. As a verb, \"access\" takes no preposition." },
+        { "id": "wb-05-4", "sentence": "Some users worry about their ___ because apps collect so much personal data.", "answer": "privacy", "explanation": "Privacy is the right to keep your personal information to yourself." },
+        { "id": "wb-05-5", "sentence": "This small ___ can measure your heart rate while you sleep.", "answer": "device", "explanation": "A device is a small machine or tool made for a particular job." }
+      ]
+    }
+  ],
+  "multipleChoice": [
+    { "id": "mc-001", "level": "B1", "focus": "collocation", "sentence": "Could you ___ me a favour and carry this box upstairs?", "options": ["make", "do", "give", "take"], "answer": 1, "explanation": "The fixed phrase is \"do someone a favour\"." },
+    { "id": "mc-002", "level": "B1", "focus": "collocation", "sentence": "We need to ___ a decision before the end of the week.", "options": ["do", "get", "make", "put"], "answer": 2, "explanation": "We \"make a decision\". (\"Do\" goes with tasks and work: do homework, do the shopping.)" },
+    { "id": "mc-003", "level": "B2", "focus": "phrasal-verb", "sentence": "The match was ___ off because of the storm and will not be played this season.", "options": ["put", "taken", "given", "called"], "answer": 3, "explanation": "\"Call off\" means cancel. \"Put off\" means postpone, but the match will not be played at all." },
+    { "id": "mc-004", "level": "B2", "focus": "phrasal-verb", "sentence": "I can't ___ up with the noise from the flat upstairs any more.", "options": ["put", "keep", "catch", "come"], "answer": 0, "explanation": "\"Put up with\" means accept something unpleasant without complaining." },
+    { "id": "mc-005", "level": "B2", "focus": "phrasal-verb", "sentence": "She turned ___ the job offer because the salary was too low.", "options": ["up", "down", "out", "over"], "answer": 1, "explanation": "\"Turn down\" means refuse an offer. \"Turn up\" means arrive." },
+    { "id": "mc-006", "level": "B1", "focus": "phrasal-verb", "sentence": "Could you ___ the children while I go to the shop?", "options": ["look for", "look up", "look after", "look into"], "answer": 2, "explanation": "\"Look after\" means take care of. \"Look for\" = try to find, \"look up\" = find information, \"look into\" = investigate." },
+    { "id": "mc-007", "level": "B2", "focus": "confusable", "sentence": "The new rules will ___ everyone who works in the building.", "options": ["affect", "effect", "infect", "reflect"], "answer": 0, "explanation": "\"Affect\" is the verb (to have an influence on). \"Effect\" is usually the noun." },
+    { "id": "mc-008", "level": "B2", "focus": "collocation", "sentence": "He was ___ of the danger but went climbing anyway.", "options": ["known", "aware", "careful", "sensitive"], "answer": 1, "explanation": "\"Be aware of something\" means know that it exists." },
+    { "id": "mc-009", "level": "B1", "focus": "confusable", "sentence": "The teacher gave us some useful ___ about the exam.", "options": ["advise", "advices", "adviser", "advice"], "answer": 3, "explanation": "\"Advice\" is an uncountable noun (no plural). \"Advise\" is the verb." },
+    { "id": "mc-010", "level": "B1", "focus": "confusable", "sentence": "Can you ___ me to call the dentist tomorrow?", "options": ["remind", "remember", "memorise", "recall"], "answer": 0, "explanation": "\"Remind someone to do something\" means help them not forget. \"Remember\" does not take a person this way." },
+    { "id": "mc-011", "level": "B2", "focus": "confusable", "sentence": "Prices have ___ sharply since last year.", "options": ["raised", "rose", "arisen", "risen"], "answer": 3, "explanation": "\"Rise\" (rose, risen) has no object: prices rise. \"Raise\" needs an object: they raised prices." },
+    { "id": "mc-012", "level": "B2", "focus": "structure", "sentence": "The museum is well ___ visiting if you are interested in history.", "options": ["worth", "valuable", "useful", "deserving"], "answer": 0, "explanation": "\"Be worth + -ing\" means it is a good idea to do it." },
+    { "id": "mc-013", "level": "C1", "focus": "collocation", "sentence": "We had a ___ escape when a tree fell just behind our car.", "options": ["thin", "narrow", "close", "small"], "answer": 1, "explanation": "The fixed phrase is \"a narrow escape\": you only just avoided danger." },
+    { "id": "mc-014", "level": "B2", "focus": "structure", "sentence": "I'm still not used to ___ up so early for work.", "options": ["get", "got", "getting", "be getting"], "answer": 2, "explanation": "In \"be used to\", \"to\" is a preposition, so it is followed by -ing: used to getting up." },
+    { "id": "mc-015", "level": "C1", "focus": "idiom", "sentence": "Many students find it hard to ___ ends meet while they are studying.", "options": ["get", "bring", "keep", "make"], "answer": 3, "explanation": "\"Make ends meet\" means have just enough money for what you need." },
+    { "id": "mc-016", "level": "B2", "focus": "preposition", "sentence": "The company's profits fell ___ 20% last year.", "options": ["by", "with", "at", "on"], "answer": 0, "explanation": "For the size of a change we use \"by\": fell by 20%. (\"Fell to\" gives the new level.)" },
+    { "id": "mc-017", "level": "B1", "focus": "confusable", "sentence": "Our flight was delayed, so we ___ the connecting train.", "options": ["lost", "missed", "failed", "passed"], "answer": 1, "explanation": "You miss a train, bus or flight when you arrive too late for it. You lose things you cannot find." },
+    { "id": "mc-018", "level": "B1", "focus": "preposition", "sentence": "She is very good ___ solving problems.", "options": ["in", "on", "for", "at"], "answer": 3, "explanation": "The fixed pattern is \"good at\" something or doing something." },
+    { "id": "mc-019", "level": "B2", "focus": "collocation", "sentence": "This job requires a ___ deal of patience.", "options": ["big", "great", "many", "high"], "answer": 1, "explanation": "The fixed phrase is \"a great deal of\" (a lot of), used with uncountable nouns." },
+    { "id": "mc-020", "level": "B1", "focus": "confusable", "sentence": "He ___ a lot of money on clothes every month.", "options": ["spends", "pays", "costs", "charges"], "answer": 0, "explanation": "You spend money on things. You pay for things, and things cost money." },
+    { "id": "mc-021", "level": "B1", "focus": "collocation", "sentence": "The film is ___ on a true story.", "options": ["founded", "built", "based", "made"], "answer": 2, "explanation": "The fixed phrase is \"based on\": the story is the starting point of the film." },
+    { "id": "mc-022", "level": "B1", "focus": "phrasal-verb", "sentence": "I'll ___ you up at the station at six.", "options": ["take", "pick", "get", "bring"], "answer": 1, "explanation": "\"Pick someone up\" means collect them, usually in a car." },
+    { "id": "mc-023", "level": "B1", "focus": "collocation", "sentence": "Please ___ attention to the safety instructions.", "options": ["give", "make", "take", "pay"], "answer": 3, "explanation": "The fixed phrase is \"pay attention to\"." },
+    { "id": "mc-024", "level": "C1", "focus": "confusable", "sentence": "The results of the study are ___ with earlier research.", "options": ["constant", "consistent", "continuous", "contented"], "answer": 1, "explanation": "\"Consistent with\" means in agreement with. \"Constant\" means not changing; \"continuous\" means without a break." },
+    { "id": "mc-025", "level": "B1", "focus": "confusable", "sentence": "He ___ his driving test on his third attempt.", "options": ["succeeded", "managed", "passed", "achieved"], "answer": 2, "explanation": "You pass a test or exam. You succeed in doing something, and manage to do it." },
+    { "id": "mc-026", "level": "C1", "focus": "collocation", "sentence": "The government has ___ steps to reduce air pollution in the capital.", "options": ["done", "taken", "made", "put"], "answer": 1, "explanation": "The fixed phrase is \"take steps\" (take action) to do something." },
+    { "id": "mc-027", "level": "B2", "focus": "preposition", "sentence": "The success of the plan depends ___ the weather.", "options": ["of", "from", "on", "in"], "answer": 2, "explanation": "The verb \"depend\" is always followed by \"on\"." },
+    {"id": "mc-028", "level": "C1", "focus": "idiom", "sentence": "I'm sorry, the name of the hotel has completely ___ my mind.", "options": ["fallen", "dropped", "slipped", "crossed"], "answer": 2, "explanation": "\"Slip your mind\" means you forget it. \"Cross your mind\" means you think of it for a moment."},
+    {"id": "mc-029", "level": "B1", "focus": "confusable", "sentence": "Could you ___ me your dictionary for a minute?", "options": ["borrow", "lend", "rent", "owe"], "answer": 1, "explanation": "You lend something to someone (you give it for a time). You borrow something from someone."},
+    {"id": "mc-030", "level": "C1", "focus": "preposition", "sentence": "The new policy has come ___ heavy criticism from teachers.", "options": ["into", "over", "under", "across"], "answer": 2, "explanation": "\"Come under criticism / attack / pressure\" means be criticised. \"Come across\" means find by chance."}
+  ]
+}

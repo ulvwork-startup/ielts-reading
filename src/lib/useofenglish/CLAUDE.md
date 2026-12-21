@@ -1,0 +1,7 @@
+# Use of English: vocabulary section (feature 37, Phase 14)
+
+- The vocabulary section of university proficiency exams that follow an IELTS-like format but add a separate grammar/vocabulary part (Ülvi's university, 2026-12-21). Formats follow the common Cambridge "Use of English" / Aptis tasks: word formation, gap fill from a word box (5 gaps, 7 words), four-option multiple choice. A test is 15 questions: 5 + 5 + 5.
+- Bank: `src/content/useofenglish/vocabulary.json`, validated by `vocabularyBank` (`schema.ts`): one `___` per sentence, unique ids, box answers in the box, root never an accepted answer, four distinct options. Hand-written v1 (30 word formation, 5 boxes, 30 multiple choice); each item must have exactly one right answer: check every distractor against the sentence before adding one.
+- Tests are rebuilt from a seed (`test.ts`), like the paraphrase hunter: `toPublicTest` carries no answers or explanations; `gradeTest` runs only in the server action (`src/app/practice/vocabulary/actions.ts`). Unit test checks for leaks.
+- Results are not stored yet. Do not write them to `skill_scores`: other code reads every key without the `skill:` prefix as a reading question type (teacher heat map, lesson mastery). A results table comes with progress tracking.
+- Grading: case, spaces and curly apostrophes are ignored; spelling counts (as in the exam). Word formation may list several accepted spellings; the first is shown.

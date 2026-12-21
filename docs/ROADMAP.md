@@ -311,6 +311,15 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
+## Aşama 14: Vocabulary bölümü (ilk sürüm) 🔄 (başladı 2026-12-21, branch `vocab-section`)
+**Neden (2026-12-21, Ülvi):** Üniversite sınavlarında Grammar ve Vocabulary ayrı bir bölüm ve öğrencilerin çoğu en çok orada zorlanıyor. Uygulama yalnız okumaya yardımcı kelime çalışmasıyla kalmamalı; bu bölümün kendisine hazırlamalı. Önce vocabulary, sonra grammar.
+**Format:** Ülvi'nin sınavında bölüm ~15 soru: word formation, boşluk doldurma ve standart sorular. En yaygın biçim (Cambridge "Use of English", Aptis ve onları örnek alan üniversite sınavları) esas alındı: 5 word formation + 5 kutudan boşluk doldurma (7 kelime, 2 fazla) + 5 dört şıklı soru.
+**İlk sürümde:** `/practice/vocabulary` (Practice sayfasında "Vocabulary and grammar" başlığı altında). Her test bankadan rastgele 15 soru; cevaplar teslimden önce tarayıcıya gitmez; sonuçta bölüm bölüm puan, her sorunun doğru cevabı ve kısa açıklaması. Banka elle yazıldı (30 + 5×5 + 30 soru), model çağrısı yok ($0). Sonuçlar henüz kaydedilmiyor.
+**Sonra:** Sonuçları kaydetmek ve ilerlemeyi göstermek; seviyeye göre soru seçimi (B1/B2/C1 etiketleri hazır); yanlış yapılan kelimeleri kelime kartlarına (FSRS) eklemek; bankayı büyütmek (yapay zekâ üretimi + otomatik kontrol + öğretmen onayı); öğretmenin bu testi ödev olarak vermesi; Ülvi'nin sınavından gerçek format ayrıntıları (soru sayısı, süre, seviye).
+**Özellik:** 37
+
+---
+
 ## Sonra (yayından önce veya sonra)
 - Kelime ve gramer modülleri (uygulamayı Reading'in ötesine genişletme; gramer, okuma için cümle çözme, gönderim ve bağlaçlarla başlar)
 - General Training yolu (18)

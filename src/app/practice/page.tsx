@@ -154,6 +154,10 @@ async function Hub() {
     },
   ];
 
+  const language: Row[] = [
+    { href: "/practice/vocabulary", label: "Vocabulary test", status: "15 questions", detail: "Word formation, gap fill, multiple choice" },
+  ];
+
   return (
     <div className="mt-10 space-y-14">
       {next && (
@@ -182,6 +186,7 @@ async function Hub() {
         <div className="min-w-0 space-y-12">
           <RowList title="Skills and speed" rows={skills} i={2} />
           <RowList title="Exam" rows={exam} i={3} />
+          <RowList title="Vocabulary and grammar" rows={language} i={4} />
         </div>
       </div>
     </div>
