@@ -311,11 +311,11 @@ Araçlar test edildi, Next.js 16 iskeleti kuruldu, paketler yüklendi, ilk commi
 
 ---
 
-## Aşama 14: Vocabulary bölümü (ilk sürüm) 🔄 (başladı 2026-12-21, branch `vocab-section`)
+## Aşama 14: Vocabulary bölümü (ilk sürüm) 🔄 (başladı 2026-12-21; Ülvi'nin isteğiyle 2026-12-22'de canlıda, onay bekliyor)
 **Neden (2026-12-21, Ülvi):** Üniversite sınavlarında Grammar ve Vocabulary ayrı bir bölüm ve öğrencilerin çoğu en çok orada zorlanıyor. Uygulama yalnız okumaya yardımcı kelime çalışmasıyla kalmamalı; bu bölümün kendisine hazırlamalı. Önce vocabulary, sonra grammar.
-**Format:** Ülvi'nin sınavında bölüm ~15 soru: word formation, boşluk doldurma ve standart sorular. En yaygın biçim (Cambridge "Use of English", Aptis ve onları örnek alan üniversite sınavları) esas alındı: 5 word formation + 5 kutudan boşluk doldurma (7 kelime, 2 fazla) + 5 dört şıklı soru.
-**İlk sürümde:** `/practice/vocabulary` (Practice sayfasında "Vocabulary and grammar" başlığı altında). Her test bankadan rastgele 15 soru; cevaplar teslimden önce tarayıcıya gitmez; sonuçta bölüm bölüm puan, her sorunun doğru cevabı ve kısa açıklaması. Banka elle yazıldı (30 + 5×5 + 30 soru), model çağrısı yok ($0). Sonuçlar henüz kaydedilmiyor.
-**Sonra:** Sonuçları kaydetmek ve ilerlemeyi göstermek; seviyeye göre soru seçimi (B1/B2/C1 etiketleri hazır); yanlış yapılan kelimeleri kelime kartlarına (FSRS) eklemek; bankayı büyütmek (yapay zekâ üretimi + otomatik kontrol + öğretmen onayı); öğretmenin bu testi ödev olarak vermesi; Ülvi'nin sınavından gerçek format ayrıntıları (soru sayısı, süre, seviye).
+**Format:** Ülvi'nin sınavı (Bakü Ali Neft Okulu): vocabulary ~15 soru, 15 dakika; grammar ayrıca 15 dakika; seviye B2 civarı, altı değil. Soru tipleri: word formation, boşluk doldurma ve standart sorular. En yaygın biçim (Cambridge "Use of English", Aptis ve onları örnek alan üniversite sınavları) esas alındı: 5 word formation + 5 kutudan boşluk doldurma (7 kelime, 2 fazla) + 5 dört şıklı soru.
+**İlk sürümde:** `/practice/vocabulary` (Practice sayfasında "Vocabulary and grammar" başlığı altında). Her test bankadan rastgele 15 soru, yalnız B2 ve C1; 15 dakikalık sayaç (engellemez, sonuçta harcanan süre görünür); cevaplar teslimden önce tarayıcıya gitmez; sonuçta bölüm bölüm puan, her sorunun doğru cevabı ve kısa açıklaması. Banka elle yazıldı (38 word formation + 7 kutu × 5 + 38 çoktan seçmeli; B1 sorular bankada durur, testte çıkmaz), model çağrısı yok ($0). Sonuçlar henüz kaydedilmiyor.
+**Sonra:** Sonuçları kaydetmek ve ilerlemeyi göstermek; seviyeye göre soru seçimi (B1/B2/C1 etiketleri hazır); yanlış yapılan kelimeleri kelime kartlarına (FSRS) eklemek; bankayı büyütmek (yapay zekâ üretimi + otomatik kontrol + öğretmen onayı); öğretmenin bu testi ödev olarak vermesi; ileride daha kolay bir B1 yolu.
 **Özellik:** 37
 
 ---

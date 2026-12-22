@@ -8,6 +8,10 @@ import { GAP, type MultipleChoiceItem, type VocabularyBank, type WordBoxSet, typ
  */
 export const TEST_SHAPE = { wordFormation: 5, multipleChoice: 5 } as const;
 export const TEST_SIZE = TEST_SHAPE.wordFormation + 5 + TEST_SHAPE.multipleChoice;
+/** Levels a test draws from. Ülvi's exam (Baku Higher Oil School) is around B2 and not below; B1 items stay in the bank for a later easier track. */
+export const TEST_LEVELS: readonly string[] = ["B2", "C1"];
+/** Exam time for the vocabulary part (15 minutes; grammar has its own 15). */
+export const TARGET_SECONDS = 900;
 
 export type PartKind = "word-formation" | "word-box" | "multiple-choice";
 export const PART_TITLES: Record<PartKind, string> = {
@@ -37,13 +41,16 @@ export function newSeed(): number {
 }
 
 export function buildTest(bank: VocabularyBank, seed: number): Built {
-  if (bank.wordFormation.length < TEST_SHAPE.wordFormation || bank.multipleChoice.length < TEST_SHAPE.multipleChoice || bank.wordBox.length === 0)
-    throw new Error("Vocabulary bank is too small for a test");
+  const at = <T extends { level: string }>(items: T[]) => items.filter((it) => TEST_LEVELS.includes(it.level));
+  const wf = at(bank.wordFormation);
+  const mc = at(bank.multipleChoice);
+  const boxes = at(bank.wordBox);
+  if (wf.length < TEST_SHAPE.wordFormation || mc.length < TEST_SHAPE.multipleChoice || boxes.length === 0) throw new Error("Vocabulary bank is too small for a test");
   const rand = mulberry32(seed);
-  const wordFormation = shuffle(bank.wordFormation, rand).slice(0, TEST_SHAPE.wordFormation);
-  const wordBox = bank.wordBox[Math.floor(rand() * bank.wordBox.length)];
+  const wordFormation = shuffle(wf, rand).slice(0, TEST_SHAPE.wordFormation);
+  const wordBox = boxes[Math.floor(rand() * boxes.length)];
   const boxOrder = shuffle(wordBox.words, rand);
-  const multipleChoice = shuffle(bank.multipleChoice, rand).slice(0, TEST_SHAPE.multipleChoice);
+  const multipleChoice = shuffle(mc, rand).slice(0, TEST_SHAPE.multipleChoice);
   return { seed, wordFormation, wordBox, boxOrder, multipleChoice };
 }
 

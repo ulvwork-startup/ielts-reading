@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { newVocabTestAction, submitVocabTestAction } from "@/app/practice/vocabulary/actions";
-import type { PublicPart, PublicQuestion, PublicTest, QuestionResult, TestResult } from "@/lib/useofenglish/test";
+import { TARGET_SECONDS, type PublicPart, type PublicQuestion, type PublicTest, type QuestionResult, type TestResult } from "@/lib/useofenglish/test";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -16,6 +16,15 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
   const [result, setResult] = useState<TestResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [seconds, setSeconds] = useState(0);
+  const [usedSeconds, setUsedSeconds] = useState<number | null>(null);
+
+  // Exam clock: counts up from when the test is shown, stops at submit. It never blocks submitting.
+  useEffect(() => {
+    if (result) return;
+    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [result, test.seed]);
 
   const set = (id: string, v: string) => setAnswers((a) => ({ ...a, [id]: v }));
   const answered = Object.values(answers).filter((v) => v.trim() !== "").length;
@@ -26,6 +35,7 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
       setError(null);
       try {
         setResult(await submitVocabTestAction({ seed: test.seed, answers }));
+        setUsedSeconds(seconds);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
         setError("Could not check your answers. Try again.");
@@ -39,6 +49,8 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
         setTest(await newVocabTestAction());
         setAnswers({});
         setResult(null);
+        setSeconds(0);
+        setUsedSeconds(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
         setError("Could not load a new test. Try again.");
@@ -47,7 +59,7 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
 
   return (
     <div data-testid="vocab-test" data-seed={test.seed}>
-      {result && <Summary result={result} onAgain={again} pending={pending} />}
+      {result && <Summary result={result} onAgain={again} pending={pending} seconds={usedSeconds ?? seconds} />}
 
       <div className="space-y-12">
         {test.parts.map((part, i) => (
@@ -59,6 +71,13 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
         <div className="mt-10 flex flex-wrap items-center gap-4 border-t-2 border-ink py-4">
           <span className="text-sm tabular-nums text-muted" data-testid="vocab-answered">
             {answered} / {test.size} answered
+          </span>
+          <span
+            className={`text-sm font-medium tabular-nums ${seconds > TARGET_SECONDS ? "text-danger" : "text-ink"}`}
+            data-testid="vocab-clock"
+            aria-label={`Time used ${clock(seconds)} of ${clock(TARGET_SECONDS)}`}
+          >
+            {clock(seconds)} / {clock(TARGET_SECONDS)}
           </span>
           <button
             type="button"
@@ -75,7 +94,11 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
   );
 }
 
-function Summary({ result, onAgain, pending }: { result: TestResult; onAgain: () => void; pending: boolean }) {
+function clock(s: number): string {
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function Summary({ result, onAgain, pending, seconds }: { result: TestResult; onAgain: () => void; pending: boolean; seconds: number }) {
   return (
     <section className="mb-12 border-y-2 border-ink py-6" data-testid="vocab-result" aria-live="polite">
       <p className="text-base font-medium text-ink">Your score</p>
@@ -94,7 +117,11 @@ function Summary({ result, onAgain, pending }: { result: TestResult; onAgain: ()
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-muted">Read the explanation under each question, then try a new test.</p>
+      <p className="mt-4 text-sm text-muted">
+        Time used: <span className="font-medium tabular-nums text-ink">{clock(seconds)}</span>
+        {seconds > TARGET_SECONDS ? " (over the 15 minutes of the exam)" : " (within the 15 minutes of the exam)"}. Read the explanation under
+        each question, then try a new test.
+      </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button"

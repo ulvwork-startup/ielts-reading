@@ -32,6 +32,13 @@ describe("vocabulary test", () => {
     expect(toPublicTest(buildTest(bank, 43))).not.toEqual(a);
   });
 
+  it("draws only B2 and C1 items", () => {
+    const levels = new Map([...bank.wordFormation, ...bank.multipleChoice, ...bank.wordBox.flatMap((b) => b.items.map((i) => ({ ...i, level: b.level })))].map((i) => [i.id, i.level]));
+    for (const seed of [1, 5, 9, 77, 4242]) {
+      for (const q of toPublicTest(buildTest(bank, seed)).parts.flatMap((p) => p.questions)) expect(["B2", "C1"]).toContain(levels.get(q.id));
+    }
+  });
+
   it("never sends answers or explanations to the browser", () => {
     for (const seed of [1, 2, 3, 99, 12345]) {
       const t = buildTest(bank, seed);
