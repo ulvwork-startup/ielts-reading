@@ -2,25 +2,26 @@ import { mulberry32 } from "../lessons/progress";
 import { GAP, type MultipleChoiceItem, type VocabularyBank, type WordBoxSet, type WordFormationItem } from "./schema";
 
 /**
- * A vocabulary section test (feature 37): 15 questions in three parts, as in the exam.
+ * A vocabulary section test (feature 37): 15 questions in four parts, as in the exam.
  * A test is rebuilt from its seed on every request, so nothing is stored before submit and
  * the answers never reach the browser (same rule as the reading questions).
  */
-export const TEST_SHAPE = { wordFormation: 5, multipleChoice: 5 } as const;
-export const TEST_SIZE = TEST_SHAPE.wordFormation + 5 + TEST_SHAPE.multipleChoice;
+export const TEST_SHAPE = { wordFormation: 4, phrasalVerbs: 3, collocations: 3 } as const;
+export const TEST_SIZE = TEST_SHAPE.wordFormation + 5 + TEST_SHAPE.phrasalVerbs + TEST_SHAPE.collocations;
 /** Levels a test draws from. Ülvi's exam (Baku Higher Oil School) is around B2 and not below; B1 items stay in the bank for a later easier track. */
 export const TEST_LEVELS: readonly string[] = ["B2", "C1"];
 /** Exam time for the vocabulary part (15 minutes; grammar has its own 15). */
 export const TARGET_SECONDS = 900;
 
-export type PartKind = "word-formation" | "word-box" | "multiple-choice";
+export type PartKind = "word-formation" | "word-box" | "phrasal-verbs" | "collocations";
 export const PART_TITLES: Record<PartKind, string> = {
   "word-formation": "Word formation",
   "word-box": "Gap fill from a box",
-  "multiple-choice": "Multiple choice",
+  "phrasal-verbs": "Phrasal verbs",
+  collocations: "Collocations",
 };
 
-type Built = { seed: number; wordFormation: WordFormationItem[]; wordBox: WordBoxSet; boxOrder: string[]; multipleChoice: MultipleChoiceItem[] };
+type Built = { seed: number; wordFormation: WordFormationItem[]; wordBox: WordBoxSet; boxOrder: string[]; phrasalVerbs: MultipleChoiceItem[]; collocations: MultipleChoiceItem[] };
 
 export type PublicQuestion = { n: number; id: string; before: string; after: string; root?: string; options?: string[] };
 export type PublicPart = { kind: PartKind; title: string; instructions: string; words?: string[]; questions: PublicQuestion[] };
@@ -43,15 +44,17 @@ export function newSeed(): number {
 export function buildTest(bank: VocabularyBank, seed: number): Built {
   const at = <T extends { level: string }>(items: T[]) => items.filter((it) => TEST_LEVELS.includes(it.level));
   const wf = at(bank.wordFormation);
-  const mc = at(bank.multipleChoice);
+  const pv = at(bank.multipleChoice).filter((it) => it.focus === "phrasal-verb");
+  const col = at(bank.multipleChoice).filter((it) => it.focus === "collocation");
   const boxes = at(bank.wordBox);
-  if (wf.length < TEST_SHAPE.wordFormation || mc.length < TEST_SHAPE.multipleChoice || boxes.length === 0) throw new Error("Vocabulary bank is too small for a test");
+  if (wf.length < TEST_SHAPE.wordFormation || pv.length < TEST_SHAPE.phrasalVerbs || col.length < TEST_SHAPE.collocations || boxes.length === 0) throw new Error("Vocabulary bank is too small for a test");
   const rand = mulberry32(seed);
   const wordFormation = shuffle(wf, rand).slice(0, TEST_SHAPE.wordFormation);
   const wordBox = boxes[Math.floor(rand() * boxes.length)];
   const boxOrder = shuffle(wordBox.words, rand);
-  const multipleChoice = shuffle(mc, rand).slice(0, TEST_SHAPE.multipleChoice);
-  return { seed, wordFormation, wordBox, boxOrder, multipleChoice };
+  const phrasalVerbs = shuffle(pv, rand).slice(0, TEST_SHAPE.phrasalVerbs);
+  const collocations = shuffle(col, rand).slice(0, TEST_SHAPE.collocations);
+  return { seed, wordFormation, wordBox, boxOrder, phrasalVerbs, collocations };
 }
 
 function split(sentence: string): { before: string; after: string } {
@@ -79,10 +82,16 @@ export function toPublicTest(t: Built): PublicTest {
         questions: t.wordBox.items.map((it) => ({ n: ++n, id: it.id, ...split(it.sentence) })),
       },
       {
-        kind: "multiple-choice",
-        title: PART_TITLES["multiple-choice"],
-        instructions: "Choose the word or phrase that best fits the gap.",
-        questions: t.multipleChoice.map((it) => ({ n: ++n, id: it.id, ...split(it.sentence), options: it.options })),
+        kind: "phrasal-verbs",
+        title: PART_TITLES["phrasal-verbs"],
+        instructions: "Choose the phrasal verb, or the missing part of it, that best fits the gap.",
+        questions: t.phrasalVerbs.map((it) => ({ n: ++n, id: it.id, ...split(it.sentence), options: it.options })),
+      },
+      {
+        kind: "collocations",
+        title: PART_TITLES.collocations,
+        instructions: "Choose the word that naturally goes with the words around the gap.",
+        questions: t.collocations.map((it) => ({ n: ++n, id: it.id, ...split(it.sentence), options: it.options })),
       },
     ],
   };
@@ -118,18 +127,20 @@ export function gradeTest(bank: VocabularyBank, seed: number, answers: Record<st
     const given = answers[it.id] ?? "";
     questions.push({ n: ++n, id: it.id, kind: "word-box", given, correct: normalizeAnswer(given) === it.answer, answer: it.answer, explanation: it.explanation });
   }
-  for (const it of t.multipleChoice) {
-    const raw = answers[it.id] ?? "";
-    const idx = /^[0-3]$/.test(raw) ? Number(raw) : -1;
-    questions.push({
-      n: ++n,
-      id: it.id,
-      kind: "multiple-choice",
-      given: idx >= 0 ? it.options[idx] : "",
-      correct: idx === it.answer,
-      answer: it.options[it.answer],
-      explanation: it.explanation,
-    });
+  for (const kind of ["phrasal-verbs", "collocations"] as const) {
+    for (const it of kind === "phrasal-verbs" ? t.phrasalVerbs : t.collocations) {
+      const raw = answers[it.id] ?? "";
+      const idx = /^[0-3]$/.test(raw) ? Number(raw) : -1;
+      questions.push({
+        n: ++n,
+        id: it.id,
+        kind,
+        given: idx >= 0 ? it.options[idx] : "",
+        correct: idx === it.answer,
+        answer: it.options[it.answer],
+        explanation: it.explanation,
+      });
+    }
   }
   const parts = (Object.keys(PART_TITLES) as PartKind[]).map((kind) => {
     const qs = questions.filter((q) => q.kind === kind);

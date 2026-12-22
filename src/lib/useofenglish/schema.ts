@@ -42,6 +42,8 @@ export const multipleChoiceItem = z.object({
   id: z.string().regex(/^mc-\d{3}$/),
   level: z.enum(LEVELS),
   focus: z.enum(MC_FOCUS),
+  /** The entry in phrases.json this question tests. */
+  phrase: z.string().optional(),
   sentence,
   options: z.array(z.string().min(1)).length(4),
   /** Index into options. */
@@ -78,6 +80,16 @@ export const vocabularyBank = z
       if (new Set(it.options).size !== 4) ctx.addIssue({ code: "custom", message: `${it.id}: repeated option`, path: ["multipleChoice", i] });
     });
   });
+
+/**
+ * Phrasal verbs and collocations, sorted by level and topic (phrases.json). No open list carries CEFR levels
+ * for these, so the levels are editorial, unlike single words (wordlists/cefr-j.json, octanove-c1c2.json).
+ */
+const phrase = { phrase: z.string().regex(/^[a-z' -]+$/), level: z.enum(["B2", "C1"]), meaning: z.string().min(5) };
+export const phraseBank = z.object({
+  phrasalVerbs: z.array(z.object({ ...phrase, topic: z.string().min(2) })),
+  collocations: z.array(z.object({ ...phrase, pattern: z.string().min(2) })),
+});
 
 export type WordFormationItem = z.infer<typeof wordFormationItem>;
 export type WordBoxSet = z.infer<typeof wordBoxSet>;

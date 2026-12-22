@@ -7,7 +7,7 @@ import { TARGET_SECONDS, type PublicPart, type PublicQuestion, type PublicTest, 
 const LETTERS = ["A", "B", "C", "D"];
 
 /**
- * Vocabulary section test (feature 37): word formation, gap fill from a box, multiple choice.
+ * Vocabulary section test (feature 37): word formation, gap fill from a box, phrasal verbs, collocations.
  * Answers stay in the browser until "Check answers"; the server rebuilds the test from its seed and grades it.
  */
 export function VocabTest({ initial }: { initial: PublicTest }) {
@@ -107,7 +107,7 @@ function Summary({ result, onAgain, pending, seconds }: { result: TestResult; on
           {result.score} / {result.size}
         </span>
       </p>
-      <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+      <ul className="mt-5 grid gap-2 sm:grid-cols-4">
         {result.parts.map((p) => (
           <li key={p.kind} className="flex items-baseline justify-between gap-3 border-b border-line pb-2 sm:block">
             <span className="text-sm text-muted">{p.title}</span>
