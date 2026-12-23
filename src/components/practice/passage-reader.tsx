@@ -107,11 +107,13 @@ export function PassageReader({
   }, [slug, highlights]);
 
   // Scroll the evidence into view when the learner asks to see it.
+  // Keyed by question, not by object: the parent re-renders every second, and that must not scroll again.
+  const evidenceKey = activeEvidence?.evidence.length ? activeEvidence.number : null;
   useEffect(() => {
-    if (!activeEvidence?.evidence.length) return;
+    if (evidenceKey === null) return;
     const el = articleRef.current?.querySelector("[data-evidence='true']");
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [activeEvidence]);
+  }, [evidenceKey]);
 
   const evidenceByParagraph = useMemo(() => {
     const map = new Map<string, MarkRange[]>();
@@ -361,8 +363,9 @@ function JumpButton({ articleRef }: { articleRef: React.RefObject<HTMLElement | 
     const el = articleRef.current;
     if (!el) return;
     setHasNext(!!el.nextElementSibling);
-    const io = new IntersectionObserver(([e]) => setOnPassage(e.isIntersecting && e.intersectionRect.bottom > 160), {
-      threshold: [0, 0.05, 0.2],
+    const io = new IntersectionObserver(([e]) => setOnPassage(e.isIntersecting), {
+      // The header and session bar cover the top of the screen: a passage that only reaches there is behind you.
+      rootMargin: "-200px 0px 0px 0px",
     });
     io.observe(el);
     return () => io.disconnect();

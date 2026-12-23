@@ -44,7 +44,7 @@ export function MasteryBar({
   const value = entry.mastery;
   return (
     <li className="grid grid-cols-[minmax(0,11rem)_1fr_4.5rem] items-center gap-3 py-1.5 text-sm" data-testid={testId}>
-      <span className="truncate text-ink" title={hint}>
+      <span className="leading-snug text-ink" title={hint}>
         {weakest && (
           <span className="mr-1 text-danger" aria-label="Weakest area">
             ▼

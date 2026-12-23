@@ -51,7 +51,7 @@ async function View({ params }: { params: PageProps<"/profile/[id]">["params"] }
           </div>
           <div>
             <dt className="text-muted">Exam date</dt>
-            <dd className="font-medium text-ink">{p.examDate ?? "Not set"}</dd>
+            <dd className="font-medium text-ink">{p.examDate ? new Date(`${p.examDate}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Not set"}</dd>
           </div>
         </dl>
       )}

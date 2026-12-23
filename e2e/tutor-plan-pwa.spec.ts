@@ -82,7 +82,7 @@ test("progress dashboard: band trend, skill radar, practice rhythm", async ({ pa
   await expect(page.getByTestId("badges")).not.toContainText("days");
   await expect(page.getByTestId("coach-progress")).toBeVisible();
   await expect(page.getByTestId("session-list")).toBeVisible(); // today.spec completed a coached session
-  await expect(page.getByTestId("tutor-usage")).toContainText(/AI tutor today: [1-9]\d*\/20/);
+  await expect(page.getByTestId("tutor-usage")).toContainText(/AI tutor today: [1-9]\d* of 20/);
   await page.screenshot({ path: `${SHOTS}/24-progress.png`, fullPage: true });
 });
 

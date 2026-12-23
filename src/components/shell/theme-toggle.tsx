@@ -31,9 +31,20 @@ function subscribe(cb: () => void) {
 
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = isDark() ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const apply = () => {
+      root.dataset.theme = next;
+    };
+    // The new theme opens as a circle from the switch; browsers without view transitions just switch.
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = e.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--theme-x", `${r.left + r.width / 2}px`);
+      root.style.setProperty("--theme-y", `${r.top + r.height / 2}px`);
+      root.dataset.themeSwitch = "";
+      document.startViewTransition(apply).finished.finally(() => delete root.dataset.themeSwitch);
+    } else apply();
     try {
       localStorage.setItem(KEY, next);
     } catch {

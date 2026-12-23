@@ -52,10 +52,10 @@ function PassageRow({ passage }: { passage: PassageSummary }) {
   return (
     <Link
       href={`/passages/${passage.slug}`}
-      className="group grid gap-x-6 gap-y-1 py-4 hover:bg-accent-soft sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] sm:items-center sm:px-2"
+      className="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] sm:items-center sm:px-2"
     >
       <span className="min-w-0">
-        <span className="block font-reading text-xl leading-snug text-ink">{passage.title}</span>
+        <span className="block font-reading text-xl leading-snug text-ink"><span className="row-title">{passage.title}</span></span>
         <span className="mt-0.5 block text-sm text-muted">
           {passage.topic} · {passage.wordCount} words · {passage.questionCount} questions
         </span>

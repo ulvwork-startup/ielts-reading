@@ -1,5 +1,6 @@
 "use client";
 
+import { radioKeys } from "@/lib/ui/radio-keys";
 import type { ReactNode } from "react";
 import type { GradedItem } from "@/db/practice";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
@@ -108,7 +109,7 @@ function GroupBody(props: GroupProps) {
           {group.items.map((item) => (
             <ItemShell key={item.number} n={item.number} {...props}>
               <p>{item.statement}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Question ${item.number}`}>
+              <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Question ${item.number}`} onKeyDown={radioKeys}>
                 {choices.map(([value, label]) => (
                   <PillButton
                     key={value}
@@ -316,9 +317,9 @@ function GroupBody(props: GroupProps) {
           <div className="rounded-lg bg-surface-2 p-4">
             {group.title && <h4 className="mb-2 font-semibold">{group.title}</h4>}
             <ul className="list-disc space-y-1 pl-5 leading-10">
-              {group.text.split("\n").map((line, i) => (
-                <li key={i}>
-                  <Gapped text={line} {...props} />
+              {noteLines(group.text).map((line, i) => (
+                <li key={i} className={line.heading ? "-ml-5 list-none font-semibold" : undefined}>
+                  <Gapped text={line.text} {...props} />
                 </li>
               ))}
             </ul>
@@ -501,7 +502,7 @@ function ConfidencePicker({
   compact?: boolean;
 }) {
   return (
-    <div className={`flex items-center gap-2 ${compact ? "" : "mt-2"}`} role="radiogroup" aria-label={`How sure are you about question ${n}?`}>
+    <div className={`flex items-center gap-2 ${compact ? "" : "mt-2"}`} role="radiogroup" aria-label={`How sure are you about question ${n}?`} onKeyDown={radioKeys}>
       <span className="text-xs text-muted">How sure?</span>
       <span className="inline-flex gap-0.5">
       {([1, 2, 3] as Confidence[]).map((c) => (
@@ -521,6 +522,14 @@ function ConfidencePicker({
       </span>
     </div>
   );
+}
+
+/** Notes as written in the bank: "- point" under plain headings, or plain lines that are all points. */
+function noteLines(text: string): { text: string; heading: boolean }[] {
+  const lines = text.split("\n").filter((l) => l.trim() !== "");
+  const dash = /^\s*[-•–]\s+/;
+  const marked = lines.some((l) => dash.test(l));
+  return lines.map((l) => ({ text: l.replace(dash, ""), heading: marked && !dash.test(l) }));
 }
 
 /** Text with {{n}} gaps replaced by inputs (or word-bank selects). */

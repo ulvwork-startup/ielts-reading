@@ -1,5 +1,6 @@
 "use client";
 
+import { radioKeys } from "@/lib/ui/radio-keys";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { newReadingAction, submitReadingAction } from "@/app/practice/speed/actions";
 import { QuestionGroupPractice } from "@/components/practice/question-inputs";
@@ -90,7 +91,7 @@ export function ReadingTrainer({ initial }: { initial: ReadingMaterial | null })
 
       {phase === "ready" && (
         <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-testid="reading-ready">
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Mode">
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Mode" onKeyDown={radioKeys}>
             {(["wpm", "repeated"] as const).map((m) => (
               <button
                 key={m}

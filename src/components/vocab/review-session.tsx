@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { gradeCardAction, revealCardAction } from "@/app/words/actions";
 import type { ReviewAnswer, ReviewPrompt } from "@/db/vocab";
@@ -19,7 +20,10 @@ const GRADE_HELP: Record<Grade, string> = {
  * The learner first tries to recall the meaning (retrieval practice), then reveals it and rates
  * how well they knew it; FSRS schedules the next review from that rating.
  */
-export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt[]; dueTotal: number; onDone?: () => void }) {
+export function ReviewSession({ cards: initialCards, dueTotal, onDone }: { cards: ReviewPrompt[]; dueTotal: number; onDone?: () => void }) {
+  const router = useRouter();
+  // The cards of this round: the page around it refreshes at the end, and must not swap them.
+  const [cards] = useState(initialCards);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<ReviewAnswer | null>(null);
   const [remaining, setRemaining] = useState(dueTotal);
@@ -44,9 +48,9 @@ export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt
         ) : (
         <div className="mt-4 flex gap-3">
           {remaining > 0 && (
-            <Link href="/words" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong" prefetch={false}>
+            <button type="button" onClick={() => window.location.reload()} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-surface hover:bg-accent-strong">
               Review the rest
-            </Link>
+            </button>
           )}
           <Link href="/passages" className="rounded-lg border border-line px-4 py-2 text-sm text-ink hover:border-accent">
             Read a passage
@@ -79,6 +83,8 @@ export function ReviewSession({ cards, dueTotal, onDone }: { cards: ReviewPrompt
         setLog((l) => [...l, { word: card.word, grade: g }]);
         setAnswer(null);
         setIndex((i) => i + 1);
+        // The counts around the review (words page) catch up once the round is over.
+        if (!onDone && index + 1 >= cards.length) router.refresh();
       } catch {
         setError("Could not save your rating.");
       }

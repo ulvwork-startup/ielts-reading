@@ -27,7 +27,7 @@ async function person(browser: Browser, baseURL: string, u: { name: string; emai
  */
 async function expectHidden(page: Page, url: string, secrets: string[]) {
   await page.goto(url);
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "This page is not given." })).toBeVisible();
   const body = await page.locator("body").innerText();
   for (const s of secrets) expect(body).not.toContain(s);
 }
@@ -178,6 +178,7 @@ test("teacher runs a live class reading and sees each student's results", async 
   // 10. Ending the reading.
   await teacher.page.goto(`/teach/live/${assignmentId}`);
   await teacher.page.getByRole("button", { name: "End reading" }).click();
+  await teacher.page.getByRole("button", { name: "End for everyone" }).click();
   await expect(teacher.page.getByText("Class reading (closed)")).toBeVisible();
   await bea.page.goto(`/classes/reading/${assignmentId}`);
   await expect(bea.page.getByRole("heading", { name: "This reading is closed" })).toBeVisible();
@@ -280,6 +281,7 @@ test("homework: students do it on their own time, the teacher sees who did and t
   await expect(teacher.page.getByTestId("homework-due")).toContainText("Due");
   await expect(teacher.page.getByTestId("live-row-Bora").getByTestId("live-status")).toHaveText("Submitted");
   await teacher.page.getByRole("button", { name: "End homework now" }).click();
+  await teacher.page.getByRole("button", { name: "End for everyone" }).click();
   await expect(teacher.page.getByTestId("live-row-Cara").getByTestId("live-status")).toHaveText("Missed");
   await cara.page.goto(readingUrl);
   await expect(cara.page.getByRole("heading", { name: "This homework is closed" })).toBeVisible();

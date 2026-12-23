@@ -192,3 +192,15 @@ Kural: her sayfa ilk ekranda kullanıcıya ait bir şey gösterir. Today, Practi
 - **Gece teması (2026-12-06):** sistem koyu temadaysa açılıyor. Zemin `#17181c`, yazı kâğıt beyazı; fosforlu sarı aynı kalıyor ve sarının üstündeki her yazı koyu mürekkeple yazılıyor. Siyah butonlar gece sarı butona dönüşüyor. Metin içi linklerin sarı çizgisi gece harflerin altına iniyor.
 - **Yazı tipleri:** Bricolage Grotesque ve Newsreader artık `src/app/fonts/` içinden yükleniyor (ikisi de SIL Open Font License 1.1). Google Fonts'a erişim olmasa da (önizleme sunucusu, çevrimdışı PWA) doğru yazı tipi görünüyor.
 - **Tema düğmesi (2026-12-06, kullanıcı önerisi):** üst menüde güneş/ay düğmesi (`src/components/shell/theme-toggle.tsx`). Seçim tarayıcıda saklanıyor (`localStorage "ielts:theme"`) ve sayfa çizilmeden önce uygulanıyor, böylece ekran bir an beyaz yanıp sönmüyor. Hiç seçim yapılmadıysa site cihazın ayarına uyuyor. Test: `e2e/landing.spec.ts`.
+
+## Cila turu (2026-12-23)
+Fikir: **hareket bir şey anlatır.** Kalem kanıtı çizer, sayı sonuca kadar sayar, sınıf canlı akar; süs için hareket yok.
+
+- **Açılış sayfası** uygulamanın diliyle yeniden yazıldı (`src/components/landing/`):
+  - `evidence-demo.tsx`: ziyaretçi gerçek bir True / False / Not Given sorusu cevaplar, kalem kanıt cümlesini çizer. NOT GIVEN'da kalem bütün satırları tarar ve boş kalkar.
+  - `day-story.tsx`: koçlu bir günün dört sahnesi; masaüstünde kâğıt sabit kalır, okunan adımın sahnesi oynar.
+  - `live-class.tsx`: örnek sınıfın canlı görünümü. Yalnızca ekrandayken çalışır, `prefers-reduced-motion` ile durur.
+- **Hareket parçaları** (`src/components/motion/`): `InView` (ekrana gelince bir kez çiz; JavaScript yoksa bitmiş hâl görünür), `CountUp` (yalnızca CSS ile sayan rakam).
+- **Uygulama içi:** menüdeki sarı çizgi sayfalar arasında kayar; tema düğmeden daire olarak açılır (View Transitions); liste satırlarında başlığın altından kalem geçer; seçilen kelime boşluğa kalemle yazılır; sonuç ekranlarında puan işaretlenir. Koç özetinde yalnızca ölçülen ilerleme sarıya boyanır, "No real change yet" düz mürekkep kalır.
+- **Tek ana buton:** `:is(a, button).bg-accent.text-surface` her yerde mürekkep hap ve sarı yazı (`globals.css`).
+- `--success` ve `--danger` açık temada koyulaştırıldı (renkli zeminde kontrast).

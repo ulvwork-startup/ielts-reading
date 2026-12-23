@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { submitAttemptAction } from "@/app/passages/[slug]/actions";
 import type { AttemptResult, GradedItem } from "@/db/practice";
 import { QUESTION_TYPE_LABELS } from "@/lib/content/schema";
+import { clearDraft, loadDraft, saveDraft } from "@/lib/practice/draft";
 import { isAnswered } from "@/lib/practice/grading";
 import type { PublicPassage } from "@/lib/practice/public";
 import { formatDuration, summarize } from "@/lib/practice/summary";
@@ -25,6 +26,10 @@ export type CoachedPassage = {
   startedAt: number;
   /** Submit automatically when this much time has passed. */
   timeLimitMs?: number;
+  /** The teacher ended it early: whatever is answered is submitted now. */
+  ended?: boolean;
+  /** Unsent answers are kept in this browser under this name (see lib/practice/draft.ts). */
+  draftKey: string;
   /** "after": the tutor appears only once the passage is submitted (the passage is a test of transfer). */
   tutor: "always" | "after";
   label: string;
@@ -44,7 +49,8 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
   const [timeSnapshot, setTimeSnapshot] = useState<Record<number, number>>({});
   const [activeEvidence, setActiveEvidence] = useState<number | null>(null);
   const [confirming, setConfirming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<React.ReactNode>(null);
+  const [restored, setRestored] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [pending, startTransition] = useTransition();
 
@@ -52,10 +58,25 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
   const lastInteraction = useRef<number | null>(null);
   const timeMs = useRef<Record<number, number>>({});
 
-  // Timer starts once the page is on screen (or when the coach stage began).
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const draftKey = coach?.draftKey ?? `passage-${passage.slug}`;
+  const draftReady = useRef(false);
+
+  // Timer starts once the page is on screen (or when the coach stage began). Unsent answers from before a
+  // reload come back first; self-timed practice then continues from the time already spent.
+  const coachStart = coach?.startedAt;
   useEffect(() => {
-    startedAt.current = coach?.startedAt ?? Date.now();
-    lastInteraction.current = startedAt.current;
+    const draft = draftReady.current ? null : loadDraft(draftKey);
+    draftReady.current = true;
+    if (draft && Object.keys(draft.responses).length > 0) {
+      timeMs.current = draft.timeMs;
+      setResponses(draft.responses);
+      setConfidence(draft.confidence);
+      setRestored(true);
+    }
+    startedAt.current ??= coachStart ?? Date.now() - (draft?.elapsed ?? 0);
+    lastInteraction.current = Date.now();
+    if (result) return;
     const tick = () => {
       if (startedAt.current) setElapsed(Date.now() - startedAt.current);
     };
@@ -65,7 +86,21 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
       clearTimeout(first);
       clearInterval(id);
     };
-  }, [coach?.startedAt]);
+  }, [coachStart, draftKey, result]);
+
+  useEffect(() => {
+    if (!draftReady.current || result || Object.keys(responses).length === 0) return;
+    saveDraft(draftKey, { responses, confidence, timeMs: timeMs.current, elapsed: Date.now() - (startedAt.current ?? Date.now()), savedAt: Date.now() });
+  }, [draftKey, responses, confidence, result]);
+
+  // The score is what the learner wants to see: on phones it sits below the passage, so go there.
+  useEffect(() => {
+    const el = resultsRef.current;
+    if (!result || !el) return;
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: wide ? 0 : el.getBoundingClientRect().top + window.scrollY - 180, behavior: reduce ? "auto" : "smooth" });
+  }, [result]);
 
   const items = useMemo(
     () =>
@@ -120,11 +155,25 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
               timeMs: timeMs.current,
               startedAt: startedAt.current ?? Date.now(),
             });
+        if ("locked" in res) {
+          setConfirming(false);
+          setError(
+            <>
+              This passage is part of your class reading. Answer it in{" "}
+              <Link href="/classes" className="font-medium underline">
+                My classes
+              </Link>
+              .
+            </>,
+          );
+          return;
+        }
+        clearDraft(draftKey);
+        setRestored(false);
         setTimeSnapshot({ ...timeMs.current });
         setResult(res);
         coach?.onSubmitted?.();
         setConfirming(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
         setError("Could not submit your answers. Check your connection and try again.");
       }
@@ -133,7 +182,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
 
   // Timed coach passages submit themselves when the time is up (answers so far are kept).
   const limit = coach?.timeLimitMs;
-  const timeUp = limit !== undefined && elapsed >= limit;
+  const timeUp = (limit !== undefined && elapsed >= limit) || coach?.ended === true;
   const autoSubmitted = useRef(false);
   useEffect(() => {
     if (timeUp && !result && !pending && !autoSubmitted.current) {
@@ -143,6 +192,8 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
   });
 
   const reset = () => {
+    clearDraft(draftKey);
+    setRestored(false);
     setResponses({});
     setConfidence({});
     setResult(null);
@@ -157,6 +208,7 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
     () => (result ? new Map(result.items.map((i) => [i.number, i])) : null),
     [result],
   );
+  const correctCount = result?.items.filter((i) => i.correct).length ?? 0;
   const evidenceFor = activeEvidence !== null ? resultsByNumber?.get(activeEvidence) : undefined;
 
   return (
@@ -177,10 +229,9 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
             <span className={!result && elapsed > (limit ?? PASSAGE_TARGET_MS) ? "text-danger" : "text-muted"}> / {formatDuration(limit ?? PASSAGE_TARGET_MS)}</span>
           </span>
           <span className="text-sm text-muted">
-            {answeredCount}/{items.length} answered
+            {result ? `${correctCount}/${items.length} correct` : `${answeredCount}/${items.length} answered`}
           </span>
           <div className="ml-auto flex items-center gap-2">
-            {error && <span className="text-sm text-danger">{error}</span>}
             {result && coach ? (
               <button
                 type="button"
@@ -202,13 +253,28 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
                 type="button"
                 onClick={() => submit()}
                 disabled={pending}
-                className="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-xl bg-accent px-4 text-sm font-medium text-surface hover:bg-accent-strong disabled:opacity-60"
               >
                 {pending ? "Checking…" : confirming ? `Submit with ${unanswered} unanswered` : "Check answers"}
               </button>
             )}
           </div>
         </div>
+        {error && (
+          <p role="alert" className="mt-2 text-sm text-danger">
+            {error}
+          </p>
+        )}
+        {restored && !result && (
+          <p role="status" className="mt-2 text-sm text-muted" data-testid="draft-restored">
+            Your unsent answers are back.{" "}
+            {!coach && (
+              <button type="button" onClick={reset} className="font-medium text-ink underline">
+                Start over
+              </button>
+            )}
+          </p>
+        )}
         <div aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent transition-transform duration-300 ease-out" style={{ transform: `scaleX(${items.length ? answeredCount / items.length : 0})` }} />
       </div>
 
@@ -260,7 +326,11 @@ export function PracticeSession({ passage, coach }: { passage: PublicPassage; co
               Results here do not change your level or skill map.
             </p>
           )}
-          {result && <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />}
+          {result && (
+            <div ref={resultsRef}>
+              <ResultsSummary result={result} totalMarks={totalMarks} timeMs={timeSnapshot} />
+            </div>
+          )}
           {!result && !passage.fileType && (
             <p className="px-1 text-sm text-muted">
               Answer the questions, then press <strong className="text-ink">Check answers</strong>. Tip: select words in
@@ -305,8 +375,10 @@ function ResultsSummary({ result, totalMarks, timeMs }: { result: AttemptResult;
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">Your score</p>
-          <p className="text-5xl font-semibold tracking-tight tabular-nums text-ink" data-testid="score">
-            {result.score}/{result.maxScore}
+          <p className="display mt-1 text-6xl tabular-nums text-ink" data-testid="score">
+            <span className="marker-full draw">
+              {result.score}/{result.maxScore}
+            </span>
           </p>
         </div>
         <div className="text-right text-sm text-muted">

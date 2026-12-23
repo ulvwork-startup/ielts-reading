@@ -42,6 +42,8 @@ async function Classes() {
             name="name"
             required
             maxLength={80}
+            pattern=".*\S.*"
+            title="Give the class a name"
             placeholder="e.g. IELTS Prep B2 – Monday"
             className="mt-1 block w-72 rounded-lg border border-line bg-surface px-3 py-2 text-ink focus:border-accent focus:outline-none"
           />

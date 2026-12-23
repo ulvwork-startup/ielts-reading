@@ -8,8 +8,10 @@ import { requireTeacher } from "@/lib/auth/session";
 
 export async function createClassAction(form: FormData): Promise<void> {
   const teacher = await requireTeacher();
-  const name = z.string().trim().min(1).max(80).parse(form.get("name"));
-  const c = await createClass(getDb(), teacher.id, name);
+  const name = z.string().trim().min(1).max(80).safeParse(form.get("name"));
+  // The form already asks for at least one visible character; this is a form sent without it.
+  if (!name.success) redirect("/teach");
+  const c = await createClass(getDb(), teacher.id, name.data);
   redirect(`/teach/classes/${c.id}`);
 }
 

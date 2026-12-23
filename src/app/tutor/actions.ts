@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { getReadablePassage } from "@/db/uploads";
-import { pendingAssignments } from "@/db/classes";
+import { passageLocked } from "@/db/classes";
 import { askTutor, tutorHistory, tutorUsage, TutorLimitError, type TutorTurn } from "@/db/tutor";
 import { MAX_QUESTION_CHARS } from "@/lib/tutor/tutor";
 import { requireStudentId } from "@/lib/auth/session";
@@ -23,7 +23,7 @@ export async function askTutorAction(
   const p = Ref.extend({ question: z.string().min(1).max(MAX_QUESTION_CHARS) }).parse(input);
   const userId = await requireStudentId();
   // During a class reading the tutor opens only after submitting (the client hides it; this enforces it).
-  if ((await pendingAssignments(getDb(), userId)).some((a) => a.slug === p.slug))
+  if (await passageLocked(getDb(), userId, p.slug))
     return { ok: false, error: "The tutor opens after you submit this class reading." };
   // A file passage (feature 35) has no text for the tutor to explain from (the client hides the tutor there too).
   if ((await getReadablePassage(getDb(), p.slug, userId))?.fileType)

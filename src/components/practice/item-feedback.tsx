@@ -1,5 +1,6 @@
 "use client";
 
+import { radioKeys } from "@/lib/ui/radio-keys";
 import { useState, useTransition } from "react";
 import { saveReflectionAction } from "@/app/passages/[slug]/actions";
 import type { GradedItem } from "@/db/practice";
@@ -24,7 +25,7 @@ export function ItemFeedback({
 
   return (
     <div
-      className={`mt-2 rounded-lg border p-3 text-sm ${
+      className={`rise mt-2 rounded-lg border p-3 text-sm ${
         result.correct ? "border-success/40 bg-success/5" : "border-danger/40 bg-danger/5"
       }`}
       data-testid={`feedback-${result.number}`}
@@ -108,7 +109,7 @@ function Reflection({ result, onReflected }: { result: GradedItem; onReflected?:
     <div className="mt-3 border-t border-line pt-3">
       <p className="text-xs font-semibold text-ink">Why did you get this wrong?</p>
       <p className="text-xs text-muted">Optional, but putting it in your own words helps it stick.</p>
-      <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Reason">
+      <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Reason" onKeyDown={radioKeys}>
         {ERROR_TYPES.filter((t) => t !== "unknown").map((t) => (
           <button
             key={t}

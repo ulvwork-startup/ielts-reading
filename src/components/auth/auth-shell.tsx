@@ -22,7 +22,7 @@ export function AuthShell({ title, text, children }: { title: string; text: stri
 function EvidenceCard() {
   return (
     <figure aria-hidden className="relative hidden max-w-md lg:block">
-      <div className="rise rounded-2xl border border-line bg-paper p-8" style={{ ["--i" as string]: 3 }}>
+      <div className="rise border-t-2 border-ink bg-paper p-8" style={{ ["--i" as string]: 3 }}>
         <p className="text-sm text-muted">Paragraph B</p>
         <p className="mt-3 font-reading text-xl leading-relaxed text-ink">
           The decline seemed final when the national operator ended its sleeper services. Yet that same year,{" "}
@@ -33,7 +33,7 @@ function EvidenceCard() {
         </p>
       </div>
       <div
-        className="rise -mt-6 ml-10 mr-4 rounded-2xl border border-line bg-surface p-5 shadow-lg"
+        className="rise -mt-6 ml-10 mr-4 rounded border border-line bg-surface p-5 shadow-lg"
         style={{ ["--i" as string]: 6 }}
       >
         <div className="flex items-start gap-3">

@@ -16,6 +16,7 @@ const STATUS: Record<LiveStatus, { label: string; className: string }> = {
   no_signal: { label: "No signal", className: "bg-surface-2 text-muted" },
   submitted: { label: "Submitted", className: "bg-accent-soft text-accent-strong" },
 };
+const NOT_SUBMITTED = { label: "Not submitted", className: "bg-surface-2 text-muted" };
 const MISSED = { label: "Missed", className: "bg-danger/15 text-danger" };
 
 /**
@@ -25,6 +26,7 @@ const MISSED = { label: "Missed", className: "bg-danger/15 text-danger" };
 export function LiveMonitor({ initial }: { initial: LiveView }) {
   const [view, setView] = useState(initial);
   const [error, setError] = useState(false);
+  const [ending, setEnding] = useState(false);
   // Clock for the countdown: ticks every second, kept in line with the server clock on each poll.
   const [now, setNow] = useState(initial.now);
   const offset = useRef(0);
@@ -78,15 +80,32 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
           </span>
         )}
         <span className="text-muted">
-          {counts.submitted ?? 0}/{view.students.length} submitted · {counts.working ?? 0} reading · {counts.away ?? 0} away
+          {counts.submitted ?? 0}/{view.students.length} submitted
+          {view.status === "open" && ` · ${counts.working ?? 0} reading · ${counts.away ?? 0} away`}
         </span>
-        <span className={`ml-auto text-xs ${error ? "text-danger" : "text-muted"}`}>{error ? "Connection lost, retrying…" : "Updates every few seconds"}</span>
+        <span className={`ml-auto text-xs ${error ? "text-danger" : "text-muted"}`}>{error ? "Connection lost, retrying…" : view.status === "open" ? "Updates every few seconds" : ""}</span>
         {view.status === "open" && (
           <form action={closeAssignmentAction}>
             <input type="hidden" name="assignmentId" value={view.assignmentId} />
-            <button type="submit" className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-danger hover:text-danger">
-              {hw ? "End homework now" : "End reading"}
-            </button>
+            {ending ? (
+              <span className="flex flex-wrap items-center gap-2">
+                <button type="submit" className="rounded-lg border border-danger px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger/10">
+                  End for everyone
+                </button>
+                <button type="button" onClick={() => setEnding(false)} className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-2">
+                  Keep it open
+                </button>
+              </span>
+            ) : (
+              <button
+                key="ask"
+                type="button"
+                onClick={() => setEnding(true)}
+                className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-ink hover:border-danger hover:text-danger"
+              >
+                {hw ? "End homework now" : "End reading"}
+              </button>
+            )}
           </form>
         )}
       </div>
@@ -124,13 +143,14 @@ export function LiveMonitor({ initial }: { initial: LiveView }) {
           </thead>
           <tbody>
             {view.students.map((s) => {
-              const st = s.homework === "missed" ? MISSED : STATUS[s.status];
+              const over = view.status === "closed" && s.status !== "submitted";
+              const st = s.homework === "missed" ? MISSED : over ? NOT_SUBMITTED : STATUS[s.status];
               return (
               <tr key={s.userId} className="border-b border-line last:border-0" data-testid={`live-row-${s.name}`}>
                 <td className="px-3 py-2 font-medium text-ink">{s.name}</td>
                 <td className="px-3 py-2">
                   <span className={`inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium ${st.className}`}>
-                    {s.status === "working" && s.homework !== "missed" && <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-success" />}
+                    {s.status === "working" && s.homework !== "missed" && !over && <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-success" />}
                     <span data-testid="live-status">{st.label}</span>
                   </span>
                 </td>

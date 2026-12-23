@@ -111,7 +111,7 @@ export function ParaphraseHunter({ initial }: { initial: RoundDrill[] }) {
         {d.drill.candidates.map((c, i) => {
           const state = !check ? (picked === i ? "picked" : "idle") : i === check.correctIndex ? "right" : i === picked ? "wrong" : "idle";
           return (
-            <li key={i}>
+            <li key={i} role="presentation">
               <button
                 type="button"
                 role="radio"

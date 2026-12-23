@@ -37,7 +37,7 @@ async function upload(page: Page, mode: "Write questions for me." | "I have the 
 
 async function expectNotFound(page: Page, url: string, secrets: string[]) {
   await page.goto(url);
-  await expect(page.getByText(/This page could not be found|Passage not found|not found/i).first()).toBeVisible();
+  await expect(page.getByText(/This page is not given|Passage not found|not found/i).first()).toBeVisible();
   const body = await page.locator("body").innerText();
   for (const s of secrets) expect(body).not.toContain(s);
 }

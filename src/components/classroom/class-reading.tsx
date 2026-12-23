@@ -33,6 +33,7 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
   const question = useRef<number | null>(null);
   const done = useRef(false);
   const [presence, setPresence] = useState<Presence>("active");
+  const [ended, setEnded] = useState(false);
 
   const send = useCallback(
     (p: Presence, beacon = false) => {
@@ -40,7 +41,11 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
       const body = JSON.stringify({ assignmentId, currentQuestion: question.current, answered: answered.current, presence: p });
       // sendBeacon still delivers while the page is being hidden or closed.
       if (beacon && navigator.sendBeacon?.("/api/class/heartbeat", new Blob([body], { type: "application/json" }))) return;
-      void fetch("/api/class/heartbeat", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+      void fetch("/api/class/heartbeat", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true })
+        .then(async (res) => {
+          if (res.status === 409 && !done.current && ((await res.json()) as { ended?: boolean }).ended) setEnded(true);
+        })
+        .catch(() => {});
     },
     [assignmentId],
   );
@@ -88,6 +93,8 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
       submit: (payload) => submitAssignmentAction({ assignmentId, ...payload }),
       startedAt,
       timeLimitMs,
+      ended,
+      draftKey: `class-${assignmentId}-${startedAt}`,
       tutor: "after",
       label: `${kind === "homework" ? "Homework" : "Class reading"} · ${className}`,
       continueLabel: "Back to my classes",
@@ -97,7 +104,7 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
         done.current = true;
       },
     }),
-    [assignmentId, className, kind, onAnsweredChange, router, startedAt, timeLimitMs],
+    [assignmentId, className, ended, kind, onAnsweredChange, router, startedAt, timeLimitMs],
   );
 
   return (
@@ -109,6 +116,13 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
       >
         Your teacher sees your progress in this {kind === "homework" ? "homework" : "reading"} and when you leave this page. The AI tutor opens after you submit.
       </p>
+      {ended && (
+        <p role="status" className="mx-auto mt-3 max-w-6xl px-4" data-testid="class-ended">
+          <span className="block border-t-2 border-ink bg-warn px-4 py-3 font-medium text-warn-ink">
+            Your teacher ended this {kind === "homework" ? "homework" : "reading"}. The answers you had are being sent.
+          </span>
+        </p>
+      )}
       <PracticeSession passage={passage} coach={coach} />
     </>
   );

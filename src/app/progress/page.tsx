@@ -3,6 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BandTrend } from "@/components/progress/charts";
+import { CountUp } from "@/components/motion/count-up";
+import { InView } from "@/components/motion/in-view";
 import { SKILL_LABELS } from "@/components/progress/progress-parts";
 import { getDb } from "@/db/client";
 import { dashboard } from "@/db/dashboard";
@@ -45,7 +47,7 @@ async function ProgressContent() {
         {last ? (
           <p className="display mt-2 text-6xl tabular-nums text-ink sm:text-8xl">
             {prev && <span className="text-muted">{acc(prev)}% → </span>}
-            <span className="marker-full draw">{acc(last)}%</span>
+            <span className="marker-full draw"><CountUp value={acc(last)} suffix="%" /></span>
           </p>
         ) : (
           <p className="display mt-2 text-5xl text-ink sm:text-6xl">Not measured yet</p>
@@ -179,7 +181,7 @@ async function ProgressContent() {
         </section>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+      <InView className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2" amount={0.2}>
         <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <h2 className="font-semibold text-ink">Recent sessions</h2>
           {d.coach.sessions.length ? (
@@ -207,11 +209,12 @@ async function ProgressContent() {
             </p>
           </div>
           <ol className="mt-3 flex gap-1.5" aria-label="Last 14 days">
-            {d.activity.map((a) => (
+            {d.activity.map((a, i) => (
               <li
                 key={a.date}
+                style={{ ["--i" as string]: i }}
                 title={`${a.date}: ${a.active ? "practised" : "no practice"}`}
-                className={`h-7 flex-1 rounded ${a.active ? "bg-accent" : "bg-surface-2"}`}
+                className={`rise h-7 flex-1 rounded ${a.active ? "bg-accent" : "bg-surface-2"}`}
                 data-active={a.active}
               />
             ))}
@@ -232,10 +235,10 @@ async function ProgressContent() {
             ))}
           </ul>
         </section>
-      </div>
+      </InView>
 
       <p className="text-xs text-muted" data-testid="tutor-usage">
-        AI tutor today: {tutor.today}/{tutor.limit} messages · {tutor.replies} replies so far, total cost ${tutor.totalCost.toFixed(4)} (OpenRouter).
+        AI tutor today: {tutor.today} of {tutor.limit} messages used.
       </p>
     </div>
   );

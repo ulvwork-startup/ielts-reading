@@ -58,7 +58,7 @@ async function WordsContent() {
         </div>
       </div>
 
-      {cards.length > 0 && <ReviewSession cards={cards} dueTotal={due} />}
+      <ReviewSession cards={cards} dueTotal={due} />
 
       <Link
         href="/practice/paraphrase"

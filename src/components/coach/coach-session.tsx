@@ -394,7 +394,7 @@ function Timed({ view, onNext }: { view: SessionView; onNext: (v: SessionView) =
       <p className="mx-auto mb-2 max-w-6xl px-4 text-sm text-muted">
         {checkpoint
           ? "Weekly checkpoint: answer everything you can in 20 minutes. No hints; the tutor opens after you submit."
-          : `Timed passage at your level. It includes ${view.target?.label} questions: use today's strategy under exam conditions. The tutor opens after you submit.`}
+          : `Timed passage${t.passage.difficulty === null ? "" : `, Band ${t.passage.difficulty.toFixed(1)}`}. It includes ${view.target?.label} questions: use today's strategy under exam conditions. The tutor opens after you submit.`}
       </p>
       <PracticeSession
         passage={t.passage}
@@ -402,6 +402,7 @@ function Timed({ view, onNext }: { view: SessionView; onNext: (v: SessionView) =
           label: checkpoint ? "Weekly checkpoint" : "Timed passage",
           startedAt: t.startedAt,
           timeLimitMs: t.limitMs,
+          draftKey: `coach-${view.id}-${view.stage}`,
           tutor: "after",
           continueLabel: checkpoint ? "See the result" : "Continue to review",
           submit: async (payload) => {
@@ -552,8 +553,9 @@ function Summary({ view }: { view: SessionView }) {
         {s.kind === "daily" && s.session ? (
           <>
             <p className="text-sm font-medium text-muted">Today&apos;s result</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink" data-testid="summary-verdict" data-verdict={s.session.verdict}>
-              {VERDICT_TITLES[s.session.verdict]}
+            <h2 className="display mt-2 text-4xl text-ink sm:text-5xl" data-testid="summary-verdict" data-verdict={s.session.verdict}>
+              {/* The marker is for a result that moved; an honest "no change" stays in plain ink. */}
+              <span className={s.session.verdict === "improved" ? "marker-full draw" : undefined}>{VERDICT_TITLES[s.session.verdict]}</span>
             </h2>
             <ul className="mt-3 space-y-1.5 text-ink" data-testid="summary-lines">
               {s.session.lines.map((l) => (
@@ -584,8 +586,10 @@ function Summary({ view }: { view: SessionView }) {
         ) : s.checkpoint ? (
           <>
             <p className="text-sm font-medium text-muted">Weekly checkpoint · Band {s.checkpoint.band.toFixed(1)}</p>
-            <h2 className="mt-1 text-3xl font-semibold tracking-tight text-ink" data-testid="checkpoint-score">
-              {s.checkpoint.correct}/{s.checkpoint.total}
+            <h2 className="display mt-2 text-6xl tabular-nums text-ink" data-testid="checkpoint-score">
+              <span className="marker-full draw">
+                {s.checkpoint.correct}/{s.checkpoint.total}
+              </span>
             </h2>
             <p className="mt-2 text-ink" data-testid="checkpoint-trend" data-plateau={s.checkpoint.plateau}>
               {s.checkpoint.trend}

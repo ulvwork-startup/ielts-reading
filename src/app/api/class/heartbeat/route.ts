@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import { recordHeartbeat } from "@/db/classes";
+import { getStudentAssignment, recordHeartbeat } from "@/db/classes";
 import { getAuth } from "@/lib/auth/auth";
 import { PRESENCES } from "@/lib/classroom/classroom";
 
@@ -22,5 +22,8 @@ export async function POST(req: Request) {
   if (!parsed.success) return Response.json({ ok: false }, { status: 400 });
   const { assignmentId, ...beat } = parsed.data;
   const ok = await recordHeartbeat(getDb(), s.user.id, assignmentId, beat);
-  return Response.json({ ok }, { status: ok ? 200 : 409 });
+  if (ok) return Response.json({ ok });
+  // Tell a student who is still answering that the teacher ended it, so their answers are sent now.
+  const a = await getStudentAssignment(getDb(), s.user.id, assignmentId);
+  return Response.json({ ok, ended: a?.status === "closed" && !a.submitted }, { status: 409 });
 }

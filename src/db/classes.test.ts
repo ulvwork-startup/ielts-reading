@@ -18,6 +18,7 @@ import {
   getStudentAssignment,
   joinClass,
   liveView,
+  passageLocked,
   pendingAssignments,
   recordHeartbeat,
   setHomework,
@@ -26,12 +27,13 @@ import {
   studentClassResults,
   studentReport,
   submitAssignment,
+  SUBMIT_GRACE_MS,
   weeklySummary,
 } from "./classes";
 import { createDb, type Db } from "./client";
 import { runMigrations } from "./migrate";
 import { recordAttempt } from "./practice";
-import { attempts, passages, users } from "./schema";
+import { attempts, classAssignments, passages, users } from "./schema";
 import { seed } from "./seed";
 
 let dir: string;
@@ -211,6 +213,18 @@ describe("classes", () => {
     await closeAssignment(db, teacher, assignmentId);
     expect(await pendingAssignments(db, bea)).toEqual([]);
     expect(await recordHeartbeat(db, bea, assignmentId, { currentQuestion: 1, answered: 0, presence: "active" })).toBe(false);
+  });
+
+  it("ending early: the key stays locked while answers still count, and they stop counting after the grace period", async () => {
+    const { id } = await startAssignment(db, teacher, { classId, slug: SLUG, minutes: 60 });
+    await closeAssignment(db, teacher, id);
+    const closed = Date.now();
+    // Bea could still send her answers, so she must not get the key by submitting the passage as normal practice.
+    expect(await passageLocked(db, bea, SLUG)).toBe(true);
+    expect(await passageLocked(db, bea, SLUG, closed + 20 * 60_000)).toBe(false);
+    // Long before the original 60 minutes are over, a late submission is refused.
+    await db.update(classAssignments).set({ closedAt: new Date(closed - SUBMIT_GRACE_MS - 5000) }).where(eq(classAssignments.id, id));
+    await expect(submitAssignment(db, bea, id, { responses: {}, confidence: {}, timeMs: {} })).rejects.toBeInstanceOf(ClassAccessError);
   });
 });
 

@@ -149,13 +149,13 @@ async function Hub() {
     {
       href: "/placement",
       label: "Placement test",
-      status: level !== null ? `Placed at ${level.toFixed(1)}` : "Not taken",
+      status: level !== null ? `Now at Band ${level.toFixed(1)}` : "Not taken",
       detail: "Re-check your level in about 15 minutes",
     },
   ];
 
   const language: Row[] = [
-    { href: "/practice/vocabulary", label: "Vocabulary test", status: "15 questions", detail: "Word formation, gap fill, multiple choice" },
+    { href: "/practice/vocabulary", label: "Vocabulary test", status: "15 questions", detail: "Word formation, gap fill, phrasal verbs, collocations" },
   ];
 
   return (
@@ -182,11 +182,13 @@ async function Hub() {
       )}
 
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <RowList title="Learn and practise" rows={learn} i={1} />
+        <div className="min-w-0 space-y-12">
+          <RowList title="Learn and practise" rows={learn} i={1} />
+          <RowList title="Vocabulary" rows={language} i={4} />
+        </div>
         <div className="min-w-0 space-y-12">
           <RowList title="Skills and speed" rows={skills} i={2} />
           <RowList title="Exam" rows={exam} i={3} />
-          <RowList title="Vocabulary and grammar" rows={language} i={4} />
         </div>
       </div>
     </div>
@@ -202,9 +204,9 @@ function RowList({ title, rows, i }: { title: string; rows: Row[]; i: number }) 
       <ul className="mt-3 border-t-2 border-ink">
         {rows.map((r) => (
           <li key={r.href} className="border-b border-line">
-            <Link href={r.href} className="group flex items-center gap-4 py-4 hover:bg-accent-soft sm:px-2">
+            <Link href={r.href} className="group flex items-center gap-4 py-4 sm:px-2">
               <span className="min-w-0 flex-1">
-                <span className="block text-[17px] font-semibold text-ink">{r.label}</span>
+                <span className="block text-[17px] font-semibold text-ink"><span className="row-title">{r.label}</span></span>
                 {r.detail && <span className="mt-0.5 block truncate text-sm text-muted">{r.detail}</span>}
               </span>
               <span

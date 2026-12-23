@@ -62,7 +62,7 @@ async function PlanContent() {
                 <p className="flex items-baseline justify-between text-sm">
                   <span className="font-semibold text-ink">{i === 0 ? "Today" : d.weekday}</span>
                   <span className="text-xs text-muted">
-                    {d.date.slice(5)} · {d.minutes} min
+                    {new Date(`${d.date}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · {d.minutes} min
                   </span>
                 </p>
                 <ul className="mt-2 space-y-1 text-sm">

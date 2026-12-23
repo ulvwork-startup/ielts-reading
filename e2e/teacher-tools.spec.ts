@@ -108,7 +108,7 @@ test("teacher Passages tab, file mode and profiles", async ({ browser }, testInf
   // Another teacher, who shares no class with the student, cannot open the student's profile.
   const studentId = await s.evaluate(async () => (await (await fetch("/api/auth/get-session")).json()).user.id as string);
   await other.page.goto(`/profile/${studentId}`);
-  await expect(other.page.getByText("This page could not be found.")).toBeVisible();
+  await expect(other.page.getByRole("heading", { name: "This page is not given." })).toBeVisible();
 
   for (const c of [teacher, other, student]) await c.context.close();
 });

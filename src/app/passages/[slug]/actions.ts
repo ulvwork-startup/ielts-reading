@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import { pendingAssignments } from "@/db/classes";
+import { passageLocked } from "@/db/classes";
 import { recordAttempt, saveReflection, type AttemptResult } from "@/db/practice";
 import { ERROR_TYPES } from "@/lib/practice/errors";
 import { requireStudentId } from "@/lib/auth/session";
@@ -24,12 +24,11 @@ const SubmissionSchema = z.object({
 const keyed = <T>(record: Record<string, T>) =>
   Object.fromEntries(Object.entries(record).map(([k, v]) => [NumberKey.parse(k), v])) as Record<number, T>;
 
-export async function submitAttemptAction(input: unknown): Promise<AttemptResult> {
+export async function submitAttemptAction(input: unknown): Promise<AttemptResult | { locked: true }> {
   const parsed = SubmissionSchema.parse(input);
   const userId = await requireStudentId();
   // A passage in an open class reading is graded only there (otherwise its answers would leak to the class).
-  if ((await pendingAssignments(getDb(), userId)).some((a) => a.slug === parsed.slug))
-    throw new Error("This passage is in your class reading: submit it there.");
+  if (await passageLocked(getDb(), userId, parsed.slug)) return { locked: true };
   return recordAttempt(getDb(), userId, {
     slug: parsed.slug,
     responses: keyed(parsed.responses),

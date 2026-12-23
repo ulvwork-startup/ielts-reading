@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
@@ -9,7 +10,9 @@ import { requireStudentId } from "@/lib/auth/session";
 
 export async function joinClassAction(_prev: JoinResult | null, form: FormData): Promise<JoinResult> {
   const code = z.string().max(20).parse(form.get("code") ?? "");
-  return joinClass(getDb(), await requireStudentId(), code);
+  const result = await joinClass(getDb(), await requireStudentId(), code);
+  if (result.ok) revalidatePath("/classes");
+  return result;
 }
 
 const NumberKey = z.coerce.number().int().min(1).max(200);

@@ -279,7 +279,7 @@ export type StudentAssignment = {
   dueAt: number | null;
   /** Homework: when this student pressed Start (their timer), null before. */
   myStartedAt: number | null;
-  /** When this student's time ends: live = teacher's start + limit; homework = their start + limit, capped at the due time (null before they start). */
+  /** When this student's time ends: live = teacher's start + limit, or when the teacher ended it; homework = their start + limit, capped at the due time (null before they start). */
   deadline: number | null;
   status: "open" | "closed";
   submitted: boolean;
@@ -302,7 +302,7 @@ function toStudentAssignment(
   const dueAt = a.dueAt?.getTime() ?? null;
   const deadline =
     a.kind === "live"
-      ? a.startedAt.getTime() + a.timeLimitMs
+      ? Math.min(a.startedAt.getTime() + a.timeLimitMs, a.closedAt?.getTime() ?? Infinity)
       : myStartedAt !== null && dueAt !== null
         ? homeworkDeadline(myStartedAt, a.timeLimitMs, hwRule(a).dueAt)
         : null;
@@ -390,9 +390,33 @@ export async function startHomework(db: Db, userId: string, assignmentId: number
 
 /** Whether answers for this assignment are still accepted from this student (their deadline plus the grace period). */
 function canStillSubmit(a: StudentAssignment, now: number): boolean {
-  if (a.kind === "homework") return a.deadline !== null && now <= a.deadline + SUBMIT_GRACE_MS;
-  // A closed live reading still accepts the answers of a student whose time ran out moments ago.
-  return a.status === "open" || now <= a.deadline! + SUBMIT_GRACE_MS;
+  // The deadline is already capped at the moment the teacher ended it, so ending it leaves only the grace period.
+  return a.deadline !== null && now <= a.deadline + SUBMIT_GRACE_MS;
+}
+
+/**
+ * Whether this passage's answers must stay hidden from the student: they have it as an unsubmitted class reading or
+ * homework that is open, or that ended moments ago and still accepts their answers (otherwise they could read the
+ * key in another tab and then submit). The tutor and normal grading check this.
+ */
+export async function passageLocked(db: Db, userId: string, slug: string, now = Date.now()): Promise<boolean> {
+  if ((await pendingAssignments(db, userId, now)).some((a) => a.slug === slug)) return true;
+  const ended = await db
+    .select({
+      a: classAssignments,
+      className: classes.name,
+      slug: passages.slug,
+      title: passages.title,
+      myStartedAt: assignmentProgress.startedAt,
+      submittedAt: assignmentProgress.submittedAt,
+    })
+    .from(classMembers)
+    .innerJoin(classes, eq(classMembers.classId, classes.id))
+    .innerJoin(classAssignments, and(eq(classAssignments.classId, classes.id), eq(classAssignments.status, "closed")))
+    .innerJoin(passages, and(eq(classAssignments.passageId, passages.id), eq(passages.slug, slug)))
+    .leftJoin(assignmentProgress, and(eq(assignmentProgress.assignmentId, classAssignments.id), eq(assignmentProgress.userId, userId)))
+    .where(eq(classMembers.userId, userId));
+  return ended.map((r) => toStudentAssignment(r.a, r)).some((a) => !a.submitted && canStillSubmit(a, now));
 }
 
 // ---------- Live signals from the student (features 28, 29) ----------

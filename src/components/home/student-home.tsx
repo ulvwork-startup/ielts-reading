@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BandScale } from "@/components/shell/band-scale";
+import { CountUp } from "@/components/motion/count-up";
 import { pct, type CheckpointResult } from "@/lib/coach/coach";
 import type { TodayPreview } from "@/db/coach";
 
@@ -149,13 +150,13 @@ function Numbers({ before, mastery }: { before: { correct: number; total: number
   return (
     <dl className="grid grid-cols-2 gap-6">
       <div>
-        <dd className="display text-6xl tabular-nums text-ink sm:text-7xl">{pct(acc)}</dd>
+        <dd className="display text-6xl tabular-nums text-ink sm:text-7xl">{acc === null ? pct(acc) : <CountUp value={acc * 100} suffix="%" />}</dd>
         <dt className="mt-2 text-sm text-muted">
           Recent accuracy{before.total > 0 && ` · ${before.correct} of ${before.total}`}
         </dt>
       </div>
       <div>
-        <dd className="display text-6xl tabular-nums text-ink sm:text-7xl">{pct(mastery)}</dd>
+        <dd className="display text-6xl tabular-nums text-ink sm:text-7xl">{mastery === null ? pct(mastery) : <CountUp value={mastery * 100} suffix="%" />}</dd>
         <dt className="mt-2 text-sm text-muted">Mastery of this type</dt>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
           <div className="fill-in h-full rounded-full bg-ink" style={{ width: `${Math.round((mastery ?? 0) * 100)}%` }} />

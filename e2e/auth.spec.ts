@@ -70,7 +70,7 @@ test("content review (answer keys) is closed to everyone but listed reviewers", 
   const learner = await browser.newPage();
   await signUp(learner, { name: "Lale", email: "lale@e2e.test", role: "student" });
   await learner.goto("/review");
-  await expect(learner.getByText("This page could not be found.")).toBeVisible();
+  await expect(learner.getByRole("heading", { name: "This page is not given." })).toBeVisible();
   await expect(learner.getByRole("heading", { name: "Content review" })).toHaveCount(0);
   await learner.getByTestId("user-menu").locator("summary").click();
   await expect(learner.getByRole("link", { name: "Content review" })).toHaveCount(0);

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { authClient } from "@/lib/auth/client";
+import { safeNext } from "@/lib/auth/next-path";
+import { clearAllDrafts } from "@/lib/practice/draft";
 
 /** Sign in or create an account. After success the user goes where they were heading (or home). */
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
@@ -29,7 +31,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         if (code.startsWith("USER_ALREADY_EXISTS"))
           setError({ text: "An account with this email already exists. Sign in instead.", signIn: true });
         else if (code === "INVALID_EMAIL_OR_PASSWORD")
-          setError({ text: "Email or password is wrong. Check the password (tap Show to see it)." });
+          setError({ text: "Email or password is wrong. Check the password (tick Show password to see it)." });
+        else if (code === "INVALID_EMAIL" || /\bemail\b/i.test(res.error.message ?? ""))
+          setError({ text: "That email address is not complete. Write it like name@example.com." });
         else setError({ text: res.error.message ?? "Something went wrong. Try again." });
         return;
       }
@@ -127,11 +131,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   );
 }
 
-/** Only same-site paths, so a crafted link can't send people elsewhere after signing in. */
-function safeNext(value: string | null): string {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
-}
-
 export function SignOutButton({ className, label = "Sign out" }: { className?: string; label?: string }) {
   const [pending, start] = useTransition();
   return (
@@ -141,6 +140,7 @@ export function SignOutButton({ className, label = "Sign out" }: { className?: s
       onClick={() =>
         start(async () => {
           await authClient.signOut();
+          clearAllDrafts();
           // Full page load drops the client router cache, so the next person on a shared device sees nothing cached.
           window.location.replace("/login");
         })

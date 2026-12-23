@@ -96,7 +96,7 @@ export function StartReadingForm({
         ).map(([m, label]) => (
           <label
             key={m}
-            className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-medium ${mode === m ? "bg-accent text-surface" : "text-muted hover:text-ink"}`}
+            className={`relative cursor-pointer rounded-lg px-4 py-2 text-sm font-medium ${mode === m ? "bg-accent text-surface" : "text-muted hover:text-ink"}`}
           >
             <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="sr-only" />
             {label}
@@ -145,9 +145,10 @@ export function StartReadingForm({
 
       <ul className="grid max-h-[60vh] gap-3 overflow-y-auto pr-1 sm:grid-cols-2" role="radiogroup" aria-label="Passage">
         {shown.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} role="presentation">
             <label
-              className={`block h-full cursor-pointer rounded-xl border p-4 transition ${slug === p.slug ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-accent"}`}
+              // relative: the hidden radio stays inside its card, so picking one does not scroll the page away
+              className={`relative block h-full cursor-pointer rounded-xl border p-4 transition ${slug === p.slug ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-accent"}`}
             >
               <input type="radio" name="slug" value={p.slug} required checked={slug === p.slug} onChange={() => setSlug(p.slug)} className="sr-only" />
               <span className="flex items-baseline justify-between gap-2">

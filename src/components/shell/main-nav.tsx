@@ -56,8 +56,30 @@ function activeHref(path: string, items: { href: string; match: string[] }[]) {
 export function MainNav({ role, due }: { role: Role; due: number }) {
   const path = usePathname();
   const current = activeHref(path, primary(role));
+  const bar = useRef<HTMLDivElement>(null);
+  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
+  // The highlighter stroke slides from the last page's item to the new one (measured, so it survives font loading).
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const measure = () => {
+      const a = el.querySelector<HTMLElement>('[aria-current="page"]');
+      setMark(a ? { x: a.offsetLeft + 12, w: a.offsetWidth - 24 } : null);
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    measure();
+    return () => ro.disconnect();
+  }, [current]);
   return (
-    <div className="hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+    <div ref={bar} className="relative hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+      {mark && (
+        <span
+          aria-hidden
+          className="absolute -bottom-[9px] left-0 h-1 w-px origin-left bg-highlight transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none"
+          style={{ transform: `translateX(${mark.x}px) scaleX(${mark.w})` }}
+        />
+      )}
       {primary(role).map((item) => {
         const active = item.href === current;
         return (
@@ -65,9 +87,7 @@ export function MainNav({ role, due }: { role: Role; due: number }) {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex h-10 items-center rounded-lg px-3 font-medium after:absolute after:inset-x-3 after:-bottom-[9px] after:h-1 after:origin-center after:rounded-full after:bg-highlight after:transition-transform after:duration-200 ${
-              active ? "text-ink after:scale-x-100" : "text-muted after:scale-x-0 hover:bg-surface-2 hover:text-ink"
-            }`}
+            className={`relative flex h-10 items-center rounded-lg px-3 font-medium ${active ? "text-ink" : "text-muted hover:bg-surface-2 hover:text-ink"}`}
           >
             {item.label}
             {item.href === "/words" && <DueBadge initial={due} />}
@@ -86,8 +106,17 @@ function MoreMenu() {
     const close = (e: MouseEvent) => {
       if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false;
     };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !ref.current?.open) return;
+      ref.current.open = false;
+      ref.current.querySelector("summary")?.focus();
+    };
     document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", esc);
+    };
   }, []);
   return (
     <details ref={ref} className="group relative">
@@ -123,7 +152,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
   useEffect(() => setSheet(false), [path]);
   const items = primary(role).slice(0, 4);
   const current = activeHref(path, items);
-  const moreActive = MORE.some((m) => isActive(path, [m.href]));
+  const moreActive = current === null && MORE.some((m) => isActive(path, [m.href]));
 
   return (
     <>
@@ -166,7 +195,7 @@ export function TabBar({ role, due }: { role: Role; due: number }) {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-accent" : "text-muted"}`}
+                  className={`flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-ink" : "text-muted"}`}
                 >
                   <span className={`relative grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 ${active ? "bg-highlight" : ""}`}>
                     <Icon />

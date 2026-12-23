@@ -1,5 +1,6 @@
 "use client";
 
+import { radioKeys } from "@/lib/ui/radio-keys";
 import { useEffect, useState, useTransition } from "react";
 import { newVocabTestAction, submitVocabTestAction } from "@/app/practice/vocabulary/actions";
 import { TARGET_SECONDS, type PublicPart, type PublicQuestion, type PublicTest, type QuestionResult, type TestResult } from "@/lib/useofenglish/test";
@@ -15,6 +16,7 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<TestResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
   const [seconds, setSeconds] = useState(0);
   const [usedSeconds, setUsedSeconds] = useState<number | null>(null);
@@ -26,13 +28,19 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
     return () => clearInterval(t);
   }, [result, test.seed]);
 
-  const set = (id: string, v: string) => setAnswers((a) => ({ ...a, [id]: v }));
+  const set = (id: string, v: string) => {
+    setConfirming(false);
+    setAnswers((a) => ({ ...a, [id]: v }));
+  };
   const answered = Object.values(answers).filter((v) => v.trim() !== "").length;
   const byId = new Map(result?.questions.map((q) => [q.id, q]) ?? []);
 
-  const submit = () =>
+  const unanswered = test.size - answered;
+  const submit = () => {
+    if (unanswered > 0 && !confirming) return setConfirming(true);
     startTransition(async () => {
       setError(null);
+      setConfirming(false);
       try {
         setResult(await submitVocabTestAction({ seed: test.seed, answers }));
         setUsedSeconds(seconds);
@@ -41,6 +49,7 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
         setError("Could not check your answers. Try again.");
       }
     });
+  };
 
   const again = () =>
     startTransition(async () => {
@@ -68,12 +77,20 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
       </div>
 
       {!result && (
-        <div className="mt-10 flex flex-wrap items-center gap-4 border-t-2 border-ink py-4">
-          <span className="text-sm tabular-nums text-muted" data-testid="vocab-answered">
-            {answered} / {test.size} answered
+        // Stays in reach (above the phone tab bar), so the exam clock is visible while you answer.
+        <div className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 mt-10 flex items-center gap-4 bg-bg py-3 md:bottom-0 md:py-4">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-surface-2">
+            <span
+              className="block h-full origin-left bg-ink transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none"
+              style={{ transform: `scaleX(${answered / test.size})` }}
+            />
+          </span>
+          <span className="whitespace-nowrap text-sm tabular-nums text-muted" data-testid="vocab-answered">
+            {answered} / {test.size}
+            <span className="sr-only sm:not-sr-only"> answered</span>
           </span>
           <span
-            className={`text-sm font-medium tabular-nums ${seconds > TARGET_SECONDS ? "text-danger" : "text-ink"}`}
+            className={`whitespace-nowrap text-sm font-medium tabular-nums ${seconds > TARGET_SECONDS ? "text-danger" : "text-ink"}`}
             data-testid="vocab-clock"
             aria-label={`Time used ${clock(seconds)} of ${clock(TARGET_SECONDS)}`}
           >
@@ -83,9 +100,9 @@ export function VocabTest({ initial }: { initial: PublicTest }) {
             type="button"
             onClick={submit}
             disabled={pending}
-            className="ml-auto inline-flex h-12 items-center rounded-full bg-ink px-6 font-semibold text-highlight hover:bg-black disabled:opacity-60"
+            className="ml-auto inline-flex h-12 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-6 font-semibold text-highlight hover:bg-black disabled:opacity-60"
           >
-            {pending ? "Checking…" : "Check answers"}
+            {pending ? "Checking…" : confirming ? `Submit with ${unanswered} unanswered` : "Check answers"}
           </button>
         </div>
       )}
@@ -103,7 +120,7 @@ function Summary({ result, onAgain, pending, seconds }: { result: TestResult; on
     <section className="mb-12 border-y-2 border-ink py-6" data-testid="vocab-result" aria-live="polite">
       <p className="text-base font-medium text-ink">Your score</p>
       <p className="display mt-1 text-6xl text-ink" data-testid="vocab-score">
-        <span className="marker-full">
+        <span className="marker-full draw">
           {result.score} / {result.size}
         </span>
       </p>
@@ -215,7 +232,13 @@ function Question({ part, q, value, set, result }: { part: PublicPart; q: Public
     const picked = value === "" ? null : Number(value);
     gap = (
       <span className={`mx-1 inline-block min-w-20 border-b-2 px-1 text-center font-sans ${tone}`}>
-        {picked !== null && q.options ? q.options[picked] : " "}
+        {picked !== null && q.options ? (
+          <span key={picked} className={result ? undefined : "gap-fill px-1"}>
+            {q.options[picked]}
+          </span>
+        ) : (
+          "\u00a0"
+        )}
       </span>
     );
   }
@@ -231,7 +254,7 @@ function Question({ part, q, value, set, result }: { part: PublicPart; q: Public
       </p>
 
       {q.options && (
-        <div role="radiogroup" aria-label={label} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div role="radiogroup" aria-label={label} onKeyDown={radioKeys} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {q.options.map((o, i) => {
             const isPicked = value === String(i);
             const isRight = result && result.answer === o;

@@ -27,8 +27,8 @@
   --marker-cyan: #5fd3e6;
   --warn: #ffe9a8;
   --warn-ink: #6b4a00;
-  --success: #17804f;
-  --danger: #d3304b;
+  --success: #126a41;
+  --danger: #bd2440;
   --paper: #ffffff;
 
   --shadow-card: 0 0 0 0 transparent;
@@ -389,150 +389,175 @@ details[open] > :not(summary) {
   }
 }
 
-/* ---------- Landing page ---------- */
-/*
- * The hero tiles are the one place with looping motion: the user asked for a living hero (2026-12-05).
- * Each loop acts out a feature, runs on transform/opacity, and stops under reduced motion.
- */
+/* ---------- Scroll moments ---------- */
 
-/* Ruled paper behind the hero tiles. */
-.landing-paper {
-  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--accent) 10%, transparent) 27px 28px);
-  mask-image: radial-gradient(closest-side, black 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(closest-side, black 45%, transparent 100%);
+/*
+ * <InView> arms a block that is still below the fold: its strokes and bars wait empty, then draw once when the
+ * block is reached. Without JavaScript the block is never armed and shows its finished state.
+ */
+[data-view="armed"] :is(.marker, .marker-full).draw {
+  animation: none;
+  background-size: 0% 100%;
+}
+[data-view="armed"] .fill-in {
+  animation: none;
+  transform: scaleX(0);
+}
+[data-view="armed"] .rise {
+  animation: none;
+  opacity: 0;
 }
 
-@keyframes tile-in {
+/* Numbers count up to their value once. The real number is in the markup (sr-only); these digits are drawn. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes count-up {
   from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    --count: 0;
   }
 }
-@keyframes tile-float {
-  0%,
-  100% {
-    transform: translateY(0);
+.count-up-digits {
+  --count: var(--to);
+  counter-reset: count var(--count);
+  animation: count-up 900ms var(--ease-out) 150ms backwards;
+}
+.count-up-digits::after {
+  content: counter(count) attr(data-suffix);
+}
+
+/* ---------- Landing page ---------- */
+
+/* NOT GIVEN: the pen runs over every line and lifts again, because there is nothing to mark. */
+@keyframes pen-scan {
+  0% {
+    background-size: 0% 100%;
+    background-position: 0 0;
   }
   50% {
-    transform: translateY(-8px);
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+  50.01% {
+    background-size: 100% 100%;
+    background-position: 100% 0;
+  }
+  100% {
+    background-size: 0% 100%;
+    background-position: 100% 0;
   }
 }
-/* Float on the wrapper, entry on the tile: two transforms on one element would cancel each other. */
-.cluster-float {
-  animation: tile-float 6s ease-in-out infinite;
-  animation-delay: calc(var(--i, 0) * -1.5s);
-}
-.cluster-tile {
-  animation: tile-in 600ms var(--ease-out) backwards;
-  animation-delay: calc(200ms + var(--i, 0) * 90ms);
+.pen-scan {
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: pen-scan 700ms ease-in-out calc(var(--i, 0) * 260ms) both;
 }
 
-@keyframes badge-in {
+/* The four scenes of a coached day: played when their step is the one being read. */
+@keyframes scene-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes scene-fade {
   from {
     opacity: 0;
-    scale: 0.6;
   }
 }
-.cluster-badge {
-  animation: badge-in 500ms var(--ease-out) 700ms backwards;
-}
-
-/* Highlighter sweeps the middle line, holds, then lifts. */
-@keyframes sweep-loop {
+@keyframes scene-dial {
   0% {
-    transform: scaleX(0);
+    transform: translateX(38%);
   }
-  30%,
-  80% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0;
-  }
-}
-.icon-sweep,
-.badge-stroke {
-  transform-origin: left center;
-  transform-box: fill-box;
-  animation: sweep-loop 3.2s var(--ease-out) infinite;
-}
-.badge-stroke {
-  animation-delay: 1.2s;
-}
-
-/* The outer focus ring tightens onto the target. */
-@keyframes ring-loop {
-  0% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(0.75);
-    opacity: 0;
-  }
-}
-.icon-ring {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: ring-loop 2.4s ease-out infinite;
-}
-
-/* The front review card flips over and back. */
-@keyframes flip-loop {
-  0%,
   35% {
-    transform: rotateY(0deg);
+    transform: translateX(94%);
   }
-  50%,
-  85% {
-    transform: rotateY(180deg);
-  }
-  100% {
-    transform: rotateY(360deg);
+  65% {
+    transform: translateX(64%);
   }
 }
-.icon-flip {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: flip-loop 4s ease-in-out infinite;
+.scene-dial {
+  transform: translateX(78%);
+}
+.scene-strike,
+.scene-fill {
+  transform-origin: left center;
+}
+.scene[data-on="true"] .scene-pop {
+  animation: scene-pop var(--motion-300) var(--ease-out) calc(250ms + var(--i) * 70ms) backwards;
+}
+.scene[data-on="true"] .scene-draw {
+  animation: marker-draw-full 800ms var(--ease-out) 700ms backwards;
+}
+.scene[data-on="true"] .scene-strike {
+  animation: stroke-in var(--motion-300) var(--ease-out) 300ms backwards;
+}
+.scene[data-on="true"] .scene-late {
+  animation: scene-fade var(--motion-300) var(--ease-out) 1400ms backwards;
+}
+.scene[data-on="true"] .scene-dial {
+  animation: scene-dial 2200ms cubic-bezier(0.45, 0, 0.2, 1) 250ms backwards;
+}
+.scene[data-on="true"] .scene-fill {
+  animation: fill-in 900ms var(--ease-out) calc(250ms + var(--i) * 120ms) backwards;
 }
 
-/* Classmates come online one after another. */
-@keyframes online-loop {
-  0%,
-  100% {
-    opacity: 0;
+/* ---------- App moments ---------- */
+
+/* Day / night: the new theme opens as a circle from the switch (ThemeToggle sets the origin). */
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--theme-x, 100%) var(--theme-y, 0));
   }
-  20%,
-  70% {
-    opacity: 1;
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 100%) var(--theme-y, 0));
   }
 }
-.icon-online {
-  animation: online-loop 3s ease-in-out infinite;
+html[data-theme-switch]::view-transition-old(root) {
+  animation: none;
+}
+html[data-theme-switch]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-open 600ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Rows: the pen runs under the title of the row you are about to open. */
+.row-title {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 0% 0.3em;
+  background-position: 0 96%;
+  transition: background-size var(--motion-300) var(--ease-out);
+}
+:is(a.group:hover, a.group:focus-visible) .row-title {
+  background-size: 100% 0.3em;
+}
+
+/* A picked answer is written into its gap with a pen stroke. */
+.gap-fill {
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--highlight-ink);
+  animation: marker-draw-full var(--motion-300) var(--ease-out) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cluster-tile,
-  .cluster-badge {
-    animation: fade-in var(--motion-150) linear both;
-  }
-  .cluster-float {
+  .count-up-digits,
+  .pen-scan,
+  .gap-fill,
+  .scene[data-on] :is(.scene-pop, .scene-draw, .scene-strike, .scene-late, .scene-dial, .scene-fill) {
     animation: none;
   }
-  .icon-sweep,
-  .badge-stroke,
-  .icon-ring,
-  .icon-flip,
-  .icon-online {
+  html[data-theme-switch]::view-transition-new(root) {
     animation: none;
   }
-  .icon-ring {
-    opacity: 0.35;
+  .row-title {
+    transition: none;
   }
 }
 
@@ -625,13 +650,20 @@ details[open] > :not(summary) {
   border-top: 2px solid var(--text);
 }
 
+/* One primary button everywhere: an ink pill written in highlighter (the "Start today's session" button). */
+:is(a, button).bg-accent.text-surface {
+  border-radius: 999px;
+  color: var(--highlight);
+  font-weight: 600;
+}
+
 /*
  * Per-question tools (How sure? / Tutor) stay quiet until the question is in use: dimmed, still visible
  * and clickable, full strength once it is answered, hovered or focused. Less repeated noise per item.
  */
 [data-question]:not([data-answered], :hover, :focus-within) > * > .item-tools,
 [data-question]:not([data-answered], :hover, :focus-within) > .item-tools {
-  opacity: 0.45;
+  opacity: 0.75;
 }
 
 /* Night: whatever sits on the highlighter is written in dark ink; ink buttons become highlighter buttons. */
@@ -653,11 +685,11 @@ details[open] > :not(summary) {
   :root:not([data-theme="light"]) a.text-accent:not(.bg-accent):hover {
     color: var(--highlight-ink);
   }
-  :root:not([data-theme="light"]) .bg-ink.text-highlight {
+  :root:not([data-theme="light"]) :is(.bg-ink.text-highlight, :is(a, button).bg-accent.text-surface) {
     background: var(--highlight);
     color: var(--highlight-ink);
   }
-  :root:not([data-theme="light"]) .bg-ink.text-highlight:hover {
+  :root:not([data-theme="light"]) :is(.bg-ink.text-highlight, :is(a, button).bg-accent.text-surface):hover {
     background: #f4fb7a;
   }
 }
@@ -679,11 +711,11 @@ details[open] > :not(summary) {
 :root[data-theme="dark"] a.text-accent:not(.bg-accent):hover {
   color: var(--highlight-ink);
 }
-:root[data-theme="dark"] .bg-ink.text-highlight {
+:root[data-theme="dark"] :is(.bg-ink.text-highlight, :is(a, button).bg-accent.text-surface) {
   background: var(--highlight);
   color: var(--highlight-ink);
 }
-:root[data-theme="dark"] .bg-ink.text-highlight:hover {
+:root[data-theme="dark"] :is(.bg-ink.text-highlight, :is(a, button).bg-accent.text-surface):hover {
   background: #f4fb7a;
 }
 

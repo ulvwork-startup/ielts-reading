@@ -25,8 +25,8 @@ export function PlacementResultView({ result, justFinished = false }: { result: 
       <div className="mt-2 flex flex-wrap items-end gap-x-10 gap-y-4">
         <div>
           <p className="text-sm font-medium text-muted">Estimated band</p>
-          <p className="font-reading text-5xl font-semibold text-ink" data-testid="placement-band">
-            {result.band.toFixed(1)}
+          <p className="display mt-1 text-7xl tabular-nums text-ink" data-testid="placement-band">
+            <span className="marker-full draw">{result.band.toFixed(1)}</span>
           </p>
         </div>
         <div>

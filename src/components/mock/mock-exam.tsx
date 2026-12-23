@@ -176,7 +176,7 @@ export function MockExam({
           <span className="text-sm text-muted" data-testid="mock-answered">
             {answeredCount}/{itemCount} answered
           </span>
-          <span className="text-xs text-muted" data-testid="mock-save-state">
+          <span className={`text-xs text-muted ${saveState === "error" ? "" : "max-sm:sr-only"}`} data-testid="mock-save-state">
             {saveState === "saving" ? "Saving…" : saveState === "error" ? "Not saved: retrying on the next answer" : "All answers saved"}
           </span>
           <div className="ml-auto flex items-center gap-2">
@@ -192,14 +192,14 @@ export function MockExam({
           </div>
         </div>
         {/* Question navigator */}
-        <nav className="mt-2 flex flex-wrap gap-1" aria-label="Question navigator" data-testid="mock-navigator">
+        <nav className="mt-2 flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0" aria-label="Question navigator" data-testid="mock-navigator">
           {numbers.map((x) => (
             <button
               key={x.n}
               type="button"
               onClick={() => goTo(x.pi, x.first)}
               aria-label={`Question ${x.n}${answered(x.first) ? ", answered" : ""}`}
-              className={`h-8 w-8 rounded-md text-xs tabular-nums ${
+              className={`h-8 w-8 shrink-0 rounded-md text-xs tabular-nums ${
                 answered(x.first) ? "bg-accent text-surface" : x.pi === tab ? "border border-accent text-ink" : "border border-line text-muted"
               }`}
             >
