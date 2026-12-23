@@ -5,7 +5,7 @@ An AI-powered coach for the IELTS Academic Reading test, built for two audiences
 - **Learners** get a coach that finds their weakest skill from their own answers, teaches it through their own mistakes, and shows with measured numbers whether they are actually improving.
 - **Teachers** get a live classroom: they start a reading for the whole class and watch, in real time, which question each student is on, who left the app to open an AI assistant or the answer key, and where the class is struggling.
 
-**Live demo:** https://ielts-reading-three.vercel.app (sign up as a student or a teacher; it's free)
+**Live demo:** https://ielts-reading-three.vercel.app (sign up as a student or a teacher; it's free). The first page has a question you can answer without an account.
 
 ![IELTS Reading Trainer home page](docs/screenshots/01-landing.png)
 
@@ -22,6 +22,9 @@ IELTS Reading is where many candidates get stuck, and most practice tools are ju
 3. **Watch it live**: for each student, the question they're on, how long they've been on it, and how many they've answered, refreshed every few seconds.
 4. **See who leaves the app**: if a student switches to another app or tab (for example to ask an AI assistant), the teacher sees "Left the app" immediately, with how many times and for how long, plus an activity feed ("Sam left the app at Q3"). A focus loss, such as an assistant overlay, is shown separately as a hint, never as proof.
 5. **Understand the class afterwards**: a students × question-types heatmap, "who needs what" groups by weakest skill, the hardest questions with who got them wrong, and a per-student report with their error log and their own explanations of mistakes.
+6. **Between classes**: set homework with a due date, see each student's week and who needs attention, and use your own material, either read into text by AI or kept as the original PDF or photo.
+
+If a teacher ends a reading early, the answers students already have are submitted for them, and late answers are not accepted.
 
 Answers never reach students' browsers before they submit, and the AI tutor stays closed during a class reading until the student submits.
 
@@ -31,7 +34,7 @@ Answers never reach students' browsers before they submit, and the AI tutor stay
 <td><img src="docs/screenshots/08-phone-reading.png" alt="A student's phone during a class reading"></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/screenshots/02-class.png" alt="Class page: join code and a students by question-type mastery heatmap"></td>
+<td colspan="2"><img src="docs/screenshots/02-class.png" alt="Class page: the week per student and a students by question-type mastery heatmap"></td>
 </tr>
 </table>
 
@@ -42,14 +45,17 @@ Answers never reach students' browsers before they submit, and the AI tutor stay
 - **Skill map** per question type and sub-skill (skimming, scanning, paraphrase recognition, inference), with mastery-based progression.
 - **Evidence-based feedback**: after you answer, the supporting sentence is highlighted and the error type is explained. A T/F/NG trainer asks you to justify "Not Given".
 - **AI tutor**: Socratic hints before you answer (it will not give the answer away), full explanations after.
-- **Vocabulary**: tap any word while reading for a definition and its sentence in context; spaced repetition (FSRS); paraphrase-hunting drills.
+- **Vocabulary section test**: many university English exams have a separate vocabulary part. 15 questions in 15 minutes: word formation, gap fill, phrasal verbs and collocations at B2 to C1, with a short explanation for every answer. Single-word levels come from published CEFR word lists.
+- **Words from your reading**: tap any word while reading for a definition and its sentence in context; spaced repetition (FSRS); paraphrase-hunting drills.
 - **Speed and exam practice**: words-per-minute tracking, skimming/scanning drills, a time coach, and a full 60-minute mock test in the real format.
 - **Upload your own passage**: photograph a page from a book or a handout; a vision model reads it, you check the text, and it becomes a study passage (private to you).
-- Installable PWA that works on phones.
+- Installable PWA that works on phones. Answers you haven't sent yet survive a page reload.
 
 | Today: one focus | Coached session | Progress, measured |
 |---|---|---|
-| ![Today page](docs/screenshots/05-today.png) | ![Coached session: targeted practice with feedback](docs/screenshots/06-session.png) | ![Progress page with weekly checkpoints](docs/screenshots/07-progress.png) |
+| ![Today page](docs/screenshots/05-today.png) | ![Coached session: learning from a real mistake, with the evidence marked in the text](docs/screenshots/06-session.png) | ![Progress page with weekly checkpoints](docs/screenshots/07-progress.png) |
+
+![Vocabulary section test: phrasal verbs, with the chosen words marked in the sentence](docs/screenshots/09-vocabulary.png)
 
 Every method is chosen from learning-science research (retrieval practice, spacing, interleaving, worked examples, self-explanation, deliberate practice) and low-utility methods like passive rereading are avoided on purpose.
 
