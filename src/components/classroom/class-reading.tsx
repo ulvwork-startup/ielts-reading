@@ -34,6 +34,7 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
   const done = useRef(false);
   const [presence, setPresence] = useState<Presence>("active");
   const [ended, setEnded] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const send = useCallback(
     (p: Presence, beacon = false) => {
@@ -58,8 +59,11 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
     };
     // Which question the student is on: the last question block they touched or focused.
     const onTouch = (e: Event) => {
-      const el = (e.target as Element | null)?.closest?.("[data-question]");
-      const n = el ? Number(el.getAttribute("data-question")) : NaN;
+      const target = e.target as Element | null;
+      const el = target?.closest?.("[data-question]");
+      // Gaps inside a table, summary or notes sit outside their question's list item; their label has the number.
+      const label = target?.getAttribute?.("aria-label")?.match(/^Question (\d+)$/);
+      const n = Number(el?.getAttribute("data-question") ?? label?.[1] ?? NaN);
       if (Number.isInteger(n) && n > 0 && n !== question.current) {
         question.current = n;
         send(presenceNow());
@@ -102,6 +106,7 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
       onAnsweredChange,
       onSubmitted: () => {
         done.current = true;
+        setSent(true);
       },
     }),
     [assignmentId, className, ended, kind, onAnsweredChange, router, startedAt, timeLimitMs],
@@ -119,7 +124,7 @@ export function ClassReading({ assignmentId, className, kind = "live", startedAt
       {ended && (
         <p role="status" className="mx-auto mt-3 max-w-6xl px-4" data-testid="class-ended">
           <span className="block border-t-2 border-ink bg-warn px-4 py-3 font-medium text-warn-ink">
-            Your teacher ended this {kind === "homework" ? "homework" : "reading"}. The answers you had are being sent.
+            Your teacher ended this {kind === "homework" ? "homework" : "reading"}. {sent ? "The answers you had were sent." : "The answers you had are being sent."}
           </span>
         </p>
       )}
