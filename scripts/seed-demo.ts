@@ -200,9 +200,9 @@ async function demoClass(db: Db, account: (name: string, email: string, role: "s
   const teacher = await account("Ms Demo", "teacher@demo.test", "teacher");
   const c = await createClass(db, teacher, "IELTS Prep – Demo class");
   const mates = [
-    { id: await account("Deniz", "deniz@demo.test", "student"), skill: 3 },
-    { id: await account("Elif", "elif@demo.test", "student"), skill: 10 },
-    { id: await account("Mert", "mert@demo.test", "student"), skill: 6 },
+    { id: await account("Daniel", "deniz@demo.test", "student"), skill: 3 },
+    { id: await account("Olivia", "elif@demo.test", "student"), skill: 10 },
+    { id: await account("Jack", "mert@demo.test", "student"), skill: 6 },
   ];
   for (const s of [{ id: USER }, ...mates]) await joinClass(db, s.id, c.code);
   // Classmates' own practice gives the teacher a skill picture for each of them.
@@ -216,7 +216,7 @@ async function demoClass(db: Db, account: (name: string, email: string, role: "s
   const start = Date.now();
   const at = (s: number) => new Date(start + s * 1000);
   for (const [i, s] of [{ id: USER, skill: 8 }, ...mates].entries()) {
-    const away = i === 2; // Elif leaves the app twice; Mert loses focus once (shown as a flag only).
+    const away = i === 2; // Olivia leaves the app twice; Jack loses focus once (shown as a flag only).
     for (let q = 0; q < numbers.length; q += 3)
       await recordHeartbeat(db, s.id, id, { currentQuestion: numbers[q], answered: q, presence: "active" }, at(q * 40));
     if (away) {
@@ -235,7 +235,7 @@ async function demoClass(db: Db, account: (name: string, email: string, role: "s
   }
   await closeAssignment(db, teacher, id);
 
-  // Homework (feature 31). Last week's: the demo learner, Deniz and Elif did it, Mert missed it.
+  // Homework (feature 31). Last week's: the demo learner, Daniel and Olivia did it, Jack missed it.
   const hwSlug = (n: number) => slugs[Math.max(0, slugs.length - 1 - n)] ?? slugs[0];
   const doHomework = async (hwId: number, hwPassage: string, students: { id: string; skill: number }[]) => {
     const hp = (await getPassageBySlug(db, hwPassage))!;
@@ -259,7 +259,7 @@ async function demoClass(db: Db, account: (name: string, email: string, role: "s
   const open = await setHomework(db, teacher, { classId: c.id, slug: hwSlug(2), minutes: 20, dueAt: Date.now() + 5 * 86_400_000 });
   if (!open.ok) throw new Error(open.error);
   await doHomework(open.id, hwSlug(2), mates);
-  console.log(`Teacher demo: class "${c.name}" (code ${c.code}), 4 students, 1 class reading, 2 homework (1 open, Mert missed 1).`);
+  console.log(`Teacher demo: class "${c.name}" (code ${c.code}), 4 students, 1 class reading, 2 homework (1 open, Jack missed 1).`);
 }
 
 main().catch((e) => {

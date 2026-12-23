@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The teacher's live view, acted out with sample students: answers come in, Elif leaves the app and comes back,
- * Ayla submits. Every frame is computed from one step number. It runs only while it is on screen, and stands
+ * The teacher's live view, acted out with sample students: answers come in, Olivia leaves the app and comes back,
+ * Emma submits. Every frame is computed from one step number. It runs only while it is on screen, and stands
  * still (at a frame that shows every state) under reduced motion.
  */
 const TOTAL = 13;
@@ -20,20 +20,20 @@ const TONE: Record<Status, string> = {
   Submitted: "bg-[#e9f542]",
 };
 const EVENTS = [
-  { at: 2, text: "Elif left the app at Q3" },
-  { at: 4, text: "Ayla submitted" },
-  { at: 5, text: "Mert lost focus at Q5" },
-  { at: 8, text: "Elif came back after 9 s" },
-  { at: 13, text: "Deniz submitted" },
+  { at: 2, text: "Olivia left the app at Q3" },
+  { at: 4, text: "Emma submitted" },
+  { at: 5, text: "Jack lost focus at Q5" },
+  { at: 8, text: "Olivia came back after 9 s" },
+  { at: 13, text: "Daniel submitted" },
 ];
 
 function rows(t: number): { name: string; status: Status; done: number }[] {
-  const deniz = Math.min(TOTAL, 6 + Math.floor((t * 7) / 13));
+  const daniel = Math.min(TOTAL, 6 + Math.floor((t * 7) / 13));
   return [
-    { name: "Deniz", status: t >= 13 ? "Submitted" : "Reading", done: deniz },
-    { name: "Elif", status: t >= 2 && t < 8 ? "Left the app" : "Reading", done: 2 + Math.max(0, Math.floor((t - 7) / 2)) },
-    { name: "Mert", status: t >= 5 && t < 8 ? "Focus lost" : "Reading", done: 4 + (t >= 8 ? Math.floor((t - 6) / 2) : 0) },
-    { name: "Ayla", status: t >= 4 ? "Submitted" : "Reading", done: t >= 3 ? 13 : 12 },
+    { name: "Daniel", status: t >= 13 ? "Submitted" : "Reading", done: daniel },
+    { name: "Olivia", status: t >= 2 && t < 8 ? "Left the app" : "Reading", done: 2 + Math.max(0, Math.floor((t - 7) / 2)) },
+    { name: "Jack", status: t >= 5 && t < 8 ? "Focus lost" : "Reading", done: 4 + (t >= 8 ? Math.floor((t - 6) / 2) : 0) },
+    { name: "Emma", status: t >= 4 ? "Submitted" : "Reading", done: t >= 3 ? 13 : 12 },
   ];
 }
 

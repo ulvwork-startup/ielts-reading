@@ -30,7 +30,7 @@ Answers never reach students' browsers before they submit, and the AI tutor stay
 
 <table>
 <tr>
-<td width="72%"><img src="docs/screenshots/04-live.png" alt="Teacher's live view: each student's progress, and Elif marked 'Left the app'"></td>
+<td width="72%"><img src="docs/screenshots/04-live.png" alt="Teacher's live view: each student's progress, and Olivia marked 'Left the app'"></td>
 <td><img src="docs/screenshots/08-phone-reading.png" alt="A student's phone during a class reading"></td>
 </tr>
 <tr>
