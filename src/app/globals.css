@@ -173,7 +173,8 @@ h1 {
   margin-inline: -0.12em;
 }
 .marker-full {
-  background-image: linear-gradient(var(--highlight), var(--highlight));
+  /* The top sliver stays clear so the stroke never covers the descenders (y, g, p) of the line above. */
+  background-image: linear-gradient(transparent 11%, var(--highlight) 11%);
   background-repeat: no-repeat;
   background-size: 100% 100%;
   color: var(--highlight-ink);
